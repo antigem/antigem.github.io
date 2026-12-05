@@ -12,7 +12,7 @@ Jarvis is **off by default**. Nothing listens until you turn it on.
 
 ## How it works
 
-Jarvis is not a separate AI. It runs on one of your agents (Antigravity, Claude Code, OpenCode or Codex) in a hidden chat of its own, and controls the app through the **Jarvis** [built-in MCP server](../04-tools-and-extensions/02-built-in-mcp-servers.md). It controls **AntiGem only**, not the rest of your phone (that is what the Android MCP is for, see [Android automation](./08-android-automation.md)).
+Jarvis is not a separate AI. It runs on one of your agents (Antigravity, Claude Code, OpenCode, Codex or DeepSeek Harness) in a hidden chat of its own, and controls the app through the **Jarvis** [built-in MCP server](../04-tools-and-extensions/02-built-in-mcp-servers.md). It controls **AntiGem only**, not the rest of your phone (that is what the Android MCP is for, see [Android automation](./08-android-automation.md)).
 
 - The first message of every Jarvis chat carries Jarvis' whole guide: its rules, its tools, your persona and notes, and what is on screen.
 - Every later message carries a short hidden note with fresh context: the screen, the open project and file, the chat on screen, tasks, approvals and timers. You only see your own words.

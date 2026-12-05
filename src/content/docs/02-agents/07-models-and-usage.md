@@ -151,7 +151,7 @@ The agent didn't report exact numbers for this reply, so the app estimated them.
 
 :::cards
 - [Choosing an agent](./01-overview.md) — Which agent has which models.
-- [Bring your own models](./07-bring-your-own-models.md) — Add providers, local and free models.
+- [Bring your own models](./08-bring-your-own-models.md) — Add providers, local and free models.
 - [Claude Code](./03-claude-code.md) — Plan usage, prompt cache and context.
 - [Key concepts](../01-getting-started/02-key-concepts.md) — What the words mean.
 :::

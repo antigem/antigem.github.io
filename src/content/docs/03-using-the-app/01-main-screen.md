@@ -66,7 +66,7 @@ You can add shortcuts to the other screens (**Open IDE**, **Open Terminal**, **O
 
 ### Below the header
 
-- **The agent tabs.** A new, empty chat shows one tab for each agent you turned on (Antigravity, Claude Code, OpenCode, Codex). Tap one to choose who answers. With only one agent turned on, there are no tabs. Turn agents on or off in **Settings → Agents**. See [Choosing an agent](../02-agents/01-overview.md).
+- **The agent tabs.** A new, empty chat shows one tab for each agent you turned on (Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness). Tap one to choose who answers. With only one agent turned on, there are no tabs. Turn agents on or off in **Settings → Agents**. See [Choosing an agent](../02-agents/01-overview.md).
 - **The message box** at the bottom, with **+**, the model chip and the voice buttons. See [Chat](./02-chat.md#the-message-box).
 
 ## Moving between screens

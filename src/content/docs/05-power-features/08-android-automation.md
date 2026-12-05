@@ -93,6 +93,12 @@ Start your message with `/automation` and a task. It tells the agent how to work
 
 Keep the phone unlocked and the screen on while the agent works.
 
+## Virtual screen (beta)
+
+With a **virtual screen**, the AI opens and uses apps on a hidden second screen while you keep using your phone. Watch it live, touch it, type into it, and move an app to your screen or back.
+
+**Where:** **Settings → Android Automation → Virtual screen**. It needs Android 11 or newer and ADB, Shizuku or root (see [Device access](./07-device-access.md)), and works best on Android 14 and newer.
+
 ## Stay safe
 
 - **Watch it work.** The agent acts on your real phone and accounts.

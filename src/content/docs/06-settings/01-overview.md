@@ -27,11 +27,12 @@ Many rows show a value on the right, like the current theme, an agent's state or
 
 | Row | What it's for | Value on the right | Page |
 | :--- | :--- | :--- | :--- |
-| **Agents** | Run Antigravity, Claude Code, OpenCode, Codex or several; global context, memory, EGM | Which agents are on (**All agents**, **Claude + Codex**…) | [Agents settings](./05-agents.md) |
+| **Agents** | Run Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness or several; global context, memory, EGM | Which agents are on (**All agents**, **Claude + Codex**…) | [Agents settings](./05-agents.md) |
 | **Antigravity** | Account & CLI, MCP servers, skills & plugins, commands & permissions | Number of MCP servers | [Antigravity](../02-agents/02-antigravity.md) |
 | **Claude Code** | Account, models, permissions, MCP, plugins & memory | Your plan or **Signed out** | [Claude Code](../02-agents/03-claude-code.md) |
 | **OpenCode** | CLI, providers, custom OpenAI-compatible endpoints & approvals | Its state | [OpenCode](../02-agents/04-opencode.md) |
 | **Codex** | Account & CLI, usage limits, permissions, MCP | Its state | [Codex](../02-agents/05-codex.md) |
+| **DeepSeek Harness** | Install & server, providers and models, MCP, skills, plugins, browser access, permissions | Its state | [DeepSeek Harness](../02-agents/06-deepseek-harness.md) |
 | **Jarvis** | Hands-free voice control of the whole app | **On** / **Off** | [Jarvis](../05-power-features/01-jarvis.md) |
 
 An agent's row only shows when that agent is turned on in **Agents**.

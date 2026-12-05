@@ -10,15 +10,15 @@ AntiGem puts a lot of tools in one app. This page explains each word you'll meet
 
 ### Agent
 
-An **agent** is an AI program that can do work, not only answer questions. It reads your files, writes code, runs commands in the terminal and checks the result, then tells you what it did. AntiGem runs four agents: **Antigravity**, **Claude Code**, **OpenCode** and **Codex**. You choose which ones are on, and which one each chat uses. See [Choosing an agent](../02-agents/01-overview.md).
+An **agent** is an AI program that can do work, not only answer questions. It reads your files, writes code, runs commands in the terminal and checks the result, then tells you what it did. AntiGem runs five agents: **Antigravity**, **Claude Code**, **OpenCode**, **Codex** and **DeepSeek Harness**. You choose which ones are on, and which one each chat uses. See [Choosing an agent](../02-agents/01-overview.md).
 
 ### Model
 
-The **model** is the AI "brain" an agent uses, like Gemini, Claude Sonnet or GPT. One agent can use many models. You pick the model from the chip at the bottom of the chat (next to **+**), and you can change it during a chat. Bigger models are smarter but slower and use more of your limits. See [Models, thinking and usage limits](../02-agents/06-models-and-usage.md).
+The **model** is the AI "brain" an agent uses, like Gemini, Claude Sonnet or GPT. One agent can use many models. You pick the model from the chip at the bottom of the chat (next to **+**), and you can change it during a chat. Bigger models are smarter but slower and use more of your limits. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
 
 ### Provider
 
-A **provider** is the company or service that runs a model: Google, Anthropic, OpenAI, OpenRouter, or your own computer with Ollama. Antigravity, Claude Code and Codex come with their own provider. OpenCode, and Claude Code with extra providers, can use many others. See [Bring your own models](../02-agents/07-bring-your-own-models.md).
+A **provider** is the company or service that runs a model: Google, Anthropic, OpenAI, OpenRouter, or your own computer with Ollama. Antigravity, Claude Code and Codex come with their own provider. OpenCode, and Claude Code with extra providers, can use many others. See [Bring your own models](../02-agents/08-bring-your-own-models.md).
 
 ### Plan or API key
 
@@ -135,7 +135,7 @@ With **checkpoints** turned on, AntiGem saves a hidden copy of your project befo
 
 ### Thinking and effort
 
-**Thinking** lets a model reason step by step before it answers. **Effort** sets how hard it tries. More thinking gives better answers on hard problems, but takes longer and uses more of your limits. See [Models, thinking and usage limits](../02-agents/06-models-and-usage.md).
+**Thinking** lets a model reason step by step before it answers. **Effort** sets how hard it tries. More thinking gives better answers on hard problems, but takes longer and uses more of your limits. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
 
 ### Context window
 
@@ -143,7 +143,7 @@ The **context window** is how much a model can keep in mind at once: your messag
 
 ### Usage limits
 
-Plans have **usage limits**: how much you can use in a few hours and in a week. The model picker shows how much you have left and when it resets. See [Models, thinking and usage limits](../02-agents/06-models-and-usage.md).
+Plans have **usage limits**: how much you can use in a few hours and in a week. The model picker shows how much you have left and when it resets. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
 
 ## Inside the app
 

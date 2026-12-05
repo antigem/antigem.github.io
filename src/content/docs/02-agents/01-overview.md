@@ -1,22 +1,22 @@
 ---
 title: Choosing an agent
-description: "Antigravity, Claude Code, OpenCode and Codex: what each needs and is good at, how to turn them on and off, and how to pick one for a chat."
+description: "Antigravity, Claude Code, OpenCode, Codex and DeepSeek Harness: what each needs and is good at, how to turn them on and off, and how to pick one for a chat."
 updated: 2.0.4-beta.2
 ---
 
-AntiGem runs four coding [agents](../01-getting-started/02-key-concepts.md#agent). Each one is the real CLI of its maker, so it works like on a computer. You can turn on one, several or all four, and pick the agent for each chat.
+AntiGem runs five coding [agents](../01-getting-started/02-key-concepts.md#agent). Each one is the real CLI of its maker, so it works like on a computer. You can turn on one, several or all five, and pick the agent for each chat.
 
 **Where:** ☰ (top left) → **Settings** → **Agents**
 
-## The four agents
+## The five agents
 
-| | Antigravity | Claude Code | OpenCode | Codex |
-| :--- | :--- | :--- | :--- | :--- |
-| **Made by** | Google (`agy` CLI) | Anthropic (`claude` CLI) | Open source (`opencode`) | OpenAI (`codex` CLI) |
-| **Account** | Google account | Claude subscription (Pro / Max) or Anthropic Console account | None for the free models; your own keys or subscriptions for the rest | ChatGPT account (Free, Plus, Pro, Business…) |
-| **Models** | Gemini and Claude models of your Google plan | Claude models, plus Anthropic-compatible providers (OpenRouter, Kimi, DeepSeek, Z.ai…) | 200+ providers, any OpenAI- or Anthropic-compatible API, local models, free models | The models your ChatGPT account can use |
-| **Limits** | Your Google plan's quota, per group of models | 5-hour and weekly limits of your Claude plan (none with the Console) | Your provider's | Your ChatGPT plan's limits (for example 5-hour and weekly) |
-| **Special** | Cloud agents, live voice calls, Google plugins | Plan mode, permission rules, command sandbox, prompt-cache timer, `CLAUDE.md` | Build and Plan agents, many providers at once, effort per model | Plan mode, `/review`, queued messages |
+| | Antigravity | Claude Code | OpenCode | Codex | DeepSeek Harness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Made by** | Google (`agy` CLI) | Anthropic (`claude` CLI) | Open source (`opencode`) | OpenAI (`codex` CLI) | DeepSeek (`dsh`) |
+| **Account** | Google account | Claude subscription (Pro / Max) or Anthropic Console account | None for the free models; your own keys or subscriptions for the rest | ChatGPT account (Free, Plus, Pro, Business…) | None: your own API keys |
+| **Models** | Gemini and Claude models of your Google plan | Claude models, plus Anthropic-compatible providers (OpenRouter, Kimi, DeepSeek, Z.ai…) | 200+ providers, any OpenAI- or Anthropic-compatible API, local models, free models | The models your ChatGPT account can use | DeepSeek, OpenRouter, OpenAI, Anthropic, Google and more (24 built in), plus your own OpenAI-, Anthropic- or Gemini-compatible endpoints |
+| **Limits** | Your Google plan's quota, per group of models | 5-hour and weekly limits of your Claude plan (none with the Console) | Your provider's | Your ChatGPT plan's limits (for example 5-hour and weekly) | Your provider's |
+| **Special** | Cloud agents, live voice calls, Google plugins | Plan mode, permission rules, command sandbox, prompt-cache timer, `CLAUDE.md` | Build and Plan agents, many providers at once, effort per model | Plan mode, `/review`, queued messages | Plan mode, subagents, dsh plugins, browser access |
 
 Every agent gets the same app: chat, approvals, [MCP servers](../01-getting-started/02-key-concepts.md#mcp), [skills](../01-getting-started/02-key-concepts.md#skill), the terminal, the editor and the browser.
 
@@ -25,6 +25,7 @@ Every agent gets the same app: chat, approvals, [MCP servers](../01-getting-star
 - **You pay for a Google AI plan**, or want to start with your Google account: **Antigravity**.
 - **You pay for Claude Pro or Max**, or have an Anthropic Console account: **Claude Code**.
 - **You pay for ChatGPT**: **Codex**.
+- **You want DeepSeek's models**, or one agent for many providers with your own keys: **DeepSeek Harness**.
 - **You want free models, your own API keys, or local models** (Ollama, LM Studio…): **OpenCode**.
 - **Not sure?** Turn on several. They share the chat list, and you pick the agent for each new chat.
 
@@ -32,7 +33,7 @@ Each agent needs its own sign-in. Only the agents you turn on run, so turn off t
 
 ## Where they run
 
-All four run in the app's [Linux environment](../01-getting-started/02-key-concepts.md#linux-environment), started and watched by the local server (the [bridge](../01-getting-started/02-key-concepts.md#the-bridge)):
+All five run in the app's [Linux environment](../01-getting-started/02-key-concepts.md#linux-environment), started and watched by the local server (the [bridge](../01-getting-started/02-key-concepts.md#the-bridge)):
 
 ```text title="How the agents run"
 AntiGem app
@@ -40,10 +41,11 @@ AntiGem app
        ├─ Antigravity hub (agy)      all Antigravity chats
        ├─ Claude Code (claude)       one process per chat
        ├─ OpenCode (opencode serve)  one server for all chats
-       └─ Codex (codex app-server)   one server for all chats
+       ├─ Codex (codex app-server)   one server for all chats
+       └─ DeepSeek Harness (dsh)     one process for all chats
 ```
 
-The same agents can run on your own server instead ([server mode](../05-power-features/02-server-mode.md)), in the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md) on rooted phones, or on your PC ([Connect to PC](../05-power-features/03-connect-to-pc.md)). See [Where agents run](../06-settings/04-where-agents-run.md).
+The same agents can run on your own server instead ([server mode](../05-power-features/02-server-mode.md)), in the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md) on rooted phones, or on your PC ([Connect to PC](../05-power-features/03-connect-to-pc.md)). See [Where agents run](../06-settings/04-where-agents-run.md). DeepSeek Harness doesn't run in the Ubuntu chroot or on the PC yet.
 
 ## Turn agents on and off
 
@@ -79,12 +81,13 @@ Each agent is installed and signed in from its own settings page, or from the ca
 | Claude Code | **Settings → Claude Code → Account & CLI → Install Claude Code** | **Sign in** (subscription or Console) |
 | OpenCode | **Settings → OpenCode → OpenCode CLI → Install OpenCode** | Not needed for free models; providers in **Custom providers** |
 | Codex | **Settings → Codex → Account & CLI → Install Codex** | **Sign in with ChatGPT** |
+| DeepSeek Harness | **Settings → DeepSeek Harness → Install & server → Install** | Not needed: add a key in **Providers & models** |
 
-The steps are on each agent's page: [Antigravity](./02-antigravity.md), [Claude Code](./03-claude-code.md), [OpenCode](./04-opencode.md), [Codex](./05-codex.md).
+The steps are on each agent's page: [Antigravity](./02-antigravity.md), [Claude Code](./03-claude-code.md), [OpenCode](./04-opencode.md), [Codex](./05-codex.md), [DeepSeek Harness](./06-deepseek-harness.md).
 
 ## Pick the agent for a chat
 
-With two or more agents on, a new chat shows the agent tabs at the top (for example **Antigravity · Claude Code · OpenCode · Codex**). Tap one before you send the first message. Each tab has a dot with the agent's state. With only one agent on, there are no tabs.
+With two or more agents on, a new chat shows the agent tabs at the top (for example **Antigravity · Claude Code · OpenCode · Codex · DeepSeek Harness**). Tap one before you send the first message. Each tab has a dot with the agent's state. With only one agent on, there are no tabs.
 
 ![A new chat: the agent tabs at the top and the Sign in card](/screens/main_empty_chat.webp "frame")
 
@@ -105,7 +108,7 @@ It is turned off. Turn it on in **Settings → Agents** and tap **Apply and rest
 :::
 
 :::details An agent's row is missing in Settings
-The **Antigravity**, **Claude Code**, **OpenCode** and **Codex** rows only show for agents that are on. Turn it on in **Settings → Agents**.
+The **Antigravity**, **Claude Code**, **OpenCode**, **Codex** and **DeepSeek Harness** rows only show for agents that are on. Turn it on in **Settings → Agents**.
 :::
 
 :::details My chats of an agent are gone
@@ -125,6 +128,6 @@ The local server that runs the agents isn't running. Tap the dot next to the cha
 - [Claude Code](./03-claude-code.md) — Anthropic's agent.
 - [OpenCode](./04-opencode.md) — Open source, 200+ providers and free models.
 - [Codex](./05-codex.md) — OpenAI's agent, with your ChatGPT account.
-- [Models, thinking and usage limits](./06-models-and-usage.md) — Pick a model and watch your limits.
-- [Bring your own models](./07-bring-your-own-models.md) — Your own keys and local models.
+- [Models, thinking and usage limits](./07-models-and-usage.md) — Pick a model and watch your limits.
+- [Bring your own models](./08-bring-your-own-models.md) — Your own keys and local models.
 :::

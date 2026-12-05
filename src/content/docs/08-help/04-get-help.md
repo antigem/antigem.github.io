@@ -26,7 +26,7 @@ The app version from **☰ → Settings → About & Info** (for example `2.0.4-b
 
 ### Where it happened
 
-Which agent (Antigravity, Claude Code, OpenCode, Codex), which model, and where the agents run (**Settings → Where agents run**: AntiGem, Ubuntu chroot or a server).
+Which agent (Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness), which model, and where the agents run (**Settings → Where agents run**: AntiGem, Ubuntu chroot or a server).
 
 ### What you did
 

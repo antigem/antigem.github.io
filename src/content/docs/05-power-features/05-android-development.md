@@ -75,7 +75,7 @@ Ask an agent, or use the commands yourself (see [Using it](#using-it)).
 
 ### Ask an agent
 
-Any agent that can run terminal commands can build apps: Antigravity, Claude Code, OpenCode or Codex. The page has examples under **Try in chat**:
+Any agent that can run terminal commands can build apps: Antigravity, Claude Code, OpenCode, Codex or DeepSeek Harness. The page has examples under **Try in chat**:
 
 ```text title="Prompts"
 Create a Jetpack Compose app called Notes in ~/AndroidProjects/notes with a list

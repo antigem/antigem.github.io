@@ -41,7 +41,7 @@ const layers: Layer[] = [
     icon: Bot,
     name: 'Agents',
     role: 'The official CLIs, unchanged. Each chat gets its own agent working in your project folder.',
-    chips: ['agy', 'claude', 'opencode', 'codex'],
+    chips: ['agy', 'claude', 'opencode', 'codex', 'dsh'],
   },
   {
     icon: SquareTerminal,
@@ -58,6 +58,7 @@ const protocols = [
   { agent: 'Claude Code', runs: 'Anthropic’s claude CLI, one process per chat', talk: 'stream-json' },
   { agent: 'Codex', runs: 'OpenAI’s codex CLI', talk: 'app-server, the protocol of the Codex VS Code extension' },
   { agent: 'OpenCode', runs: 'The opencode server', talk: 'Its server API and event stream' },
+  { agent: 'DeepSeek Harness', runs: 'DeepSeek’s dsh, one shared process', talk: 'Its SDK protocol (JSON-RPC)' },
 ]
 
 const places: { icon: Component; title: string; text: string; tag: string }[] = [

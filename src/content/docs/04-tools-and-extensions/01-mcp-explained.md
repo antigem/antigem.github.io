@@ -11,7 +11,7 @@ Out of the box, an agent can read and write files and run commands. **MCP** give
 
 - A **tool** is one thing an agent can do, with a name and a description: "open this URL", "tap at this point", "add a to-do".
 - An **MCP server** is a program that offers a set of tools. The agent asks it "what tools do you have?", and then calls them when it needs to.
-- **MCP** (Model Context Protocol) is the common language between them. Because it's a standard, any MCP server works with any agent that speaks MCP. All four agents in AntiGem do.
+- **MCP** (Model Context Protocol) is the common language between them. Because it's a standard, any MCP server works with any agent that speaks MCP. All five agents in AntiGem do.
 
 ```text title="How a tool call travels"
  You: "Open my site and check the login button works"

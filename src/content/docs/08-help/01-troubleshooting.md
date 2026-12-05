@@ -57,7 +57,7 @@ Some sign-ins open your browser. Finish signing in there, then come back to Anti
 :::
 
 :::details "Usage limit reached", "quota exhausted" or rate limit errors
-Your plan's limit for now is used up. The model picker shows how much is left and when it resets. Switch to a smaller model, wait, or use another agent. See [Models, thinking and usage limits](../02-agents/06-models-and-usage.md).
+Your plan's limit for now is used up. The model picker shows how much is left and when it resets. Switch to a smaller model, wait, or use another agent. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
 :::
 
 :::details The agent asks for approval for every little thing

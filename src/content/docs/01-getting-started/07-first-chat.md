@@ -43,7 +43,7 @@ Tap **Select Project** at the top. A project is the folder the agent works in: i
 
 ### Check the model
 
-The chip at the bottom left of the message box (next to **+**) shows the model. Tap it to pick another one. The default is fine to start with. See [Models, thinking and usage limits](../02-agents/06-models-and-usage.md).
+The chip at the bottom left of the message box (next to **+**) shows the model. Tap it to pick another one. The default is fine to start with. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
 
 ### Type and send
 

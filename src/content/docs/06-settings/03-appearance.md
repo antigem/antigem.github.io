@@ -24,7 +24,7 @@ How the chat and the app look and feel. For colors, see [Themes](./02-themes.md)
 
 ### Show Message Stats
 
-**Default:** on. Shows the token counts, the cache percentage and the time under each reply. Tap them for the details. Turn it off for a cleaner chat. See [Models, thinking and usage limits](../02-agents/06-models-and-usage.md).
+**Default:** on. Shows the token counts, the cache percentage and the time under each reply. Tap them for the details. Turn it off for a cleaner chat. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
 
 ## Floating App Switcher
 

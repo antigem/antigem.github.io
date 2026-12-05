@@ -16,7 +16,7 @@ updated: 2.0.4-beta.2
 
 - **REA runs in Ubuntu.** AntiGem installs it in an Ubuntu container (proot-distro) inside the terminal, the same container [Android development](./05-android-development.md) uses. On a rooted phone with the [Ubuntu chroot](./04-ubuntu-chroot.md), it goes into the chroot instead.
 - **The setup files are downloaded.** REA's setup scripts (`rea-setup.sh`, the `rea-mcp` launcher and the default tool groups) aren't part of the app. They come from the AntiGem plugins repository.
-- **Agents reach it as an MCP server.** You add the **REA** preset to an agent's MCP servers. Any agent can use it: Antigravity, Claude Code, OpenCode or Codex.
+- **Agents reach it as an MCP server.** You add the **REA** preset to an agent's MCP servers. Any agent can use it: Antigravity, Claude Code, OpenCode, Codex or DeepSeek Harness.
 - **Tool groups keep it small.** REA has over 200 tools. Tool groups choose which ones each REA server lets the agent use.
 
 The top card shows **Not set up**, **Partly set up** or **Ready**. Everything for APK analysis takes about 1 GB.

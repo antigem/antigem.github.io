@@ -84,7 +84,7 @@ pkg uninstall nodejs
 > Language tools work as usual once installed: `pip install` for Python packages, `npm install -g` for Node.js tools, `cargo` for Rust.
 
 > [!IMPORTANT]
-> Install the coding agents themselves (Antigravity, Claude Code, OpenCode, Codex) with their **Install** buttons in **Settings**, not with their official install commands in the terminal. On the phone they need setup that only the app's installer does, so a terminal install doesn't work.
+> Install the coding agents themselves (Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness) with their **Install** buttons in **Settings**, not with their official install commands in the terminal. On the phone they need setup that only the app's installer does, so a terminal install doesn't work.
 
 ## Phone storage
 

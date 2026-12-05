@@ -62,11 +62,11 @@ See [Slash commands](../04-tools-and-extensions/06-slash-commands.md) to make yo
 
 ### The model chip
 
-The pill in the middle of the bottom row (**Switch Model**). It shows the model this chat uses. When your plan has usage limits, a small colored badge shows how much is left: for example `62%` for the 5-hour limit, or `7d 40%` for the weekly one. Tap the chip to pick another model, also in the middle of a chat. See [Models, thinking and usage limits](../02-agents/06-models-and-usage.md).
+The pill in the middle of the bottom row (**Switch Model**). It shows the model this chat uses. When your plan has usage limits, a small colored badge shows how much is left: for example `62%` for the 5-hour limit, or `7d 40%` for the weekly one. Tap the chip to pick another model, also in the middle of a chat. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
 
 ### Agent controls above the box
 
-Claude Code, OpenCode and Codex chats show a row of small chips right above the message box. Depending on the agent, they set the permission mode, the effort or reasoning level, thinking on or off, and plan mode, and Claude Code also shows the cache, the context used and your 5-hour usage. You can change them during a chat. Each agent's page explains its chips: [Claude Code](../02-agents/03-claude-code.md), [OpenCode](../02-agents/04-opencode.md), [Codex](../02-agents/05-codex.md).
+Claude Code, OpenCode, Codex and DeepSeek Harness chats show a row of small chips right above the message box. Depending on the agent, they set the permission mode, the effort or reasoning level, thinking on or off, and plan mode, and Claude Code also shows the cache, the context used and your 5-hour usage. You can change them during a chat. Each agent's page explains its chips: [Claude Code](../02-agents/03-claude-code.md), [OpenCode](../02-agents/04-opencode.md), [Codex](../02-agents/05-codex.md).
 
 ## Voice
 
@@ -270,7 +270,7 @@ Read the error card: it usually says what happened (a usage limit, a sign-in pro
 
 :::cards
 - [Chat history](./03-chat-history.md) — Find, fork, rename, export and share chats.
-- [Models, thinking and usage limits](../02-agents/06-models-and-usage.md) — Pick a model and read your limits.
+- [Models, thinking and usage limits](../02-agents/07-models-and-usage.md) — Pick a model and read your limits.
 - [Slash commands](../04-tools-and-extensions/06-slash-commands.md) — Your own / commands.
 - [Global context](../04-tools-and-extensions/07-global-context.md) — Instructions every chat gets.
 :::

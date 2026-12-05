@@ -280,12 +280,12 @@ After this phase someone can choose, install, sign in to and configure any agent
     sign in (**Sign in with ChatGPT**, **Use a code** and when you need it), **Usage limits**, **Permissions**
     (Auto…), **MCP servers**, **Plugins**, **Skills**. Plan mode, `/review`, `/compact`, `/fork`, queued messages.
   - Sources: `A/ui/codex/*`, `A/data/agent/codex/`.
-- [x] **`06-models-and-usage.md`: Models, thinking and usage limits** (new)
+- [x] **`07-models-and-usage.md`: Models, thinking and usage limits** (new)
   - The model picker for each agent, quota pills (5-hour / weekly), thinking and effort levels (what they cost and
     when to raise them), context window and summaries (summary model), token usage details sheet.
   - Sources: `A/ui/models/*`, `A/domain/model/Models.kt` (ThinkingLevel), `ModelQuotaGroups.kt`,
     `A/ui/components/TokenUsageDetailsSheet.kt`, `SummaryModelPickerDialog.kt`, `ContextSummaryCard.kt`.
-- [x] **`07-bring-your-own-models.md`: Bring your own models**
+- [x] **`08-bring-your-own-models.md`: Bring your own models**
   - Claude Code providers (OpenRouter, Kimi, DeepSeek, Z.ai presets, any Anthropic-compatible API; test
     connection, fetch models, free tool-calling models on OpenRouter).
   - OpenCode custom providers (OpenAI- or Anthropic-compatible endpoint; Ollama, LM Studio, vLLM, LiteLLM;

@@ -4,7 +4,7 @@ description: What AntiGem is, what it can do, and where to start.
 updated: 2.0.4-beta.2
 ---
 
-AntiGem is an AI coding workspace for Android. It runs four coding agents on your phone (**Antigravity**, **Claude Code**, **OpenCode** and **Codex**), next to a real Linux terminal, a code editor and a browser the agent can control.
+AntiGem is an AI coding workspace for Android. It runs five coding agents on your phone (**Antigravity**, **Claude Code**, **OpenCode**, **Codex** and **DeepSeek Harness**), next to a real Linux terminal, a code editor and a browser the agent can control.
 
 ![AntiGem's chat, with Claude Code at work](/screens/chat_agent_working.webp "phone")
 

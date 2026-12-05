@@ -168,6 +168,12 @@ Another kind of browser automation shows a pill **AI is working…** at the top 
 
 When a page shows an alert, a question or "Leave this page?" while an agent works (or the tab isn't on screen), it appears as a card on the page: **This page says**, **This page asks**, **This page asks for input** or **Leave this page?**, with the site's name, and **OK** / **Cancel** or **Stay** / **Leave**.
 
+## Drive it with Playwright or Puppeteer
+
+The browser can be driven by your own scripts too. Turn on **Automation endpoint** in the browser menu: it opens a Chrome DevTools Protocol (CDP) endpoint on this phone, so Playwright, Puppeteer and other DevTools scripts can drive the browser's tabs, in the terminal or on a computer over adb. The menu shows how to connect with **Playwright** or **Puppeteer**.
+
+A secret token in its address keeps other apps out. It stays on after AntiGem restarts, and only waits while no script is connected.
+
 ## Troubleshooting
 
 :::details My local site doesn't open ("connection refused" or a blank page)

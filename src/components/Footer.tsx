@@ -12,7 +12,7 @@ export default function Footer() {
               <Logo />
               <span>AntiGem</span>
             </A>
-            <p>An AI coding workspace for Android. Four agents, a real Linux terminal, a code editor and a browser, in your pocket.</p>
+            <p>An AI coding workspace for Android. Five agents, a real Linux terminal, a code editor and a browser, in your pocket.</p>
             <div class="socials">
               <a class="icon-btn" href={site.repo} target="_blank" rel="noopener" aria-label="GitHub"><GitHub /></a>
               <a class="icon-btn" href={site.discord} target="_blank" rel="noopener" aria-label="Discord"><Discord /></a>

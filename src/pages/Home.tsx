@@ -7,6 +7,7 @@ import Orbit from 'lucide-solid/icons/orbit'
 import Asterisk from 'lucide-solid/icons/asterisk'
 import Braces from 'lucide-solid/icons/braces'
 import Hexagon from 'lucide-solid/icons/hexagon'
+import Waves from 'lucide-solid/icons/waves'
 import Bot from 'lucide-solid/icons/bot'
 import MessageSquareText from 'lucide-solid/icons/message-square-text'
 import SquareTerminal from 'lucide-solid/icons/square-terminal'
@@ -20,6 +21,17 @@ import MonitorSmartphone from 'lucide-solid/icons/monitor-smartphone'
 import Server from 'lucide-solid/icons/server'
 import Hammer from 'lucide-solid/icons/hammer'
 import Puzzle from 'lucide-solid/icons/puzzle'
+import Network from 'lucide-solid/icons/network'
+import Users from 'lucide-solid/icons/users'
+import PawPrint from 'lucide-solid/icons/paw-print'
+import LockKeyhole from 'lucide-solid/icons/lock-keyhole'
+import AppWindow from 'lucide-solid/icons/app-window'
+import Cpu from 'lucide-solid/icons/cpu'
+import LayoutGrid from 'lucide-solid/icons/layout-grid'
+import Languages from 'lucide-solid/icons/languages'
+import Radar from 'lucide-solid/icons/radar'
+import History from 'lucide-solid/icons/history'
+import MousePointerClick from 'lucide-solid/icons/mouse-pointer-click'
 import Bug from 'lucide-solid/icons/bug'
 import Palette from 'lucide-solid/icons/palette'
 import PanelsTopLeft from 'lucide-solid/icons/panels-top-left'
@@ -90,7 +102,7 @@ function Hero() {
           Code with AI agents, <span class="grad-text">right on your phone.</span>
         </h1>
         <p class="lead">
-          AntiGem runs Antigravity, Claude Code, OpenCode and Codex on Android, with a real Linux terminal, a code editor and a
+          AntiGem runs Antigravity, Claude Code, OpenCode, Codex and DeepSeek Harness on Android, with a real Linux terminal, a code editor and a
           browser the agent can drive. No root, and no PC needed.
         </p>
         <div class="hero-cta">
@@ -160,12 +172,20 @@ const agents: { name: string; by: string; icon: Component<{ class?: string }>; t
     text: 'Sign in with ChatGPT. Plan mode, /review of your changes, and messages queued while it works.',
     tags: ['ChatGPT sign-in', 'Plan mode'],
   },
+  {
+    name: 'DeepSeek Harness',
+    by: 'DeepSeek · dsh',
+    icon: Waves,
+    tone: 'e',
+    text: 'DeepSeek, OpenRouter, OpenAI, Anthropic, Google or your own endpoint, with your key. Plan mode, subagents, skills and plugins.',
+    tags: ['24 providers', 'Your own endpoints'],
+  },
 ]
 
 const stats = [
-  { n: '4', l: 'coding agents' },
+  { n: '5', l: 'coding agents' },
   { n: '200+', l: 'model providers' },
-  { n: '10', l: 'built-in MCP servers' },
+  { n: '14', l: 'built-in MCP servers' },
   { n: '0', l: 'root or proot needed' },
 ]
 
@@ -175,7 +195,7 @@ function Agents() {
       <div class="container">
         <div class="section-head center" ref={reveal}>
           <span class="eyebrow">The agents</span>
-          <h2 class="h2">Four real agents. Not wrappers.</h2>
+          <h2 class="h2">Five real agents. Not wrappers.</h2>
           <p class="lead">
             Each agent is its own official CLI, running in the app's Linux environment. AntiGem reads their structured output, so
             replies, approvals, questions, subagents and diffs show up as a proper chat, not terminal text.
@@ -222,7 +242,7 @@ const tour = [
     icon: Bot,
     shot: 'agent_picker',
     title: 'Pick the right agent for every chat',
-    text: 'Turn on any mix of Antigravity, Claude Code, OpenCode and Codex, then choose one when you start a chat.',
+    text: 'Turn on any mix of Antigravity, Claude Code, OpenCode, Codex and DeepSeek Harness, then choose one when you start a chat.',
     points: ['Models from every agent in one picker', '5-hour and weekly plan limits at a glance', 'Switch model, effort and thinking mid chat'],
   },
   {
@@ -345,9 +365,9 @@ function Tour() {
 /* ----------------------------------------------------------------- Bento */
 
 const providers = ['OpenRouter', 'Ollama', 'LM Studio', 'DeepSeek', 'Kimi', 'Z.ai GLM', 'GitHub Copilot', 'xAI', 'vLLM', 'LiteLLM', 'OpenCode Zen', 'Any OpenAI API']
-const mcps = ['Browser', 'Terminal', 'Android', 'Notes & To-dos', 'Theme', 'Jarvis', 'Stitch', 'REA', 'Plugin Developer', 'Custom Plugin']
+const mcps = ['Browser', 'Terminal', 'Android', 'Notes & To-dos', 'Theme', 'Jarvis', 'Language', 'Network Interceptor', 'Pets', 'Stitch', 'REA', 'Plugin Developer', 'Mini App Developer', 'Custom Plugin']
 
-const small: { icon: Component; title: string; text: string; href?: string }[] = [
+const small: { icon: Component; title: string; text: string; href?: string; badge?: string }[] = [
   { icon: Server, title: 'Ubuntu chroot', text: 'Rooted? Run the agents in a real Ubuntu with apt, glibc and sudo, at full speed.' },
   { icon: Hammer, title: 'Build Android apps', text: 'Kotlin / Compose, Flutter and React Native, built on the phone itself.' },
   { icon: Puzzle, title: 'Plugins', text: 'Add MCP tools with a manifest and a JS worker. Chrome extension APIs work too.' },
@@ -356,6 +376,19 @@ const small: { icon: Component; title: string; text: string; href?: string }[] =
   { icon: MessageCircle, title: 'Floating bubble', text: 'Chat with your agent, and keep notes, on top of any other app.' },
   { icon: Archive, title: 'Backups', text: 'Back up the Linux environment, projects and chats, and restore them on a new phone.' },
   { icon: Cloud, title: 'Cloud agents', text: 'Run Antigravity chats on a Google cloud machine instead of the phone.' },
+  // newer features, each with its docs page
+  { icon: Network, title: 'Network Interceptor', text: 'See what the apps on your phone send and receive, edit and replay requests, and let agents read the traffic.', href: '/docs/power-features/network-interceptor' },
+  { icon: Users, title: 'Teams', badge: 'Soon', text: 'AI members you work with like colleagues: roles, memory, tasks and team chats.', href: '/docs/power-features/teams' },
+  { icon: PawPrint, title: 'Pets', text: 'Gemmy and friends react to your agents, show which chats need you, and live over other apps. More in the Pet Store.', href: '/docs/power-features/pets' },
+  { icon: LockKeyhole, title: 'Private Space', text: 'Passwords, API keys and 2FA codes, encrypted and out of reach of AI agents.', href: '/docs/power-features/private-space' },
+  { icon: AppWindow, title: 'Mini apps', text: 'Small apps that run like real Android apps. Get them from the store, or let an agent build one.', href: '/docs/power-features/mini-apps' },
+  { icon: Cpu, title: 'On-device models', text: "Chat offline with a model that runs on your phone's GPU. No account, no internet.", href: '/docs/power-features/on-device-models' },
+  { icon: LayoutGrid, title: 'Home screen', text: 'Widgets for your chats and scripts, any chat as its own icon, and your files in other apps.', href: '/docs/power-features/home-screen' },
+  { icon: Languages, title: 'Your language', text: 'Use the app in a language made by the community, or let an agent translate it for you.', href: '/docs/settings/language' },
+  { icon: Radar, title: 'Virtual screen', badge: 'Beta', text: 'The AI uses apps on a hidden second screen while you keep using your phone.', href: '/docs/power-features/android-automation' },
+  { icon: Server, title: 'Run on a server', text: 'Move the agents to your own VPS: they keep working while the phone sleeps.', href: '/docs/power-features/server-mode' },
+  { icon: History, title: 'Checkpoints', text: 'A hidden copy of your project before every message, so you can undo what an agent did.', href: '/docs/power-features/project-checkpoints' },
+  { icon: MousePointerClick, title: 'Browser automation', text: 'Playwright, Puppeteer and other DevTools scripts can drive the built-in browser.', href: '/docs/using-the-app/browser' },
 ]
 
 function Bento() {
@@ -371,14 +404,14 @@ function Bento() {
           <article class="tile wide" ref={reveal}>
             <div class="tile-icon"><Layers /></div>
             <h3>Bring your own models</h3>
-            <p>OpenCode connects to 200+ providers and Claude Code to any Anthropic-compatible API. Local models work too.</p>
+            <p>OpenCode connects to 200+ providers, Claude Code to any Anthropic-compatible API, and DeepSeek Harness to OpenAI, Anthropic and Gemini-compatible ones. Local and on-device models work too.</p>
             <div class="chips">
               <For each={providers}>{(p) => <span>{p}</span>}</For>
             </div>
           </article>
           <article class="tile wide" ref={reveal}>
             <div class="tile-icon"><Plug /></div>
-            <h3>10 built-in MCP servers</h3>
+            <h3>14 built-in MCP servers</h3>
             <p>One tap gives every agent a browser to drive, a terminal, control of your phone, your notes and more.</p>
             <div class="chips">
               <For each={mcps}>{(p) => <span>{p}</span>}</For>
@@ -408,7 +441,7 @@ function Bento() {
           <article class="tile wide themes-tile" ref={reveal}>
             <div class="tile-icon"><Palette /></div>
             <h3>Make it yours</h3>
-            <p>Light, dark and custom themes, in the app and in the terminal. Ask an agent to design one with the Theme MCP.</p>
+            <p>Light, dark and custom themes, with drawn wallpapers or your own picture, in the app and in the terminal. Ask an agent to design one with the Theme MCP.</p>
             <div class="theme-dots">
               <For each={themes}>
                 {(t) => (
@@ -427,17 +460,34 @@ function Bento() {
   )
 }
 
-const SmallTile = (s: { icon: Component; title: string; text: string }) => (
-  <article class="tile small" ref={reveal}>
-    <div class="tile-icon">
-      <s.icon />
-    </div>
-    <div>
-      <h3>{s.title}</h3>
-      <p>{s.text}</p>
-    </div>
-  </article>
-)
+const SmallTile = (s: { icon: Component; title: string; text: string; href?: string; badge?: string }) => {
+  const body = () => (
+    <>
+      <div class="tile-icon">
+        <s.icon />
+      </div>
+      <div>
+        <h3>
+          {s.title}
+          <Show when={s.badge}>
+            <span class="tile-badge">{s.badge}</span>
+          </Show>
+        </h3>
+        <p>{s.text}</p>
+      </div>
+    </>
+  )
+  // a tile with a docs page is a link to it
+  return s.href ? (
+    <A class="tile small tile-link" href={s.href} ref={reveal}>
+      {body()}
+    </A>
+  ) : (
+    <article class="tile small" ref={reveal}>
+      {body()}
+    </article>
+  )
+}
 
 /* ------------------------------------------------------------------ Flow */
 
@@ -485,7 +535,7 @@ function Flow() {
 
 const steps = [
   { title: 'Download the APK', text: 'Get the latest AntiGem from GitHub Releases and install it. It is free.' },
-  { title: 'Pick your agents', text: 'Antigravity, Claude Code, OpenCode, Codex, or any mix. You can change this later.' },
+  { title: 'Pick your agents', text: 'Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness, or any mix. You can change this later.' },
   { title: 'Set up Linux', text: 'The full environment (~350 MB) or a minimal one (~33 MB). It installs in the background.' },
   { title: 'Sign in and ask', text: "Sign in to your agent's account or add an API key, then ask for anything." },
 ]

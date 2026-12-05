@@ -237,9 +237,22 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* five agents: two per row, the last one full width */
+@media (min-width: 620px) and (max-width: 1039.98px) {
+  .agent-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+/* five agents: three on the first row, two wider ones below */
 @media (min-width: 1040px) {
   .agent-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .agent-card {
+    grid-column: span 2;
+  }
+  .agent-card:nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 .agent-card {
@@ -275,6 +288,9 @@
 }
 .tone-c {
   --tone: var(--accent-2);
+}
+.tone-e {
+  --tone: color-mix(in srgb, var(--accent-3) 55%, var(--accent));
 }
 .tone-d {
   --tone: color-mix(in srgb, var(--accent) 50%, var(--accent-2));
@@ -577,6 +593,39 @@
 .tile.small p {
   margin-top: 4px;
   font-size: 14.5px;
+}
+/* a small tile with a docs page: the whole tile is the link */
+.tile-link {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tile-link h3 {
+  color: var(--text);
+}
+.tile-link:hover,
+.tile-link:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translateY(-2px);
+}
+.tile-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 2px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-link:hover,
+  .tile-link:focus-visible {
+    transform: none;
+  }
 }
 .chips {
   display: flex;

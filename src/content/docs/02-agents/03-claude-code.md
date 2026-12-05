@@ -62,7 +62,7 @@ Start a new chat, pick **Claude Code** in the agent tabs, and send a message.
 :::
 
 > [!TIP]
-> You don't need a Claude account to use Claude Code with another provider's models (OpenRouter, Kimi, DeepSeek, Z.ai…). See [Bring your own models](./07-bring-your-own-models.md).
+> You don't need a Claude account to use Claude Code with another provider's models (OpenRouter, Kimi, DeepSeek, Z.ai…). See [Bring your own models](./08-bring-your-own-models.md).
 
 ## Account & CLI
 
@@ -82,7 +82,7 @@ How much of your plan's limits is used, with a bar and when each one resets:
 - **Weekly limit (all models)**.
 - **Weekly limit (*model*)**: a model with its own weekly share, on plans that have one.
 
-Tap the refresh icon for fresh numbers. With an Anthropic Console account you see "Plan limits are not available for this account (API billing has no 5-hour / weekly limits)." See [Models, thinking and usage limits](./06-models-and-usage.md).
+Tap the refresh icon for fresh numbers. With an Anthropic Console account you see "Plan limits are not available for this account (API billing has no 5-hour / weekly limits)." See [Models, thinking and usage limits](./07-models-and-usage.md).
 
 ## In the chat
 
@@ -143,11 +143,11 @@ The chip shows how much of the model's [context window](../01-getting-started/02
 Tap the model name in the message bar to open **Select model**:
 
 - Claude's models, grouped by the plan limits they count against, with the share left and when it resets.
-- Your [custom providers](./07-bring-your-own-models.md), each in its own section marked **custom provider**.
+- Your [custom providers](./08-bring-your-own-models.md), each in its own section marked **custom provider**.
 - **Effort**: the same levels as the chip.
 - **Reasoning**: the **Thinking** switch, and **Fast mode** for models that support it. Send `/fast` in the chat to turn fast mode on or off.
 
-"This chat is running …" under the title shows the model the chat really uses. More in [Models, thinking and usage limits](./06-models-and-usage.md).
+"This chat is running …" under the title shows the model the chat really uses. More in [Models, thinking and usage limits](./07-models-and-usage.md).
 
 ### Plan approval
 
@@ -294,7 +294,7 @@ Every Claude Code setting lives in `~/.claude/settings.json`: permissions, hooks
 
 ## Custom providers
 
-Use the models of OpenRouter, Kimi (Moonshot), DeepSeek, Z.ai (GLM) or any other Anthropic-compatible API in Claude Code, with your own key. They show in the model picker next to Claude's own. The full guide is [Bring your own models](./07-bring-your-own-models.md).
+Use the models of OpenRouter, Kimi (Moonshot), DeepSeek, Z.ai (GLM) or any other Anthropic-compatible API in Claude Code, with your own key. They show in the model picker next to Claude's own. The full guide is [Bring your own models](./08-bring-your-own-models.md).
 
 ## Troubleshooting
 
@@ -303,7 +303,7 @@ The `claude` CLI isn't installed. Tap **Set up Claude Code**, then **Install Cla
 :::
 
 :::details "Sign in to Claude Code" or "Claude Code is signed out"
-Claude Code is installed but signed out. Tap **Sign in**. If you only want to use another provider's models, you can skip this and add a [custom provider](./07-bring-your-own-models.md).
+Claude Code is installed but signed out. Tap **Sign in**. If you only want to use another provider's models, you can skip this and add a [custom provider](./08-bring-your-own-models.md).
 :::
 
 :::details The browser approved the sign-in, but the app still waits
@@ -347,8 +347,8 @@ The model has no Auto mode, or the chat runs on a custom provider. Chats on it s
 :::
 
 :::cards
-- [Bring your own models](./07-bring-your-own-models.md) — OpenRouter, Kimi, DeepSeek, Z.ai and more.
-- [Models, thinking and usage limits](./06-models-and-usage.md) — The model picker and your limits.
+- [Bring your own models](./08-bring-your-own-models.md) — OpenRouter, Kimi, DeepSeek, Z.ai and more.
+- [Models, thinking and usage limits](./07-models-and-usage.md) — The model picker and your limits.
 - [MCP: how agents use tools](../04-tools-and-extensions/01-mcp-explained.md) — What MCP servers are.
 - [Chat](../03-using-the-app/02-chat.md) — Messages, approvals and attachments.
 :::

@@ -13,7 +13,7 @@ export interface Shot {
 }
 
 export const shots: Shot[] = [
-  { name: 'agent_picker', title: 'Four agents, one app', caption: 'Pick Antigravity, Claude Code, OpenCode or Codex for each chat.', group: 'agents' },
+  { name: 'agent_picker', title: 'Pick your agent', caption: 'Pick Antigravity, Claude Code, OpenCode, Codex or DeepSeek Harness for each chat.', group: 'agents' },
   { name: 'chat_agent_working', title: 'Thinking, to-dos and live edits', caption: 'Watch the agent plan, write a to-do list and edit files as it goes.', group: 'agents' },
   { name: 'chat_agent_summary', title: 'Tool cards and token stats', caption: 'Every file change and command as a card, with the tokens each reply used.', group: 'agents' },
   { name: 'model_picker_usage', title: 'Models and plan usage', caption: 'Switch model mid chat and see your 5-hour and weekly limits.', group: 'agents' },

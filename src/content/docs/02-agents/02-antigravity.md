@@ -87,7 +87,7 @@ The model name in the message bar shows the model of the chat and how much of it
 - **Shown in chat** picks which limit the message bar shows: **5h** or **7d**.
 - The pencil lets you move a model to another quota group if the app put it in the wrong one.
 
-The whole picture (limits, thinking, tokens) is in [Models, thinking and usage limits](./06-models-and-usage.md).
+The whole picture (limits, thinking, tokens) is in [Models, thinking and usage limits](./07-models-and-usage.md).
 
 ## Approvals
 
@@ -323,7 +323,7 @@ The server must run for a call. Start it from the status dot next to the chat ti
 :::
 
 :::cards
-- [Models, thinking and usage limits](./06-models-and-usage.md) — Quota groups, tiers and limits.
+- [Models, thinking and usage limits](./07-models-and-usage.md) — Quota groups, tiers and limits.
 - [MCP: how agents use tools](../04-tools-and-extensions/01-mcp-explained.md) — What MCP servers are.
 - [Projects](../03-using-the-app/04-projects.md) — Pick the folder or cloud project of a chat.
 - [Jarvis](../05-power-features/01-jarvis.md) — Use the whole app by voice.

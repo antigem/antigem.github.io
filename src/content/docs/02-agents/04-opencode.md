@@ -134,7 +134,7 @@ While you sign in, the sheet says "Waiting for you to finish signing in" with th
 
 ### Manual
 
-Add any OpenAI-compatible API (Ollama, LM Studio, vLLM, LiteLLM, a company gateway…) or an Anthropic-compatible one by its address, with **Add manually**. The full guide, with model switches and local models, is in [Bring your own models](./07-bring-your-own-models.md).
+Add any OpenAI-compatible API (Ollama, LM Studio, vLLM, LiteLLM, a company gateway…) or an Anthropic-compatible one by its address, with **Add manually**. The full guide, with model switches and local models, is in [Bring your own models](./08-bring-your-own-models.md).
 
 ## In the chat
 
@@ -147,7 +147,7 @@ Above the message box, OpenCode chats have a row of chips:
 | **Effort · …** | How hard the model thinks on each reply. Only for models that have levels. |
 | **Thinking** / **No thinking** | Turns thinking on or off. Only for models that can think. |
 
-Some models always think: tapping **Thinking** then says "*Model* always thinks; it can't be turned off." The app remembers the effort and thinking you picked for each model. See [Models, thinking and usage limits](./06-models-and-usage.md).
+Some models always think: tapping **Thinking** then says "*Model* always thinks; it can't be turned off." The app remembers the effort and thinking you picked for each model. See [Models, thinking and usage limits](./07-models-and-usage.md).
 
 A line above the chips shows what OpenCode does in the background, for example "Compacting the conversation…" when the chat gets too long for the model.
 
@@ -215,12 +215,12 @@ You use [server mode](../05-power-features/02-server-mode.md). Copy the whole ad
 :::
 
 :::details The model doesn't see my image
-The model can't read images. Pick a model that can (the message bar warns you). For a custom provider, turn on **Images** for that model (see [Bring your own models](./07-bring-your-own-models.md)).
+The model can't read images. Pick a model that can (the message bar warns you). For a custom provider, turn on **Images** for that model (see [Bring your own models](./08-bring-your-own-models.md)).
 :::
 
 :::cards
-- [Bring your own models](./07-bring-your-own-models.md) — Custom endpoints and local models.
-- [Models, thinking and usage limits](./06-models-and-usage.md) — Effort, thinking and the model picker.
+- [Bring your own models](./08-bring-your-own-models.md) — Custom endpoints and local models.
+- [Models, thinking and usage limits](./07-models-and-usage.md) — Effort, thinking and the model picker.
 - [Use free models](../07-guides/03-use-free-models.md) — Start without paying.
 - [MCP: how agents use tools](../04-tools-and-extensions/01-mcp-explained.md) — What MCP servers are.
 :::

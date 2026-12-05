@@ -1,20 +1,20 @@
 ---
 title: Bring your own models
-description: "Use OpenRouter, Kimi, DeepSeek, Z.ai, Ollama, LM Studio or any OpenAI- or Anthropic-compatible API, with your own keys, free models and local models."
+description: "Use OpenRouter, Kimi, DeepSeek, Z.ai, Ollama, LM Studio or any OpenAI-, Anthropic- or Gemini-compatible API, with your own keys, free models and local models."
 updated: 2.0.4-beta.2
 ---
 
-You aren't tied to one company's models. Two agents can use other [providers](../01-getting-started/02-key-concepts.md#provider) with your own keys, and their models show in the same model picker as the rest. Antigravity always uses your Google account, and Codex your ChatGPT account.
+You aren't tied to one company's models. Three agents can use other [providers](../01-getting-started/02-key-concepts.md#provider) with your own keys, and their models show in the same model picker as the rest. Antigravity always uses your Google account, and Codex your ChatGPT account.
 
-**Where:** ☰ (top left) → **Settings** → **OpenCode** → **Custom providers**, or **Settings** → **Claude Code** → **Custom providers**
+**Where:** ☰ (top left) → **Settings** → **OpenCode** → **Custom providers**, **Settings** → **Claude Code** → **Custom providers**, or **Settings** → **DeepSeek Harness** → **Providers & models**
 
 ## Which agent to use
 
-| | [OpenCode](./04-opencode.md) | [Claude Code](./03-claude-code.md) |
-| :--- | :--- | :--- |
-| **Works with** | 200+ built-in providers, any OpenAI-compatible API, any Anthropic-compatible API | Anthropic-compatible APIs only |
-| **Examples** | OpenRouter, Groq, Ollama, LM Studio, vLLM, LiteLLM, a company gateway, OpenCode's free models | OpenRouter, Kimi (Moonshot), DeepSeek, Z.ai (GLM) |
-| **Sign-in** | API key, browser or code sign-in, or a subscription (ChatGPT, GitHub Copilot, SuperGrok…) | API key |
+| | [OpenCode](./04-opencode.md) | [Claude Code](./03-claude-code.md) | [DeepSeek Harness](./06-deepseek-harness.md) |
+| :--- | :--- | :--- | :--- |
+| **Works with** | 200+ built-in providers, any OpenAI-compatible API, any Anthropic-compatible API | Anthropic-compatible APIs only | 24 built-in providers, any OpenAI-compatible (chat completions or Responses), Anthropic-compatible or Gemini-compatible API |
+| **Examples** | OpenRouter, Groq, Ollama, LM Studio, vLLM, LiteLLM, a company gateway, OpenCode's free models | OpenRouter, Kimi (Moonshot), DeepSeek, Z.ai (GLM) | DeepSeek, OpenRouter, OpenAI, Anthropic, Google, Ollama, LM Studio, vLLM, a gateway |
+| **Sign-in** | API key, browser or code sign-in, or a subscription (ChatGPT, GitHub Copilot, SuperGrok…) | API key | API key (a local server needs none) |
 
 The app's own advice: **third-party models work better in OpenCode.** Claude Code only speaks Anthropic's API, so the provider must offer an Anthropic-compatible endpoint, and tools or thinking can break on the way. OpenCode talks to each provider in its own format. Use Claude Code's providers when you want Claude Code itself with another model.
 
@@ -147,6 +147,16 @@ Your Claude login and other chats are not changed. Plan usage and cost only show
 > [!NOTE]
 > If your `settings.json` already sends every chat to another endpoint, the page shows "settings.json sends every chat to …". Tap **Move into a provider** so only the chats you choose use it.
 
+## DeepSeek Harness: built-in providers and your own endpoints
+
+**Where:** **Settings** → **DeepSeek Harness** → **Providers & models**
+
+- **Built-in providers**: DeepSeek, OpenRouter, OpenAI, Anthropic, Google and more, 24 in all. Add your key and their models appear in the model picker.
+- **Your own endpoint**: a base URL and a key (none for a local server), its **API type** (**OpenAI chat completions**, **OpenAI Responses**, **Anthropic Messages** or **Gemini**) and extra headers if it needs them. Fetch its models, test the connection with one short message, and set the reasoning levels per model.
+- Pick the **default model** for new DeepSeek Harness chats on the same page.
+
+Details and tips: [DeepSeek Harness](./06-deepseek-harness.md#your-own-endpoints).
+
 ## Free models
 
 - **OpenCode** has its own free models. They work with no account: pick a model marked **free** in the model picker.
@@ -218,6 +228,6 @@ A running chat keeps its settings until its process restarts. Tap **Restart idle
 :::cards
 - [OpenCode](./04-opencode.md) — Built-in providers and sign-ins.
 - [Claude Code](./03-claude-code.md) — Everything else about Claude Code.
-- [Models, thinking and usage limits](./06-models-and-usage.md) — The model picker.
+- [Models, thinking and usage limits](./07-models-and-usage.md) — The model picker.
 - [Use local models on your PC](../07-guides/04-local-models-on-your-pc.md) — Ollama or LM Studio, step by step.
 :::

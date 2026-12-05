@@ -31,7 +31,7 @@ Send a message. That's it.
 - **Claude Code:** **Settings → Claude Code → Custom providers**, the **OpenRouter** preset, paste your key, and fetch only the free models that can call tools.
 - **OpenCode:** **Settings → OpenCode → Custom providers**, sign in to OpenRouter with your key.
 
-See [Bring your own models](../02-agents/07-bring-your-own-models.md).
+See [Bring your own models](../02-agents/08-bring-your-own-models.md).
 
 ## Good to know
 

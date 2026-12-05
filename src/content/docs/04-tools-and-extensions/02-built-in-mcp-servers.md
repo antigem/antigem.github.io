@@ -103,6 +103,24 @@ Each agent has its own list, so add the preset to every agent you use. The prese
 
 - **Needs:** REA set up first in **Settings → REA**. See [Reverse engineering](../05-power-features/06-reverse-engineering.md).
 
+### Language
+
+**Translate the app & add languages.** The agent lists the app's texts, translates them into a language of yours, and lists and downloads languages made by the community. You watch the app change while it works.
+
+- **Needs:** nothing. See [Language](../06-settings/11-language.md).
+
+### Network Interceptor
+
+**See and debug apps' network traffic.** The agent starts and stops a capture, reads requests and answers, and adds rules, scripts and breakpoints.
+
+- **Needs:** the Network Interceptor turned on and its engine downloaded (the preset shows only then). See [Network Interceptor](../05-power-features/18-network-interceptor.md).
+
+### Pets
+
+**Create, change and play pets.** The agent makes picture pets from pixel grids, SVG, pictures, sprite sheets, GIF or APNG, and plays their animations.
+
+- **Needs:** nothing. See [Pets](../05-power-features/19-pets.md).
+
 ### Custom server
 
 **Any remote (HTTP) or local (command) server.** For MCP servers that aren't presets. See [Add your own MCP server](./03-add-your-own-mcp-server.md).

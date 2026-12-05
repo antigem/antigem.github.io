@@ -24,7 +24,7 @@ Your computer's local IP address, like `192.168.1.20` (in its network settings, 
 
 ### Add it to OpenCode
 
-**Settings → OpenCode → Custom providers**: add an OpenAI-compatible provider with the base URL `http://192.168.1.20:11434/v1` (Ollama) or `http://192.168.1.20:1234/v1` (LM Studio), no key needed. Use **Fetch from endpoint** to list the models, and keep **Tools** on for the models you'll code with. See [Bring your own models](../02-agents/07-bring-your-own-models.md).
+**Settings → OpenCode → Custom providers**: add an OpenAI-compatible provider with the base URL `http://192.168.1.20:11434/v1` (Ollama) or `http://192.168.1.20:1234/v1` (LM Studio), no key needed. Use **Fetch from endpoint** to list the models, and keep **Tools** on for the models you'll code with. See [Bring your own models](../02-agents/08-bring-your-own-models.md).
 
 ### Pick the model and chat
 

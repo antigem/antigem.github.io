@@ -15,7 +15,7 @@ At least one of: a Google account (Antigravity), a Claude subscription or Anthro
 :::
 
 :::details Can I use my own API keys, OpenRouter or local models?
-Yes. OpenCode works with 200+ providers and any OpenAI-compatible API, including Ollama and LM Studio. Claude Code can use OpenRouter, Kimi, DeepSeek, Z.ai and any Anthropic-compatible API. See [Bring your own models](../02-agents/07-bring-your-own-models.md).
+Yes. OpenCode works with 200+ providers and any OpenAI-compatible API, including Ollama and LM Studio. Claude Code can use OpenRouter, Kimi, DeepSeek, Z.ai and any Anthropic-compatible API. See [Bring your own models](../02-agents/08-bring-your-own-models.md).
 :::
 
 :::details Can I use several agents at the same time?
@@ -67,7 +67,7 @@ An agent mostly waits for the AI provider, which uses little power. Builds, serv
 :::
 
 :::details Does it work offline?
-The terminal, the editor, Git and your files work offline. The agents need the internet to reach their AI provider, unless you use a local model (for example Ollama on your PC on the same Wi-Fi). See [Bring your own models](../02-agents/07-bring-your-own-models.md).
+The terminal, the editor, Git and your files work offline. The agents need the internet to reach their AI provider, unless you use a local model (for example Ollama on your PC on the same Wi-Fi). See [Bring your own models](../02-agents/08-bring-your-own-models.md).
 :::
 
 ## Files and data

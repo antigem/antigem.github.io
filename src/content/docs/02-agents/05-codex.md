@@ -79,7 +79,7 @@ Shows your email and plan, for example `you@example.com · Plus plan`. Tap the r
 
 Shows your plan and how much of each limit is used: one row per limit window, for example **5-hour limit** and **7-day limit**, with **N% used**, a bar and **resets in …**. The bar turns red at 90%.
 
-Every Codex model counts toward the same limits. The **Usage limits** row in **Settings → Codex** shows the first limit, for example **35% used**. The model picker shows the same limits as the share left (see [Models, thinking and usage limits](./06-models-and-usage.md)).
+Every Codex model counts toward the same limits. The **Usage limits** row in **Settings → Codex** shows the first limit, for example **35% used**. The model picker shows the same limits as the share left (see [Models, thinking and usage limits](./07-models-and-usage.md)).
 
 If you see "No limits reported for this account.", your account has no plan limits that Codex reports.
 
@@ -251,8 +251,8 @@ Open **Settings → Codex → Account & CLI** and tap **Restart**. Replies that 
 :::
 
 :::cards
-- [Choosing an agent](./01-overview.md) — Compare the four agents.
-- [Models, thinking and usage limits](./06-models-and-usage.md) — The model picker and your plan's limits.
+- [Choosing an agent](./01-overview.md) — Compare the five agents.
+- [Models, thinking and usage limits](./07-models-and-usage.md) — The model picker and your plan's limits.
 - [MCP: how agents use tools](../04-tools-and-extensions/01-mcp-explained.md) — What MCP servers are.
 - [Chat](../03-using-the-app/02-chat.md) — Messages, approvals and attachments.
 :::
