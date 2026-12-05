@@ -1,6 +1,6 @@
 # AntiGem website
 
-The website of [AntiGem](https://github.com/santoshkurmi/antigem): home page, showcase, how it works, and the docs. Built with [SolidJS](https://solidjs.com) and Vite.
+The website of [AntiGem](https://github.com/antigem/antigem): home page, showcase, how it works, and the docs. Built with [SolidJS](https://solidjs.com) and Vite.
 
 ## Help improve the docs
 
@@ -97,14 +97,14 @@ The "New vX is out" badge on the home page reads the app's `version.json` from t
 
 ## Deploying
 
-The site is published at **https://santoshkurmi.github.io/antigem/**, the GitHub Pages of the AntiGem app repository ([santoshkurmi/antigem](https://github.com/santoshkurmi/antigem)). Its source stays here: the app repository's **Website** workflow (`.github/workflows/website.yml` there) checks out this repository, runs `pnpm build` and deploys `dist/`. `pnpm build` writes a static site with an `index.html` per page (so shared links open the right page and show the right preview) and a `404.html`. The base path `/antigem/` and the address in `.env` already match.
+The site is published at **https://antigem.github.io/**, the GitHub Pages of this repository (`antigem/antigem.github.io`, the `antigem` organization's site). The **Pages** workflow (`.github/workflows/pages.yml`) runs `pnpm build` and deploys `dist/`. `pnpm build` writes a static site with an `index.html` per page (so shared links open the right page and show the right preview) and a `404.html`. The base path `/` and the address in `.env` already match.
 
-**Publishing:** after you push changes here, open the app repository on GitHub and run **Actions → Website → Run workflow**. A minute or two later the site is updated.
+**Publishing:** push to `main`. The workflow runs by itself and a minute or two later the site is updated. To publish again without a push, run **Actions → Pages → Run workflow**.
 
-**One-time setup:** in the app repository, **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+**One-time setup:** in this repository, **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-This repository must stay public, so the app repository's workflow can check it out without a token.
+**Old links:** the site used to be at `https://antigem.github.io/antigem/`. Links under `/antigem/` open the 404 page, which sends them on to the same page at the root (see `src/index.tsx`).
 
-**Another address:** to serve the site somewhere else (a custom domain, or another repository's Pages), build with `SITE_BASE=/` (or `/<repo>/`) and set `VITE_SITE_URL` in `.env` to the new address.
+**Another address:** to serve the site somewhere else (a custom domain, or under a sub-path), build with `SITE_BASE=/` (or `/<path>/`) and set `VITE_SITE_URL` in `.env` to the new address.
 
 `public/google64cb7fc0d9f55b2e.html` is the Google Search Console verification file from the old site, kept so the verification still works.

@@ -9,6 +9,11 @@ import App from './App'
 import Home from './pages/Home'
 import { BASE } from './lib/site'
 
+// The site used to live under /antigem/ (https://antigem.github.io/antigem/): send old links to the same page here.
+if (BASE === '' && /^\/antigem(\/|$)/.test(location.pathname)) {
+  location.replace((location.pathname.replace(/^\/antigem/, '') || '/') + location.search + location.hash)
+}
+
 // The home page is in the main bundle; every other page loads when it is first opened.
 const Showcase = lazy(() => import('./pages/Showcase'))
 const HowItWorks = lazy(() => import('./pages/HowItWorks'))

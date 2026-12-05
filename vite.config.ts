@@ -3,10 +3,10 @@ import { defineConfig } from 'vite'
 import solid from 'vite-plugin-solid'
 import docs from './plugins/docs.ts'
 
-// The site is served from https://santoshkurmi.github.io/antigem/ (GitHub Pages), so every URL starts with
-// /antigem/. For a custom domain, build with SITE_BASE=/ (and set VITE_SITE_URL in .env).
+// The site is served from https://antigem.github.io/ (GitHub Pages of this repository, at the domain root), so the
+// base path is /. To serve it under a sub-path instead, build with SITE_BASE=/<path>/ (and set VITE_SITE_URL in .env).
 export default defineConfig({
-  base: process.env.SITE_BASE ?? '/antigem/',
+  base: process.env.SITE_BASE ?? '/',
   plugins: [
     docs({
       dir: 'src/content/docs',
