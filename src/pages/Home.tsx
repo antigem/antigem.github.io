@@ -378,7 +378,7 @@ const small: { icon: Component; title: string; text: string; href?: string; badg
   { icon: Cloud, title: 'Cloud agents', text: 'Run Antigravity chats on a Google cloud machine instead of the phone.' },
   // newer features, each with its docs page
   { icon: Network, title: 'Network Interceptor', text: 'See what the apps on your phone send and receive, edit and replay requests, and let agents read the traffic.', href: '/docs/power-features/network-interceptor' },
-  { icon: Users, title: 'Teams', badge: 'Soon', text: 'AI members you work with like colleagues: roles, memory, tasks and team chats.', href: '/docs/power-features/teams' },
+  { icon: Users, title: 'Teams', text: 'AI members you work with like colleagues: roles, memory, tasks and team chats.', href: '/docs/power-features/teams' },
   { icon: PawPrint, title: 'Pets', text: 'Gemmy and friends react to your agents, show which chats need you, and live over other apps. More in the Pet Store.', href: '/docs/power-features/pets' },
   { icon: LockKeyhole, title: 'Private Space', text: 'Passwords, API keys and 2FA codes, encrypted and out of reach of AI agents.', href: '/docs/power-features/private-space' },
   { icon: AppWindow, title: 'Mini apps', text: 'Small apps that run like real Android apps. Get them from the store, or let an agent build one.', href: '/docs/power-features/mini-apps' },

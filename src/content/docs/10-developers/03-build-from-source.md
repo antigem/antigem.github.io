@@ -8,7 +8,7 @@ AntiGem is open source (GPLv3). You can build the APK yourself, change it, and s
 
 ## What you need
 
-- **JDK 17** or newer
+- **JDK 21**
 - The **Android SDK** (the project compiles against a recent API level; Android Studio installs what's missing)
 - **Go** (for the bridge, `agy_ide_bridge`; see `agy_ide_bridge/go.mod` for the version)
 - For the x86_64 build: the **Android NDK** (its bridge is linked through the NDK's clang)
@@ -17,7 +17,7 @@ AntiGem is open source (GPLv3). You can build the APK yourself, change it, and s
 ## Build it
 
 ```bash title="Terminal"
-git clone https://github.com/santoshkurmi/antigem.git
+git clone https://github.com/antigem/antigem.git
 cd antigem
 ./scripts/build_all_apks.sh            # debug APK for arm64 phones
 ```
