@@ -1,7 +1,7 @@
 ---
 title: Build AntiGem from source
 description: Build the app yourself, how the code is organized, and how to contribute.
-updated: 2.0.4-beta.2
+updated: 3.0.0-beta.11
 ---
 
 AntiGem is open source (GPLv3). You can build the APK yourself, change it, and send improvements back.
@@ -17,24 +17,12 @@ AntiGem is open source (GPLv3). You can build the APK yourself, change it, and s
 ## Build it
 
 ```bash title="Terminal"
-git clone https://github.com/antigem/antigem.git
+git clone --branch v3.0.0-beta.11 https://github.com/antigem/antigem.git
 cd antigem
-./scripts/build_all_apks.sh            # debug APK for arm64 phones
+./scripts/build_all_apks.sh --x86_64
 ```
 
-The script builds the bridge and the app, and copies the APK to `output/` as `AntiGem-v<version>-debug.apk`.
-
-| Option | Builds |
-| :--- | :--- |
-| *(none)* | The normal arm64 app, debug |
-| `--release` | A release build (needs your own signing key) |
-| `--chroot` | The arm64 app with the Ubuntu chroot's Linux bridge (`-chroot` APK) |
-| `--x86_64` | The x86_64 app (emulators, Intel/AMD devices), with the chroot bridge |
-
-The version comes from `version.json` (the newer of its stable release and its beta).
-
-> [!NOTE]
-> A build you make yourself is signed with a different key than the official releases, so it can't update an installed official app (Android says "App not installed"). Back up and uninstall first, or install it on another phone or an emulator. The debug build uses its own package name (`ai.antidev`), so it installs next to the official app.
+The script builds the bridge and the app for x86_64 and copies the debug APK to `output/`. The package name and signing key of a developer build can differ from the public release. Use an isolated development device. For the signed app, follow [the download guide](../01-getting-started/04-downloads.md).
 
 ## How the code is organized
 
@@ -42,7 +30,7 @@ The version comes from `version.json` (the newer of its stable release and its b
 antigem/
 ├── app/src/main/
 │   ├── java/ai/antigem/
-│   │   ├── data/          agent backends (agy, claude, opencode, codex, dsh), terminal, ADB, automation, notes, updater…
+│   │   ├── data/          agent backends (agy, claude, opencode, codex), terminal, ADB, automation, notes, updater…
 │   │   ├── domain/        chat models and parsing
 │   │   └── ui/            Compose screens: chat, IDE, browser, notes, settings…
 │   ├── java/com/termux/   Termux's terminal-view widget
@@ -59,7 +47,7 @@ See [How AntiGem works](../01-getting-started/03-how-it-works.md) for how the pa
 
 ## Contribute
 
-- **Bugs and ideas:** [GitHub issues](https://github.com/santoshkurmi/antigem/issues). See [Getting help and reporting bugs](../08-help/04-get-help.md).
+- **Bugs and ideas:** [GitHub issues](https://github.com/antigem/antigem/issues). See [Getting help and reporting bugs](../08-help/04-get-help.md).
 - **Code:** fork, make a branch, and open a pull request with what you changed and why.
-- **These docs:** every page has **Edit this page on GitHub** at the bottom; the docs live in the [website repository](https://github.com/santoshkurmi/antigem_website). See [Markdown guide](../13-writing-docs/01-markdown-guide.md).
+- **These docs:** every page has **Edit this page on GitHub** at the bottom; the docs live in the [website repository](https://github.com/antigem/antigem.github.io). See [Markdown guide](../13-writing-docs/01-markdown-guide.md).
 - **Talk first** about big changes in the [Discord](https://discord.gg/pJvvTDTc6G).

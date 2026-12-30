@@ -3,7 +3,7 @@ title: Markdown guide
 description: How to add a docs page, and every Markdown feature these docs support, with examples.
 ---
 
-Docs pages live in `src/content/docs`. Each `.md` file is a page, each folder is a group in the sidebar. The plan for every page (what it covers and which app code it comes from) is in `PLAN.md` at the root of the website repo.
+Docs pages live in `src/content/docs`. Each `.md` file is a page, each folder is a group in the sidebar. The plan for every page (what it covers and which app code it comes from) is in `DOCS-PLAN.md` at the root of the website repo.
 
 ## Add a page
 
@@ -29,7 +29,7 @@ Start the file with a title and a one-line description. The description shows un
 title: Install AntiGem
 description: Download the APK from GitHub and install it on your phone.
 sidebar: Installation   # optional: a shorter name for the sidebar
-updated: 2.0.4          # the app version you checked the page against
+updated: 3.0.0-beta.11  # the app version you checked the page against
 draft: true             # optional: shows a "Draft" badge
 ---
 
@@ -53,7 +53,7 @@ With `pnpm dev` running, the page shows up at once. A new folder becomes a new s
 
 ## Text
 
-Normal Markdown works: **bold**, *italic*, `code`, [links](https://github.com/santoshkurmi/antigem), lists, tables, ~~strikethrough~~ and <kbd>Ctrl</kbd> + <kbd>C</kbd> keys.
+Normal Markdown works: **bold**, *italic*, `code`, [links](https://github.com/antigem/antigem), lists, tables, ~~strikethrough~~ and <kbd>Ctrl</kbd> + <kbd>C</kbd> keys.
 
 - [x] Task lists
 - [ ] work too
@@ -69,12 +69,12 @@ Use `##` for sections and `###` for sub-sections. They appear in **On this page*
 Put the image on its own line. The text in `[ ]` becomes the caption. The word in quotes sets the style:
 
 ````md
-![A screenshot that already has a phone frame](/screens/settings.webp "phone")
+![A screenshot that already has a phone frame](/screens/b11-allow.webp "phone")
 ![A plain screenshot, framed by the site](/screens/raw-capture.png "frame")
 ![A wide image](/images/diagram.png)
 ````
 
-![Screenshots open full size when tapped](/screens/settings.webp "phone")
+![Screenshots open full size when tapped](/screens/b11-allow.webp "phone")
 
 > [!TIP]
 > Put new screenshots in `media/screens/` and run `pnpm images`. It makes small and large copies in `public/screens/`, and the docs pick the right size for each screen. Then write `/screens/<name>.webp`.
@@ -92,9 +92,10 @@ Most pages need no pictures: the text says where everything is. Where a picture 
 - **To add it**, save the picture as `media/screens/settings_appearance.png` and run `pnpm images`. The page picks it up by itself.
 - **`pnpm shots`** lists every missing screenshot (page, file name, caption). `pnpm shots --md` prints it as a checklist.
 
-![An example placeholder: this picture doesn't exist](/screens/example_placeholder.webp "phone")
 
-**Screenshot rules:** name files `<area>_<screen>[_<detail>]` (`setup_linux`, `chat_tool_card`, `settings_appearance`). Take a full-width phone capture, crop the status bar off, and use `"frame"` for it. Use the default theme (Midnight Aurora) unless the page is about themes. No real names, emails or private chats.
+
+**Screenshot rules** — Choose a full screen when the reader needs to find a control. For a specific option, crop just the relevant area. Use a sample project. Leave out account data, addresses, authentication codes, notifications and private chats. Keep protected screens private. Review the result at mobile width before publishing.
+
 
 ## Callouts
 
@@ -131,7 +132,7 @@ Wrap the steps in `:::steps` and `:::`. Each `###` heading starts a step. A `"ph
 
 Tap the menu, then **Settings**.
 
-![Settings](/screens/settings.webp "phone")
+![Choose what to allow](/screens/b11-allow.webp "phone")
 
 ### Pick a theme
 
@@ -144,7 +145,7 @@ Choose one you like.
 
 Tap the menu, then **Settings**.
 
-![Settings](/screens/settings.webp "phone")
+![Choose what to allow](/screens/b11-allow.webp "phone")
 
 ### Pick a theme
 
@@ -157,16 +158,16 @@ A row of screenshots people can swipe through.
 
 ````md
 :::gallery
-![Agents](/screens/agent_picker.webp)
-![Models](/screens/model_picker_usage.webp)
-![Chat](/screens/chat_agent_summary.webp)
+![Welcome](/screens/b11-welcome.webp)
+![Privacy](/screens/b11-privacy.webp)
+![Permissions](/screens/b11-allow.webp)
 :::
 ````
 
 :::gallery
-![Agents](/screens/agent_picker.webp)
-![Models](/screens/model_picker_usage.webp)
-![Chat](/screens/chat_agent_summary.webp)
+![Welcome](/screens/b11-welcome.webp)
+![Privacy](/screens/b11-privacy.webp)
+![Permissions](/screens/b11-allow.webp)
 ![MCP servers](/screens/mcp_presets.webp)
 :::
 
@@ -228,4 +229,4 @@ python -m http.server 8080
 > [!WARNING]
 > Containers like `:::steps` can't be put inside each other, and can't contain a line that starts with `:::`.
 
-Need something Markdown can't do, like an interactive demo? Write the page as a [Solid component](./02-solid-pages.tsx) instead.
+[See how to display an article in another client](./02-solid-pages.md).

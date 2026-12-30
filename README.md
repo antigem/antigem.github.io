@@ -17,8 +17,9 @@ Every docs page has an **Edit this page on GitHub** link at the bottom, which is
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:5173/antigem/
+pnpm dev        # http://localhost:5173/
 pnpm build      # static site in dist/
+node scripts/check-docs.mjs  # check articles, internal links, headings and images after building
 pnpm preview    # serve dist/ to check the build
 pnpm images     # small copies of new screenshots in media/screens/
 pnpm shots      # list the screenshots the docs ask for that don't exist yet
@@ -68,9 +69,9 @@ Put a value in quotes if it contains `: `.
 
 On top of normal Markdown you get callouts (`> [!TIP]`), numbered steps (`:::steps`), screenshots (`![Caption](/screens/name.webp "phone")`), galleries, cards, fold-outs and highlighted code with a copy button. The full guide, with examples, is a docs page: run `pnpm dev` and open **Docs → Writing these docs → Markdown guide** (`src/content/docs/13-writing-docs/01-markdown-guide.md`).
 
-Need something Markdown can't do? Write the page as a `.tsx` Solid component instead. See `13-writing-docs/02-solid-pages.tsx`: front matter goes in a `/* --- … --- */` comment at the top, and `~/components/docs` has `Steps`, `Step`, `Shot`, `Callout`, `Gallery`, `Cards`, `Card` and `Code`.
+Use Markdown for shared help pages. See [Show a guide in a web view](src/content/docs/13-writing-docs/02-solid-pages.md) for article links and the manifest. The site can also load components, but the Markdown reader and manifest only include Markdown.
 
-`PLAN.md` is the plan for the whole docs: every page, what it covers and which app code it comes from, in phases. Pages still marked `draft: true` have placeholder text: write them from the plan, then remove `draft: true`.
+[DOCS-PLAN.md](DOCS-PLAN.md) records the Android edition. The older PLAN.md describes the original site design and is historical.
 
 ## Screenshots
 

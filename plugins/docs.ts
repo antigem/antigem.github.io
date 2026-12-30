@@ -266,6 +266,17 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
             path: fileName, url: 'docs/' + p.slug + '/', headings: p.headings }
         })
         this.emitFile({ type: 'asset', fileName: 'docs/manifest.json', source: JSON.stringify({ schema: 1, sections, articles }) })
+        // Retired articles stay out of navigation, search and the reader manifest.
+        // Send old shared URLs to the corresponding visible choice or setup page.
+        for (const [old, current] of Object.entries({
+          'agents/deepseek-harness': 'agents/overview',
+          'power-features/android-development': 'settings/device-tools',
+          'guides/build-an-apk': 'guides/build-a-web-app',
+        })) {
+          const url = attr(config.base + 'docs/' + current + '/')
+          this.emitFile({ type: 'asset', fileName: 'docs/' + old + '/index.html',
+            source: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${url}"><title>AntiGem docs</title><a href="${url}">Open the current guide</a></html>` })
+        }
         // GitHub Pages serves 404.html for unknown paths: the app shows its own "not found" page.
         this.emitFile({ type: 'asset', fileName: '404.html', source: html })
       },
