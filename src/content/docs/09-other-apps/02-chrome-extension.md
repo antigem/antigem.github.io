@@ -32,6 +32,8 @@ Tell me the heading. Do not sign in, submit forms or download anything.
 
 A slash command sends instructions to the agent. The Browser tool still needs to be connected and available for that agent.
 
+![In Android, check the active agent's Browser server and tool count before asking it to open anything.](/screens/b11-browser-connected.webp "phone")
+
 ## When the agent is on a computer
 
 Check **Settings → Connections → Running on**. A connected PC can have its own browser integration. Pairing a PC by itself doesn't install a browser tool or transfer Android site logins. Ask which browser tools the agent can see before asking it to open anything private.

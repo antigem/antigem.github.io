@@ -23,6 +23,8 @@ Start a new chat and select the new agent before sending. A conversation keeps i
 
 Use [the agent comparison](../02-agents/01-overview.md). Start with a provider you already have access to. You can enable more than one agent. Working in the same project from multiple sessions can create conflicting edits.
 
+![A chat's reasoning effort and file access are separate choices.](/screens/b11-live-control.webp "phone")
+
 ## Privacy and safety
 
 ### Does running locally keep all my code on the phone?

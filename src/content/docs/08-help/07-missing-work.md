@@ -18,6 +18,8 @@ First check **Settings → Connections → Running on**. Reconnect the machine y
 
 [Sidebar walkthrough](../03-using-the-app/03-chat-history.md)
 
+![To find a phrase from a reply, use Search message contents. Review both time and project filters first.](/screens/b11-history-search.webp "phone")
+
 ## I can't find my draft or queued attachment
 
 Open **+ → Offline messages**. Reconnect the original host and project. Check the selected model and approval mode. Queues can pause after a restart. If delivery is unconfirmed, open that same chat and inspect its history before resending.

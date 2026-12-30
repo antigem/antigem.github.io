@@ -23,6 +23,8 @@ aliases: ["troubleshoot", "troubleshooting", "help", "fix error", "crash"]
 
 **App not installed**, an unknown-source message and **Play Protect** are three different problems. Follow the [installer guide](../01-getting-started/05-installation.md) for the exact message. If an update is mandatory, use the same signed app and matching architecture. A downgrade can fail even when the original install succeeded.
 
+![If this is the message you see, review Android's installer permission for the named source.](/screens/b11-apk-update.webp "phone")
+
 ## First setup
 
 - **Continue doesn't work.** Check the Notifications row, turn it on in Android and return. Files, battery exemption and microphone are optional.

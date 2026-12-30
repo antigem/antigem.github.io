@@ -49,8 +49,6 @@ The following are illustrative addresses. Replace `example.com` with the service
 
 The last two rows lead to the same URL. **Claude Code adds `/v1/messages`**. OpenCode adds `/messages`. A repeated `/v1/v1` is a common reason an otherwise valid key returns HTTP 404.
 
-![The advanced settings here belong to Claude Code. Change a thinking budget only if the provider accepts it.](/screens/b11-claude-advanced.webp "frame")
-
 ## Enter one model and test it
 
 ### OpenCode
@@ -73,6 +71,8 @@ The last two rows lead to the same URL. **Claude Code adds `/v1/messages`**. Ope
 2. In **Models**, enter the complete **Models URL** if available and tap **Fetch the provider's list**. Select and add the model, or enter the ID by hand and tap **+**.
 3. Use **Test** for the specific model. This can use paid tokens. Save the provider and start a new Claude Code chat on its model.
 4. See [Claude Code setup](/docs/agents/claude-code/) for field mapping, pagination, thinking budgets and restarting idle chats.
+
+![The advanced settings here belong to Claude Code. Change a thinking budget only if the provider accepts it.](/screens/b11-claude-advanced.webp "frame")
 
 ## Verify text, tools and images separately
 

@@ -96,7 +96,7 @@ Find, clone and open repositories
 
 ## Where agents run
 
-**On this screen** Ubuntu chroot · Get the chroot build · Install AntiGem's environment · Restore a backup… · Add or find Ubuntu · Agents run on · Save Server & Security Settings · Saved profiles
+**On this screen** Ubuntu chroot · Install AntiGem's environment · Restore a backup… · Add or find Ubuntu · Agents run on · Save Server & Security Settings · Saved profiles
 
 - **Save as profile** — Picking a profile switches to its mode. Profiles are saved only when you tap Save as profile, and only on this phone.
 

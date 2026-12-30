@@ -25,6 +25,8 @@ Tap the Jarvis orb. Wait for **Listening…** and ask “What is the name of the
 3. Open **Listening & sending → When to send**. Turn on **Send with a phrase**. In **Send phrases → Edit**, add “Jarvis send it now.” Add a different ending under **Cancel phrases**, such as “Jarvis discard that.”
 4. Keep **Send automatically when I pause** off for this exercise. You can now pause to think and use your send phrase at the end. See [Jarvis voice controls](/docs/power-features/jarvis-voice/) for automatic sending and follow-ups.
 
+![The selected trigger determines whether Jarvis waits for a button or a wake phrase.](/screens/b11-wake-page.webp "frame")
+
 ## Ask for a review
 
 Wake Jarvis. Speak the following request and finish with your configured send phrase, or press the headset button to submit.

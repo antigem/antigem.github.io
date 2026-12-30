@@ -96,7 +96,7 @@ Open the chat's **⋮** menu or long-press its sidebar row.
 - **Fork Conversation** creates a separate conversation where supported. Give the copy a different title and confirm which one is open. Both can refer to the same project files. Make a separate project copy first if you need isolated changes.
 - **Restart chat** in Claude Code reloads the process for that conversation while keeping its history. Let current work finish before applying provider or tool changes.
 - **Copy Conversation ID** copies the identifier. Keep it private when posting screenshots.
-- **Share**, **Export Markdown (.md)** and **Export Standalone HTML** create readable copies. [Choose an export format](/docs/guides/share-or-export-a-chat/) before deleting anything.
+- **Export Markdown (.md)** and **Export Standalone HTML** create readable copies. **Share** can prepare a restorable `.antigem` archive with additional files or logs. It can save a local copy before you pick a recipient. For public help, review a short Markdown excerpt and remove private information. [Choose an export format](/docs/guides/share-or-export-a-chat/) before deleting anything.
 - **Delete Conversation** asks for confirmation. This removes the chat's messages permanently. It cannot reverse file edits. Archive instead if you may need the chat later.
 
 Read-only sessions, subagents and Teams chats have fewer or different actions. If a running Antigravity session offers **Active CLI Process**, inspect the title, model and uptime. Choose **Keep Running** to leave it alone. **Terminate & Free RAM** ends that running instance.

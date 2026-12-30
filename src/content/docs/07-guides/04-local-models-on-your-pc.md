@@ -40,6 +40,8 @@ For example, suppose the PC's private address is `192.168.1.20`. If the server r
 
 For a Responses model you can also use **Settings → Agents → Codex → Providers → Add a provider**. Choose **+ Ollama**, **+ LM Studio** or **+ Custom**. Replace the preset's loopback address when the server is on another machine. Follow [Codex's API steps](/docs/agents/codex/) to test and save the model.
 
+![Set the API format and use the address reachable from the host that runs OpenCode.](/screens/b11-opencode-manual.webp "frame")
+
 ## Fix connection and performance issues
 
 | What happens | Next check |

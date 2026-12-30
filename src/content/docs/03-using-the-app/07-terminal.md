@@ -8,7 +8,7 @@ aliases: ["run terminal", "open terminal", "command line", "shell", "terminal ta
 
 **Terminal** is a text interface to the computer running your commands. The program that reads them is called a **shell**. You can type commands yourself without sending a message to an AI provider.
 
-Open **Terminal** from your navigation controls or **Settings → Terminal → Open terminal**. To start inside a project, use the **Terminal** button in **IDE → ☰ → Explorer**. A folder's **⋮ → Terminal** starts there.
+Open **Terminal** from your navigation controls or **Settings → Terminal → Open terminal**. To start inside a project, use the **Terminal** button in **IDE → ☰ → Explorer**. In **IDE → Explorer**, use **⋮ → Terminal** beside a folder to start there. This is the editor’s folder menu.
 
 ## Start in the right place
 
@@ -121,7 +121,7 @@ From the phone's Termux tab, run `termux-setup-storage` to create shortcuts to s
 
 - `~/storage/shared` points to the phone's main shared storage.
 - `~/storage/downloads` and `~/storage/documents` point to Download and Documents.
-- `~/storage/dcim`, `pictures`, `music`, `movies` and `podcasts` under `~/storage` point to the matching media folders.
+- `~/storage/dcim`, `pictures`, `music`, `movies` and `podcasts` under `~/storage` point to the matching media folders. Supported Android versions can also provide `~/storage/audiobooks`.
 - Names such as `external-0` and `media-0` refer to app-specific folders on accessible drives.
 
 These are links to live files. Deleting through a link can remove the original. Shell deletion bypasses the [Recycle bin](/docs/using-the-app/recycle-bin/). To open a single file without browsing shared storage from the shell, [share it to AntiGem](/docs/using-the-app/moving-files/).

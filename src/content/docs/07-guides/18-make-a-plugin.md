@@ -15,6 +15,8 @@ Build a plugin called **Word Counter** that counts whitespace-separated words in
 
 **Plugin Developer** gives access to creating and managing plugins. **Custom Plugin MCP** lets an agent use one finished plugin. You can withdraw the developer connection when you finish creating the tool.
 
+![For plugin authors also includes the SDK and examples for working on a PC.](/screens/b11-plugin-author.webp "phone")
+
 ## Create and inspect a draft
 
 Send the following in the same chat. If you changed or removed the `/custom_plugin` preset, ask directly for the Plugin Developer MCP.

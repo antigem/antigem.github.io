@@ -25,7 +25,7 @@ In the old app, open **Settings → Backups & Restore → Back up environment**.
 
 ### Install the new app
 
-Install `AntiGem-vX.Y.Z.apk` from the [releases page](https://github.com/antigem/antigem/releases). Versions below 2.0.0 are the old app. See [Install AntiGem](./05-installation.md).
+Use the [APK chooser](./04-downloads.md). This edition uses the file ending in `-x86_64.apk` on an x86_64 device. [Install the APK](./05-installation.md) alongside the old app. Check the architecture of the original environment before restoring it. If the architecture changes, install fresh tools and transfer portable projects separately.
 
 ### Restore the backup
 

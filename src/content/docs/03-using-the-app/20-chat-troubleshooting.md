@@ -21,6 +21,8 @@ aliases: ["chat stuck", "chat not working", "no reply", "stuck on thinking"]
 | One old chat is gone or won't open | [History, filters and reload](#one-chat-will-not-open) |
 | Replies stop only when the screen locks | [Battery and background access](/docs/using-the-app/background-and-notifications/) |
 
+![Look for the first failure. Here all agents are offline because the local server is stopped.](/screens/b11-offline-status.webp "frame")
+
 ## Check the host and bridge
 
 The **host** is the machine running your agent. The **IDE bridge** connects the Android app to that machine's files and agent programs. A **provider** supplies model replies. A working terminal can still coexist with an offline bridge or an expired provider sign-in.

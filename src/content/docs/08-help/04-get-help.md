@@ -29,6 +29,8 @@ What still works
 What I tried and what changed
 ```
 
+![Check the version and variant in App information. Include only relevant fields when reporting a problem.](/screens/b11-app-info.webp "frame")
+
 ## Example
 
 > On Android 15, beta.11 x86_64, I can open Files on this phone and send a text-only prompt in Codex. In a new chat I choose the same model and add one sample image. The upload finishes, then the provider returns HTTP 400. Removing the image lets the message send. The model picker lists image input.

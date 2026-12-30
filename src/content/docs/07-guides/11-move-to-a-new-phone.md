@@ -13,7 +13,13 @@ Keep both devices available. Have enough free space for the archives, extracted 
 2. Finish pending sends and save open edits. Check **Files → Places → Recycle bin** and restore anything you intend to keep.
 3. Open **Settings → Data & recovery → Backups** for the local installation, then **Stop server**. Use [the backup table](../05-power-features/12-backups.md) to choose the environment, chat and project archives. Include any project outside the home folder separately.
 4. Save chat folder assignments, export notes and create a Private Space backup as needed. Check the password or recovery information for that exact backup. Keep recovery information separate from the data.
-5. Transfer completed archives privately and compare the copied sizes. Keep the originals. A chat ZIP may contain live sign-ins. Avoid sending backups through messaging apps.
+5. For each signed Mini App, long-press it and use **App info → Share app** to save its package. Export your records separately if the app provides that option. Developers should also save the editable source and keep a protected `.agkey` backup.
+6. Under **+ → Voice notes**, use **Attach or save** for recordings you want to keep. Choose an external folder and play the saved copies. The Linux archive misses these recordings.
+7. Open **+ → Chat presets** and record each preset’s instructions, model, permission requirement, host and project privately. The device stores these separately. Re-pinning a shortcut alone cannot recover a preset.
+8. For a selective move, use **Teams → More → Export everyone**. Review the optional memory and lessons. The export excludes conversations and task history. See [what transfers](../05-power-features/17-teams.md#export-and-import-a-team).
+9. Transfer completed archives privately and compare the copied sizes. Keep the originals. A chat ZIP may contain live sign-ins. Avoid sending backups through messaging apps.
+
+![The environment archive excludes several types of data. Read the note before moving.](/screens/b11-backup-linux.webp "phone")
 
 ## On the destination
 
@@ -21,7 +27,10 @@ Keep both devices available. Have enough free space for the archives, extracted 
 2. With compatible architectures, choose **From a ZIP file** during Linux setup and select the environment archive. If changing architecture, start with a fresh local environment and restore portable data instead.
 3. Enable the agents you used. If your work lives on a computer, reconnect it and check a known project before importing local copies. Pair the new phone separately.
 4. Restore selected projects and chats only if needed. An environment archive can already include home projects. Avoid overwriting one restored folder with a second archive until you've compared the contents.
-5. Import notes and restore Private Space from inside those features. Restore chat folders when the original conversations are available. Recreate Android widgets, permission grants and shortcuts on this phone.
+5. Reinstall Mini Apps from the packages you trust. If prompted to clear leftover data, check your export before confirming. [Review Mini App backup limits](../05-power-features/12-backups.md#mini-apps-on-a-new-installation).
+6. Import notes and restore Private Space from inside those features. Restore chat folders when the original conversations are available. Recreate Android widgets, permission grants and shortcuts on this phone.
+
+7. Recreate [chat presets](../03-using-the-app/15-chat-presets.md) and pin them again as needed. For Teams, check what is already present after a home folder restore. Use **Teams → More → Import a team** only for missing groups. Check each member’s model and folder. Imported routines start paused.
 
 ## Before retiring the old phone
 

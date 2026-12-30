@@ -23,6 +23,12 @@ Each coding agent keeps its own MCP configuration. Use **Settings → Extensions
 
 Use **Back** to choose your next enabled agent. For each one, check the host and add the preset separately. On-device chats don't have MCP tools.
 
+:::gallery
+![Choose each enabled agent separately in Agent tools.](/screens/b11-tools-agent.webp "frame")
+
+![Check the number of connected tools after adding the preset.](/screens/b11-browser-connected.webp "phone")
+:::
+
 ## Confirm every connection
 
 Close personal tabs. Start a new chat for each agent and use the same short request.

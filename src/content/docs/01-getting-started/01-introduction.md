@@ -42,4 +42,6 @@ A path like **Settings → Agents → Codex** starts in AntiGem. Open the chat s
 
 The screenshots use English labels and sample projects. Several API examples use a simulated service. Enter your own provider's details instead of copying a sample address. Some choices depend on what is installed, which agent you selected and which computer is connected.
 
+![In an empty chat, open the top-left menu to reach your agents and Settings.](/screens/b11-first-entry.webp "frame")
+
 Before letting an agent change files, choose a practice folder. Keep a backup of important work. An agent can send project content to its provider and a command can affect the machine the agent is using.

@@ -20,7 +20,7 @@ A **chat preset** remembers how you want a new chat set up. Use one for a task y
 A preset belongs to the original host and agent on this device. It can check for matching permissions when available. It won't silently grant those permissions. Keep passwords, sign-in codes and keys out of the instructions.
 
 :::gallery
-![The example keeps a project, model and read-only requirement with the instructions.](/screens/b11-preset-filled.webp "frame")
+![A second example, Review notes, uses a text-only sample model. Choose an image-capable model for the screenshot preset.](/screens/b11-preset-filled.webp "frame")
 
 ![Use a saved preset, edit it or pin a shortcut.](/screens/b11-preset-save.webp "phone")
 :::

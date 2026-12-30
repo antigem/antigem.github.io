@@ -1,20 +1,26 @@
 ---
 title: Key concepts
-description: What every word in AntiGem means. Agents, models, MCP, the bridge, projects and more, in plain words.
+description: Learn what an agent, model, provider and host each do, and how they work together in one conversation.
 updated: 3.0.0-beta.11
 ---
 
-AntiGem puts a lot of tools in one app. This page explains each word you'll meet, in a few sentences, with a link to its full page. The other docs pages link here when they use one of these words.
+Imagine you ask Codex to explain a file in Pocket List. **Codex** handles the task, a **model** generates the answer, a **provider** serves the model and the **host** is the machine where Codex finds the file. The project folder is on that host. Follow these four choices first when something doesn't work.
 
 ## The basics
 
 ### Agent
 
-An **agent** is an AI program that can do work, not only answer questions. It reads your files, writes code, runs commands in the terminal and checks the result, then tells you what it did. In this edition, choose **Antigravity**, **Claude Code**, **OpenCode** or **Codex** for coding. **On-device** is an option for local conversation. See [Choosing an agent](../02-agents/01-overview.md).
+A coding **agent** can read files, propose changes and run tools within its access. AntiGem offers Antigravity, Claude Code, OpenCode and Codex in this build. **On-device** provides conversation with a downloaded model. See [Choosing an agent](../02-agents/01-overview.md).
 
 ### Model
 
-The **model** is the AI "brain" an agent uses, like Gemini, Claude Sonnet or GPT. One agent can use many models. You pick the model from the chip at the bottom of the chat (next to **+**), and you can change it during a chat. Bigger models are smarter but slower and use more of your limits. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
+The **model** generates the answer. Tap its name near the composer to see your choices. Models vary in price, context length, reasoning, media input and tool support. Some changes require an idle conversation or a new chat. See [Models and usage](../02-agents/07-models-and-usage.md).
+
+:::gallery
+![The agent picker selects a program for a new chat.](/screens/b11-agent-menu.webp "phone")
+
+![The model picker selects a model under a provider. Sample is a demonstration provider.](/screens/b11-codex-pick.webp "frame")
+:::
 
 ### Provider
 
@@ -31,21 +37,21 @@ The agent pages say which way each agent supports.
 
 ### Chat
 
-A **chat** is one conversation with one agent. It keeps its history, so the agent remembers what you said earlier in it. Old chats are in the drawer (**☰**, top left), where you can open, rename, fork, export or delete them. See [Chat](../03-using-the-app/02-chat.md) and [Chat history](../03-using-the-app/03-chat-history.md).
+A **chat** is one conversation with one agent. Open an earlier chat from the sidebar. The visible history may be longer than the context the agent can currently use. A long conversation can be summarized. See [Chat history](../03-using-the-app/03-chat-history.md).
 
 ### Project
 
-A **project** is the folder the agent works in: its files are what the agent reads and changes. Pick one with **Select Project** at the top of the chat. A chat without a project can still answer questions and make files in a default folder. See [Projects](../03-using-the-app/04-projects.md).
+A **project** is the folder where the agent works. Choose it before your first message. A sidebar folder groups conversations independently of the project. A conversation without a project may still have access to a default working directory. Check its permissions. See [Projects](../03-using-the-app/04-projects.md).
 
 ## Where things run
 
 ### Linux environment
 
-Coding agents need a computer to work on: a shell, Git, Python, Node.js and so on. AntiGem installs a small **Linux system** inside the app, on first launch (the **Full environment** is a download of about 350–380 MB that takes about 2 GB once installed). The terminal, the IDE and the agents all run in it. It doesn't need root and doesn't touch the rest of your phone. See [First launch](./06-first-launch.md).
+On this device, the **Linux environment** provides a shell and packages for coding agents. **Official Termux environment** begins with a starter download of about 35 MB on this release. Package updates, optional tools, agents and models use additional space. The recommended setup needs no root. Access to shared storage depends on your Android permissions. See [First launch](./06-first-launch.md).
 
 ### Termux packages
 
-The Linux environment is built from the packages of [Termux](https://termux.dev), a well-known Linux terminal for Android. You install more with `pkg install <name>` (or `apt`) in the terminal, like on a normal Linux. AntiGem isn't Termux and doesn't need the Termux app; it only uses Termux's packages and its terminal display. See [Terminal](../03-using-the-app/07-terminal.md).
+A package installs a program or a library. The built-in environment uses [Termux](https://termux.dev) packages without requiring a separate Termux installation. For example, you can install Git with `pkg install git` in this environment. [Learn the terminal](../03-using-the-app/07-terminal.md).
 
 ### The bridge
 
@@ -57,7 +63,7 @@ Antigravity runs as a **hub**: Google's `agy` program started in a mode that the
 
 ### Where agents run
 
-By default everything runs on the phone. **Settings → Connections → Where agents run** lets you choose: **AntiGem** (the built-in Linux environment), the **Ubuntu chroot** (rooted phones) or **your server**. The app looks the same in all three. See [Where agents run](../06-settings/04-where-agents-run.md).
+The **host** provides the agent program and work folders. Check **Settings → Connections → Running on** before picking a file. You can use this phone, Ubuntu chroot on a rooted device, [a connected PC](../05-power-features/03-connect-to-pc.md) or a server. A provider may still run the selected model elsewhere. [Compare hosts](../06-settings/04-where-agents-run.md).
 
 ### Server mode
 
@@ -75,7 +81,7 @@ On a **rooted** phone, AntiGem can run a real **Ubuntu** instead of its built-in
 
 ### MCP
 
-**MCP** (Model Context Protocol) is a standard way to give an agent extra **tools**. With the right tools an agent can control a browser, read your notes or tap buttons on your phone. Every agent in AntiGem speaks MCP. See [MCP: how agents use tools](../04-tools-and-extensions/01-mcp-explained.md).
+**Model Context Protocol** is a way to give a coding agent additional tools. A browser tool can open a page and a notes tool can read a list. Which actions work depends on the connected server, model and permissions. On-device chat has no MCP tools. [See how MCP works](../04-tools-and-extensions/01-mcp-explained.md).
 
 ### MCP server
 
@@ -83,7 +89,7 @@ An **MCP server** is a program that offers a set of tools to an agent. It can ru
 
 ### Built-in MCP servers
 
-AntiGem has its own MCP servers that you add in one tap (**presets**): **Browser**, **Terminal**, **Android**, **Notes & To-dos**, **Theme**, **Jarvis**, **REA** and others. They let any agent use the parts of the app. See [Built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md).
+**Presets** fill in connection details for a specific coding agent. Examples include Browser, Terminal, Notes & To-dos, Language and Jarvis. Some require separate setup on the phone. [Choose a preset](../04-tools-and-extensions/02-built-in-mcp-servers.md).
 
 ### Tool call
 
@@ -107,7 +113,7 @@ Type `/` in the message box to see **slash commands**: shortcuts like `/compact`
 
 ### Global context
 
-**Global context** is text that every chat, in every agent, gets at the start: what the app is, plus your own standing instructions ("always answer in short sentences"). See [Global context](../04-tools-and-extensions/07-global-context.md).
+**Global context** lets you add reusable instructions for supported chats. Use the preview to inspect what may be sent. Avoid putting private details in standing instructions. [Global context](../04-tools-and-extensions/07-global-context.md).
 
 ### Agent memory
 
@@ -125,7 +131,7 @@ The **permission mode** decides what the agent may do without asking: ask before
 
 ### Plan mode
 
-In **plan mode** the agent only reads and thinks. It writes a plan and waits for your OK before it changes anything. Good for big changes.
+**Plan mode** asks a supported agent to work out a proposal first. Check the active permission mode, tool rules and sandbox separately. Planning alone cannot guarantee that every action will need confirmation. [Compare approvals](../02-agents/09-permissions.md).
 
 ### Checkpoint
 
@@ -143,7 +149,7 @@ The **context window** is how much a model can keep in mind at once: your messag
 
 ### Usage limits
 
-Plans have **usage limits**: how much you can use in a few hours and in a week. The model picker shows how much you have left and when it resets. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
+A provider may limit requests or tokens in a time window. Look for remaining usage and reset times where supplied. The length of this conversation, your account quota and the estimated cost of a reply are different measurements. [Read usage details](../02-agents/07-models-and-usage.md).
 
 ## Inside the app
 
@@ -191,7 +197,7 @@ A **mini app** is a small app made of HTML, CSS and JavaScript, often built by a
 
 ### EGM
 
-**EGM** (Elephant-Goldfish) is a way to plan before coding: you write a design, and fresh reviewers who know nothing else attack it to find the holes. Start it with `/egm`. See [EGM: design reviews](../04-tools-and-extensions/09-egm.md).
+**Design reviews (EGM)** brings a planner and fresh reviewers to a proposal. It needs setup, project access and extra model requests. See [Review a design](../04-tools-and-extensions/09-egm.md) before using the commands.
 
 ### X11 desktop
 

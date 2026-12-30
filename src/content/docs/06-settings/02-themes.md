@@ -10,7 +10,7 @@ Open **Settings → Appearance → Theme & colors**. A theme is a group of color
 ## Switch colors
 
 1. Look at the preview and choose whether the app follows your device or stays in a light or dark mode.
-2. Choose the palette for the mode you're editing. If you follow the device, check both light and dark choices. The other palette appears when Android changes mode.
+2. Turn on **Monet colors**. This reveals the palette, accent and pure black controls. If you follow the device, check both the light and dark previews.
 3. Pick **Accent color** and **Palette style** if available for this theme. Try a chat with a code block, a link and an approval prompt to see whether the highlighted text remains readable.
 4. For a black background in dark mode, enable **Pure black in dark mode**. Return to the previous palette or switch the option off to undo the change.
 

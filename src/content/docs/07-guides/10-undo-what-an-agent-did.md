@@ -62,6 +62,8 @@ Save the commit ID from **COMMIT HISTORY**. Check the repository's branch and re
 
 If a credential was published, revoke or rotate it through the account that issued it. Removing a line from the current file alone leaves previous copies available.
 
+![Check the first switch and retention settings before your next change.](/screens/b11-checkpoints.webp "frame")
+
 ## Protect your next task
 
 Use **Settings → Data & recovery → Project checkpoints → Projects I choose** and enable the project in a fresh chat. Save editor tabs and make a [Git commit](/docs/using-the-app/git/) at a known good point. For an important project, keep a separate [backup](/docs/power-features/backups/) off that machine.

@@ -36,6 +36,8 @@ The manual timeout applies to all three ways of acquiring the lock. Releasing a 
 
 **Wi-Fi performance lock** can increase battery use. On Android 10 and later, the low-latency behavior requires Wi-Fi with AntiGem visible and the display on. It cannot restore a lost SSH session.
 
+![Expand the Android notification to manage the manual lock without interrupting the terminal.](/screens/b11-notice-float.webp "phone")
+
 ## Recover a stalled task
 
 | What you see | First check |

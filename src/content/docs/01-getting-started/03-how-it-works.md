@@ -35,6 +35,8 @@ You don't need to know any of this to use AntiGem. It helps when something doesn
 
 The app reads each agent's structured output, not its terminal text. That's how it can show streaming replies, tool cards, approvals, questions and file changes as normal chat parts.
 
+![A working bridge and an online Antigravity hub are separate checks. Neither confirms a provider login.](/screens/b11-connections-ready.webp "phone")
+
 ## Where your messages go
 
 The selected agent can send your prompt, attachments and relevant project content to its model provider. Running a coding agent on the phone does not make an online model private or offline. Check the active provider before sharing anything confidential.
@@ -45,20 +47,20 @@ The host that runs the agent can store its credentials and history. For example,
 
 ## The Linux environment
 
-Agents need a real Linux to work in: a shell, Git, Python, Node.js. AntiGem installs one inside the app on first launch, built from [Termux packages](./02-key-concepts.md#termux-packages).
+For local coding tools you can install the Linux environment during first launch. It uses [Termux packages](./02-key-concepts.md#termux-packages).
 
-- **No root, no proot.** Termux packages expect to live in the Termux app's folder. Instead of faking that folder (proot, which slows every program down), AntiGem adjusts each package while it installs, so programs run at full speed.
+- **Local installation.** AntiGem adjusts Termux package paths for its own application folder. The recommended environment works without root.
 - **Private to the app.** It lives in AntiGem's private storage. Your phone's shared storage (Downloads, Pictures) is reachable once you allow **Files**.
-- **Yours to extend.** Install anything with `pkg install` in the terminal.
+- **Yours to extend.** Install supported packages with `pkg install` in the local terminal.
 
 ## Other places the agents can run
 
-The app works the same in every case. Only the place where the bridge and the agents run changes.
+The active host affects available packages, sign-ins, work folders and history. Some phone features still require Android permissions.
 
 | Where | What runs there | Good for |
 | :--- | :--- | :--- |
-| **AntiGem** (default) | Everything on the phone, in the built-in Linux environment | Most people |
-| **Ubuntu chroot** | Everything on the phone, in a real Ubuntu (rooted phones) | `apt`, `sudo` and programs that need a normal Linux |
+| **AntiGem** (default) | Local agents and projects in the built-in Linux environment | Most people |
+| **Ubuntu chroot** | Local agents and projects in Ubuntu (rooted phones) | `apt`, `sudo` and programs that need a normal Linux |
 | **Your server** | Bridge, agents and projects on your server | Long jobs, a light phone, a fast machine |
 | **Connect to PC** | The agents on your computer in AntiGem for VS Code; the same chats on both | Using your PC's agents and files from the couch |
 

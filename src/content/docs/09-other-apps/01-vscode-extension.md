@@ -39,3 +39,5 @@ A connected chat works with the PC's project files under the PC agent's permissi
 - **Old phone still paired** — Remove its entry from **Connect phone** on the PC to revoke that phone's access.
 
 Continue with [Use a PC conversation on Android](/docs/guides/use-agents-on-your-pc/). For a browser task, see [Which browser will an agent use?](/docs/other-apps/chrome-extension/).
+
+![This is the phone side of pairing. Keep the code on the PC until the phone asks for it.](/screens/b11-pc-guide.webp "frame")

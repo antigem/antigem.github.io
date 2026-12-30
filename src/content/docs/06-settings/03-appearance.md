@@ -12,7 +12,7 @@ Open **Settings → Appearance**. Changes here affect this Android device. For n
 
 ## Make a chat easier to read
 
-1. Set the [theme](./02-themes.md) first. In **Text size**, compare app text with message text, pick a chat preset and tap **Apply**. Use **Reset** if a layout becomes too crowded.
+1. Set the [theme](./02-themes.md) first. Enable **Monet colors** to reveal the palette and accent controls. In **Text size**, compare app text with message text, pick a chat preset and tap **Apply**. Use **Reset** if a layout becomes too crowded.
 2. For a local font, open **Custom fonts → Import font**. Choose a font file you trust. Review chat text and code separately. **Remove imported font** restores the built-in choice.
 3. Under **Chat wallpaper**, try a scene or **Choose picture**. AntiGem keeps a copy on the phone. Adjust **Fade** and **Soften the picture**. Pick **None** for a plain background.
 4. If motion is distracting, open **Glass & motion**, switch off **Menu expansion** and use **Try menu**. Set **Blur strength** to zero to turn glass off. Android and some editor or private surfaces can keep a solid background.

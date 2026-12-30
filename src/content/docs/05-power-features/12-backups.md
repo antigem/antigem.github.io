@@ -17,6 +17,10 @@ Open **Settings → Data & recovery → Backups** with the local Termux environm
 | Selected project folders | **Manage projects** | Clean and full archives include different files. Check nested projects. |
 | Folder names, icons and chat assignments | **Chat & navigation → Sidebar → Back up chat folders** | Doesn't copy message history. |
 | Notes or to-do lists | [Notes → Export notes](../03-using-the-app/33-notes-and-to-dos.md) | Treat the exported JSON as private text. |
+| Voice recordings | **+ → Voice notes → Attach or save** | Save to a folder outside the app and play the copy before uninstalling. |
+| Reusable chat presets | **+ → Chat presets → Edit** | Record their choices privately. These device preferences must be recreated. |
+| Team definitions | **Teams → More → Export everyone** | Review any included memory. Conversations and task history stay out of this export. |
+| Mini Apps | Long-press a signed app and choose **App info → Share app** | The signed package contains the app. Export personal data from inside that app separately when available. |
 | Passwords and secure notes | [Private Space](./20-private-space.md) backup | Requires that backup's master password or recovery key. |
 
 Shared storage outside the environment, including your own downloads, needs its own copy. Keep important material in a protected location outside the phone. Don't assume a ZIP of Linux also saves Android preferences, paired computers, widgets or a remote project.
@@ -68,6 +72,10 @@ Older Antigravity-only chat backups are supported. A transcript exported as Mark
 
 ![Restore Projects expects a projects archive.](/screens/b11-project-restore.webp "phone")
 :::
+
+## Mini Apps on a new installation
+
+An environment archive can include Mini App folders in Home. The installed packages and their registry live separately. Before moving, keep a copy of the signed `.agapp` for each installed app and use any data export the author provides. If the installer warns about existing data for an app ID, stop and protect that data. A fresh install can clear it. For a development app, copy its source folder and keep an encrypted developer-key backup separately. See [Mini App updates and removal](./09-mini-apps.md#update-or-remove-a-mini-app).
 
 ## I restored a backup and something is missing
 

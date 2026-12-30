@@ -20,6 +20,8 @@ Open **Settings → Data & recovery** on the phone. Check the selected host befo
 
 ## Before resetting
 
+The Termux **Backups** and **Reset app data** controls require a local installation. If a PC or server is active, check its own backup options. In Ubuntu, open **Ubuntu backup & restore** for that installation.
+
 **Reset app data** removes local work. It cannot repair a provider outage, account limit or a remote host. Try [Troubleshoot](./08-diagnostics.md) first. Store backups away from app storage and verify what each archive contains. Do not rely on a recycle bin to recover a reset.
 
 ![Enable access through Android's picker separately from access to hidden folders.](/screens/b11-file-picker.webp "frame")

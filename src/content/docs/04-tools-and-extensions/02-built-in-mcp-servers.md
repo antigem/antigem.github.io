@@ -43,7 +43,7 @@ Gives the selected Jarvis agent actions for conversations, tasks, speech and sup
 
 ## Theme
 
-Lets an agent create, inspect and switch AntiGem themes. Ask **“List my available themes and describe the active one. Don't change anything.”** To experiment, request a separate copy and keep the original. Check **Settings → Appearance → Theme & colors**. See [Make a theme](/docs/guides/make-a-theme/).
+Lets an agent inspect and adjust the current colors. Ask **“Read the current theme mode, Monet setting, accent and palette. Leave them unchanged.”** Keep those values so you can undo your experiment. To try a change, ask it to enable Monet colors and change just the accent. Check **Settings → Appearance → Theme & colors**. See [Make a theme](/docs/guides/make-a-theme/).
 
 ## Language
 

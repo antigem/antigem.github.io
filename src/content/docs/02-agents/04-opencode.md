@@ -22,7 +22,7 @@ A working server can still have no usable models. The provider and model determi
 :::gallery
 ![Use Install OpenCode on the intended host.](/screens/b11-open-cli.webp "frame")
 
-![Look for Ready and server running at the top. The program version can differ on your device.](/screens/b11-open-installed.webp "frame")
+![Look for Ready and server running at the top. The program version can differ on your device.](/screens/b11-open-installed.webp "phone")
 :::
 
 ## Connect a listed provider

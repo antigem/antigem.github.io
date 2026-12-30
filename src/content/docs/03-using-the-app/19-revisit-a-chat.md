@@ -17,21 +17,21 @@ The same conversation contains several different records. Your **history** is wh
 
 Only loaded prompts appear. Scroll further back and let older history load before reopening the list. To find a sentence in an unknown chat, use [Search message contents](/docs/using-the-app/chat-history/#search-message-contents).
 
+![Select a previous prompt to jump back to it.](/screens/b11-prompt-list.webp "phone")
+
 ## Copy a reply or a few words
 
 Tap **Copy message** under a finished answer. If you want only part of it, hold a word, move the selection handles and choose **Copy** or **Play**. Selecting the main reply skips separate thinking and tool cards. To copy part of a thinking step, wait for it to complete, expand it and select the text inside.
 
 For a command's result, expand the tool and use **Copy Output**. A fenced code example has its own **Copy code** button. Check paths, credentials and private content before pasting any output elsewhere.
 
+![Drag the selection handles to choose the words you want to copy or hear.](/screens/b11-folder-menu.webp "phone")
+
 ### See what AntiGem sent with your message
 
 Tap your message bubble to show its actions. Tap the eye, **View full prompt**, or the context count when shown. **Full prompt** can reveal global instructions, memory, command expansions and a list of referenced files that were collapsed in chat. Attachments sent separately are counted without displaying their contents. Older messages may contain only the text that was stored.
 
 If a short command produced an unexpected answer, check the expansion and project first. Review [Global context](/docs/tools-and-extensions/global-context/) or [Agent memory](/docs/tools-and-extensions/agent-memory/) if the same extra instructions appear repeatedly. **Copy all** can include private data. Keep this view out of public bug reports.
-
-![Drag the selection handles to choose the words you want to copy or hear.](/screens/b11-folder-menu.webp "phone")
-
-![Select a previous prompt to jump back to it.](/screens/b11-prompt-list.webp "phone")
 
 ## Ask a side question
 
@@ -71,15 +71,13 @@ Tap the circular arrow beneath a finished reply. Choose **Regenerate** to send t
 
 Repeated requests can consume credits or repeat actions. Before retrying after a connection drop, check for a partial reply and any completed work. Use [chat troubleshooting](/docs/using-the-app/chat-troubleshooting/) when you need to reload the original conversation.
 
+![Regenerate resends your message and replaces the existing reply.](/screens/b11-retry-dialog.webp "phone")
+
 ### Restore project files
 
 Open **Settings → Data & recovery → Project checkpoints** before starting work in a Git project. A **Restore point** beneath a message means a checkpoint exists. Stop work affecting the project, tap the point, inspect its preview and choose **Files only**, **Chat only** or **Chat and files** where offered. Confirm only after saving any later changes you want to keep.
 
 Undo after restoring can recover files, but it cannot bring back rewound chat messages. Ignored files, oversized files, installations and remote actions may be outside the checkpoint. See [Project checkpoints](/docs/power-features/project-checkpoints/) for recovery choices.
-
-![Regenerate resends your message and replaces the existing reply.](/screens/b11-retry-dialog.webp "phone")
-
-![The reply details show input and output separately. These sample numbers came from a simulator and do not represent a charge.](/screens/b11-claude-stats.webp "phone")
 
 ## Understand context, cost and cache
 
@@ -94,6 +92,8 @@ If the window fills, save key decisions and filenames. Use **Compact** or **Comp
 Enable **Settings → Chat & navigation → Message details → Show Message Stats**. Tap the numbers beneath a reply to open **Reply details**. Depending on the agent you may see the model, input and output tokens, cache reads and writes, time, requests and cost. **Show cost** adds the price beside supported replies when pricing data is available. A missing price doesn't mean the request was free.
 
 One reply can involve several model calls. Its total can be much larger than the latest **Context** reading. An account's remaining quota is another limit. Open the model picker to inspect reported usage and [model limits](/docs/agents/models-and-usage/).
+
+![The reply details show input and output separately. These sample numbers came from a simulator and do not represent a charge.](/screens/b11-claude-stats.webp "phone")
 
 ### Why does the cache say Expiry unknown?
 

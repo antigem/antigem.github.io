@@ -14,6 +14,8 @@ This guide follows the **Android x86_64 build of 3.0.0-beta.11**. The controls s
 - **Screenshot & ask** needs Android 11 or later, an unlocked phone and the Android Automation accessibility service. Protected windows can return a blank image. The ordinary Android Share action is an alternative for content you may share.
 - Android can restrict background work, accessibility or installation. A managed device can have rules you cannot change. An emulator may have limited audio input, graphics, memory, biometrics or Google services.
 
+![The Native Architecture row identifies the installed Android build.](/screens/b11-app-info.webp "frame")
+
 ## Host and workspace
 
 The local Termux environment, rooted Ubuntu chroot, PC and remote server have different files, credentials and packages. **Backups** concerns local data. Use Ubuntu's own backup page for its environment and back up remote hosts there. Project checkpoints require supported Git workspaces. A terminal connected over SSH can use a different destination from the current chat.

@@ -47,7 +47,7 @@ for (const block of source.split(/^## Settings → /m).slice(1)) {
   for (const item of items) {
     if (!item.startsWith('- ')) continue
     const label = item.slice(2).replace(/ \(search terms: .*\)$/, '')
-    if (label === 'DeepSeek Harness') continue
+    if (label === 'DeepSeek Harness' || label === 'Get the chroot build') continue
     const [name, ...hint] = label.split(' — ')
     rows++
     // This guide limits REA to setup, health checks and tool availability.
