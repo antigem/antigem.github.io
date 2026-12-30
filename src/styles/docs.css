@@ -996,3 +996,88 @@ html:has(.reading) { scroll-padding-top: 0 }
 .prose .gallery .fig.shot img { width: 100% }
 .reading .toc-mobile { display: block }
 .reading .prose :is(h2,h3,h4) { scroll-margin-top: 16px }
+.docs-topic {
+  color: var(--text-3);
+  font-size: .75rem;
+  font-weight: 650;
+  margin: 16px 0 5px 13px;
+  line-height: 1.45;
+}
+.docs-side li:first-child .docs-topic { margin-top: 2px }
+.guide-search {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 12px 15px;
+  border: 1px solid var(--border-2);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: .97rem;
+  font-weight: 500;
+  color: var(--text-2);
+  min-height: 54px;
+  margin-top: 8px;
+}
+.guide-search svg { width: 20px; height: 20px; flex: none; color: var(--accent) }
+.guide-search kbd { margin-left: auto }
+.guide-search:hover, .doc-start .cards .card:hover { border-color: var(--accent) }
+.doc-start .doc-head { border-bottom: none; margin-bottom: 0; padding-bottom: 16px }
+.doc-start .prose > p:first-child { font-size: .87rem; color: var(--text-3) }
+.doc-start .prose > h2 { margin-top: 1.4em; font-size: 1.37rem }
+.doc-start .cards:first-of-type .card { background: color-mix(in srgb, var(--accent) 5%, var(--surface)) }
+.doc-start .cards:first-of-type .card strong { color: var(--accent) }
+.doc-start .cards .card { padding: 16px; gap: 5px }
+.doc-start .cards .card strong { display: flex; align-items: center; justify-content: space-between }
+.doc-start .cards .card strong::after { content: '→'; color: var(--accent) }
+.copy-feedback {
+  position: fixed;
+  z-index: 65;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  background: var(--text);
+  color: var(--bg);
+  width: max-content;
+  max-width: 92vw;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+}
+.prose .anchor:focus-visible { opacity: 1 }
+@media (max-width: 760px) {
+  .guide-search kbd { display: none }
+  .doc-start .cards .card { padding: 12px 14px; gap: 3px; font-size: .9rem }
+  .doc-start .cards { gap: 9px }
+  .doc-start .doc { padding-top: 22px }
+  .doc-start .doc-head { gap: 9px }
+  .doc-start .doc-head .lead { font-size: 1rem }
+  .prose :is(h2,h3) { padding-right: 35px }
+  .prose :is(h2,h3) > .anchor {
+    display: grid;
+    place-items: center;
+    left: auto;
+    right: -3px;
+    top: 0;
+    width: 34px;
+    height: 32px;
+    font-size: .95rem;
+    text-decoration: none;
+    color: var(--text-3);
+    opacity: 1;
+    padding: 0;
+  }
+  .reading .prose :is(h2,h3) > .anchor { display: none }
+  .reading .prose :is(h2,h3) { padding-right: 0 }
+  .prose :is(th,td) { padding: 10px }
+  .prose table td { min-width: 7em; overflow-wrap: break-word }
+}
+
+
+@media (min-width: 1000px) {
+  .docs-side .docs-search { display: none }
+}
+.prose .anchor { text-decoration: none }
+.doc-start .prose > p:first-child a { white-space: nowrap }

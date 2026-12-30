@@ -1,3 +1,5 @@
+> **Historical plan.** For the Android help center, start with [DOCS-PLAN.md](DOCS-PLAN.md) and [the contributor instructions](README.md). Earlier menu paths and feature lists below describe the previous website.
+
 # AntiGem docs: the plan
 
 The goal: **the docs answer every question, so nobody has to ask.** What each part of the app is, where it is,

@@ -3,6 +3,7 @@ title: Find, open and organize files
 sidebar: Files and notes
 description: Browse a project, search subfolders by name, view media, show hidden files and change how a file opens.
 updated: 3.0.0-beta.11
+aliases: ["files", "file manager", "file explorer", "hidden files", "open with", "show hidden files"]
 ---
 
 Open **Files** from the navigation bar, floating switcher or Pages overview. This is AntiGem's file manager. **Notes** is a separate page for [notes and to-do lists](/docs/using-the-app/notes-and-to-dos/).

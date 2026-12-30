@@ -3,6 +3,7 @@ title: Find out what is using your storage
 sidebar: Storage Analyzer
 description: Analyze one folder or a whole drive, compare scans, inspect Termux packages and choose what to keep.
 updated: 3.0.0-beta.11
+aliases: ["disk space", "storage analyzer", "space analyser", "analyze this folder", "analyze folder", "large files", "clear storage", "disk full"]
 ---
 
 Start with the folder that's giving you trouble. If a project suddenly gets much larger after installing tools, **Analyze this folder** tells you which parts grew. A scan leaves the files in place.

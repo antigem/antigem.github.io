@@ -3,6 +3,7 @@ title: "Draw formulas, graphs and diagrams in chat"
 sidebar: "Math & diagrams"
 description: "Preview each format, install the optional offline drawing tools and request diagrams that work on your phone."
 updated: 3.0.0-beta.11
+aliases: ["mermaid", "diagrams", "math", "chemistry"]
 ---
 
 Open **Settings → Chat & navigation → Math & diagrams**. You can try an example here before asking an agent. This is useful if you want to tell whether a drawing problem comes from the app settings or from the answer.

@@ -3,6 +3,7 @@ title: "Debug a failed request without losing work"
 sidebar: "Debugging"
 description: "Follow a message from the composer to the host, agent, model and tool. Learn which logs answer each question."
 updated: 3.0.0-beta.11
+aliases: ["debug", "debugging", "logs", "error log"]
 ---
 
 Start with one small example you can explain. Note the time, selected host, agent and model, and exactly what you expected to happen. Change one thing at a time.

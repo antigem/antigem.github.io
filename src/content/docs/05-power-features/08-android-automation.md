@@ -3,6 +3,7 @@ title: "Connect Android Automation"
 sidebar: "Android Automation"
 description: "Check screen access, connect a selected agent, try a harmless screen description and turn access off."
 updated: 3.0.0-beta.11
+aliases: ["automation", "accessibility", "virtual screen", "android automation"]
 ---
 
 For one screenshot, use Android's normal screenshot and Share actions. **Android Automation** is for ongoing interaction. It can expose visible messages, screen content and actions to the selected agent and its provider. Close private apps and notifications first. Use a dedicated test screen.

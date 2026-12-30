@@ -3,6 +3,7 @@ title: "Start a chat and guide the agent"
 sidebar: "Chat"
 description: "Pick an agent and project, send your first message, follow the reply and decide when to interrupt it."
 updated: 3.0.0-beta.11
+aliases: ["chat", "new chat", "send message"]
 ---
 
 Try this in a new chat. It asks for an answer you can recognize and gives the agent no reason to touch your files.

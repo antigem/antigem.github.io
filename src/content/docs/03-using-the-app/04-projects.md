@@ -3,6 +3,7 @@ title: Choose a project or start a new one
 sidebar: Projects
 description: Give a coding agent a working folder, find an existing project, or start from a template or Git repository.
 updated: 3.0.0-beta.11
+aliases: ["projects", "workspace", "select project", "open folder", "create project"]
 ---
 
 A **project** is a folder on the machine where your coding agent works. It might contain a single page called `index.html` or thousands of files. Choose a specific project folder so your agent starts in the right place. Its permission settings determine what else it can access.

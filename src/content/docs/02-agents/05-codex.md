@@ -3,6 +3,7 @@ title: Set up and use Codex
 sidebar: Codex
 description: Sign in with ChatGPT or connect a Responses API. Set reasoning and approvals, review a plan and reconnect Codex without losing your place.
 updated: 3.0.0-beta.11
+aliases: ["codex setup", "codex login", "chatgpt login", "codex reasoning", "codex api key", "openssl"]
 ---
 
 Codex is OpenAI's coding agent. It can inspect a project, plan a change, edit files and run commands under the permissions you choose. The Codex program runs on the machine selected in AntiGem. Its chats share one Codex server on that machine.

@@ -1,0 +1,7 @@
+{
+  "title": "Troubleshooting & FAQ",
+  "groups": {
+    "Get unstuck": ["troubleshooting","reconnect","missing-work","debugging"],
+    "More help": ["faq","limitations","get-help"]
+  }
+}

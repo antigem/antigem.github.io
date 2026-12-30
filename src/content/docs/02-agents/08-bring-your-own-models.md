@@ -3,6 +3,7 @@ title: Connect an API key or a model server
 sidebar: API setup
 description: Choose the right API format, enter the correct base URL, add a model and check the first response in Claude Code, Codex or OpenCode.
 updated: 3.0.0-beta.11
+aliases: ["api", "api setup", "api key", "api keys", "add provider", "custom models", "byok", "base url", "openrouter"]
 ---
 
 A provider runs a model for you. An **API key** lets your agent use that provider's account. A **base URL** tells the agent where to send requests. A **model ID** tells the service which model to run. You need all three for most hosted APIs.

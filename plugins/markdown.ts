@@ -233,7 +233,7 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
         const id = (t as any).id as string
         const inner = this.parser.parseInline(t.tokens)
         if (t.depth === 1) return `<h1>${inner}</h1>`
-        return `<h${t.depth} id="${id}"><a class="anchor" href="#${id}" aria-label="Link to this section">#</a>${inner}</h${t.depth}>`
+        return `<h${t.depth} id="${id}"><a class="anchor" href="#${id}" title="Link to this section" aria-label="Link to this section">#</a>${inner}</h${t.depth}>`
       },
       code(t) {
         const info = (t.lang ?? '').trim()

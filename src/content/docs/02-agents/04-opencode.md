@@ -3,6 +3,7 @@ title: Set up and use OpenCode
 sidebar: OpenCode
 description: Try a free model, connect an account or add an API by hand. Switch Plan and Build, choose reasoning, pair a browser and fix missing models.
 updated: 3.0.0-beta.11
+aliases: ["opencode setup", "open code api", "opencode key", "custom provider"]
 ---
 
 OpenCode is a coding agent that can work with different model providers. Choose it if you want to use a provider subscription, an API key or a model you run yourself. Its own server manages the chats. You can switch models without installing a separate agent for each one.

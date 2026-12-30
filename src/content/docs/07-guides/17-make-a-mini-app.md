@@ -3,6 +3,7 @@ title: Build and share a Mini App with an agent
 sidebar: Make a Mini App
 description: Ask for an offline packing list, open it on the phone, check its behavior, back up your signing key and export a package others can install.
 updated: 3.0.0-beta.11
+aliases: ["make mini app", "create mini app", "build mini app", "mini app development"]
 ---
 
 This walkthrough creates a **packing list** that saves its items on the phone. It needs no account inside the Mini App, no internet access and no permission to read other folders. Using an online coding agent to create it can still consume model usage.

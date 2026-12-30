@@ -3,6 +3,7 @@ title: "Find your way around AntiGem"
 sidebar: "Main screen & navigation"
 description: "Open the sidebar, find Settings, switch between pages and put the chats you use most on the bottom bar."
 updated: 3.0.0-beta.11
+aliases: ["navigation", "bottom bar", "switch pages", "missing page"]
 ---
 
 From **Chat**, tap the menu at the top left to open the **sidebar**. Your conversations are here. The gear at the bottom opens **Settings**. If the keyboard is open and you see only a search field, close search first.

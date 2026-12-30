@@ -1,0 +1,10 @@
+{
+  "title": "Settings",
+  "groups": {
+    "Find a control": ["overview"],
+    "Personal preferences": ["appearance","themes","chat-and-navigation","battery","notifications","language","home-screen"],
+    "Assistants": ["agents","jarvis","teams"],
+    "Workspace": ["terminal","termux-support","where-agents-run","device-tools","extensions"],
+    "Data & support": ["privacy","data-and-recovery","about","updates","diagnostics"]
+  }
+}

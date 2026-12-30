@@ -3,6 +3,7 @@ title: "Save a chat setup and reuse it"
 sidebar: "Chat presets"
 description: "Start a new draft with a chosen agent, model, project and instructions. Use it from Android Share, a shortcut or a widget."
 updated: 3.0.0-beta.11
+aliases: ["preset", "presets", "chat preset"]
 ---
 
 A **chat preset** remembers how you want a new chat set up. Use one for a task you repeat, such as reviewing screenshots. Each use opens a draft for you to read and send. To continue a previous conversation with its history, [pin that chat](/docs/using-the-app/main-screen/#pin-a-conversation-for-one-tap-access) instead.

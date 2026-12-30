@@ -3,6 +3,7 @@ title: "Check a test app’s network activity"
 sidebar: "Network Interceptor"
 description: "Select a test app you control, observe one request, inspect timing and stop the capture."
 updated: 3.0.0-beta.11
+aliases: ["network interceptor", "traffic"]
 ---
 
 Network Interceptor helps diagnose requests from software you own or have permission to test. Use sample data in a dedicated test app. A capture can contain personal content, cookies and account tokens. Never include real sign-in traffic or another person's apps.

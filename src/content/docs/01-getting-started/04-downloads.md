@@ -2,6 +2,7 @@
 title: Which APK should I download?
 sidebar: Choose a download
 description: Pick one installer from GitHub Releases. The file name tells you which device it supports.
+aliases: ["download", "apk", "which apk", "github assets", "x86_64", "mapping zip", "which version", "install file"]
 ---
 
 **Most phones need the plain APK.** The screenshots in this guide were taken on an x86_64 emulator, which needs the file ending in `-x86_64.apk`.

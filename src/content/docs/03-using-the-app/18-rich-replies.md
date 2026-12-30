@@ -3,6 +3,7 @@ title: "Open code, links, tables and interactive replies"
 sidebar: "Rich replies & artifacts"
 description: "Save an artifact, see a complete command before running it, read a wide table or try a small web app in chat."
 updated: 3.0.0-beta.11
+aliases: ["html app", "html_app", "playground", "code block", "table", "video", "artifacts"]
 ---
 
 A reply can contain a downloadable file, a preview or simply some code. Look at the controls around the result to decide what to do with it.

@@ -15,6 +15,8 @@ export const currentSlug = (pathname: string) => stripBase(pathname).replace(/^\
 export default function DocsLayout(props: ParentProps) {
   const location = useLocation()
   const reading = () => isReader(location.pathname, location.search)
+  let side!: HTMLElement
+  let trigger!: HTMLButtonElement
   const [drawer, setDrawer] = createSignal(false)
   const slug = () => currentSlug(location.pathname)
   const page = createMemo(() => pages.find((p) => p.slug === slug()))
@@ -26,12 +28,14 @@ export default function DocsLayout(props: ParentProps) {
   })
   createEffect(() => {
     if (!drawer()) return
+    side.querySelector<HTMLButtonElement>('.docs-side-head button')?.focus({ preventScroll: true })
     const prev = document.documentElement.style.overflow
     document.documentElement.style.overflow = 'hidden'
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setDrawer(false)
     document.addEventListener('keydown', esc)
     onCleanup(() => {
       document.documentElement.style.overflow = prev
+      trigger?.focus({ preventScroll: true })
       document.removeEventListener('keydown', esc)
     })
   })
@@ -39,56 +43,62 @@ export default function DocsLayout(props: ParentProps) {
   return (
     <div class="docs container">
       <Show when={!reading()}>
-      <div class="docs-bar">
-        <button class="docs-bar-btn" onClick={() => setDrawer(true)} aria-label="Open the docs menu">
-          <PanelLeft />
-          Menu
-        </button>
-        <div class="docs-bar-crumb">
-          <Show when={section()?.title}>
-            <span>{section()!.title}</span>
-            <ChevronRight />
-          </Show>
-          <strong>{page()?.label ?? 'Docs'}</strong>
-        </div>
-      </div>
-
-      <div class="docs-scrim" classList={{ open: drawer() }} onClick={() => setDrawer(false)} />
-      <aside class="docs-side" classList={{ open: drawer() }} aria-label="Docs">
-        <div class="docs-side-head">
-          <strong>Documentation</strong>
-          <button class="icon-btn" onClick={() => setDrawer(false)} aria-label="Close the docs menu">
-            <X />
+        <div class="docs-bar">
+          <button ref={trigger} class="docs-bar-btn" aria-expanded={drawer()} aria-controls="docs-nav" onClick={() => setDrawer(true)} aria-label="Open the docs menu">
+            <PanelLeft />
+            Menu
           </button>
+          <div class="docs-bar-crumb">
+            <Show when={section()?.title}>
+              <span>{section()!.title}</span>
+              <ChevronRight />
+            </Show>
+            <strong>{page()?.label ?? 'Docs'}</strong>
+          </div>
         </div>
-        <button class="docs-search" onClick={() => { setDrawer(false); setSearchOpen(true) }}>
-          <Search /> Search
-          <kbd>/</kbd>
-        </button>
-        <nav>
-          <For each={sections}>
-            {(s) => (
-              <details class="docs-group" open={s.slug === section()?.slug}>
-                <summary class="docs-group-title"><ChevronRight />{s.title}</summary>
-                <ul>
-                  <For each={pages.filter((p) => p.section === s.slug)}>
-                    {(p) => (
-                      <li>
-                        <A href={`/docs/${p.slug}`} end onClick={() => setDrawer(false)}>
-                          {p.label}
-                          <Show when={p.draft}>
-                            <span class="draft-dot" title="Draft" />
-                          </Show>
-                        </A>
-                      </li>
-                    )}
-                  </For>
-                </ul>
-              </details>
-            )}
-          </For>
-        </nav>
-      </aside>
+
+        <div class="docs-scrim" classList={{ open: drawer() }} onClick={() => setDrawer(false)} />
+        <aside ref={side} id="docs-nav" class="docs-side" classList={{ open: drawer() }} aria-label="Docs">
+          <div class="docs-side-head">
+            <strong>Documentation</strong>
+            <button class="icon-btn" onClick={() => setDrawer(false)} aria-label="Close the docs menu">
+              <X />
+            </button>
+          </div>
+          <button class="docs-search" onClick={() => { setDrawer(false); setSearchOpen(true) }}>
+            <Search /> Search
+            <kbd>/</kbd>
+          </button>
+          <nav>
+            <For each={sections}>
+              {(s) => {
+                const articles = pages.filter(p => p.section === s.slug)
+                return (
+                  <details class="docs-group" open={s.slug === section()?.slug}>
+                    <summary class="docs-group-title"><ChevronRight />{s.title}</summary>
+                    <ul>
+                      <For each={articles}>
+                        {(p, i) => (
+                          <li>
+                            <Show when={p.topic && p.topic !== articles[i() - 1]?.topic}>
+                              <div class="docs-topic">{p.topic}</div>
+                            </Show>
+                            <A href={`/docs/${p.slug}/`} end onClick={() => setDrawer(false)}>
+                              {p.label}
+                              <Show when={p.draft}>
+                                <span class="draft-dot" title="Draft" />
+                              </Show>
+                            </A>
+                          </li>
+                        )}
+                      </For>
+                    </ul>
+                  </details>
+                )
+              }}
+            </For>
+          </nav>
+        </aside>
 
       </Show>
       <div class="docs-main">{props.children}</div>

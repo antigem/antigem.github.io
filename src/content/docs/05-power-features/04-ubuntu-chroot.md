@@ -3,6 +3,7 @@ title: Set up and manage Ubuntu on a rooted phone
 sidebar: Ubuntu chroot
 description: Install or restore Ubuntu, switch the agent host, choose shared folders and recover a stopped session.
 updated: 3.0.0-beta.11
+aliases: ["ubuntu", "chroot", "rooted phone"]
 ---
 
 **Ubuntu chroot** runs a separate Ubuntu filesystem on this Android device. It uses the Android kernel and has its own Linux home, packages, projects and agent sign-ins. This can help when a tool needs Ubuntu's `apt` packages or `glibc`.

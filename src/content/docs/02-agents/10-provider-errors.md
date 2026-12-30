@@ -3,6 +3,7 @@ title: Fix API errors and reconnect an agent
 sidebar: API errors and reconnection
 description: Diagnose invalid keys, missing models, HTTP 400 to 503 errors, streaming timeouts, failed tools and chats that still use an old provider.
 updated: 3.0.0-beta.11
+aliases: ["401", "403", "404", "429", "rate limit", "invalid credentials", "provider error", "quota", "api errors", "no models", "invalid limit"]
 ---
 
 Start by checking the last message that actually arrived. If a reply stopped after a file edit or command, inspect the file or output before sending the task again. The operation may have succeeded even when the final answer was lost.

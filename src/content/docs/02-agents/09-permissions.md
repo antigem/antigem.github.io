@@ -1,8 +1,9 @@
 ---
-title: Decide what an agent can do
+title: Agent permissions and approvals
 sidebar: Permissions and approvals
 description: Choose a safe mode, read an action before allowing it, reject with a correction and understand what stays approved across chats.
 updated: 3.0.0-beta.11
+aliases: ["permissions", "approve", "permission denied", "deny", "read only", "full access"]
 ---
 
 When an agent wants to edit a file, run a command, visit a site or use a connected tool, AntiGem may ask you to decide. The agent, mode and existing rules determine when you get a prompt. A model can give a text answer without performing the requested action.

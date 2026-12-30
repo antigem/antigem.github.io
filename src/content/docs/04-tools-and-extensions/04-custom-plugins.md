@@ -3,6 +3,7 @@ title: Install and manage AntiGem plugins
 sidebar: App plugins
 description: Review a plugin's access, install from a ZIP or GitHub repository, connect its tools to a chat and update or remove it.
 updated: 3.0.0-beta.11
+aliases: ["plugins", "install plugin", "add zip"]
 ---
 
 An **app plugin** can add tools, instructions or behavior inside AntiGem's browser. In local mode its worker runs in AntiGem's Linux environment. In server mode the worker can run on the selected server while interacting with the phone's browser. Check the target before installing. Use **Settings → Extensions → App plugins** to install it. Then connect its tools separately for each coding agent.

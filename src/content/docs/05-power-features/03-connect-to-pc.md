@@ -3,6 +3,7 @@ title: Connect your phone to a PC
 sidebar: Connect to PC
 description: Pair AntiGem with a computer, continue its chats, find the right files and reconnect when SSH fails.
 updated: 3.0.0-beta.11
+aliases: ["pc", "connect pc", "pair pc", "pairing code"]
 ---
 
 Use **Settings → Connections → Connect to PC** when [AntiGem for PC](/docs/other-apps/vscode-extension/) already runs the agents you want. The PC keeps the projects, agent accounts and chat history. Your phone connects to that workspace over SSH.

@@ -3,6 +3,7 @@ title: "Open chat over another app"
 sidebar: "Floating chat & Gemmy"
 description: "Use Float to check a reply, open the editor in the same window or reach a waiting chat from a pet."
 updated: 3.0.0-beta.11
+aliases: ["floating chat", "float"]
 ---
 
 When you're reading something in another app, expand AntiGem's ongoing notification and tap **Float**. A chat window opens over what you were doing. Tap the space outside its card to return to the other app.

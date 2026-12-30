@@ -2,6 +2,7 @@
 title: Send your first message
 sidebar: First chat
 description: Connect one agent, pick a model, get a reply and check which machine it can use.
+aliases: ["first message", "new user", "first reply"]
 ---
 
 A **chat** is one conversation. Its **agent** is the program that handles the conversation. The **model** generates replies. Start with a short question that needs no access to files or tools.

@@ -3,6 +3,7 @@ title: "Set up REA and confirm the connection"
 sidebar: "REA setup"
 description: "Prepare the optional inspection tools for software you own, then check whether your agent can see them."
 updated: 3.0.0-beta.11
+aliases: ["rea", "reverse engineering"]
 ---
 
 REA is an optional set of tools for examining Android software you own or have permission to review. Its **MCP server** is the connection that advertises those tools to an agent. Installing the tools and connecting them are separate steps.

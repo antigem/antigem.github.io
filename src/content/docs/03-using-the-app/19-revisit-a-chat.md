@@ -3,6 +3,7 @@ title: "Find a prompt, ask a side question or undo a turn"
 sidebar: "Revisit, edit & undo"
 description: "Jump between prompts, inspect the full message, compare retry with file recovery and understand context usage."
 updated: 3.0.0-beta.11
+aliases: ["btw", "cost", "copy message", "edit prompt", "regenerate"]
 ---
 
 The same conversation contains several different records. Your **history** is what you can scroll through, **context** is what the model can use now, and **project files** are the actual files on the working machine. Decide which one you want to change before you undo anything.

@@ -3,6 +3,7 @@ title: Use slash commands in chat
 sidebar: Slash commands
 description: Ask the app guide, open an agent control, insert a reusable prompt, use plugin skills or ask a side question while an agent works.
 updated: 3.0.0-beta.11
+aliases: ["slash commands", "commands"]
 ---
 
 Type `/` at the start of a message. AntiGem shows shortcuts, commands and skills for the selected chat. Type more letters to search. Check the label on the row before tapping.

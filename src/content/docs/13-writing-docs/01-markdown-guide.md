@@ -3,7 +3,7 @@ title: Markdown guide
 description: How to add a docs page, and every Markdown feature these docs support, with examples.
 ---
 
-Docs pages live in `src/content/docs`. Each `.md` file is a page, each folder is a group in the sidebar. The plan for every page (what it covers and which app code it comes from) is in `DOCS-PLAN.md` at the root of the website repo.
+Docs pages live in `src/content/docs`. Each `.md` file is a page. Folders become sidebar sections. Use the optional groups in `_meta.json` to arrange articles into topics without changing their addresses. The plan for every page (what it covers and which app code it comes from) is in `DOCS-PLAN.md` at the root of the website repo.
 
 ## Add a page
 
@@ -29,6 +29,7 @@ Start the file with a title and a one-line description. The description shows un
 title: Install AntiGem
 description: Download the APK from GitHub and install it on your phone.
 sidebar: Installation   # optional: a shorter name for the sidebar
+aliases: ["install", "unknown sources"]
 updated: 3.0.0-beta.11  # the app version you checked the page against
 draft: true             # optional: shows a "Draft" badge
 ---

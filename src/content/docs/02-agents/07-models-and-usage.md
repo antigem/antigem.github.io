@@ -3,6 +3,7 @@ title: Choose a model, adjust thinking and check usage
 sidebar: Models, thinking and usage
 description: Find the right model and reasoning controls, read quotas and reply costs, inspect prompt caching and make room in a long conversation.
 updated: 3.0.0-beta.11
+aliases: ["change model", "model picker", "tokens", "context window", "change thinking", "reasoning effort", "model usage"]
 ---
 
 Tap the **model name** beside the message box to change models. Tap the **sliders** beside it to change how the selected agent works. The options depend on the model, account and agent.

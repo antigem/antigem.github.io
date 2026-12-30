@@ -3,6 +3,7 @@ title: Save and restore project checkpoints
 sidebar: Project checkpoints
 description: Save a project's files before chat messages, preview a restore, manage history and limit storage on the project host.
 updated: 3.0.0-beta.11
+aliases: ["checkpoints", "restore point", "undo files"]
 ---
 
 A **checkpoint** records project files around the time you send a message. If an agent changes more than you wanted, you can compare the current files with that saved point before deciding whether to restore them.

@@ -3,6 +3,7 @@ title: Use the built-in browser
 sidebar: Browser
 description: Open links, switch tabs, upload files, preview local sites, inspect a page and take back control when an agent uses a tab.
 updated: 3.0.0-beta.11
+aliases: ["browser", "web browser", "browser tabs", "file uploads", "clear browsing data", "localhost"]
 ---
 
 Open **Web Browser** from the page switcher or tap the globe if you pinned it. You can browse normally without connecting an agent. To give an agent access to a page, follow [Test a site with Browser MCP](/docs/guides/test-your-site-in-the-browser/).

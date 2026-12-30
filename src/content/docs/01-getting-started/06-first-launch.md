@@ -2,6 +2,7 @@
 title: First launch and Linux setup
 sidebar: First launch
 description: Go from Welcome to a working environment. Choose permissions, tools and agents, or connect to a computer instead.
+aliases: ["linux setup", "termux setup", "install linux", "first setup", "setup wizard", "stuck installing"]
 ---
 
 On the welcome screen, use the language button in the top right if needed. Tap **Get started**. If AntiGem requires an update, [finish the update](./09-updating-and-uninstalling.md) first.

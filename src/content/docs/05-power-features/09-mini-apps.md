@@ -3,6 +3,7 @@ title: Install, use and manage Mini Apps
 sidebar: Mini Apps
 description: Find a Mini App, install a signed package, control its access, review a chat request and fix a missing app or delayed reminder.
 updated: 3.0.0-beta.11
+aliases: ["mini apps", "mini app", "install mini app", "agapp"]
 ---
 
 A **Mini App** is a small app that runs inside AntiGem on Android. It can have its own home-screen icon, Recents card, saved data and reminders. Open the chat sidebar and tap **Mini Apps**, the grid icon.

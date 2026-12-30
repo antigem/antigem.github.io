@@ -3,6 +3,7 @@ title: Give an agent a tool with MCP
 sidebar: How MCP works
 description: Learn what a tool server does, connect one to your current agent, check the result and turn it off again.
 updated: 3.0.0-beta.11
+aliases: ["mcp", "agent tools", "connect mcp", "tool missing"]
 ---
 
 A model can explain how to open a page. To actually open it in AntiGem, the agent needs a browser tool. **MCP** stands for **Model Context Protocol**. It is a way for an agent to discover and call tools provided by another program.

@@ -3,6 +3,7 @@ title: "Choose a pet and follow a waiting chat"
 sidebar: "Pets"
 description: "Pick Gemmy or another companion, import a pack, set up an outside shortcut and tune animation and battery use."
 updated: 3.0.0-beta.11
+aliases: ["pets", "gemmy"]
 ---
 
 Open **Settings → Appearance → Pets** and enable **Show pet**. The companion can react when an agent is thinking, when work finishes or when a chat needs your answer. The chat itself has the full result and any pending [approval](/docs/using-the-app/chat-controls/).

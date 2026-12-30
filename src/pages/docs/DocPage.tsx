@@ -6,7 +6,8 @@ import ArrowRight from 'lucide-solid/icons/arrow-right'
 import Pencil from 'lucide-solid/icons/pencil'
 import { pages, sections } from 'virtual:docs'
 import { site, isReader, readerLink, stripBase } from '~/lib/site'
-import { openViewer } from '~/lib/ui'
+import Search from 'lucide-solid/icons/search'
+import { openViewer, setSearchOpen } from '~/lib/ui'
 
 interface TocItem {
   id: string
@@ -23,6 +24,15 @@ export default function DocPage() {
   const reading = () => isReader(location.pathname, location.search)
   const page = createMemo(() => pages.find((p) => p.slug === (params.slug ?? '').replace(/\/$/, '')))
   const index = () => pages.findIndex((p) => p === page())
+  const start = () => page()?.slug === 'getting-started/introduction'
+  const [notice, setNotice] = createSignal('')
+  let timer: number | undefined
+  onCleanup(() => window.clearTimeout(timer))
+  const notify = (message: string) => {
+    window.clearTimeout(timer)
+    setNotice(message)
+    timer = window.setTimeout(() => setNotice(''), 2400)
+  }
   const prev = () => pages[index() - 1]
   const next = () => pages[index() + 1]
   const section = () => sections.find((s) => s.slug === page()?.section)
@@ -37,22 +47,23 @@ export default function DocPage() {
     document.title = p ? `${p.title} · AntiGem docs` : 'Not found · AntiGem docs'
   })
 
+  // Set the destination before the first paint, even on a slow or background WebView.
+  const articleBody = (html: string) => reading()
+    ? html.replace(/ href="(\/[^"]*)"/g, (attr, path: string) =>
+        stripBase(path).startsWith('/docs/') && !/[?&]embed=/.test(path)
+          ? ' href="' + readerLink(path) + '"'
+          : attr)
+    : html
+
   // Once the page is on screen: build the outline from its headings, and jump to #hash if there is one.
   createEffect(
-    on([mod, () => location.hash, reading], ([m, hashValue, embedded]) => {
+    on([mod, () => location.hash, reading], ([m, hashValue]) => {
       if (!m || !article) return
       requestAnimationFrame(() => {
         if (!article) return
         const hs = [...article.querySelectorAll<HTMLElement>('h2[id], h3[id]')]
         setToc(hs.map((h) => ({ id: h.id, text: (h.textContent ?? '').replace(/^#/, '').trim(), depth: h.tagName === 'H2' ? 2 : 3 })))
         if (import.meta.env.DEV) setPhCount(article.querySelectorAll('.shot-ph, .shot-ph-inline').length)
-        if (embedded) {
-          for (const a of article.querySelectorAll<HTMLAnchorElement>('a[href]')) {
-            if (a.origin === window.location.origin && stripBase(a.pathname).startsWith('/docs/') && !new URLSearchParams(a.search).has('embed')) {
-              a.href = readerLink(a.href)
-            }
-          }
-        }
         let hash = hashValue.slice(1)
         try { hash = decodeURIComponent(hash) } catch { /* malformed external fragment */ }
         if (hash) {
@@ -91,17 +102,28 @@ export default function DocPage() {
   // Copy buttons and tap-to-zoom screenshots inside Markdown pages.
   const onClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
+    const anchor = target.closest<HTMLAnchorElement>('a.anchor')
+    if (anchor && !reading() && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      const link = new URL(anchor.href)
+      if (!link.pathname.endsWith('/')) link.pathname += '/'
+      const fallback = () => notify('Copy the section URL from the address bar')
+      if (navigator.clipboard) navigator.clipboard.writeText(link.href).then(() => notify('Section link copied'), fallback)
+      else fallback()
+      return
+    }
     const copy = target.closest<HTMLButtonElement>('button.copy')
     if (copy) {
       const code = copy.closest('.code')?.querySelector('pre')?.innerText ?? ''
-      navigator.clipboard?.writeText(code.replace(/\n$/, '')).then(() => {
+      const fallback = () => notify('Select the code and copy it manually')
+      if (!navigator.clipboard) return fallback()
+      navigator.clipboard.writeText(code.replace(/\n$/, '')).then(() => {
         copy.textContent = 'Copied'
         copy.classList.add('done')
         setTimeout(() => {
           copy.textContent = 'Copy'
           copy.classList.remove('done')
         }, 1600)
-      })
+      }, fallback)
       return
     }
     const img = target.closest('figure[data-zoom]')?.querySelector('img')
@@ -136,7 +158,7 @@ export default function DocPage() {
       }
     >
       {(p) => (
-        <div class="doc-wrap">
+        <div class="doc-wrap" classList={{ "doc-start": start() }}>
           <div class="doc">
             <header class="doc-head">
               <Show when={section()?.title}>
@@ -151,12 +173,18 @@ export default function DocPage() {
               <Show when={p().description}>
                 <p class="lead">{p().description}</p>
               </Show>
+              <Show when={start() && !reading()}>
+                <button class="guide-search" onClick={() => setSearchOpen(true)}>
+                  <Search aria-hidden="true" /> Search steps, settings and errors
+                  <kbd>/</kbd>
+                </button>
+              </Show>
               <Show when={p().updated}>
                 <p class="doc-updated">Checked with AntiGem {p().updated}</p>
               </Show>
             </header>
 
-            <Show when={toc().length > 1}>
+            <Show when={toc().length > 1 && !start()}>
               <details class="toc-mobile">
                 <summary>On this page</summary>
                 <Toc items={toc()} active={activeId()} />
@@ -166,7 +194,7 @@ export default function DocPage() {
             <Show when={mod()} fallback={<div class="doc-loading" aria-busy="true" />}>
               {(m) =>
                 typeof m().default === 'string' ? (
-                  <article class="prose" ref={article} innerHTML={m().default as string} onClick={onClick} onKeyDown={onKey} />
+                  <article class="prose" ref={article} innerHTML={articleBody(m().default as string)} onClick={onClick} onKeyDown={onKey} />
                 ) : (
                   <article class="prose" ref={article} onClick={onClick} onKeyDown={onKey}>
                     <Dynamic component={m().default as Component} />
@@ -215,6 +243,7 @@ export default function DocPage() {
           </aside>
           </Show>
 
+          <div role="status" class="copy-feedback" hidden={!notice()}>{notice()}</div>
           {import.meta.env.DEV && PlaceholderToggle && <PlaceholderToggle count={phCount()} />}
         </div>
       )}

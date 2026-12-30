@@ -3,6 +3,7 @@ title: Set up and use Antigravity
 sidebar: Antigravity
 description: Sign in with Google, switch saved accounts, set thinking and command rules, use the browser or voice calls and reconnect the agy hub.
 updated: 3.0.0-beta.11
+aliases: ["agy", "sign in with google", "switch google account", "google login"]
 ---
 
 Antigravity is Google's coding agent. AntiGem runs a program called **agy** on the selected host. Its **hub** handles sign-in, models, tools and ordinary Antigravity chats. [Cloud projects](/docs/agents/cloud-agents/) have their own setup and run on a Google machine.

@@ -3,6 +3,7 @@ title: "Find and organize a conversation"
 sidebar: "Sidebar & chat history"
 description: "Search inside messages, sort chats into folders, reopen archived work or trace a subagent from its parent chat."
 updated: 3.0.0-beta.11
+aliases: ["chat history", "sidebar", "chat folders", "advanced search", "chat search", "history", "archives"]
 ---
 
 Tap the menu at the top left of **Chat**. Tap a conversation to reopen it. To act on a chat, **hold its title in the sidebar** or open that chat and tap **⋮** in its header. The **Options** button beside the Settings gear controls the sidebar as a whole.

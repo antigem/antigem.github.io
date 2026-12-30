@@ -3,6 +3,7 @@ title: Save commands, run them and inspect output
 sidebar: Run
 description: Set a working folder, create a repeatable command, switch between runs and send a failure to chat for help.
 updated: 3.0.0-beta.11
+aliases: ["run", "run command", "stop server command"]
 ---
 
 Use **Run** for a command you expect to repeat, such as starting a project or checking a script. **Commands** lists what you can launch. **Runs** shows the output of each launch in its own tab. For a sequence of commands you type yourself, open [Terminal](/docs/using-the-app/terminal/).

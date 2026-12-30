@@ -4,9 +4,7 @@ sidebar: Start here
 description: Set up your first agent, find a control or get a conversation working again.
 ---
 
-AntiGem puts a chat, code editor, file manager, terminal and browser in one Android app. You can ask an agent to work in a folder, inspect its changes and run the result yourself. You can also use the tools without sending anything to an AI service.
-
-**This edition covers 3.0.0-beta.11 on Android x86_64.** Screens use English. Check **Settings → About & help → App information** if your menus differ. Some choices depend on what you have installed or connected.
+**3.0.0-beta.11 · x86_64** [Version help](../06-settings/10-about.md)
 
 ## New here?
 
@@ -17,7 +15,7 @@ AntiGem puts a chat, code editor, file manager, terminal and browser in one Andr
 - [4. Send a first message](./07-first-chat.md) — Connect one agent and check the reply.
 :::
 
-## I want to…
+## Choose a task
 
 :::cards
 - [Choose an agent](../02-agents/01-overview.md) — Compare sign-ins, models and local options.
@@ -36,8 +34,12 @@ AntiGem puts a chat, code editor, file manager, terminal and browser in one Andr
 
 ## How to follow a guide
 
-Tap **Menu** on a small screen to browse topics. Search for a button name or a few words from an error. On a keyboard press **/** to search. Tap a picture to see the detail.
+AntiGem puts a chat, code editor, file manager, terminal and browser in one Android app. You can ask an agent to work in a folder, inspect its changes and run the result yourself. You can also use the tools without sending anything to an AI service.
+
+Tap **Menu** on a small screen to browse topics. Search for a button name or a few words from an error. On a keyboard press **/** to search. Tap a picture to open it, then tap again to zoom. Tap **#** beside a heading to copy a link to that section. If your browser blocks copying, share the URL from the address bar.
 
 A path like **Settings → Agents → Codex** starts in AntiGem. Open the chat sidebar and tap the gear. When a step needs the phone's own Settings app, the guide says **Android Settings**.
+
+The screenshots use English labels and sample projects. Several API examples use a simulated service. Enter your own provider's details instead of copying a sample address. Some choices depend on what is installed, which agent you selected and which computer is connected.
 
 Before letting an agent change files, choose a practice folder. Keep a backup of important work. An agent can send project content to its provider and a command can affect the machine the agent is using.

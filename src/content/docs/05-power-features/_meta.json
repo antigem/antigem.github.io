@@ -1,0 +1,10 @@
+{
+  "title": "Features & connections",
+  "groups": {
+    "Voice & collaboration": ["jarvis","jarvis-voice","jarvis-tasks","teams","team-tasks","team-routines"],
+    "Working environment": ["github","connect-to-pc","server-mode","ubuntu-chroot","x11-desktop","termux-api","on-device-models"],
+    "Device tools": ["device-access","android-automation","network-interceptor","reverse-engineering"],
+    "Customize & extend": ["mini-apps","pets","home-screen","stem-and-diagrams"],
+    "Protect your work": ["private-space","project-checkpoints","backups","data-protection"]
+  }
+}

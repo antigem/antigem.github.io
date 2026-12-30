@@ -3,6 +3,7 @@ title: "Queue a follow-up or save a message offline"
 sidebar: "Queue & offline messages"
 description: "Control when the next message goes out, send a correction early and recover an unsent message after a disconnect."
 updated: 3.0.0-beta.11
+aliases: ["message queue", "offline messages", "queued message", "send automatically", "queue"]
 ---
 
 A **queue** holds messages for later. Type a follow-up while an agent replies and look at the button on the right of the message box. **Add to queue** saves the follow-up in AntiGem. **Send** can deliver it to the agent immediately, depending on the agent and your settings.

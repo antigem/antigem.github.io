@@ -3,6 +3,7 @@ title: "Set up Jarvis for typing or voice"
 sidebar: "Jarvis"
 description: "Connect an agent to AntiGem’s controls, try a first question and choose how much context and access to share."
 updated: 3.0.0-beta.11
+aliases: ["jarvis", "jarvis setup"]
 ---
 
 Jarvis lets you ask an agent to operate AntiGem. You can ask which project is open, follow another chat or give several tasks to other agents. For ordinary dictation or listening to a reply, use [chat voice controls](/docs/using-the-app/voice-and-audio/). Jarvis adds a separate conversation, app controls and optional hands-free listening.

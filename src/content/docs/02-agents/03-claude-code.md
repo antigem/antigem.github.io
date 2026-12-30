@@ -3,6 +3,7 @@ title: Set up and use Claude Code
 sidebar: Claude Code
 description: Use a Claude subscription, Anthropic Console or a Messages API. Review plans, control edits, tune thinking and fix provider or memory problems.
 updated: 3.0.0-beta.11
+aliases: ["claude", "claude setup", "claude api key", "claude sign in", "anthropic api"]
 ---
 
 Claude Code is Anthropic's coding agent. Each chat starts a Claude process on the selected machine. This lets you restart a single conversation after changing a provider. The first message can take longer while the process starts.

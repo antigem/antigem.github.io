@@ -3,6 +3,7 @@ title: Copy, move and share files
 sidebar: Move and share files
 description: Transfer files between a phone and a computer, unpack a ZIP or bring a document in from another Android app.
 updated: 3.0.0-beta.11
+aliases: ["copy files", "move files", "zip", "unzip", "extract", "file transfer"]
 ---
 
 Start in **Files** for things already on the phone or a connected machine. Start in the other app's **Share** menu for a photo, link or document you have open there.

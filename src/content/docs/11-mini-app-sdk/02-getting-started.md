@@ -3,6 +3,7 @@ title: Build a tally counter from four files
 sidebar: Getting started
 description: Create a small offline Mini App in AntiGem, save its count between launches and add a native confirmation dialog.
 updated: 3.0.0-beta.11
+aliases: ["tally", "mini app tutorial", "mini app example"]
 ---
 
 You will create a counter with **Add one** and **Reset** buttons. It uses AntiGem's theme, storage and native dialogs. The first version needs no account, external website, package installation or permission.

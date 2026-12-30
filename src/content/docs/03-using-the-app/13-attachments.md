@@ -3,6 +3,7 @@ title: "Add files, pictures and links to a chat"
 sidebar: "Attachments & Android sharing"
 description: "Choose between sending a copy, letting an agent work with the original, or sharing a selection from another Android app."
 updated: 3.0.0-beta.11
+aliases: ["share files", "add images", "add image", "attachments", "upload files", "share to chat", "android share", "add screenshot", "attach file", "from workspace", "share from outside"]
 ---
 
 In an editable chat, tap **+ → Add to chat**. First check the active chat and project. When you work on a connected PC or server, files you attach can leave this phone as soon as you select a destination.

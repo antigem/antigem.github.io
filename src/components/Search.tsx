@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from '@solidjs/router'
 import SearchIcon from 'lucide-solid/icons/search'
 import FileText from 'lucide-solid/icons/file-text'
 import Hash from 'lucide-solid/icons/hash'
-import { findHelp } from '~/lib/helpSearch'
+import { findHelp, loadHelpText } from '~/lib/helpSearch'
 import { isReader, readerLink } from '~/lib/site'
 import { setSearchOpen } from '~/lib/ui'
 
@@ -26,6 +26,7 @@ export default function Search() {
   const [q, setQ] = createSignal('')
   const [active, setActive] = createSignal(0)
   const navigate = useNavigate()
+  const [textStatus, setTextStatus] = createSignal<'loading' | 'ready' | 'failed'>('loading')
   let input!: HTMLInputElement
   let list!: HTMLDivElement
 
@@ -36,13 +37,17 @@ export default function Search() {
     const overflow = document.documentElement.style.overflow
     document.documentElement.style.overflow = 'hidden'
     input.focus()
+    loadHelpText().then(() => setTextStatus('ready'), () => setTextStatus('failed'))
     onCleanup(() => {
       document.documentElement.style.overflow = overflow
       if (last instanceof HTMLElement) last.focus({ preventScroll: true })
     })
   })
-  const results = createMemo(() => findHelp(q()))
-  
+  const results = createMemo(() => {
+    textStatus()
+    return findHelp(q())
+  })
+
   const close = () => setSearchOpen(false)
   const open = (hit: Hit | undefined) => {
     if (!hit) return
@@ -74,6 +79,11 @@ export default function Search() {
               value={q()}
               placeholder="Search steps, settings and errors"
               aria-label="Search the docs"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="help-results"
+              aria-expanded="true"
+              aria-activedescendant={results().length ? 'help-hit-' + active() : undefined}
               autocomplete="off"
               spellcheck={false}
               onInput={(e) => (setQ(e.currentTarget.value), setActive(0), list.scrollTop = 0)}
@@ -81,8 +91,11 @@ export default function Search() {
             />
             <button class="icon-btn" aria-label="Close search" onClick={close}>✕</button>
           </div>
-          <div class="search-results" ref={list}>
-            <Show when={results().length} fallback={<div class="search-empty">No results for “{q()}”. Try a button name, an error code or fewer words.</div>}>
+          <div class="search-results" ref={list} id="help-results" role="listbox" aria-label="Matching guides">
+            <Show when={textStatus() === 'failed'}>
+              <div class="search-group">Showing titles and headings only</div>
+            </Show>
+            <Show when={results().length} fallback={<div class="search-empty">{textStatus() === 'loading' ? 'Searching the full guides…' : 'No results. Try a button name, an error code or fewer words.'}</div>}>
               <Show when={!q().trim()}>
                 <div class="search-group">Pages</div>
               </Show>
@@ -92,9 +105,17 @@ export default function Search() {
                     class="search-item"
                     classList={{ active: active() === i() }}
                     data-i={i()}
+                    id={'help-hit-' + i()}
+                    role="option"
+                    tabindex="-1"
+                    aria-selected={active() === i()}
                     href={import.meta.env.BASE_URL + dest(hit.href).slice(1)}
                     onMouseMove={() => setActive(i())}
-                    onClick={(e) => (e.preventDefault(), open(hit))}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey) return
+                      e.preventDefault()
+                      open(hit)
+                    }}
                   >
                     {hit.kind === 'page' ? <FileText /> : <Hash />}
                     <div>

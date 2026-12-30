@@ -3,6 +3,7 @@ title: Connect GitHub and open a repository
 sidebar: GitHub
 description: Install the GitHub CLI, sign in with a browser or token, choose a commit author and fix private repository access.
 updated: 3.0.0-beta.11
+aliases: ["github", "github login", "github token"]
 ---
 
 Open **Settings → Connections → GitHub**. You can clone a public repository by HTTPS without connecting an account. Connect GitHub if you want to browse your repositories, work with private code or push commits using your account.

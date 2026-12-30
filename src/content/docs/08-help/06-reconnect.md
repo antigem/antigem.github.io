@@ -3,6 +3,7 @@ title: "Reconnect without moving or repeating a task"
 sidebar: "Reconnect a host"
 description: "Fix offline chat, bridge failures, SSH problems and stale sessions while preserving the original conversation."
 updated: 3.0.0-beta.11
+aliases: ["offline", "cannot connect", "cant connect", "connection refused", "server offline", "bridge", "reconnect", "disconnected", "connection lost", "restart server"]
 ---
 
 A **bridge** connects the Android app to the computer or phone running the agent. A **provider** answers model requests. A working terminal can use another connection altogether.

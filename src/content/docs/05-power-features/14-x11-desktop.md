@@ -3,6 +3,7 @@ title: Run a Linux desktop with Termux:X11
 sidebar: X11 Desktop
 description: Install XFCE or LXQt, connect the Android display app, open desktop programs and recover a session that closes.
 updated: 3.0.0-beta.11
+aliases: ["x11", "desktop"]
 ---
 
 **X11 Desktop** displays graphical Linux apps on this Android device. AntiGem runs the local Linux programs. Its matching Termux:X11 Android companion shows their windows. This is a local desktop, separate from [Connect to PC](/docs/power-features/connect-to-pc/).

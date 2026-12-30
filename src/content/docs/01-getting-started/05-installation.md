@@ -2,6 +2,7 @@
 title: Install AntiGem from GitHub
 sidebar: Installation
 description: Open the downloaded file, grant the right installer permission and understand Play Protect warnings.
+aliases: ["install", "install apk", "unknown sources", "play protect", "blocked app", "app not installed", "install anyway"]
 ---
 
 An APK is an Android installer. Start with [one APK for your device](./04-downloads.md). Leave the file intact. If an archive viewer opens, check that you downloaded a file ending in `.apk`.

@@ -123,3 +123,11 @@ Search loads article text only when opened. Include visible labels and likely sy
 ### Settings reference
 
 The walkthroughs above each release reference are hand-written. Refresh the label lists from a matching copy of the Android guide with `node scripts/settings.mjs ../antiGem/app-guide/beta/references/settings.md`. Read the visibility rules in the script before changing editions. Content below the release marker is replaced. Keep explanations and screenshots above it. Device, host and agent choices can change which rows appear together.
+
+## Navigation and search
+
+The optional `groups` object in a folder's `_meta.json` orders related pages together without renaming a single URL. Use slugs without the numeric prefix, such as `"Chat": ["chat", "chat-controls"]`. Unlisted articles follow in file order. Invalid or duplicate group links stop the build.
+
+Use the optional Markdown front matter `aliases: ["chat history", "sidebar"]` for common search phrases. The search box offers titles and sections immediately while it loads the full-text index. Search stays in the reader's browser.
+
+After `pnpm build`, run `node scripts/check-docs.mjs` with a current Node.js version that can load TypeScript. It checks the built manifest, local links, heading fragments, image variants and alt text. All images referenced by published articles should exist. A screenshot blocked by the operating system should be explained in text. Retake screens from a clean demo project whenever a path changes.

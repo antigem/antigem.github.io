@@ -21,6 +21,8 @@ declare module 'virtual:docs' {
     /** The app version the page was last checked against (front matter `updated:`), or ''. */
     updated: string
     section: string
+    topic?: string
+    aliases: string[]
     headings: DocHeading[]
     load: () => Promise<{ default: string | Component }>
   }
@@ -32,9 +34,4 @@ declare module 'virtual:docs' {
   export const sections: DocSection[]
   /** Names of the screenshots that exist (public/screens/480/<name>.webp). */
   export const screens: Set<string>
-}
-
-declare module 'virtual:help-text' {
-  const helpText: Record<string, Record<string, string>>
-  export default helpText
 }

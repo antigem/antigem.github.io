@@ -3,6 +3,7 @@ title: "What went wrong?"
 sidebar: "Troubleshooting"
 description: "Start with the symptom. Follow the shortest check that can tell you which part failed."
 updated: 3.0.0-beta.11
+aliases: ["troubleshoot", "troubleshooting", "help", "fix error", "crash"]
 ---
 
 **If a reply stopped after an action, look at the result before retrying.** A command, file edit, push or paid request can succeed even when the reply never arrives. Save unsaved files. Avoid clearing data or reinstalling as a first step.

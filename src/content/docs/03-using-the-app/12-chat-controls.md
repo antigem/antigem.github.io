@@ -3,6 +3,7 @@ title: "Change thinking, review approvals and stop a command"
 sidebar: "Thinking & approvals"
 description: "Find each agent’s controls, decide what it may do, answer a question and read the evidence behind a reply."
 updated: 3.0.0-beta.11
+aliases: ["approve command", "thinking", "approvals", "plan mode", "stop command", "permission mode"]
 ---
 
 Tap the **sliders beside the model name** at the bottom of a chat. You'll see the actions available for the current agent and model. For account and tool setup, tap **Settings** at the bottom of that menu. Back returns to your chat.

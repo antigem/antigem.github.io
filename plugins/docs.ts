@@ -25,6 +25,8 @@ interface Page {
   /** The app version the page was last checked against (front matter `updated:`). */
   updated: string
   section: string
+  topic?: string
+  aliases: string[]
   headings: { depth: number; text: string; id: string }[]
 }
 interface Section {
@@ -32,7 +34,7 @@ interface Section {
   title: string
 }
 
-const BODY = 'virtual:help-text'
+const SEARCH_FILE = 'docs/search.json'
 const VIRTUAL = 'virtual:docs'
 const RESOLVED = '\0' + VIRTUAL
 const stripOrder = (s: string) => s.replace(/^\d+[-_. ]+/, '')
@@ -72,6 +74,7 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
 
     helpText = {}
     const seen = new Map<string, Section>()
+    const order = new Map<string, { topic: string; position: number }>()
     pages = files.map((file) => {
       const rel = relative(root, file).split(sep).join('/')
       const parts = rel.replace(/\.(md|tsx)$/, '').split('/')
@@ -83,6 +86,13 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
       if (!seen.has(sectionSlug)) {
         const metaFile = join(root, folder, '_meta.json')
         const meta = folder && existsSync(metaFile) ? JSON.parse(readFileSync(metaFile, 'utf8')) : {}
+        for (const [topic, names] of Object.entries<string[]>(meta.groups ?? {})) {
+          for (const name of names) {
+            const key = sectionSlug + '/' + name
+            if (order.has(key)) throw Error('Duplicate sidebar entry ' + key)
+            order.set(key, { topic, position: order.size })
+          }
+        }
         seen.set(sectionSlug, { slug: sectionSlug, title: meta.title ?? (folder ? pretty(folder) : '') })
       }
       const src = readFileSync(file, 'utf8')
@@ -130,10 +140,18 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
         draft: !!data.draft,
         updated: data.updated == null ? '' : String(data.updated),
         section: sectionSlug,
+        topic: order.get(slug)?.topic,
+        aliases: Array.isArray(data.aliases) ? data.aliases.map(String) : [],
         headings,
       }
     })
     sections = [...seen.values()]
+    // Grouping affects navigation only. Existing URLs and source-relative links remain stable.
+    const rank = (p: Page) => order.get(p.slug)?.position ?? order.size
+    const sectionRank = new Map(sections.map((s, i) => [s.slug, i]))
+    pages.sort((a, b) => sectionRank.get(a.section)! - sectionRank.get(b.section)! || rank(a) - rank(b))
+    const known = new Set(pages.map(p => p.slug))
+    for (const key of order.keys()) if (!known.has(key)) throw Error('Unknown sidebar entry ' + key)
   }
 
   const routeList = () => [
@@ -150,11 +168,9 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
       scan()
     },
     resolveId(id) {
-      if (id === BODY) return '\0' + BODY
       if (id === VIRTUAL) return RESOLVED
     },
     load(id) {
-      if (id === '\0' + BODY) return 'export default ' + JSON.stringify(helpText)
       if (id !== RESOLVED) return
       const list = pages.map((p) => {
         const { file, rel, headings, ...meta } = p
@@ -195,11 +211,13 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
       this.error(`Links to docs pages that don't exist:\n  ${[...brokenLinks].sort().join('\n  ')}`)
     },
     configureServer(server) {
+      server.middlewares.use(config.base + SEARCH_FILE, (_req, res) => {
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify(helpText))
+      })
       const refresh = (file: string) => {
         if (!file.startsWith(root)) return
         scan()
-        const body = server.moduleGraph.getModuleById('\0' + BODY)
-        if (body) server.moduleGraph.invalidateModule(body)
         const mod = server.moduleGraph.getModuleById(RESOLVED)
         if (mod) server.moduleGraph.invalidateModule(mod)
         server.ws.send({ type: 'full-reload' })
@@ -257,12 +275,13 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
           }
           this.emitFile({ type: 'asset', fileName: `${r.path}/index.html`, source: out })
         }
+        this.emitFile({ type: 'asset', fileName: SEARCH_FILE, source: JSON.stringify(helpText) })
         // Manifest consumers resolve paths against the deployment root. Keep raw Markdown
         // beside its siblings, so source-relative references still identify the same file.
         const articles = pages.filter(p => p.kind === 'md').map(p => {
           const fileName = 'docs/content/' + p.rel
           this.emitFile({ type: 'asset', fileName, source: readFileSync(p.file, 'utf8') })
-          return { slug: p.slug, section: p.section, title: p.title, description: p.description,
+          return { slug: p.slug, section: p.section, topic: p.topic, aliases: p.aliases, title: p.title, description: p.description,
             path: fileName, url: 'docs/' + p.slug + '/', headings: p.headings }
         })
         this.emitFile({ type: 'asset', fileName: 'docs/manifest.json', source: JSON.stringify({ schema: 1, sections, articles }) })

@@ -3,6 +3,7 @@ title: Start from a GitHub repository
 sidebar: Start from GitHub
 description: Clone a repository, confirm the agent has the right folder and ask for a read-only project tour before changing code.
 updated: 3.0.0-beta.11
+aliases: ["clone", "clone repo", "clone github"]
 ---
 
 Cloning creates a working copy of a repository on the machine where your agent runs. You can inspect the files and make local edits without sending changes back to GitHub.

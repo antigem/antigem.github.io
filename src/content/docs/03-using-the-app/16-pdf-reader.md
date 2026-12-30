@@ -3,6 +3,7 @@ title: "Read a PDF and ask about one part"
 sidebar: "PDF reader"
 description: "Find a page, change the reading layout, search on Android 15 or later and send a crop to an image-capable model."
 updated: 3.0.0-beta.11
+aliases: ["pdf", "pdf search", "ask about page", "select area"]
 ---
 
 Tap a PDF attachment in chat, or open [Files](/docs/using-the-app/files-and-notes/) and choose **View in AntiGem** on a PDF. If you have a long report and need help with a single chart, open it from Files first. You can send just the chart as an image.

@@ -3,6 +3,7 @@ title: "Find a missing chat, file or draft"
 sidebar: "Find missing work"
 description: "Check the host, filters and recovery location before recreating work or restoring a backup."
 updated: 3.0.0-beta.11
+aliases: ["missing chat", "lost files", "chat disappeared", "missing project"]
 ---
 
 First check **Settings → Connections → Running on**. Reconnect the machine you were using. A folder with the same name on another host can contain completely different work. Don't create a replacement or restore over it while you are still looking.

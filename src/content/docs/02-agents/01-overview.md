@@ -3,6 +3,7 @@ title: Choose and set up an agent
 sidebar: Choose an agent
 description: Match an account, API key or offline model to an agent. Enable it, send a first message and find out why an agent or chat is missing.
 updated: 3.0.0-beta.11
+aliases: ["agents", "switch agent", "change agent", "manage agents", "enable agent", "agents missing"]
 ---
 
 If you already have an account, start with the agent that can use it. If you want to try a chat before signing in, check [OpenCode's free models](/docs/guides/use-free-models/). For offline questions, try [On-device](/docs/power-features/on-device-models/).

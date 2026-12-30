@@ -3,6 +3,7 @@ title: Chat offline with an on-device model
 sidebar: On-device models
 description: Download the runtime and a model, choose CPU or GPU, control memory usage and fix failed downloads or slow replies.
 updated: 3.0.0-beta.11
+aliases: ["offline model", "local model", "on device", "download model"]
 ---
 
 **On-device** generates answers on your phone. After the initial downloads you can ask questions offline. Try rewriting a paragraph, summarizing a note or describing an image on a model that supports pictures.

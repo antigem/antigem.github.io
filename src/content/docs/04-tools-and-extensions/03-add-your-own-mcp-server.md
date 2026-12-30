@@ -3,6 +3,7 @@ title: Connect your own MCP server
 sidebar: Add an MCP server
 description: Enter a local command or remote endpoint, choose a project scope, set headers and environment values and troubleshoot startup.
 updated: 3.0.0-beta.11
+aliases: ["mcp server", "add mcp", "custom mcp"]
 ---
 
 Use **Custom server** when a trusted tool author gives you a command or an MCP endpoint. To connect AntiGem's own browser, notes or terminal, use the matching [built-in preset](/docs/tools-and-extensions/built-in-mcp-servers/) instead.

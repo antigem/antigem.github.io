@@ -3,6 +3,7 @@ title: Edit, preview and run a file in the IDE
 sidebar: Editor and Git
 description: Open a folder in the code editor, save changes, fix conflicts and review what changed before committing.
 updated: 3.0.0-beta.11
+aliases: ["edit code", "editor", "ide", "save file", "preview html", "word wrap"]
 ---
 
 The **IDE** is AntiGem's code editor. Open it from the page switcher, tap a file path in chat, or choose **Open in code editor** from a file's menu in [Files](/docs/using-the-app/files-and-notes/).

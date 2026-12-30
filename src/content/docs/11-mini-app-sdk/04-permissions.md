@@ -1,6 +1,6 @@
 ---
 title: "Request and check Mini App permissions"
-sidebar: "Permissions"
+sidebar: "Mini App permissions"
 description: "Choose the narrowest grant, handle the four permission states and understand what changes on an update."
 updated: 3.0.0-beta.11
 ---

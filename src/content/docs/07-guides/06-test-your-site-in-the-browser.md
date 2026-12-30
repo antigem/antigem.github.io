@@ -3,6 +3,7 @@ title: Test a site with Browser MCP
 sidebar: Browser MCP walkthrough
 description: Connect a coding agent to AntiGem's browser, check a page together, reproduce an error, release a locked tab and fix a missing Browser tool.
 updated: 3.0.0-beta.11
+aliases: ["browser mcp", "browser automation", "browser tools"]
 ---
 
 Use **Browser** MCP to let an agent read or interact with websites inside AntiGem. Try a public page or a disposable copy of your own site first. Close private tabs and use test data. An agent with browser tools can interact with signed-in pages.

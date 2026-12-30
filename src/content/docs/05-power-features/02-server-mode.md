@@ -3,6 +3,7 @@ title: Connect to your own Linux server
 sidebar: Server mode
 description: Set up an SSH tunnel, confirm the server and agent are ready, forward a preview port and diagnose a lost connection.
 updated: 3.0.0-beta.11
+aliases: ["server mode", "remote server", "ssh", "port forwarding"]
 ---
 
 In server mode, a Linux machine runs AntiGem's bridge, coding agents, projects and commands. Your phone displays the conversation and editor. This can help when a project needs tools or storage you already have on a server.

@@ -3,6 +3,7 @@ title: Add and use an agent skill
 sidebar: Skills
 description: Import a skill from GitHub, read its instructions, use it in a new chat and update or remove it without overwriting local work.
 updated: 3.0.0-beta.11
+aliases: ["skills", "add skill"]
 ---
 
 A **skill** teaches a coding agent how to do a particular task. It can describe a review checklist, formatting conventions or the order in which to use tools. A skill can refer to additional files and scripts. Review what it asks the agent to do before trusting it with a project.

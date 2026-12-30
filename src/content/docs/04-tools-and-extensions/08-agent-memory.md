@@ -3,6 +3,7 @@ title: Manage what agents remember
 sidebar: Agent memory and saved chats
 description: Save a fact for one project, control which agents can use it and inspect or remove the separate chat copies agents can look up.
 updated: 3.0.0-beta.11
+aliases: ["agent memory", "forget", "memory"]
 ---
 
 Open **Settings → Agents → Agent memory & history**. There are two different ways an agent can refer to previous work.

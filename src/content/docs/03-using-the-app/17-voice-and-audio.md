@@ -3,6 +3,7 @@ title: "Dictate a message, record audio or talk live"
 sidebar: "Voice, calls & read aloud"
 description: "Turn speech into editable text, keep a voice note, transcribe a file, listen to a reply or end a live call."
 updated: 3.0.0-beta.11
+aliases: ["audio", "voice notes", "read aloud", "dictation", "voice call"]
 ---
 
 | What you want | Where to start |

@@ -3,6 +3,7 @@ title: "Fix a chat that won’t connect, send or finish"
 sidebar: "Chat troubleshooting"
 description: "Work out whether an error comes from the device, bridge, agent, provider, attachment or current conversation. Reconnect without duplicating work."
 updated: 3.0.0-beta.11
+aliases: ["chat stuck", "chat not working", "no reply", "stuck on thinking"]
 ---
 
 **If you already tapped Send, first reopen the same conversation.** Check the latest messages and the files the agent may have changed. A dropped connection can hide a reply after the agent has begun work. Sending a second request can repeat the task.

@@ -872,3 +872,32 @@ kbd {
   .search-box { max-height: calc(100dvh - 24px); width: 100% }
   .search-input input { min-width: 0; font-size: 16px }
 }
+.lightbox-top { gap: 8px }
+.lightbox-top > span { margin-right: auto }
+.lightbox .lightbox-small { display: none }
+.lightbox-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) }
+.lightbox-stage img { cursor: zoom-in; max-height: 100% }
+.lightbox.magnified { touch-action: auto }
+.magnified .lightbox-stage {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.magnified .lightbox-stage img {
+  margin-inline: auto;
+  max-height: none;
+  max-width: none;
+  min-width: min(165vw, 900px);
+  cursor: zoom-out;
+  animation: none;
+}
+.magnified .lightbox-nav { display: none }
+@media (max-width: 759px) {
+  .lightbox .lightbox-small { display: grid }
+  .lightbox-top { padding: 6px 10px }
+  .lightbox-caption { padding: 9px 14px max(12px, env(safe-area-inset-bottom)) }
+}
+@media (max-height: 460px) {
+  .lightbox-caption { max-height: 22vh; overflow: auto }
+}

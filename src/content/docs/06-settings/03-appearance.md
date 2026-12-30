@@ -3,6 +3,7 @@ title: "Appearance, fonts and pets"
 sidebar: "Appearance"
 description: "Change colors, wallpaper, glass effects, type and the companion that appears while you work."
 updated: 3.0.0-beta.11
+aliases: ["appearance", "font", "text size", "wallpaper", "glass"]
 ---
 
 Open **Settings → Appearance**. Changes here affect this Android device. For navigation and message details, use [Chat & navigation](./12-chat-and-navigation.md).

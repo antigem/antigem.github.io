@@ -3,6 +3,7 @@ title: Keep notes and to-do lists
 sidebar: Notes and to-dos
 description: Create checklists, pin important notes, export a copy to another device or give a coding agent access.
 updated: 3.0.0-beta.11
+aliases: ["notes", "to do", "todos", "export notes"]
 ---
 
 Open **Notes & To-dos** from your navigation controls or the Pages overview. Your notes live inside AntiGem on this phone. They stay available when you change projects or connect to a different machine.

@@ -3,6 +3,7 @@ title: Find any setting
 sidebar: Settings map
 description: Start from the chat sidebar, search by a label or task and find out why an option is missing.
 updated: 3.0.0-beta.11
+aliases: ["settings", "settings search", "missing setting"]
 ---
 
 Open the **chat sidebar** and tap the **gear**. The **Theme** card is a shortcut to the color choices. Below it, the cards group related pages. Tap a name with a chevron to go deeper. Back returns to the page you came from.

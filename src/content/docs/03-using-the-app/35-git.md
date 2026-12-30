@@ -3,6 +3,7 @@ title: Review and commit changes with Git
 sidebar: Git and branches
 description: Read a diff, stage exactly the files you want, make a branch, save work in a stash and sync with a remote repository.
 updated: 3.0.0-beta.11
+aliases: ["git", "commit", "push", "pull", "branches", "git changes"]
 ---
 
 Open **IDE → ☰ → Git**. Git records snapshots called **commits** in a project folder called a **repository**. You can make commits entirely on the current machine. **Push** publishes commits to a server such as [GitHub](/docs/power-features/github/) or [GitLab](/docs/using-the-app/gitlab/).

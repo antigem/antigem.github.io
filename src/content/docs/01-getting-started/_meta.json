@@ -1,0 +1,8 @@
+{
+  "title": "Getting started",
+  "groups": {
+    "First steps": ["introduction","downloads","installation","first-launch","first-chat"],
+    "Background": ["key-concepts","how-it-works"],
+    "Existing installations": ["moving-from-the-old-app","updating-and-uninstalling"]
+  }
+}

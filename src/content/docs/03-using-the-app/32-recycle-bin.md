@@ -3,6 +3,7 @@ title: Restore deleted files or empty the Recycle bin
 sidebar: Recycle bin
 description: Undo a move, recover a folder under a different path, choose when items expire and free space on the right device.
 updated: 3.0.0-beta.11
+aliases: ["trash", "deleted files", "restore file", "empty recycle bin"]
 ---
 
 Just moved the wrong item? Tap **Undo** on the message at the bottom of the screen. If the message has already disappeared, open **Files → Places → Recycle bin** on the machine where you deleted the item.

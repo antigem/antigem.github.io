@@ -3,6 +3,7 @@ title: "Change the app or reply language"
 sidebar: "Languages"
 description: "Install a translation, edit a personal copy and choose the language an agent should answer in."
 updated: 3.0.0-beta.11
+aliases: ["language", "translate"]
 ---
 
 Open **Settings → Languages**. The page title is **Language**. There are three separate choices. The interface language changes buttons and search. **AI replies** adds a language instruction to chat. Voice recognition uses the speech service and its own language list.

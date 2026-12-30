@@ -3,6 +3,7 @@ title: Review a design before changing code
 sidebar: Design reviews (EGM)
 description: Install EGM, choose reviewers, examine an existing plan or create a new one, and find the reports in your project.
 updated: 3.0.0-beta.11
+aliases: ["egm", "design reviews"]
 ---
 
 **Design reviews (EGM)** uses Google's Elephant-Goldfish Model. The planner, called the Elephant, writes a proposal with you. Fresh reviewers, called Goldfish, read the document without the planning conversation. They can catch missing requirements or assumptions that were obvious only to the people in the chat.

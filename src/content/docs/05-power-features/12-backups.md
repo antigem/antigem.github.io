@@ -3,6 +3,7 @@ title: "Back up and restore the right data"
 sidebar: "Backups and restore"
 description: "Pick the archive for an environment, chats or selected projects. Learn what each copy contains before restoring it."
 updated: 3.0.0-beta.11
+aliases: ["backup", "backups", "restore", "restore chats", "back up"]
 ---
 
 Open **Settings → Data & recovery → Backups** with the local Termux environment installed. Check **Settings → Connections** first. In Ubuntu use **Where agents run → Ubuntu chroot → Ubuntu backup & restore**. A PC or server needs its own backup on that host.

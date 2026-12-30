@@ -3,6 +3,7 @@ title: "Create a team and chat with its members"
 sidebar: "Teams"
 description: "Give a member a role, choose its agent and access, start a group conversation and check how a reply was produced."
 updated: 3.0.0-beta.11
+aliases: ["teams", "create team", "add member"]
 ---
 
 Open **Pages → Teams**, or **Settings → Teams → Open Teams** in the main app. Start with one member. A **member** is an AI assistant with its own name, role, model choices and notes. It works through one of your configured coding agents and can use that provider's credits.

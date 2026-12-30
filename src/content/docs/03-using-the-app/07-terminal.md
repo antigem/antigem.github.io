@@ -3,6 +3,7 @@ title: Open Terminal and run your first commands
 sidebar: Terminal
 description: Learn where commands run, switch sessions, type special keys, reach phone storage and recover a disconnected shell.
 updated: 3.0.0-beta.11
+aliases: ["run terminal", "open terminal", "command line", "shell", "terminal tabs"]
 ---
 
 **Terminal** is a text interface to the computer running your commands. The program that reads them is called a **shell**. You can type commands yourself without sending a message to an AI provider.

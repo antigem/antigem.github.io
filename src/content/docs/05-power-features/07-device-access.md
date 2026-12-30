@@ -3,6 +3,7 @@ title: "Connect to your own Android device"
 sidebar: "Device access"
 description: "Choose ADB, Shizuku or root. Pair over Wi-Fi, distinguish the two ports and disconnect after the task."
 updated: 3.0.0-beta.11
+aliases: ["adb", "wireless debugging", "shizuku", "device access"]
 ---
 
 Open **Settings → Device tools → Device access**. The normal terminal runs inside AntiGem. Device access is a separate, powerful permission that can allow actions outside that environment. You can leave it off for normal chat, Git and file editing.
