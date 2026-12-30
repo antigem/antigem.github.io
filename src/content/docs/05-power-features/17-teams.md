@@ -1,168 +1,102 @@
 ---
-title: Teams
-description: "AI members you work with like colleagues: members, teams, chats, tasks, Needs you, quiet notifications, how members learn, routines, export and import, and Jarvis."
-updated: 2.0.7-beta.3
-draft: true
+title: "Create a team and chat with its members"
+sidebar: "Teams"
+description: "Give a member a role, choose its agent and access, start a group conversation and check how a reply was produced."
+updated: 3.0.0-beta.11
 ---
 
-Teams lets you work with AI **members** like with colleagues. Each member has a name, a face, a role, a personality, its own agent and model, and its own memory. Members belong to **teams**, talk with you one to one, in groups and team chats, hand each other work, and slowly learn from your feedback. Members can run on Claude Code, Codex, OpenCode, Antigravity or DeepSeek Harness, mixed freely.
+Open **Pages → Teams**, or **Settings → Teams → Open Teams** in the main app. Start with one member. A **member** is an AI assistant with its own name, role, model choices and notes. It works through one of your configured coding agents and can use that provider's credits.
 
-**Where:** the page switcher (the grid button) → **Teams**
+Use the **People** tab for profiles and teams, **Chats** for discussions, **Tasks** for assignments and **Activity** to see recent work. You can swipe between these tabs.
 
-Nothing in Teams runs on its own. Members only work when you write to them, give them a task, or set up a routine yourself. Work they hand each other always comes from something you started.
+## Create your first member
 
-## Members
+1. Make sure a [coding agent](/docs/agents/overview/) is enabled, connected and able to answer a regular chat. On-device chats don't support Teams.
+2. In **Teams → People**, tap **Create your first member**, or use the **New member** button and choose **New member**. Once you have a member, the menu button says **New**.
+3. Enter a unique one-word **Name**, such as *Rae*. Use up to 24 letters, digits, hyphens or underscores. Choose **Face** and **Colours** so you can spot this member in a group.
+4. Select a **Role** such as **Reviewer**. Check **Personality (soul)** for the starting instructions and adjust them. In **One line colleagues see**, try “Reviews instructions for first-time users.”
+5. Choose **Agent** and **Model for group and team chats**. **Agent's default** follows the agent choice. Select a thinking level when available. Enable **A different model for tasks** to use a different work model.
+6. Open **Advanced: access and folder** before saving. Select **Talk only** for a simple conversation or **Read** to review files. Set **Work folder** to a project on that agent's host. A blank field uses the home directory.
+7. Tap **Save**. On the member page check for **Ready**, then tap **Message**. Confirm the active agent, project and model and send the sample below.
 
-### Create a member
+> Rae, rewrite “Initialize the repository” in plain language for someone opening their first coding project. Use the sentence here and leave files alone.
 
-**Where:** **Teams** → **New** → **New member**
+The first message starts the chat. If **Needs you** asks to add Teams tools for Antigravity, read the requested access. **Add them** adds a shared MCP entry for member operations. **Not now** leaves that setup incomplete.
 
-Give it a one-word name (you write `@Name` to call it), a face, a role and an agent. The role chips fill in a short personality ("soul") that you can change. **Model for chats** is the model it uses when you talk; **Agent's default** means the model you already use with that agent. Open the advanced part for a different model for tasks, its access level and its working folder.
+### Choose a member's access
+
+The new-member editor initially selects **Edit**. Review this for each member and check the underlying [agent permissions](/docs/using-the-app/chat-controls/). A work folder gives the member a starting location. Keep unrelated sensitive material out of the project.
+
+| Level | Intended use |
+| --- | --- |
+| **Talk only** | Discuss supplied text and use team tools. No file or command work. |
+| **Read** | Search and inspect files without making changes. |
+| **Edit** | Change files and use ordinary commands in the working folder. Risky operations can require review. |
+| **Auto** | Let ordinary operations proceed with fewer questions. Check the remaining approval requests. |
+| **Full** | Broad local access. Teams still asks about actions it identifies as reaching outside, such as publishing. Check any saved exceptions too. |
+
+These levels control what Teams may let through. Check **Settings → Teams → Budget & permissions → Always allowed** before assuming that a previously approved action will ask again.
+
+## Create a team or group
+
+A **team** has a lead, shared notes and a task board. Use a **group chat** for a discussion with several members and a host who replies when you name nobody.
+
+### Create a team manually
+
+1. Add a second member, such as *Nia* with the **Writer** role.
+2. Tap **Teams → New → New team**. Enter **Name** and **What this team does**. Select the members and choose the **Lead**.
+3. Choose **Create**. Open the team from **People**. Its tabs are **Chat**, **Board**, **People** and **Notes**.
+4. In **Notes**, record a shared rule such as “Quote the original sentence before proposing changes.” Tap **Save**. These instructions reach members before their turns. Keep them free of credentials.
+5. In **Chat**, ask the lead to plan a review, or [give a tracked task](/docs/power-features/team-tasks/).
 
 ### Start from a template
 
-**Where:** **Teams** → **New** → **From a template**
+Open **New → From a template** or **New member → From a template** on an empty Teams page. Choose **Review pair**, **Dev squad** or **Research desk**. Review each included profile, choose a unique name, agent and model, then tap **Create**. Check member access and working folders before assigning work.
 
-Pick **Dev squad**, **Research desk** or **Review pair**. You see every member with a name, an agent (your new-chat agent) and **Agent's default** as its model. Change any of them, untick members you don't want, then tap **Create**. Nothing is made before that.
+### Create a group chat
 
-### The member page
+Choose **New → New group chat**. Optionally name the group, select members and choose the **Host**. Tap **Create**. The host answers ordinary messages. To choose who replies, use **Mention** or type `@` and select a name. For example, send `@Rae Which step needs an example?` Use `@all` only when you want all available members to respond. Each response can use credits.
 
-Tap a member to open its page: its face, role, agent, model and what it is doing now. **Message** starts a chat with it. The tabs:
+## Work in a group or team conversation
 
-- **Chats**: your chats with this member.
-- **Activity**: everything it did, everywhere, in short lines.
-- **Growth**: what it learned (see [How members learn](#how-members-learn)).
+- **See who's participating.** Tap the group title or **More → Members here**. Turn a member off to hold them in this discussion and turn them on to include them again. Use **Edit** beside the profile to change its agent or model.
+- **Answer one message.** Tap or hold a member's reply and choose **Reply**. Check the quoted preview before sending. Use **Cancel reply** to remove the quotation or **Copy** to keep the text.
+- **Follow a busy member.** Tap the activity row above the message box. If the member is working elsewhere, its response can wait. Use **×** beside an unsent follow-up to remove it from the queue. **Stop** interrupts an active response.
+- **Read a side chat.** Members can have their own discussions. Opening one lets you read it. Writing in that side chat turns it into a group that includes you.
+- **Listen to an answer.** Tap **Read aloud** beside the reply time. Use the player to pause, change speed or stop. See [Voice and audio](/docs/using-the-app/voice-and-audio/).
+- **Return to earlier activity.** Use **Older messages**, **Newer messages** and **Latest** as you move through a long conversation.
 
-The **⋮** menu has **Edit**, **Praise**, **Pause** / **Resume**, **Reset growth** and **Delete**.
+### Inspect what a member did
 
-If a member can't work (its agent is off, signed out, its model is gone, out of credits) its page says why, in red, with a way to fix it.
+Tap the work summary below a reply or the activity row above the message box. Expand a step to see a command and its result. **View output** opens a longer result. **Previous steps** and **Next steps** move through paged activity. Thinking appears when the agent supplies it.
 
-## Teams and chats
+Use **Open full chat** for a read-only view of that member's session. You can also expand the group in the chat drawer to reach a member directly or open **Earlier sessions**. Older replies can lack a direct work link. For a task with a reviewer, see [read the task report](/docs/power-features/team-tasks/#read-the-task-report).
 
-### Teams
+## Continue an ordinary chat with a member
 
-**Where:** **Teams** → **New** → **New team**
+With an editable conversation open in the main app, use its **⋮** menu.
 
-A team has a name, a purpose, a lead and members. Work you give the team goes to its lead, who splits it. The team page has **Chat**, **Board** (its tasks), **People** and **Notes** (the team's rules, which every member of the team reads).
+- **Continue with a member…** opens a new direct conversation and passes a recent excerpt from the current chat. Check the excerpt's privacy and intended agent first. Restate any crucial older context.
+- **Make this chat a member's…** links the existing chat to a member using that same agent. The member participates from the next message onward.
+- **Give as task…** opens an assignment with the end of your chat in the brief. Remove private details and add the desired result before tapping **Give**.
+- In a member's own chat, **Start fresh now** continues on the next message with a summary. See [Fresh chats](/docs/power-features/team-routines/#start-fresh-with-a-summary).
 
-### Chats
+In a new draft, you may also see **Teams** in the agent picker. Select a member or open **Hub**. The member strip lets you open **Profile** or **Unlink** an unsent draft. Check the active agent and model for a direct conversation. Existing one-to-one chats keep their agent even after a profile change.
 
-- **Your chat with one member** opens in the normal chat screen, with the member's face above it.
-- **Team chats and group chats**: write to everyone. The host (the lead in a team chat) answers unless you name someone: `@Raj` asks Raj, `@all` asks everyone, a reply goes to the one you replied to.
-- **Side chats** (◇ Raj & Lin) are members talking to each other. You can read them; they never notify you.
+## Manage or remove members
 
-Long-press a member's line for **👍 Good**, **👎 Not good**, **Tell Raj what was wrong**, **Reply** and **Copy**.
+Open **People → member → More** to **Edit**, **Pause** or **Resume**. **Pick another model** helps when the saved model is unavailable. A change of agent starts new group and task sessions. **Growth** holds the member's lessons, notes about people and memory. [Review what members learn](/docs/power-features/team-routines/#review-what-members-learn) before resetting or sharing profiles.
 
-## Tasks
+**Delete** on a profile removes its personality, memory and notes. Its underlying chats remain with the agent, hidden from the chat list. **Delete team** removes the team, its chat and notes but keeps its members. **Delete chat** removes the discussion, and members can retain things they learned from it. Use pause or mute if you only want a break.
 
-Give work as a task: **New** → **New task**, `/task @Raj fix the login` in a chat, or **⋮** → **Give as task…** in a chat. A task has a card in the chat that updates in place. When everything is done you get one report. Tap the card for the task page: what was asked, what the app saw the member do (commands, changed files), its own words, and **Open work** to see its chat.
+## Export and import a team
 
-A task can have a reviewer, a colleague who checks it before it counts as done. Members can split work into tasks for colleagues; you still get one report.
+1. Open the team's **More → Export team**, or **Teams → More → Export everyone**.
+2. Leave **Include memory and lessons** off unless you intend to share these notes too. Review the purpose, roles, instructions, team notes and routines for personal content. Chats, tasks and activity stay out of the export.
+3. Tap **Export** and choose a place to save the `.antigem-team.md` file. Review it before sending.
+4. On the receiving device, choose **Teams → More → Import a team**. Open a trusted file and review the suggested members. Deselect unwanted profiles and resolve name collisions or unavailable agents.
+5. Choose whether to **Bring their memory and lessons too**. Tap **Create** only after review. Imported access is capped at **Edit**. Check work folders and models. [Imported routines](/docs/power-features/team-routines/) arrive paused.
 
-## Needs you
+## If a member does not answer
 
-When a member needs you (an approval, a question, a suggestion) a strip appears at the top of the Teams page. Tap **Open** to answer. Members can only suggest things; nothing they suggest happens before you accept it.
-
-### Approvals
-
-Everyday work (reading, editing files in its folder, running tests) runs without asking, within the member's access level. Anything that reaches outside (git push, sending, publishing, paying) **always** asks. **Always for Raj** remembers your yes for that member and that kind of command; you can remove it in **Settings** → **Always allowed**.
-
-## Notifications
-
-**Where:** **Teams** → **⋮** → **Settings** → **Notifications**
-
-### Notifications
-
-- **Smart** (default): you hear about answers to you and the results you asked for. Members talking among themselves stay quiet.
-- **Only when work waits on me**: only Needs you.
-- **Off**: nothing; you see everything in the app.
-
-### Quiet while Do Not Disturb is on
-
-On by default. While Android's Do Not Disturb is on, Teams holds its notifications and sends one summary when it ends.
-
-### My own quiet hours
-
-Your own quiet time (**From** and **To**, like 23:00 to 07:00).
-
-### Still tell me when work waits on me
-
-During quiet hours, still notify you when work is blocked on you.
-
-### Morning summary
-
-Off by default. When on, one quiet notification at the time you set, with what happened since the last one (tasks done, what needs you, unread messages). If nothing happened, nothing is sent. It only comes while AntiGem is running.
-
-## How members learn
-
-Members learn from your feedback **in their next normal turn**: there is no nightly job.
-
-- Your **👍 / 👎**, **Tell Raj what was wrong**, a message to a member that starts like a correction ("no, that's wrong…"), and reviewers' findings are kept for the member's next turn, with a nudge to save a lasting lesson.
-- The member decides whether it is worth keeping and saves one short line: a lesson about how it works, a note about a colleague, or a note about you.
-- Team leads can **suggest a team rule**. It waits in Needs you with **Accept**, **Edit** and **No**, and goes into the team's notes only if you accept.
-
-### The Growth tab
-
-**Where:** a member's page → **Growth**
-
-- **Learns from feedback**: on by default. Off: feedback is not passed on.
-- **Ask me before keeping a lesson**: new lessons wait in Needs you until you keep them.
-- **Lessons**, **About people**, **Memory**: what the member keeps, editable.
-- **History**: every change with where it came from, and **Undo**.
-
-A member that learned something since you last looked shows **new lesson** next to its name.
-
-### What members know about you
-
-**Where:** **Teams** → **⋮** → **Settings** → **Growth**
-
-Lines every member reads about you, each with who added it, and **Remove**. **Import from Agent Memory** copies your global Agent Memory notes here once.
-
-## Routines
-
-**Where:** **Teams** → **⋮** → **Routines**
-
-A routine is work a member does at set times, like "every weekday at 09:00, summarise yesterday's commits". **Only you make routines** (**New routine**), or you accept one a member suggested. Each run posts the member's answer as one message in the chat you chose. If the member answers **NOTHING NEW**, nothing is posted.
-
-### Run routines
-
-On by default. Off pauses every routine.
-
-### Run a missed routine later
-
-Off by default. Routines run only while AntiGem is running (open, or its notification is showing). A run missed while AntiGem was closed is skipped. Turn this on to run the newest missed run once (up to 12 hours late) when AntiGem is running again.
-
-Each routine row has a switch (on or paused) and **⋮** with **Run now**, **Edit**, its chat and **Delete**. A routine also skips a run during quiet hours (unless **Also during quiet hours**), in battery saver or when the phone is hot, and when the last run is still going.
-
-## After AntiGem closes
-
-If Android stopped AntiGem while members were working, **nothing restarts by itself** when you open it again. The Teams page shows "1 thing waits from before AntiGem closed" with **Continue** (finish it) and **Drop** (cancel it quietly).
-
-## Export and import
-
-- **Export**: **Teams** → **⋮** → **Export everyone**, or a team's **⋮** → **Export team**. You get one `.antigem-team.md` file with the members, their roles and personalities, the teams and the routines. Chats, tasks and activity are never in it; keys and passwords are removed. Memory and lessons only if you switch on **Include memory and lessons**.
-- **Import**: **Teams** → **⋮** → **Import a team**. You see the same review screen as for templates; routines arrive paused. Nothing is made until **Create**.
-
-## Teams and Jarvis
-
-Ask [Jarvis](./01-jarvis.md) "ask the Dev squad to fix the login" or "what needs me in Teams?". Jarvis hands your request to a member or team as a task or a message, reads what waits on you, and answers it with your words. It only does this when you ask, and not while the phone is locked.
-
-## Settings
-
-**Where:** **Teams** → **⋮** → **Settings**
-
-### Show team chats in the chat list
-
-Off by default. Chats you start with a member are always in the chat list; this also lists the chats members make themselves.
-
-### Fresh chats
-
-When a member's chat has waited a long time and got big, its next message can continue in a fresh chat that starts with a summary, which is cheaper. One card per agent, and cards for single models; every rule is yours to change.
-
-### Daily budget
-
-**Turns a day for work members start** (default 300, 0 = no limit). When it is used, members stop starting work on their own; your own chats and tasks go on.
-
-### Fewer questions for a while
-
-Lets every member work with fewer approvals for a while (**Auto for everyone**, **Full for everyone**), never above a member's highest level. Outward actions still ask.
+Check the member's **Ready**, **Paused** or **Can't work** status. Inspect **Members here**, the whole team's pause state, **Needs you**, the agent's sign-in and the selected model. **Couldn't open Teams storage** offers **Retry**. Check free space before taking further action. For a stalled assignment, see [Teams tasks and recovery](/docs/power-features/team-tasks/).

@@ -1,48 +1,43 @@
 ---
-title: Code hands-free with Jarvis
-description: Turn on Jarvis, talk to start tasks, answer approvals by voice and hear when work is done.
-updated: 2.0.4-beta.2
+title: "Review a project hands-free with Jarvis"
+sidebar: "Code hands-free"
+description: "Set up one safe voice request, send it from a headset, check a delegated review and stop listening when you finish."
+updated: 3.0.0-beta.11
 ---
 
-At the end, you can talk to AntiGem: open projects, start coding tasks, answer the agent's questions and approvals, and hear the results, without touching the screen.
+Try this once with the screen unlocked and your project visible. You'll use a sample README to check speech recognition, the selected folder and the agent's response before giving it permission to change anything.
 
-:::steps
-### Turn on Jarvis
+## Prepare the chat
 
-**Settings → Jarvis** → **Turn on Jarvis**. It's off by default.
+1. Complete [Jarvis setup](/docs/power-features/jarvis/). In **Settings → Jarvis → Agent & model**, choose an agent that works in a regular chat. Confirm its tools in **Setup for this agent**.
+2. Enable **Floating button & voice**. Grant microphone permission and use **Voice output → Test voice**. Check your headphones and media volume.
+3. Set **Approvals → Approval policy → Ask me each time**. Check the [underlying coding agent](/docs/using-the-app/chat-controls/) for existing automatic grants. Start with files you can safely share with that provider.
+4. Open your sample project in the IDE. Identify it by a short, distinct name, such as *Garden guide*. Check **Settings → Connections** if the project is on another machine.
 
-### Pick the agent
+## Try a tap first
 
-Tap **Voice agent & model** and pick **Claude Code**, **Antigravity**, **OpenCode** or **Codex**, and a **Model** if you like. Until you pick one, Jarvis can't answer. A fast model feels best for voice: Jarvis hands big jobs to separate task chats anyway.
+Tap the Jarvis orb. Wait for **Listening…** and ask “What is the name of the current project? Only tell me its name.” Check the words shown and tap **Send**. The answer should identify your sample project. If it names the wrong folder, stop and reopen the intended project before continuing.
 
-### Finish Setup
+## Add hands-free controls
 
-Tap **Setup**:
+1. Open **Settings → Jarvis → Wake Jarvis**. Enable **Hands-free mode** and **Headset button**. Press once to talk or send. Double-tap to wake an idle Jarvis or stop an active one.
+2. If you prefer a phrase, choose **Trigger → Wake phrase too**. Check **Wake phrases** and select **Whole phrase** under **Wake phrase matching**.
+3. Open **Listening & sending → When to send**. Turn on **Send with a phrase**. In **Send phrases → Edit**, add “Jarvis send it now.” Add a different ending under **Cancel phrases**, such as “Jarvis discard that.”
+4. Keep **Send automatically when I pause** off for this exercise. You can now pause to think and use your send phrase at the end. See [Jarvis voice controls](/docs/power-features/jarvis-voice/) for automatic sending and follow-ups.
 
-- **Add the Jarvis MCP server** (required): the tools Jarvis controls the app with.
-- **Let Jarvis' tools run without asking** (Claude Code only), or every spoken answer would need an approval.
-- **Allow the microphone.**
-- **Install the Jarvis skill** (optional).
+## Ask for a review
 
-### Add send phrases
+Wake Jarvis. Speak the following request and finish with your configured send phrase, or press the headset button to submit.
 
-Open **Listening & sending**. Under **Send with a phrase**, tap **Edit**, then **Add suggestions** to add phrases like "send it". The lists start empty.
+> Start one task on Garden guide. Read README.md. Find a step a new user might misunderstand and suggest a clearer sentence. Quote the original line. Leave the file unchanged and tell me when the review is ready.
 
-### Tap the orb and talk
+Hold the orb and look under **Tasks**. Open the task to check its working folder, file and tool requests. If it asks for access beyond that one review, decline and explain what you wanted. Voice approvals require an unlocked screen. A spoken task can use model credits even if it never edits a file.
 
-A small orb appears on the edge of the screen. Tap it and say what you want. End with a send phrase, or tap **Send**.
-:::
+## Check the result and close the session
 
-## Things to say
+1. Ask “What did the README reviewer find?” Compare the quoted line with the file in your editor.
+2. If you want to apply the suggestion, preserve your work first. Ask for a change to that one sentence, then inspect the [Git diff](/docs/using-the-app/editor-and-git/) before keeping it.
+3. To stop unfinished work, hold the orb, find the named task and tap **Stop**. Use **Stop all** for the current Jarvis voice request, then check each [delegated task](/docs/power-features/jarvis-tasks/#stop-work-without-losing-track-of-it) separately.
+4. Turn off **Wake Jarvis → Hands-free mode** when background listening is no longer needed. To keep Jarvis for typing alone, turn off **Floating button & voice**.
 
-- "Open the todo-app project and show me the main file."
-- "Fix the failing tests and tell me when it's done." (a task: it runs in its own chat, and Jarvis tells you when it finishes, fails or needs you)
-- "What did the agent change?" / "Read me the last reply."
-- "Switch to the dark theme." / "How much of my Claude limit is left?"
-- When an approval comes: "allow it" or "no".
-
-## Fully hands-free
-
-Turn on **Hands-free mode** to wake Jarvis with a phrase, even with the screen off. You can also wake it from a Quick Settings tile, the notification or a headset button.
-
-See [Jarvis](../05-power-features/01-jarvis.md) for every setting, the send and cancel phrases, approvals by voice, and troubleshooting.
+If your words appear but the agent cannot act, use **Check setup again** and confirm the active agent has the Jarvis MCP server. If the microphone never opens, check Android permissions, stop an active voice call and try the orb before investigating headset controls.
