@@ -1,190 +1,62 @@
 ---
-title: "ADB Connect, Shizuku and root"
-sidebar: "ADB, Shizuku and root"
-description: "Give the terminal and the agents shell access to this phone: adb over Wireless debugging (paired from a notification), Shizuku, or root."
-updated: 2.0.4-beta.2
+title: "Connect to your own Android device"
+sidebar: "Device access"
+description: "Choose ADB, Shizuku or root. Pair over Wi-Fi, distinguish the two ports and disconnect after the task."
+updated: 3.0.0-beta.11
 ---
 
-**ADB Connect** gives the terminal and the agents shell access to the phone itself, as Android's `shell` user (or as root). With it they can install and uninstall apps, read logs, change settings with `settings` and `pm`, take screenshots and more. Android automation, Android development and REA all use it.
+Open **Settings → Device tools → Device access**. The normal terminal runs inside AntiGem. Device access is a separate, powerful permission that can allow actions outside that environment. You can leave it off for normal chat, Git and file editing.
 
-**Where:** **Settings → ADB Connect**.
-
-## How it works
-
-At the top, under **How AntiGem reaches this phone**, pick one of three ways:
-
-| Way | How | Runs as | For |
-| :--- | :--- | :--- | :--- |
-| **ADB** | adb over Wireless debugging: pair once, then AntiGem connects by itself. | the shell user | Any phone with Android 11 or newer. **Default.** |
-| **Shizuku** | Through the Shizuku app. No pairing here. | the shell user (or root, if Shizuku runs as root) | People who already use Shizuku. |
-| **Root** | Through the phone's `su` (Magisk, KernelSU, APatch). | root | Rooted phones. |
-
-The page below the picker shows the steps for the way you picked. [Android automation](./08-android-automation.md) uses the one picked here. In a chat, you can ask an agent for any way that is set up: "use adb" (`adb shell …`), "use shizuku" (`rish -c …`) or "use su".
-
-> [!CAUTION]
-> Shell access lets agents do almost anything the shell user can: install and remove apps, change settings, read app lists and logs. Root goes further: full control of the phone. Use it only with agents you trust, and keep approvals on.
+Under **How should AntiGem reach this phone?** pick only the method you need. ADB is Android's debugging bridge. Shizuku is an optional app that brokers access to a system service. Root grants much broader access on devices that already support it. Only pair a device you control and use a network you trust.
 
 ## ADB
 
-:::steps
 ### Install ADB
 
-Tap **Install android-tools**. It installs `adb` and `fastboot` in the terminal. In the [Ubuntu chroot](./04-ubuntu-chroot.md) the button is **Install adb and fastboot** and installs Ubuntu's packages, which run as your user without `sudo` (also for USB and OTG devices).
-
-If the step says **Broken** ("adb is installed but can't start"), a library adb needs is too old. Tap **Repair ADB**: it updates the package lists and upgrades adb and its libraries.
+Complete Linux setup. In **Install ADB**, use **Install android-tools** in Termux or **Install adb and fastboot** where shown in Ubuntu. If the program is present but **Broken**, use **Repair ADB** and read the install output. The repair can update package dependencies.
 
 ### Turn on Wireless debugging
 
-The step tells you what is missing:
-
-- "Open About phone and tap Build number 7 times to unlock Developer options."
-- "In Developer options, turn on Wireless debugging. Your phone must be on Wi-Fi."
-- When it says **Ready**, you're done. Wireless debugging uses a new port each time it turns on; AntiGem finds it for you.
+On Android 11 or later connect to trusted Wi-Fi. Open **Turn on Wireless debugging**. If needed, follow Android's instructions to enable its developer settings. On many devices this involves tapping **Build number** seven times under About phone. In Android's Developer options open **Wireless debugging**. Confirm the network only if you recognize it.
 
 ### Pair this device
 
-You only do this once per phone.
-
-1. Tap **Start pairing**. A notification appears and Wireless debugging opens.
-2. Tap **Pair device with pairing code**.
-3. Pull down the notification shade and type the 6-digit code into the AntiGem notification.
-
-Stay in Settings while you do this: Android closes the pairing dialog as soon as you leave it. The page follows along ("Pairing dialog found on port …", "Pairing with …") and ends with "Paired. You won't need to do this again on this phone."
-
-**Stop** cancels, **Open Wireless debugging** opens the settings page again.
+1. In AntiGem enable notifications if needed. Choose **Pair this device → Start pairing**.
+2. In Android's Wireless debugging page choose **Pair device with pairing code**.
+3. Keep that dialog open. Pull down notifications and enter the temporary six-digit code into AntiGem's pairing notification. Leaving Android Settings can close the dialog and invalidate the code.
+4. Wait for **Paired**. For split screen, use **Pair manually instead** and enter the pairing port and code displayed together. Keep codes and screen recordings private.
 
 ### Connect
 
-Tap **Connect**. Leave **Port** empty (**Auto**): AntiGem finds it on this phone. **IP** is `localhost` for this phone. For another device on your Wi-Fi, enter its IP and port. **Disconnect** ends all connections.
-:::
+Return to AntiGem and tap **Connect**. On this phone start with automatic port discovery. If needed, use the current **IP address & Port** from the main Wireless debugging screen. The temporary **pairing port** is for the code exchange only.
 
-![ADB Connect: the How AntiGem reaches this phone picker, and the first ADB steps](/screens/settings_adb_connect.webp "frame")
-
-### The pairing notification
-
-The pairing code goes into a notification so you never have to leave the pairing dialog. It shows **Waiting for pairing code**, **Pairing service found**, **Pairing…**, **Paired** or **Pairing failed**, with a reply box (**Enter pairing code**) and **Stop**.
-
-AntiGem's notifications must be allowed for this. If they are off, the step says so, with **Allow notifications**.
-
-On a split screen, or for another device, you can also type the **Port** and **Code** shown in the pairing dialog right on the page and tap **Pair**.
+Open **Devices** and check for the intended device in state **device**. A remembered pairing can exist while the current connection is offline.
 
 ### Reconnect automatically
 
-When Wireless debugging turns on again (for example after Wi-Fi reconnects), AntiGem finds the new port and connects while it runs. **Default:** on.
-
-### Turn Wireless debugging on by itself
-
-After a reboot, or when Wi-Fi comes back, AntiGem switches Wireless debugging on again by itself (while it runs), so adb reconnects without opening Settings. **Default:** off.
-
-Turning it on grants AntiGem a system permission (`WRITE_SECURE_SETTINGS`) once, through adb, Shizuku or root. On a Wi-Fi network you haven't allowed before, Android still asks you first. Reinstalling AntiGem removes the permission: then turn this off and on again.
+Wireless debugging may use a new port after Wi-Fi reconnects or the device restarts. **Reconnect automatically** lets AntiGem find the new connection while running. **Turn Wireless debugging on by itself** is a separate, more powerful setting. Leave it off if you want to decide when debugging is enabled. Review the idle timeout.
 
 ### Devices
 
-Lists the connected devices with their state (`device` when it works). The icon on each row disconnects it.
-
-### Older phones (Android 10 and below)
-
-Wireless debugging needs Android 11 or newer. On older phones, run `adb tcpip 5555` once from a computer, then connect to `localhost` port `5555` in step 4.
-
-### adb in the terminal
-
-```bash title="Terminal"
-adb devices
-adb shell
-adb install app.apk
-```
+Use the disconnect action on the correct row. Review the scope before using **Disconnect** for multiple connections. Turn off Wireless debugging in Android when finished. To revoke a pairing, open Android's list of paired devices and forget the entry. See [Android's ADB documentation](https://developer.android.com/tools/adb#wireless) for system requirements.
 
 ## Shizuku
 
-[Shizuku](https://shizuku.rikka.app) is a free app that lets other apps run commands as the shell user (like `adb shell`), without a computer.
-
-:::steps
-### Install Shizuku
-
-Tap **Get Shizuku**. It opens Shizuku's download page.
-
-### Start Shizuku
-
-In the Shizuku app, start it with Wireless debugging (no PC needed) or with root. **Open Shizuku** opens it. Without root, Shizuku stops at every reboot: start it there again.
-
-### Allow AntiGem
-
-Tap **Allow AntiGem**. Shizuku asks once whether AntiGem may use it. If you denied it, tap again, or allow AntiGem in the Shizuku app's list of apps.
-:::
-
-The status at the top says **Shizuku not installed**, **Shizuku not running**, **Shizuku too old** (update to v11 or newer), **Permission needed** or **Ready** ("Commands run as …").
-
-### rish in the terminal
-
-```bash title="Terminal"
-rish -c 'pm list packages'
-rish dumpsys battery
-rish            # interactive
-```
-
-`rish` runs commands on the phone through AntiGem, so AntiGem must be running. It works in the Ubuntu chroot too.
+Choose **Shizuku** if you already use and trust it. Read **Install Shizuku** and **Start Shizuku**, then open the Shizuku app and check its service. Return to AntiGem, tap **Allow AntiGem** and review the system identity being granted. If permission was denied, check Shizuku's authorized apps. After a restart verify the service is still running. Revoke access there when finished.
 
 ## Root
 
-For rooted phones (Magisk, KernelSU, APatch). Root gives the agents full control of the phone, beyond what adb or Shizuku allow.
-
-:::steps
-### Allow AntiGem root
-
-Tap **Check root**. Your root manager asks you to allow AntiGem. The status then says **Root granted**: "Commands run as root through su".
-:::
-
-If your root manager shows a message every time AntiGem uses root, you can turn those off for AntiGem in the root manager.
-
-### su in the terminal
-
-The terminal uses the phone's own `su`:
-
-```bash title="Terminal"
-su -c 'pm list packages'
-su
-```
-
-In the Ubuntu chroot, `su` and `sudo` are Ubuntu's own. There, `android-su` runs commands as root on the phone itself, through AntiGem:
-
-```bash title="Ubuntu chroot"
-android-su -c 'pm list packages'
-android-su            # interactive
-```
-
-## Test
-
-The **Test** card runs `id` through the way you picked (**Run id**) and shows the result, for example `uid=2000(shell)`. Use it to check that everything works.
+This option requires a device already set up for root. Review the request in the device's root manager before approving **Allow AntiGem root**. Root can affect system and personal data outside the project. Avoid it for tasks that already work with ordinary access. Revoke a grant using the root manager.
 
 ## Troubleshooting
 
-:::details "adb is installed but can't start"
-A library adb needs is older than adb itself. Tap **Repair ADB**.
-:::
+| Symptom | Check |
+| --- | --- |
+| Pairing notification missing | Android notification permission, active Wi-Fi and whether the pairing screen is still open |
+| Code refused | Start a new pairing attempt and use the new code with its matching port |
+| Paired but offline | Current connection port, trusted network and Wireless debugging state |
+| ADB stopped after package changes | **Check ADB tools** and **Repair ADB** if offered |
+| Device is connected but a chat cannot read the screen | [Android Automation](./08-android-automation.md) has separate accessibility and agent permissions |
+| Device is managed or access is blocked | Ask the device administrator which access is permitted |
 
-:::details The pairing dialog closes before I can enter the code
-Android closes it as soon as you leave Settings. Type the code into AntiGem's notification instead: pull down the shade without leaving the pairing dialog. If you see no notification, allow AntiGem's notifications first.
-:::
-
-:::details "Pairing failed"
-The code was wrong or expired. Tap **Start pairing** again and use the new code shown in Wireless debugging.
-:::
-
-:::details adb disconnects after Wi-Fi changes or a reboot
-Wireless debugging turns itself off then, and gets a new port. Keep **Reconnect automatically** on, and turn on **Turn Wireless debugging on by itself**, so AntiGem switches it back on and connects again.
-:::
-
-:::details Wireless debugging won't turn on
-It needs Wi-Fi. Connect to a Wi-Fi network (any network works, even with no internet). On a network you haven't used before, Android asks you to allow debugging on it.
-:::
-
-:::details Shizuku says "Shizuku not running" after a reboot
-Without root, Shizuku stops at every reboot. Open Shizuku and start it again.
-:::
-
-:::cards
-- [Android automation](./08-android-automation.md) — Let agents see and control the phone.
-- [Build Android apps](./05-android-development.md) — Agents install the apps they build.
-- [Reverse engineering](./06-reverse-engineering.md) — REA's phone tools use adb.
-- [Terminal](../03-using-the-app/07-terminal.md) — Where you use adb, rish and su.
-:::
+A connection alone is no reason to grant an agent unrestricted actions. Review the chosen [agent approvals](../02-agents/09-permissions.md).

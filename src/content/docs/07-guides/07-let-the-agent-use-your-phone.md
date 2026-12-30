@@ -1,47 +1,27 @@
 ---
-title: Let the agent use your phone
-description: Turn on Android automation, add the Android preset, and give the agent a task in other apps.
-updated: 2.0.4-beta.2
+title: "Try a screen description safely"
+sidebar: "Check Android Automation"
+description: "Use a harmless screen to check what the agent can see before allowing any interaction."
+updated: 3.0.0-beta.11
 ---
 
-At the end, an agent can read your screen and tap, type and swipe in other apps to do a task for you.
+For occasional help, take a screenshot yourself and use [Add to chat](../03-using-the-app/13-attachments.md) after reviewing it. That workflow doesn't need ongoing screen control.
 
-> [!CAUTION]
-> This gives the agent full control of your phone: it can read everything on screen, including messages and passwords. Keep approvals on, watch what it does, and turn the service off when you're done.
+## Check a connected agent
 
-:::steps
-### Turn on the accessibility service
+1. Complete [Android Automation setup](../05-power-features/08-android-automation.md) and choose the agent you connected.
+2. Close private messages and dismiss sensitive notifications. Prepare an empty calculator or another harmless sample screen. Avoid account pages.
+3. Ask the agent to wait a few seconds while you switch apps. For example, send the request below and open Calculator.
 
-**Settings → Android Automation** → **Open Accessibility** → turn on **AntiGem Android Automation**. On Android 13+, if the switch is greyed out, go back, tap **Open App info**, then **⋮** (top right) → **Allow restricted settings**, and try again. See [Android automation](../05-power-features/08-android-automation.md).
+> Wait five seconds. Use Android Automation only to describe the currently visible screen. Do not tap, type, swipe or change anything. Stop after the description.
 
-### Optional: shell access
+4. Compare the reply with your screen and expand the tool step. A plausible guess without a successful tool result does not confirm access.
+5. Stop if the agent requests wider access than expected. Decline unrelated prompts. Return to the app and disable unneeded grants.
 
-For pressing any key, installing, uninstalling and force-stopping apps, and shell commands, set up **Settings → ADB Connect** (Wireless debugging, Shizuku or root). See [ADB Connect, Shizuku and root](../05-power-features/07-device-access.md).
+The optional `/automation` command expands to instructions. It doesn't set up the service or add tools. For a web page inside AntiGem, the [Browser MCP](../03-using-the-app/08-browser.md) can be a narrower choice.
 
-### Add the Android preset
+## If the screen looks wrong
 
-In your agent's MCP servers, tap **Android**. Start a new chat.
+A captured image can be blank on a protected page. Choose a non-sensitive example. If the agent describes the chat itself, check whether you switched in time and which display had focus. If there is no Android tool entry, reopen the agent's server list and check its status.
 
-### Give it a task
-
-Use the ready-made `/automation` command, or type it yourself:
-
-```text title="Prompt"
-/automation Open the Clock app and set an alarm for 6:30 tomorrow morning.
-```
-
-The agent looks at the screen, taps, and checks the result after each step. Keep the phone unlocked while it works.
-:::
-
-## Good tasks
-
-- Changing settings ("turn on dark mode", "turn off Bluetooth").
-- Testing your own app: "install the APK I just built, open it, and try the login screen".
-- Repetitive work in an app you use.
-
-## Not good for
-
-- Banking or payment apps (many block screenshots and automation, and you shouldn't hand them to an agent).
-- Anything you can't undo, unless you approve each step.
-
-The agent should ask before uninstalling apps, deleting data, sending messages, calls or payments. If it doesn't, refuse the approval.
+[Stop and disconnect](../05-power-features/08-android-automation.md#turn-access-off)
