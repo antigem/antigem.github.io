@@ -19,6 +19,8 @@ If you prefer writing the files yourself, use the [first Mini App tutorial](/doc
 
 If your agent runs on a PC or server, its ordinary file tools write on that machine. The Mini App Developer tools work on the connected phone. Keep the phone connection active. See [MCP setup](/docs/mini-app-sdk/developer-mcp/).
 
+![Under the angle brackets, check Developer mode. Enable the floating developer menu for quick access to Reload and Console.](/screens/b11-mini-refreshed.webp "phone")
+
 ## Describe the first version
 
 Send this prompt, changing the app name or ID if you already have one like it.
@@ -57,6 +59,8 @@ Only do this when you want to distribute the app. If you already signed an earli
 4. Keep the encrypted `.agkey` backup from `Download/AntiGem/` in a secure location off the phone. Keep its password separately. If you lose the key, you cannot sign a compatible update for your existing users.
 
 **Share the .agapp package only.** Never send an `.agkey` file, its password or a key backup to an agent or recipient. **Import** replaces the current signing key. Preserve the existing one first.
+
+![Import an existing developer key to keep signing updates for the same app, or create a new one for a first release.](/screens/b11-mini-key.webp "phone")
 
 ## Export and send the package
 

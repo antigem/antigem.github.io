@@ -9,6 +9,8 @@ A **Mini App** is a small app that runs inside AntiGem on Android. It can have i
 
 An **.agapp** file is a Mini App package. Open it with AntiGem's installer. You need AntiGem on the receiving phone. To make your own, follow [Build and share a Mini App](/docs/guides/make-a-mini-app/).
 
+![Use Get apps to browse the catalog. Use the download icon in the toolbar to open a package you already have.](/screens/b11-mini-apps.webp "frame")
+
 ## Find an app in the catalog
 
 1. In **Mini Apps**, tap the storefront icon, **Get apps**. An empty grid can also offer a **Get apps** button.
@@ -18,6 +20,12 @@ An **.agapp** file is a Mini App package. Open it with AntiGem's installer. You 
 5. Confirm **Install**. When **App installed** appears, choose **Open** or **Done**. The app now appears in the Mini Apps grid.
 
 If the catalog offers **Replace**, a development folder on this phone already uses the app ID. **Delete and install** removes the development folder and risks losing its data. Cancel and back up your work first.
+
+:::gallery
+![Read the description and requested access before tapping Install.](/screens/b11-mini-store.webp "frame")
+
+![Review the publisher, signature, version and requested permissions. This is the Focus catalog listing.](/screens/b11-mini-review.webp "frame")
+:::
 
 ## Install a file someone sent you
 
@@ -32,6 +40,8 @@ Choose the route that matches what you received.
 
 Read the same install review as for the catalog. If the installer warns about leftover data, a fresh installation will clear it. Save anything important before proceeding. A ZIP of source files, a developer key backup and an Android APK cannot be used as a Mini App package.
 
+![Use Install from a file for a signed package or Install from a link for a direct download.](/screens/b11-mini-import.webp "phone")
+
 ## Open an app and review its permissions
 
 Tap the app icon. When it asks for access, check each switch. For example, a weather app might need one website. It can usually show today's weather without access to every folder on your phone.
@@ -44,6 +54,8 @@ Tap the app icon. When it asks for access, check each switch. For example, a wea
 - For actions using AntiGem tools, inspect the server, tool and arguments before approving. Prefer a one-time **Allow** for actions you want to review again.
 
 To revisit decisions, long-press the icon in **Mini Apps** and open **App info**. Change individual switches, remove a directory under **Folders you picked** or use **Reset permissions** to ask again. **Ask before each call** adds a separate check when a tool runs.
+
+![App info shows the current permissions, data location and available actions. This development example has no permission requests.](/screens/b11-mini-info.webp "phone")
 
 ## Review requests to use a chat
 

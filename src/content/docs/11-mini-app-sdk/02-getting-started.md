@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 You will create a counter with **Add one** and **Reset** buttons. It uses AntiGem's theme, storage and native dialogs. The first version needs no account, external website, package installation or permission.
 
+[Download the four Tally source files](/examples/tally.zip) if you want to try the example first. Extract the ZIP into a folder named `tally` inside `~/mini-apps`. Check that the manifest is directly inside `tally`, then go to [Open it](#7-open-it). This is a development project. To install a signed package instead, see [Install a Mini App](../05-power-features/09-mini-apps.md).
+
 ## What you need
 
 1. Open the chat sidebar and tap **Mini Apps → `</>`**. Turn on **Developer mode** and **Floating developer menu**.
@@ -165,6 +167,14 @@ You can skip this step. For your own icon, put a square PNG named **icon.png** i
 
 If a normal browser shows an error about `window.AntiGem`, reopen the app from the Mini Apps grid. The SDK is provided inside AntiGem's own runtime.
 
+:::gallery
+![The DEV marker identifies an editable development folder.](/screens/b11-mini-tally.webp "phone")
+
+![After three taps the counter is 3 and Reset becomes available.](/screens/b11-mini-three.webp "phone")
+
+![Cancel preserves the count. Reset clears it.](/screens/b11-mini-reset.webp "phone")
+:::
+
 ## 8. Hot reload
 
 Change the button text in **index.html** or the padding in **style.css**, then save. Open development pages reload after grouped file writes. A stylesheet-only change can swap stylesheets without rebuilding the current page. Saved data survives a reload.
@@ -185,6 +195,12 @@ In a development app, drag the floating **`</>`** button if it covers a control.
 | Close app | Close the development app and its Recents card |
 
 For this demo, enter `AntiGem.storage.get('count', 0)` in **Console** to inspect the saved value. For an error, start with the first filename and line number. The equivalent local log is `~/.antigem/mini-apps/com.example.tally/console.log`.
+
+:::gallery
+![The floating development menu includes Reload, Console and App info.](/screens/b11-mini-menu.webp "phone")
+
+![Use the console to inspect your own development app. The command field sits at the bottom.](/screens/b11-tally-console.webp "phone")
+:::
 
 ## 10. Reset the app's data
 
