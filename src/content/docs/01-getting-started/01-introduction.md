@@ -1,36 +1,43 @@
 ---
-title: Introduction
-description: What AntiGem is, what it can do, and where to start.
-updated: 2.0.4-beta.2
+title: AntiGem for Android
+sidebar: Start here
+description: Set up your first agent, find a control or get a conversation working again.
 ---
 
-AntiGem is an AI coding workspace for Android. It runs five coding agents on your phone (**Antigravity**, **Claude Code**, **OpenCode**, **Codex** and **DeepSeek Harness**), next to a real Linux terminal, a code editor and a browser the agent can control.
+AntiGem puts a chat, code editor, file manager, terminal and browser in one Android app. You can ask an agent to work in a folder, inspect its changes and run the result yourself. You can also use the tools without sending anything to an AI service.
 
-![AntiGem's chat, with Claude Code at work](/screens/chat_agent_working.webp "phone")
+**This edition covers 3.0.0-beta.11 on Android x86_64.** Screens use English. Check **Settings → About & help → App information** if your menus differ. Some choices depend on what you have installed or connected.
 
-## What you can do with it
-
-- **Build things by asking.** Describe an app, a script or a fix. The agent writes the files, runs them and shows you the result.
-- **Work like on a computer.** A Linux terminal with `apt`, Python, Node.js, Git and Go. No root, no proot.
-- **Use the models you want.** Your Google, Claude or ChatGPT plan, 200+ providers through OpenCode, or local models.
-- **Do it hands-free.** Jarvis, the voice assistant, can run the whole app by voice.
-
-## What it is not
-
-- **Not a cloud service.** The agents run on your phone (or your own server or PC), with your own accounts. AntiGem has no server of its own between you and the AI providers.
-- **Not a Termux fork.** The app was written from scratch. It uses Termux's packages for its Linux environment and Termux's terminal display, nothing else, and it doesn't need the Termux app.
-- **Not on the Play Store.** You install it from GitHub. See [Install AntiGem](./05-installation.md).
-
-## Where to start
+## New here?
 
 :::cards
-- [What to download](./04-downloads.md) — Which file you need from the releases page.
-- [Install AntiGem](./05-installation.md) — Download the APK and set it up, step by step.
-- [First launch](./06-first-launch.md) — Permissions, the Linux environment and your agents.
-- [Your first chat](./07-first-chat.md) — Sign in to an agent and send your first message.
-- [Key concepts](./02-key-concepts.md) — What every word in AntiGem means.
-- [Moving from the old app](./08-moving-from-the-old-app.md) — Coming from the `com.termux` build? Start here.
+- [1. Pick the APK](./04-downloads.md) — Identify the right download among the GitHub assets.
+- [2. Install it](./05-installation.md) — Understand Android permission and Play Protect messages.
+- [3. Finish setup](./06-first-launch.md) — Choose where your files and tools live.
+- [4. Send a first message](./07-first-chat.md) — Connect one agent and check the reply.
 :::
 
-> [!TIP]
-> Stuck? Ask in the [Discord](https://discord.gg/pJvvTDTc6G). Most questions get an answer within the hour.
+## I want to…
+
+:::cards
+- [Choose an agent](../02-agents/01-overview.md) — Compare sign-ins, models and local options.
+- [Use my API key](../02-agents/08-bring-your-own-models.md) — Match the provider's API format to the agent.
+- [Control a chat](../03-using-the-app/02-chat.md) — Choose a model, guide work and stop it.
+- [Find an old chat](../03-using-the-app/03-chat-history.md) — Search conversations and organize history.
+- [Work with files](../03-using-the-app/09-files-and-notes.md) — Find projects, manage storage or move files.
+- [Open a repository](../05-power-features/10-github.md) — Connect GitHub and clone a project.
+- [Run a command](../03-using-the-app/07-terminal.md) — Open a shell and check where it runs.
+- [Use the browser](../03-using-the-app/08-browser.md) — Preview a site or connect browser tools.
+- [Build a Mini App](../07-guides/17-make-a-mini-app.md) — Make a reusable tool inside AntiGem.
+- [Find a setting](../06-settings/01-overview.md) — Follow a menu path and understand its prerequisites.
+- [Fix a problem](../08-help/01-troubleshooting.md) — Start with what you see on screen.
+- [Understand the words](./02-key-concepts.md) — Look up agent, model, provider, bridge, MCP or workspace.
+:::
+
+## How to follow a guide
+
+Tap **Menu** on a small screen to browse topics. Search for a button name or a few words from an error. On a keyboard press **/** to search. Tap a picture to see the detail.
+
+A path like **Settings → Agents → Codex** starts in AntiGem. Open the chat sidebar and tap the gear. When a step needs the phone's own Settings app, the guide says **Android Settings**.
+
+Before letting an agent change files, choose a practice folder. Keep a backup of important work. An agent can send project content to its provider and a command can affect the machine the agent is using.

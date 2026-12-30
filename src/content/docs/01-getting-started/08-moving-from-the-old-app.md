@@ -1,7 +1,7 @@
 ---
 title: Moving from the old app
 description: The old AntiGem was installed as com.termux. Here is how to move your setup to ai.antigem.
-updated: 2.0.4-beta.2
+updated: 3.0.0-beta.11
 ---
 
 From **v2.0.0**, AntiGem has its own package name, `ai.antigem`. The old app was installed as `com.termux`, the Termux project's name, which we used only so Termux packages could run at full speed. AntiGem now rewrites `com.termux` to `ai.antigem` inside each package as it installs it, with no proot and no slowdown.
@@ -16,28 +16,25 @@ Both apps can be installed at the same time, and nothing in the old one is touch
 :::steps
 ### Back up the old app
 
-In the old app, open **Settings → Backups & Restore → Back up environment**. Tick **Include SSH keys and sign-ins** to keep your logins. The backup is saved to `Download/Antigem/backups`.
+In the old app, open **Settings → Backups & Restore → Back up environment**. Leave SSH keys and sign-ins out unless you need them and can secure the archive. The backup is saved to `Download/Antigem/backups`.
 
 > [!CAUTION]
 > A backup with sign-ins contains your keys. Never share that file.
 
 ### Install the new app
 
-Install `AntiGem-vX.Y.Z.apk` from the [releases page](https://github.com/santoshkurmi/antigem/releases). Versions below 2.0.0 are the old app. See [Install AntiGem](./05-installation.md).
+Install `AntiGem-vX.Y.Z.apk` from the [releases page](https://github.com/antigem/antigem/releases). Versions below 2.0.0 are the old app. See [Install AntiGem](./05-installation.md).
 
 ### Restore the backup
 
-On the new app's setup screen, choose **From a ZIP file** and pick your backup. Every `com.termux` path is rewritten for `ai.antigem` while it restores.
+On the new app's setup screen, open **Other ways to install → From a ZIP file → Choose a ZIP file** and pick your backup. Tap **Install from ZIP**. AntiGem adapts older Termux paths. Check custom scripts and sign in again where needed.
 
 ### Clean up
 
-When everything works, uninstall the old app, and delete the backup if it contains your sign-ins.
+Open a project, check chats and run a familiar command before removing the old app. Keep a protected backup until you know your work is safe.
 :::
 
 ## Companion apps
 
 If you used **Termux:API** or **Termux:X11** with the old app, download them again for the new one: the old copies only work with `com.termux`. See [Termux:API and Termux:X11 for AntiGem](../09-other-apps/03-termux-companions.md).
 
-## Still being tested
-
-The new app is brand new: a few packages, the Linux desktop (X11) and some `termux-*` commands are still being tested. If something breaks, please [open an issue](https://github.com/santoshkurmi/antigem/issues).

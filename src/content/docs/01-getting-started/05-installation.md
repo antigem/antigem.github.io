@@ -1,68 +1,49 @@
 ---
-title: Install AntiGem
+title: Install AntiGem from GitHub
 sidebar: Installation
-description: Download the APK from GitHub and install it on your phone. Takes about two minutes.
-updated: 2.0.4-beta.2
+description: Open the downloaded file, grant the right installer permission and understand Play Protect warnings.
 ---
 
-AntiGem isn't on the Play Store. You install it from its GitHub releases page, like many open-source apps. It works on **Android 7.0 and newer**.
-
-## Which file to download
-
-Most people want **`AntiGem-vX.Y.Z.apk`** (for 64-bit ARM phones, nearly all phones). The other two files are for rooted phones with the Ubuntu chroot (`-chroot.apk`) and for emulators and Intel/AMD devices (`-x86_64.apk`). Not sure? See [What to download](./04-downloads.md).
+An APK is an Android installer. Start with [one APK for your device](./04-downloads.md). Leave the file intact. If an archive viewer opens, check that you downloaded a file ending in `.apk`.
 
 ## Install it
 
-:::steps
-### Open the releases page
+1. Open your browser's **Downloads** or your phone's **Files → Downloads**. Tap the completed AntiGem APK.
+2. If Android says this source cannot install apps, tap **Settings** on the prompt. On Android 8 and later, enable **Allow from this source** for the browser or file manager you just used. This permission belongs to the app opening the file. A different file manager has its own switch.
+3. Return with **Back**. Reopen the APK if necessary. Check the app name and choose **Install**. **Update** means Android found a copy with the same package name. If replacing an older copy, [check your backups](../05-power-features/12-backups.md) first.
+4. Tap **Open**. Look for **Welcome to AntiGem** or your existing workspace after an update. If the installer closed, find **AntiGem Beta** in the app drawer.
+5. Return to Android Settings and search **Install unknown apps**. Select the source and turn its permission off again. On older Android versions the permission may be a single **Unknown sources** switch. [Android's installation help](https://support.google.com/android/answer/9457058?hl=en) covers device differences.
 
-On your phone, open [github.com/santoshkurmi/antigem/releases](https://github.com/santoshkurmi/antigem/releases). The newest release is at the top. **Latest** is the newest stable version; **Pre-release** marks a beta.
+![A fresh installation opens with a language selector and Get started.](/screens/b11-welcome.webp "frame")
 
-### Download the APK
+[Continue through first launch →](./06-first-launch.md)
 
-Scroll down to **Assets** and tap `AntiGem-vX.Y.Z.apk`. Your browser downloads it.
+## Google Play Protect appears
 
-> [!NOTE]
-> Betas (**Pre-release**) install over the stable app and keep your data. But once you install a beta, you can't go back to stable until the next stable release (uninstalling would delete your data).
+Read the title first. Android's permission to open APKs and Google's decision about a particular app are separate. The screenshots below are **Google examples using other apps**. Your phone's text may differ.
 
-### Allow installing apps from your browser
+:::gallery
+![App scan recommended. Choose Scan app and wait for the result.](/screens/b11-app-scan-recommended.webp "phone")
 
-When you open the downloaded file, Android asks for permission to install apps from your browser. Tap **Settings**, turn on **Allow from this source**, then go back.
-
-### Install and open
-
-Tap **Install**. If Google Play Protect warns about an unknown app, see the fold-out below. When it's done, tap **Open**. AntiGem starts with its **Welcome to AntiGem** screen.
-
-![The first screen: three permissions](/screens/setup_permissions.webp "frame")
+![Harmful app blocked. Stop here and check the source and warning.](/screens/b11-harmful-app-blocked.webp "phone")
 :::
 
-## Next step
+- **Scan recommended or unknown app.** Choose the scan if offered. Wait for the result. If Android then allows installation and the release matches your download, return to the installer.
+- **More details or Install anyway.** Some versions show an override for an unrecognized app. That button gives no assurance about the file. Check the publisher, download and scan result first. Cancel if uncertain.
+- **Blocked as harmful, sensitive access warning or no override.** Stop. Keep protection enabled. Check for a newer official release. On a managed device contact the administrator. Report a suspected false positive with the exact warning, release, Android version and file variant. Leave account details out.
+- **Already disabled scanning?** Restore it in **Google Play Store → profile picture → Play Protect → Settings → Scan apps with Play Protect**. Google recommends keeping it on. A switch may be unavailable under device policy.
 
-The app now walks you through permissions, its Linux environment and choosing your agents. See [First launch](./06-first-launch.md).
+Screenshots from [Google's Play Protect warning guide](https://developers.google.com/android/play-protect/warning-dev-guidance), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [Google's user guidance](https://support.google.com/android/answer/2812853?hl=en) for scanning and privacy.
 
-## Troubleshooting
+## Android says “App not installed”
 
-:::details Google Play Protect says the app is unknown or blocks it
-Play Protect warns about apps that don't come from the Play Store. AntiGem is open source and its releases are built on GitHub from the public code. Tap **More details**, then **Install anyway** (the words differ a little between phones). If Play Protect offers to scan the app, you can let it.
-:::
+| What you see | What to do |
+| --- | --- |
+| Can't open or parse the file | Check Android version, the APK suffix, and whether the download finished. Delete a partial file and download again. |
+| Incompatible with this device | Check the [architecture table](./04-downloads.md#choose-one-apk). A different variant may be required. |
+| Package conflicts with an existing package | Check for a copy signed by another distributor or a test build. Get the update from the same trusted source. Uninstalling erases local data, so export and verify backups first. |
+| Older version or downgrade | Keep the current app and wait for a newer compatible release. |
+| Insufficient storage | Free internal storage for the installer, Linux files and selected packages. A few megabytes for the APK alone won't be enough. |
+| Install is disabled | Check the source permission for the app opening the file, family or work restrictions, and the warning shown by Android. |
 
-:::details Android says "App not installed"
-Usually one of these:
-
-- **A different build of AntiGem is installed** with another signature (for example a test build). Android can't update an app with a differently signed one. Back up first ([Backups and restore](../05-power-features/12-backups.md)), uninstall the old one, then install.
-- **You tried to install an older version** over a newer one. Download the newest release.
-- **The download was cut short.** Download the APK again and check its size matches the one on the releases page.
-- **Not enough free space.** Free some space; AntiGem also needs about 2 GB more for its Linux environment after install.
-:::
-
-:::details My phone is 32-bit
-The app installs, but its Linux environment (terminal, IDE backend and agents on the phone) needs a 64-bit processor. First launch shows **Not available on this phone**, and you can still use AntiGem with [server mode](../05-power-features/02-server-mode.md) (the agents run on a computer or server) or over SSH.
-:::
-
-:::details Can I install it next to Termux or the old AntiGem?
-Yes. From v2.0.0, AntiGem uses its own package name (`ai.antigem`), so it installs next to the real Termux app and next to the old AntiGem (`com.termux`). To move your setup from the old app, see [Moving from the old app](./08-moving-from-the-old-app.md).
-:::
-
-:::details Can I install it on an emulator or a Chromebook?
-Yes, with `AntiGem-vX.Y.Z-x86_64.apk` for Intel/AMD devices. ARM Chromebooks use the normal APK. See [What to download](./04-downloads.md).
-:::
+The old `com.termux` edition has a separate [migration guide](./08-moving-from-the-old-app.md). If the app already opens and setup stalls, use [Linux setup recovery](./06-first-launch.md#when-installation-stalls).

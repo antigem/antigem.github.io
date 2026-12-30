@@ -1,124 +1,102 @@
 ---
-title: First launch
-description: Every setup screen in order. Permissions, the Linux environment, choosing your agents, and what each choice means.
-updated: 2.0.4-beta.2
+title: First launch and Linux setup
+sidebar: First launch
+description: Go from Welcome to a working environment. Choose permissions, tools and agents, or connect to a computer instead.
 ---
 
-The first time you open AntiGem, it walks you through a few screens. It takes about five minutes, most of it waiting for the Linux environment to download. Here is every screen and every choice.
+On the welcome screen, use the language button in the top right if needed. Tap **Get started**. If AntiGem requires an update, [finish the update](./09-updating-and-uninstalling.md) first.
 
-## The setup screens
+**Help AntiGem grow** asks whether to share usage statistics. **I agree** and **No thanks** both give access to the app. Declining attempts one empty request to count declines. You can change your choice in **Settings → Privacy & analytics**.
 
-:::steps
-### Allow notifications
+![The privacy choice comes before the five numbered setup steps.](/screens/b11-privacy.webp "frame")
 
-Right away, Android asks: **Allow AntiGem to send you notifications?** Tap **Allow**. AntiGem needs this to keep its background service running (see below).
+## 1. Choose what to allow
 
-### Welcome to AntiGem: three permissions
+Tap **Allow notifications**. If Android opens a Settings screen, switch on **All AntiGem Beta notifications**, then go back. The button at the bottom of setup changes to **Continue** once the notification permission is available.
 
-The **Welcome to AntiGem** screen asks for three things. Tap **Allow** next to each. The bar at the top counts them (**1 of 3 allowed**…).
+:::gallery
+![Notifications are marked Required. The other three choices are optional.](/screens/b11-allow.webp "frame")
 
-- **Notifications** (Required): keeps the background service running and shows progress. Without it Android can stop the agents and the terminal when you leave the app. **Continue** stays disabled (**Allow notifications to continue**) until you allow it.
-- **Files**: opens Android's **All files access** page. Turn on **Allow access to manage all files**, then go back. AntiGem needs it to open projects and files on your phone's storage (Downloads, your project folders). Without it, agents only see AntiGem's own folders.
-- **Microphone**: for dictating messages, voice notes, voice calls and Jarvis. Optional.
-
-Tap **Continue**. You can change these any time in Android's settings for the app.
-
-![Welcome to AntiGem, with the three permissions](/screens/setup_permissions.webp "frame")
-
-### Set up your Linux environment
-
-AntiGem's terminal, IDE and agents run on a small Linux system inside the app. Choose how to install it:
-
-- **Full environment** (Recommended, about 350 MB): a ready-made system with the tools and settings already in place. The two buttons under it choose where it downloads from: **GitHub** (selected by default) or **Hugging Face**. Pick the other one if a download is slow or fails. The small arrow on each opens that download page in your browser. **Choose this unless you have a reason not to.**
-- **Minimal** (about 33 MB): a clean Termux base with only the core tools and the package manager. Smaller, but you install what you need yourself (`pkg install …`), and agents may need extra packages before they work.
-- **Ubuntu chroot (root)**: for rooted phones (Magisk, KernelSU or APatch). A real Ubuntu instead of AntiGem's built-in system. It opens its own setup page: see [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md).
-- **From a ZIP file**: install from a file on your phone, such as an AntiGem backup or a downloaded copy of the Full environment (useful offline, or to restore your old setup).
-
-The line at the bottom shows your phone's processor (for example `aarch64 · 39-bit address space · LSE atomics`), which is useful when you ask for help.
-
-Tap **Install** (the button shows the size of your choice).
-
-![Set up your Linux environment](/screens/setup_linux.webp "frame")
-
-### Installing
-
-The install goes through four stages: **Download**, **Unpack files**, **Configure shell** and **Verify**, with a percentage and the download speed. **Show details** opens the log of what it's doing.
-
-It takes a few minutes. Tap **Continue in background** to start using the app meanwhile: the install keeps going, with its progress in the notification.
-
-![Installing: Download, Unpack files, Configure shell, Verify](/screens/setup_installing.webp "frame")
-
-### You're all set
-
-When it's done, the screen says **You're all set**: the shell, core tools and AGY tools are installed, and the terminal, the IDE backend and the Antigravity language server are ready to run. Tap **Get started**.
-
-![You're all set](/screens/setup_done.webp "frame")
-
-### Step 1 of 2: Choose your agents
-
-Tick the coding agents you want to use: **Antigravity**, **Claude Code**, **OpenCode** and **Codex**. The app runs only the ones you pick. You can tick several: then you pick the agent for each new chat on the empty chat screen. Tap **Continue with N agents**.
-
-Not sure which? Tick them all and try each one, or read [Choosing an agent](../02-agents/01-overview.md). You can change this later in **Settings → Agents**.
-
-![Choose your agents](/screens/setup_agents.webp "frame")
-
-### Step 2 of 2: Terminal App Setup
-
-**Standalone Terminal App Icon** adds a second icon, **AntiTerm**, to your launcher, which opens the terminal in one tap. The preview at the top shows what your home screen will have. It's off by default. Tap **Save & Continue**. You can change it later in **Settings**.
-
-![Terminal App Setup](/screens/setup_terminal_icon.webp "frame")
-
-### Meet Gemmy
-
-**Gemmy** is a little buddy that floats over the app. It thinks while your agent works and cheers when it's done. Tap it, drag it, fling it, or long-press it for its menu. Turn **Show Gemmy** off if you don't want it, then tap **Let's go!** You can change it later in **Settings → Appearance**.
-
-![Meet Gemmy](/screens/setup_gemmy.webp "frame")
+![If Android opens the app's notification page, use the main switch.](/screens/b11-notification.webp "phone")
 :::
 
-## After setup: the empty chat
+- **Allow unrestricted battery use** can help replies continue while the screen is off. This can increase battery drain.
+- **Files** is for access to shared phone storage. Grant it if you want to work with those folders. This is a powerful permission. You can start with the app's own projects and decide later.
+- **Microphone** lets you dictate and record. You can wait until you need voice input.
 
-You land on an empty chat. If you ticked several agents, their names are tabs in the middle of the screen; tap one to pick the agent for this chat.
+![Android explains the scope of All files access. Leave it off if you only need the app's own folders.](/screens/b11-all-files.webp "phone")
 
-Each agent still needs to be installed and signed in once:
+## 2. Set up your Linux environment
 
-- **Antigravity** shows **Sign in to Antigravity** with a **Sign In** button (your Google account).
-- **Claude Code** shows **Claude Code not found** with **Set up Claude Code**.
-- **OpenCode** and **Codex** show **… is not installed** with an **Install** button.
+Linux is where the terminal and coding tools run. You can work on this device without a separate Termux app. A phone running the tools can still send requests to an online model.
 
-![The empty chat, with the agent tabs and the Sign in prompt](/screens/main_empty_chat.webp "frame")
+### Install on this device
 
-Next: [Your first chat](./07-first-chat.md) walks you through installing one agent, signing in and sending a message.
+1. Leave **Official Termux environment** selected. Check the architecture under **Other ways to install**.
+2. Tap **Install**. The size on the button is the starter download. Allow extra space for unpacking, development tools, agents and projects.
+3. Keep AntiGem open through **Download**, **Unpack files**, **Configure shell** and **Verify**. Use **Show output** or **Expand** when you need to see a failure.
 
-## The update dialog
+:::gallery
+![The recommended option installs a local command-line environment.](/screens/b11-linux.webp "frame")
 
-If a newer version is out, a **New Update Available** dialog can appear on launch, with what's new. Tap **Update** to download and install it, or **Later**. A **Critical Release** can't be skipped. See [Updating and uninstalling](./09-updating-and-uninstalling.md).
-
-![The New Update Available dialog, with what's new](/screens/update_dialog.webp "frame")
-
-## Troubleshooting
-
-:::details The download fails or stops
-On a failed download, the screen lets you pick **GitHub** or **Hugging Face** again and tap **Try again** or **Download from …** (the other site). **Change source** goes back to the list of choices. Common causes: no internet, a network that blocks GitHub (some schools and offices), or a VPN. Switching the download site fixes most cases.
-
-Still failing? Download the Full environment ZIP in your browser from the [rootfs-v2 release](https://github.com/Santoshkurmi/antigem/releases/tag/rootfs-v2) or [Hugging Face](https://huggingface.co/datasets/santoshkurmi/rootfs-v2/tree/main), then choose **From a ZIP file**.
+![Download is the first of four starter installation steps.](/screens/b11-linux-progress.webp "frame")
 :::
 
-:::details "Not enough space" or the install fails while unpacking
-The Full environment needs about 2 GB of free space once installed (and room for the download). Free some space and try again.
+### Choose your tools
+
+Start with the recommended selection if you have enough space. For a smaller setup, scroll to **Select core tools only**. Git lets you work with repositories, Zsh is the shell, ripgrep searches files, OpenSSH connects to other computers and zip tools handle archives. Locked boxes are required.
+
+Python and Node.js run scripts and development servers. Clang and Make compile native code. Choose Go, Rust or Java when a project needs them. You can add packages from Terminal later.
+
+:::gallery
+![Change the package mirror here if the default source fails.](/screens/b11-choose-tools.webp "frame")
+
+![Scroll to Additional tools to select only what you need.](/screens/b11-more-tools.webp "phone")
 :::
 
-:::details I skipped the Linux setup. How do I install it later?
-**Skip** (top right) and **Skip for now** let you go into the app without a Linux environment, for example if you only use [server mode](../05-power-features/02-server-mode.md) or [Connect to PC](../05-power-features/03-connect-to-pc.md). The setup screen comes back the next time you open AntiGem, and opening the terminal offers to install it too.
+Tap **Upgrade and install**. AntiGem updates existing packages, installs selected tools, checks them and sets up the shell. Keep the app open. **Show terminal** reveals the live installer. Closing that view leaves installation running.
+
+:::gallery
+![Watch the five tasks in the second installation stage.](/screens/b11-packages.webp "frame")
+
+![Individual mirrors can fail while the installer finds one that works.](/screens/b11-packages-terminal.webp "frame")
 :::
 
-:::details It says "Not available on this phone"
-Your phone has a 32-bit processor, and the Linux environment needs a 64-bit one. Tap **Continue to AntiGem**: you can still use [server mode](../05-power-features/02-server-mode.md) (the agents run on a computer or server) or SSH.
-:::
+Wait for **Linux environment installed**, then tap **Next: choose your agents**.
 
-:::details I left the app during the install
-If you only switched to another app (or tapped **Continue in background**), the install keeps going and shows its progress in the notification. If AntiGem was closed completely and the install stopped, open AntiGem again: the setup screen comes back and you can start the install again.
-:::
+### Other ways to install
 
-:::details I said no to Notifications or Files
-Open Android's **Settings → Apps → AntiGem → Permissions** (or **Notifications**) and allow it there. For Files, look for **All files access** or **Files and media**. The exact names differ between phone makers.
-:::
+- **From a ZIP file** imports a compatible Linux archive. Choose the ZIP without extracting it. Use this for a [previous environment backup](./08-moving-from-the-old-app.md). A ZIP of the app's source code won't work.
+- **Ubuntu chroot** requires a rooted device and a compatible build. Review the [separate Ubuntu guide](../05-power-features/04-ubuntu-chroot.md) before giving root access.
+- **Use a server or PC** skips this local download. Select [Server mode](../05-power-features/02-server-mode.md) or [Connect to PC](../05-power-features/03-connect-to-pc.md). After setup, complete the connection on the page that opens. Projects and credentials on that machine can differ from the phone.
+- **Skip for now** leaves local tools unavailable. Type the displayed confirmation exactly if asked. Resume from Terminal or **Settings → Connections → Where agents run**. Selecting an agent alone won't install Linux.
+
+## 3. Choose your agents
+
+Select at least one agent. If you're trying AntiGem for the first time, start with one you already have access to. [Compare the options](../02-agents/01-overview.md). Tap the button showing your selection.
+
+Enabling an agent makes its controls available. It may still need a download, sign-in or model. You can change the selection later under **Settings → Agents → Manage agents**. Finish active work before applying a restart.
+
+## 4. Make it yours
+
+Tap a theme to preview it. Review the optional companion and terminal icon choices. The extra terminal icon opens a different view of the same installation. Tap **Continue**. Change colors later under **Settings → Appearance → Theme & colors**.
+
+## 5. Stay safe and finish
+
+Read the security review. A coding agent can run commands and change files on its host. Start with a practice folder and review requests before allowing changes. Complete the review and check the summary. For local use tap **Start using AntiGem**. A remote selection takes you to connection setup.
+
+[Connect an agent and send your first message →](./07-first-chat.md)
+
+## When installation stalls
+
+| Last thing you see | Try this first |
+| --- | --- |
+| **Allow notifications** again | Open Android's app notification settings for AntiGem, enable the main switch and return. Work policies may restrict it. |
+| **Finding package…** or download error | Check that GitHub opens from this network. Read the error under output. Retry after reconnecting or use **Change source** where offered. |
+| **Unpack files** or **Configure shell** | Check internal storage. If importing a ZIP, confirm the archive and architecture. Keep your original backup untouched. |
+| Checking mirrors with some marked **bad** | Let the installer finish testing alternatives. If none work, change **Package mirror** and retry. |
+| **Upgrade Termux** or **Install selected packages** | Tap **Show terminal**. If counters are changing, let the download continue. Answer any package configuration question before closing the terminal view. Read the proposal before replacing a file you edited. |
+| **Installation interrupted** or an exit code | Read the last error above the code. Fix storage, network or mirror access, then use **Retry**. Reopening the wizard can return to an earlier prerequisite. |
+| Setup completed but chat is offline | Check the selected host, then open **Settings → About & help → Troubleshoot**. A working terminal only confirms shell access. The agent, account and selected model still need to work. |
+
+If you need [help](../08-help/04-get-help.md), include the failed stage, architecture and last relevant error. Remove personal paths, codes, email addresses and keys first.

@@ -1,7 +1,7 @@
 ---
 title: Key concepts
 description: What every word in AntiGem means. Agents, models, MCP, the bridge, projects and more, in plain words.
-updated: 2.0.4-beta.2
+updated: 3.0.0-beta.11
 ---
 
 AntiGem puts a lot of tools in one app. This page explains each word you'll meet, in a few sentences, with a link to its full page. The other docs pages link here when they use one of these words.
@@ -10,7 +10,7 @@ AntiGem puts a lot of tools in one app. This page explains each word you'll meet
 
 ### Agent
 
-An **agent** is an AI program that can do work, not only answer questions. It reads your files, writes code, runs commands in the terminal and checks the result, then tells you what it did. AntiGem runs five agents: **Antigravity**, **Claude Code**, **OpenCode**, **Codex** and **DeepSeek Harness**. You choose which ones are on, and which one each chat uses. See [Choosing an agent](../02-agents/01-overview.md).
+An **agent** is an AI program that can do work, not only answer questions. It reads your files, writes code, runs commands in the terminal and checks the result, then tells you what it did. In this edition, choose **Antigravity**, **Claude Code**, **OpenCode** or **Codex** for coding. **On-device** is an option for local conversation. See [Choosing an agent](../02-agents/01-overview.md).
 
 ### Model
 
@@ -18,7 +18,7 @@ The **model** is the AI "brain" an agent uses, like Gemini, Claude Sonnet or GPT
 
 ### Provider
 
-A **provider** is the company or service that runs a model: Google, Anthropic, OpenAI, OpenRouter, or your own computer with Ollama. Antigravity, Claude Code and Codex come with their own provider. OpenCode, and Claude Code with extra providers, can use many others. See [Bring your own models](../02-agents/08-bring-your-own-models.md).
+A **provider** operates a model or API. For example, OpenCode can run on Android and ask a model on your PC for an answer. A subscription and an API key may have separate billing. See [provider setup](../02-agents/08-bring-your-own-models.md).
 
 ### Plan or API key
 
@@ -57,11 +57,11 @@ Antigravity runs as a **hub**: Google's `agy` program started in a mode that the
 
 ### Where agents run
 
-By default everything runs on the phone. **Settings → Where agents run** lets you choose: **AntiGem** (the built-in Linux environment), the **Ubuntu chroot** (rooted phones) or **your server**. The app looks the same in all three. See [Where agents run](../06-settings/04-where-agents-run.md).
+By default everything runs on the phone. **Settings → Connections → Where agents run** lets you choose: **AntiGem** (the built-in Linux environment), the **Ubuntu chroot** (rooted phones) or **your server**. The app looks the same in all three. See [Where agents run](../06-settings/04-where-agents-run.md).
 
 ### Server mode
 
-In **server mode**, the agents, your projects and the terminal run on a computer you own (a VPS, a home server, a spare PC). The phone only shows the app. Agents keep working while the phone sleeps, and the phone stays light. See [Server mode](../05-power-features/02-server-mode.md).
+In **server mode**, the bridge, agents and project folders live on a reachable computer. Check the terminal connection separately. See [Server mode](../05-power-features/02-server-mode.md).
 
 ### Ubuntu chroot
 
@@ -129,13 +129,13 @@ In **plan mode** the agent only reads and thinks. It writes a plan and waits for
 
 ### Checkpoint
 
-With **checkpoints** turned on, AntiGem saves a hidden copy of your project before every message you send. If an agent breaks something, you can put the files back the way they were before that message, with a preview first. Checkpoints are off by default and work in git projects. See [Project checkpoints](../05-power-features/11-project-checkpoints.md).
+**Checkpoints** save eligible project files in Git projects when you enable them. Review the preview before restoring. Ignored and oversized files may be missing. See [Project checkpoints](../05-power-features/11-project-checkpoints.md).
 
 ## How models work
 
 ### Thinking and effort
 
-**Thinking** lets a model reason step by step before it answers. **Effort** sets how hard it tries. More thinking gives better answers on hard problems, but takes longer and uses more of your limits. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
+**Thinking** or **Reasoning** controls how a supported model works on a problem. Higher effort can take longer and cost more. The agent may show a short summary or no details. See [Models and usage](../02-agents/07-models-and-usage.md).
 
 ### Context window
 
@@ -177,9 +177,9 @@ A **mini app** is a small app made of HTML, CSS and JavaScript, often built by a
 
 ## Phone and power tools
 
-### ADB Connect
+### Device access
 
-**ADB Connect** gives the terminal and the agents shell access to the phone itself, through Wireless debugging, Shizuku or root. That lets them install apps, read logs and more. See [ADB Connect, Shizuku and root](../05-power-features/07-device-access.md).
+**Device access** gives the terminal and the agents shell access to the phone itself, through Wireless debugging, Shizuku or root. That lets them install apps, read logs and more. See [Device access, Shizuku and root](../05-power-features/07-device-access.md).
 
 ### Android automation
 
@@ -187,7 +187,7 @@ A **mini app** is a small app made of HTML, CSS and JavaScript, often built by a
 
 ### REA
 
-**REA** (reverse engineering) lets agents look inside Android apps: unpack and decompile APKs, Flutter, React Native and native code. See [Reverse engineering](../05-power-features/06-reverse-engineering.md).
+**REA** adds tools for examining Android packages you are authorized to review. See [setup and connection status](../05-power-features/06-reverse-engineering.md).
 
 ### EGM
 
