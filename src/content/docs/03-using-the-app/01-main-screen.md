@@ -1,147 +1,95 @@
 ---
-title: "The main screen"
-sidebar: "Main screen and moving around"
-description: "The chat header, the seven screens of the app, and how to move between them with the switcher, shortcuts and the Back button."
-updated: 2.0.4-beta.2
+title: "Find your way around AntiGem"
+sidebar: "Main screen & navigation"
+description: "Open the sidebar, find Settings, switch between pages and put the chats you use most on the bottom bar."
+updated: 3.0.0-beta.11
 ---
 
-AntiGem opens on the **Chat** screen. From there you can reach six more screens: the code editor, the terminal, the browser, notes, files and the Run screen. This page shows what is on the main screen and every way to move around.
+From **Chat**, tap the menu at the top left to open the **sidebar**. Your conversations are here. The gear at the bottom opens **Settings**. If the keyboard is open and you see only a search field, close search first.
 
-**Where:** the screen you see when you open AntiGem. The floating switcher is on the right edge of every screen.
+## Read the chat header
 
-![The empty chat: the header with ☰, the title, Select Project and the New chat button; the agent tabs; the message box with +, the model chip and the voice buttons; Gemmy floating](/screens/main_empty_chat.webp "frame")
+- **Top left** opens the sidebar. A Back arrow here takes you to the previous conversation when you followed a link to a child chat.
+- **Title** identifies the conversation. Long-press a saved chat's title for **Add to home screen**. Use **⋮ → Rename** to give the chat a searchable title.
+- **Project** appears just below the title. In a new draft, tap **Select Project** to choose a working folder. In an existing chat, **Outside** means there is no project. A cloud project belongs to its cloud machine.
+- **Status dot** next to the project opens the list of agents. The dot can show several agents at once. Read the label for the one you want. Once a conversation has started, tapping its project line also opens status.
+- **⋮** at the top right holds the chat's actions and shortcuts that didn't fit. On a narrow screen, **Choose project**, agent status and **Screen stays on** can move here.
 
-## The screens
+If you see **Not installed**, **Sign in required** or **Offline**, tap the action next to that agent. [Get a stalled chat working again](/docs/using-the-app/chat-troubleshooting/) explains which layer to check before restarting.
 
-AntiGem has seven screens. Switching between them closes nothing: your open files, terminals, browser tabs and notes stay where you left them.
+### Put a shortcut next to the menu
 
-| Screen | What it is for | Page |
-| :--- | :--- | :--- |
-| **Chat** | Talk to an agent and watch it work | [Chat](./02-chat.md) |
-| **IDE** | Edit code, use Git, run a file | [Editor and Git](./05-editor-and-git.md) |
-| **Terminal** | A Linux shell with `pkg` and `apt` | [Terminal](./07-terminal.md) |
-| **Browser** | Open web pages and test your own sites | [Browser](./08-browser.md) |
-| **Notes** | Notes and to-do lists | [Files and notes](./09-files-and-notes.md) |
-| **Files** | Browse, copy, move and open files | [Files and notes](./09-files-and-notes.md) |
-| **Run** | A folder's commands and their live output | [The Run screen](./06-run.md) |
+Open **Settings → Chat & navigation → Header shortcuts**. Under **Chat header icons**, enable and reorder **New Chat**, **IDE**, **Terminal**, **Web Browser**, **Files**, **Run** or **Notes & To-dos**. The first available shortcut sits beside **⋮** when space allows. Look in **⋮** for the others. A ring around the Run shortcut means a command is running.
 
-## The chat header
+## Switch pages
 
-The bar at the top of the Chat screen. From left to right:
+Tap the floating handle to open the row of icons or the **Pages** overview, depending on your setup. Tap the page you want. If you use a bottom bar, tap an icon there. To see more icons, swipe sideways. You can also hold a tab, slide over the row and release on your destination.
 
-### Open Drawer (☰)
+| Choose | When you want to |
+| --- | --- |
+| [Chat](/docs/using-the-app/chat/) | Ask a question, review a change or continue an earlier task. |
+| [Files](/docs/using-the-app/files-and-notes/) | Browse a phone or host folder, move files or check storage. |
+| [IDE](/docs/using-the-app/editor-and-git/) | Edit a file or review differences in Git. |
+| [Terminal](/docs/using-the-app/terminal/) | Type a command directly into a shell. |
+| [Run](/docs/using-the-app/run/) | Save a project command and follow its output. |
+| [Web Browser](/docs/using-the-app/browser/) | Read a site or open a web preview. |
+| [Notes & To-dos](/docs/using-the-app/files-and-notes/) | Jot down an idea or keep a checklist. |
+| [Teams](/docs/power-features/teams/) | Work with several members or review a task. |
+| [Private Space](/docs/power-features/private-space/) | Open your protected personal records. |
+| [Network Interceptor](/docs/power-features/network-interceptor/) | Inspect traffic from your own app when capture is configured. |
 
-**☰** (top left) opens the drawer with your chat history, search, Settings, Themes and Mini Apps. You can also swipe right from the left edge of the screen. See [Chat history](./03-chat-history.md).
+For [Mini Apps](/docs/power-features/mini-apps/), open the **sidebar → Mini Apps**. You can also find **Accounts** or a PC connection shortcut there when available.
 
-When you opened this chat from a link in another chat (for example a subagent's chat, or a task Jarvis points to), a **Back** arrow takes the place of ☰. It returns you to the chat you came from.
+### Find a page missing from the bar
 
-### The chat title
+1. Tap with two fingers to open **Pages**. If nothing happens, enable **Settings → Chat & navigation → Navigation pills → Tap action & overview → Two-finger tap**.
+2. With TalkBack on, focus a bottom tab and choose **Pages** from its actions instead.
+3. Tap a page to open it. Hold and drag a card to move it in the overview. The bottom bar has its own order.
+4. To keep that page on the bar, use **Bottom navigation → Pinned pages and chats**.
 
-The name of the open chat. A new chat shows **New Chat** until the agent gives it a real title, which then fades in. To rename a chat, use its menu in the drawer.
+Inside **Settings**, the floating controls and bottom bar disappear so you can use the whole screen. Press Back to leave Settings. In **Web Browser**, the upper row controls the webpage and the lower row switches app pages. The tab count opens browser tabs.
 
-### Select Project
+## Choose a bottom bar or floating controls
 
-The rounded chip right of the title. Before the first message it reads **Select Project** with a small arrow (**Choose project**). Tap it to pick the folder the agent works in. See [Projects](./04-projects.md).
+Open **Settings → Chat & navigation → Bottom navigation**. Set **Navigation style** to **Bottom bar**, **Floating pills** or **Both**. This changes the main Android window. You can use **Try the bottom bar** while using floating pills to try the gestures without switching layouts.
 
-After the first message, the project of a chat can't change. The chip then shows the project's folder name, or **Outside** for a chat without a project. An Antigravity cloud chat shows **☁** and its cloud project.
+- Under **Pinned pages and chats**, check at least three pages. Drag their handles into your preferred order. Chat shortcuts are extra.
+- Use **Bar size** if icons feel cramped. Turn off **Haptic feedback** for quiet switching.
+- Turn off **Hide with keyboard** to keep the bar above the keyboard when space permits. In chat, look along the message box. Dismiss the chat menu or sidebar first if it covers the bar.
 
-### The agent status dot
+### Pin a conversation for one-tap access
 
-A small dot at the start of the project chip. It has one slice for each agent you turned on, colored by that agent's state, and it pulses while something is starting. Tap the dot (or, after the first message, the whole chip) to see the **AGENTS** list:
+1. Enable **Bottom bar** or **Both**. Open the chat sidebar and long-press an existing conversation.
+2. Choose **Pin to bottom navigation bar**. Pick an icon or **Choose picture**. Adjust the square crop, then **Save**.
+3. Open the shortcut. To return to your previous regular chat or unsent draft, tap the regular **Chat** icon. If there was no regular chat, a new draft opens.
+4. To change the icon, tap it in **Pinned pages and chats**. To remove it, uncheck that shortcut or use **Unpin from bottom navigation bar** in the chat menu. Your messages stay in the sidebar.
 
-- Each agent with its state: **Ready**, **Starting…**, **Offline**, **Sign in required**, **Not installed**, **Error** and others, with your account under it when signed in.
-- A button for the fix when there is one: **Sign in**, **Install**, **Set up**, **Start**, **Restart**, **Retry**, **Check** or **Open**.
-- **Server logs**: the output of the local server that runs the agents. Useful when an agent won't start.
-- **Restart server**: restarts that server. Running replies stop.
+**Pin to top** moves a conversation up the sidebar. **Add to home screen** puts a shortcut in Android's launcher. [Organize chat history](/docs/using-the-app/chat-history/) covers both.
 
-### Screen stays on
+## Adjust the floating switcher
 
-While an agent works (or a Jarvis task runs), a small sun appears in the project chip and the screen doesn't turn off by itself. Tap the sun to see why: **The screen won't turn off by itself while:** followed by the reasons, for example "Claude is replying in …". It turns off normally again once the work is done.
+Open **Settings → Chat & navigation → Navigation pills**.
 
-### New chat and other shortcuts
+### Main pill & icons
 
-The icons at the right end of the header. By default there is one: **New chat**, which starts a new, empty chat with your default agent.
+Choose **Floating pill** to drag the control around the screen or **Right edge handle** to slide it up and down the right side. Choose a **Handle design** such as **Half-moon**. Use **Try handle** with **Page icons only** or **Two pills** selected to try an icon and **Collapse Switcher** without leaving Settings.
 
-You can add shortcuts to the other screens (**Open IDE**, **Open Terminal**, **Open Browser**, **Open Notes**, **Open Files**, **Open Run panel**), remove **New chat**, or change their order, in **Settings → Appearance → Chat Header Icons**. While a command runs on the Run screen, a ring spins around the Run icon. See [Appearance](../06-settings/03-appearance.md).
+**Pill symbol**, **Expansion layout**, **Icon direction**, the size controls and **Idle opacity** change how the handle looks when closed or open. **Auto-collapse** folds the icons away after a delay. On the open strip, hold an icon or the collapse control to flip between vertical and horizontal.
 
-### Below the header
+### Tap action & overview
 
-- **The agent tabs.** A new, empty chat shows one tab for each agent you turned on (Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness). Tap one to choose who answers. With only one agent turned on, there are no tabs. Turn agents on or off in **Settings → Agents**. See [Choosing an agent](../02-agents/01-overview.md).
-- **The message box** at the bottom, with **+**, the model chip and the voice buttons. See [Chat](./02-chat.md#the-message-box).
+Set **What a tap opens**. Choose **Page icons only** for just the shortcuts or **Two pills** for separate shortcuts and overview. Choose **Page overview only** for one pill that opens the grid or list. Double-tap the main pill to go back. Use **Overview layout** to fit all pages on screen or show larger cards. **Remember scroll position** returns to the same part of a long list.
 
-## Moving between screens
+### Pages & order
 
-### The floating switcher
+Choose which pages the switcher should show. Move frequently used pages near the start. If the icon you need is missing, check this list and confirm that its feature is available on your current connection.
 
-A small round button with an arrow, floating on the right edge of every screen. It is always there.
+### Position & lock
 
-- **Tap it** (**Expand Switcher**) to open it. It shows one icon per screen: **Chat**, **IDE**, **Terminal**, **Browser**, **Notes** and **Files**. The screen you are on is highlighted.
-- **Tap an icon** to go to that screen.
-- **Double-tap it** to jump back to the screen you were on just before.
-- **Tap the arrow** at its end (**Collapse Switcher**) to fold it up again.
-- **Drag it** to move it anywhere on the screen. It remembers the place.
-- **Hold an icon or the arrow** for half a second to turn it from a column into a row, or back.
+If the control covers **Send**, drag it away and enable **Keep above the input box**. If dragging does nothing, turn off **Lock the pills in place**. You can enable an open-panel lock button or **Long-press pill to lock** and adjust **Lock hold duration**. If you lose the control, choose **Reset main pill to right center**.
 
-The **Run** screen isn't in the switcher by default. You can add it, remove other icons, change the order, pick the layout and make it fold up by itself after a few seconds in **Settings → Appearance → Floating App Switcher**. See [Floating chat, switcher and Gemmy](./10-floating-chat-and-gemmy.md#the-floating-switcher).
+## Return to the last page or exit
 
-> [!NOTE]
-> The **Terminal** icon needs a shell. If the Linux environment isn't installed yet (and you don't use a server or SSH), AntiGem offers to install it instead of opening the terminal.
+Back first closes a menu, search, keyboard or panel. Some pages handle Back themselves, such as Files moving up a folder or Browser returning to the previous webpage. Back then follows your actual path through the app. At the root, it can put AntiGem in the background.
 
-### Other ways to get to a screen
-
-- The header shortcuts on the Chat screen (see [New chat and other shortcuts](#new-chat-and-other-shortcuts)).
-- In the IDE, **AI Chat** (the sparkle icon, top right) goes back to the chat.
-- A text file the agent mentions in the chat opens in the IDE when you tap its path.
-- In Files, **Open this folder in IDE** opens the IDE on that folder.
-- In the IDE, **▾** (Run Configurations) → **Open Run screen** opens the Run screen.
-- While a command runs, a round **Run** bubble floats on the other screens. Tap it to open the Run screen.
-
-### The Back button
-
-Android's Back button (or the back gesture) works like this:
-
-- **Each screen uses Back for its own things first:** closing a panel or a dialog, leaving a search, going up one folder in Files, going back one page in the browser.
-- **After that, Back returns to the screen you came from.** If there is none, it goes to Chat.
-- **On the Chat screen, Back puts AntiGem in the background.** It doesn't close the app: agents, terminals and runs keep working. Open AntiGem again to continue where you were.
-
-### Close the app completely
-
-Back never closes AntiGem. To stop everything (agents, the local server, terminals and runs):
-
-- Open the drawer (**☰**) and tap the red power icon at the top right (**Exit App**), then **Exit App**, or
-- tap **Exit** in AntiGem's notification.
-
-See [Running in the background](./11-background-and-notifications.md).
-
-## What floats over the screens
-
-Some things float over every screen:
-
-- **Gemmy**, the little buddy. See [Floating chat, switcher and Gemmy](./10-floating-chat-and-gemmy.md#gemmy).
-- **The Run bubble**, while a command runs. See [The Run screen](./06-run.md).
-- **The Jarvis orb**, only when Jarvis is turned on. See [Jarvis](../05-power-features/01-jarvis.md).
-
-## Troubleshooting
-
-:::details The status dot is red or grey and the agent won't answer
-The agent isn't ready: it may be signed out, not installed, or the local server may have stopped. Tap the dot to see each agent's state. Tap the button next to the agent (**Sign in**, **Install**, **Start**…). If that doesn't help, tap **Restart server**. If it still fails, open **Server logs** and send the last lines when you [ask for help](../08-help/04-get-help.md).
-:::
-
-:::details I pressed Back and the app disappeared
-That is normal. Back on the Chat screen moves AntiGem to the background instead of closing it, so your agents keep working. Open AntiGem from the launcher or its notification to come back.
-:::
-
-:::details The switcher covers something I need to tap
-Drag it somewhere else. To put it back to its first place, use **Settings → Appearance → Floating App Switcher → Reset Screen Position to Right-Center**.
-:::
-
-:::details The Select Project chip doesn't open the project list
-After the first message, a chat keeps its project and the chip shows the agents' status instead. Start a new chat (**New chat**) to pick another project.
-:::
-
-:::cards
-- [Chat](./02-chat.md) — The message box, replies, tool cards and approvals.
-- [Chat history](./03-chat-history.md) — The drawer: find, rename, export and share chats.
-- [Projects](./04-projects.md) — Pick the folder the agent works in.
-- [Floating chat, switcher and Gemmy](./10-floating-chat-and-gemmy.md) — The floating helpers.
-:::
+To end local work, save your files and check running tasks first. Open the sidebar, tap **Options** beside the gear, choose **Exit App** and read the confirmation. You can also use **Exit** in the ongoing notification. See [Background work and notifications](/docs/using-the-app/background-and-notifications/) before leaving a job running.

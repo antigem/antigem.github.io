@@ -1,144 +1,83 @@
 ---
-title: Projects
-description: "What a project is, how to pick one for a chat, make a new one, clone one from Git, or open any folder, also on phone storage."
-updated: 2.0.4-beta.2
+title: Choose a project or start a new one
+sidebar: Projects
+description: Give a coding agent a working folder, find an existing project, or start from a template or Git repository.
+updated: 3.0.0-beta.11
 ---
 
-A **project** is the folder the agent works in. The agent reads the files in it, changes them and runs its commands there. You choose the project when you start a chat, and the code editor opens the same folder.
+A **project** is a folder on the machine where your coding agent works. It might contain a single page called `index.html` or thousands of files. Choose a specific project folder so your agent starts in the right place. Its permission settings determine what else it can access.
 
-**Where:** on the Chat screen, before your first message, tap **Select Project** (the chip right of the chat title, top of the screen).
+For a question like “What is a loop?” choose **No workspace**. For “Change the headline on my site,” pick the folder with the site's files. An [on-device model](/docs/power-features/on-device-models/) can discuss text you provide, but it has no file tools.
 
-## How it works
+## Open an existing project in chat
 
-- **One project per chat.** You pick it before the first message. After that the chat keeps it: the chip shows the folder's name and can't change it. To work in another folder, start a new chat.
-- **The project is a normal folder.** Nothing special is added to it. You can open it in the [IDE](./05-editor-and-git.md), the [terminal](./07-terminal.md) and [Files](./09-files-and-notes.md) too.
-- **Picking a project also sets the IDE's project**, so the editor shows the files the agent is working on.
-- **Projects live where the agents run.** On this phone, that is AntiGem's Linux environment (your home folder is `~`). With a [server](../05-power-features/02-server-mode.md) or a [PC](../05-power-features/03-connect-to-pc.md), the projects are folders on that machine.
+1. Check **Settings → Connections** to see where agents run. If you use a PC or server, connect to it first.
+2. Open a **new chat**. Choose a coding agent, then tap **Select Project** in the header. On a compact layout, look under **⋯ → Choose project**.
+3. In **Choose project**, look at the path under each name. Two folders called `website` can contain different versions. Choose the right one.
+4. If the folder is missing, tap **Refresh**. For a project elsewhere, tap **Open folder**, use **Places** to reach its parent and open the folder itself. Tap **Use this folder**.
+5. Check the project name in the chat header. Opening a local or server folder here also selects it in the [IDE](/docs/using-the-app/editor-and-git/).
+6. Send a small first request to confirm the location.
 
-## Pick a project
+```text
+Tell me the working folder and list its top-level files.
+Read only. Leave the files unchanged.
+```
 
-:::steps
-### Open the project list
+Compare the response with **IDE → ☰ → Explorer**. If you recognize the names, you're ready to work. If the location is wrong, stop any ongoing operations and open a fresh chat with the correct project.
 
-Tap **Select Project** at the top of a new chat. The **Select Workspace** list opens, with the number of available workspaces.
+## Make a new project
 
-### Choose a folder
+1. From the new chat, open **Select Project → Open folder**. Open the **parent** folder where you want to keep the project. **Places → Projects** is a good starting point when available.
+2. Tap **+ → Project from template**. Enter a new **Project name**, such as `pocket-list`. Leave slashes out of the name.
+3. Pick **Web** for an HTML, CSS and JavaScript site, **Blank** to create your own files, or **Python**, **Node.js**, **Kotlin** or **C++** for a program.
+4. Tap **Create & open**. The new folder becomes your project. Open **IDE → ☰ → Explorer** to see the starter files.
 
-Tap a project. The one in use is marked **Active**. The list closes and the chip shows the project's name.
+A template supplies files. You may still need a language runtime or compiler on that machine to run the program. Try the [first web app walkthrough](/docs/guides/build-a-web-app/) for a small example.
 
-![The Select Workspace list: General (No Workspace), a project with its path, and the Use Git Repository… and Browse or Open Other Folder… buttons](/screens/chat_project_picker.webp "frame")
-
-### Send your first message
-
-From now on this chat works in that folder.
-:::
-
-### The project list
-
-The list shows:
-
-- **General (No Workspace)** at the top: "Chat without attaching to a directory". Use it for questions that need no files. After the first message such a chat shows **Outside** in the header.
-- **Every folder inside `~/projects`.**
-- **Every folder you picked before**, from any place, and the projects of your earlier chats. AntiGem remembers them.
-
-Each row shows the folder's name and its full path. **Refresh** (top right) reads the list again, for example after you made a new folder in the terminal. **Close** (×) closes it without changing anything.
-
-### Cloud projects
-
-In Antigravity chats with cloud agents turned on, the list also has a **Cloud** part: projects that run in Google's cloud with your GitHub repositories, "also while the phone is off". It has **New cloud project** and **Manage**. See [Antigravity](../02-agents/02-antigravity.md).
+You can also create a project from the **+** button in **Files** on the agent's machine. If you only want an empty directory for photos or documents, choose **Folder** instead.
 
 ## Clone a project from Git
 
-Get a project from GitHub (or any Git server) straight into a new chat.
+Cloning downloads a working copy and its Git history. You can edit that copy without publishing anything.
 
-:::steps
-### Open the clone window
+1. In **Choose project**, tap **Clone repo**.
+2. Paste the repository's HTTPS address into **Repository URL**. Use the repository's main URL, without a file path, branch page or access token. If you're signed in, you can also search your repositories.
+3. Leave **Project name (optional)** blank to use the repository name. For a second copy, enter a new name using letters, digits, underscores, hyphens or periods.
+4. Tap **Clone**. Check the target directory in the progress log. When cloning finishes, the chat uses the new project.
 
-In the project list, tap **Use Git Repository...** at the bottom. The **Clone Git Repository** window opens.
+A local Termux clone can appear directly under your home folder, such as `~/pocket-list`. A server or Ubuntu environment can use a configured projects folder such as `~/projects/pocket-list`. Use the actual path displayed.
 
-### Paste the address
+If you stop a long download, check the destination in Files before retrying. A partially filled directory can prevent the next clone. Choose a different name if you need to preserve it.
 
-In **Repository URL**, paste the `https://` address of the repository, for example `https://github.com/owner/repo`. Only `https://` addresses work.
+For private repositories, connect [GitHub](/docs/power-features/github/) or [GitLab](/docs/using-the-app/gitlab/) on the same machine first. For a complete example, follow [Start from GitHub](/docs/guides/start-from-github/).
 
-When you are signed in to GitHub in **Settings → GitHub**, private repositories work too, and you can pick one from your own list (**Search repositories**). See [GitHub](../05-power-features/10-github.md).
+## Where to keep files
 
-### Name it (optional)
+| Location | When to use it |
+| --- | --- |
+| Home (`~`) or `~/projects` | Code, command-line tools, Git and installed dependencies. Each environment has its own home. |
+| Phone's shared storage | Documents, pictures and exports. Android can limit direct execution and symbolic links here. |
+| A PC, server or Ubuntu folder | Projects whose tools and dependencies live there. Connect to that environment before opening the folder. |
+| Antigravity cloud project | A cloud session with repositories available to that project. Pick **New cloud project** in the cloud section when enabled. See [Antigravity](/docs/agents/antigravity/). |
 
-**Project name (optional)** sets the folder's name. Leave it empty to use the repository's name. Use only letters, numbers, `.`, `_` and `-`.
+If Android asks for **All files access**, allow it only if you want to work with shared storage. For a file from another app, you can also [share a copy](/docs/using-the-app/moving-files/) to your project. If package installation fails in Downloads, copy the project to your Linux home and reopen it there.
 
-### Clone
+## Change projects without losing your place
 
-Tap **Clone**. The window shows git's progress live. **Stop** cancels it. When it is done, the new folder becomes the chat's project and the window closes by itself.
-:::
+- **Chat** keeps the project chosen for its first message. Start a new chat to work somewhere else.
+- **History** can filter chats by project. A sidebar folder such as “Work” groups conversations and leaves files in their original locations.
+- **IDE** can open another folder independently. Check open tabs because files from the previous project can stay open.
+- **Run** has a folder selector. Check it before starting a command.
+- **Terminal** sessions keep their own current directories. Run `pwd` to see yours. A terminal-only SSH connection may lead to a different machine.
 
-On this phone the repository goes into your home folder, as `~/<name>`. On a server or in the Ubuntu chroot it goes into the projects folder there (usually `~/projects/<name>`).
+To remove a manually added shortcut, open **IDE → ☰ → Select Project** or tap the current project name, then choose **Remove project** beside that entry. Files stay on disk. Folders under the configured projects directory can appear again when AntiGem rescans it.
 
-See the guide [Start from a GitHub project](../07-guides/02-start-from-github.md).
+## Fix a missing project or disabled picker
 
-## Open any folder
+**There's no Select Project button.** Finish or stop any active turn, leave read-only history or a voice call, and open a new empty chat. In an existing chat the header can show its current project without opening a picker.
 
-To use a folder that isn't in the list, tap **Browse or Open Other Folder...** at the bottom of the project list. A file browser opens, titled **Choose the chat's project folder**. It works like the [Files](./09-files-and-notes.md) screen: tap folders to go in, use the path bar at the top to go back up, and **Places** to jump to Home, Projects, Internal storage, Downloads and more.
+**The folder list is blank.** Open Files on the same machine and check its home. If Files is offline too, open **Settings → About & help → Troubleshoot**. Restore the connection, then return to **Choose project → Refresh**. A project on your phone will not automatically appear on a PC. [Copy files between machines](/docs/using-the-app/moving-files/) if you need them there.
 
-When you are in the folder you want, tap **Use this folder**. AntiGem adds it to the project list for next time.
+**Create & open fails.** Check the parent folder, available space and write access. If the project already exists, open the folder and tap **Use this folder**. Choose a new name for a separate copy.
 
-### Make a new project
-
-In the same browser you can start a fresh project:
-
-:::steps
-### Go to the parent folder
-
-Open the folder that should hold the new project, for example **Projects**.
-
-### Create it
-
-Tap **Create** (the round button), then **Project from template** ("Python, Node.js, Web, Kotlin, C++…").
-
-### Fill in the name and template
-
-In **New project**, type a **Project name** and pick a template: **Python**, **Node.js**, **Web**, **Kotlin**, **C++** or **Blank**. **Default:** Python.
-
-### Create & open
-
-Tap **Create & open**. The folder is made from the template and becomes the chat's project.
-:::
-
-If it fails with "Could not create the project (does it already exist?)", a folder with that name is already there: pick another name.
-
-## Use phone storage
-
-You can use a folder on your phone's storage (where your downloads, documents and photos are) as a project. In the folder browser, tap **Places** → **Internal storage**, or **Downloads** / **Documents**, and pick a folder.
-
-AntiGem needs Android's **All files access** for this. It asks on first launch (**Files**: "Open projects and files on your storage"). If you skipped it, turn it on for AntiGem in Android's settings (on most phones under **Apps → Special app access → All files access**), then come back.
-
-> [!TIP]
-> Android's shared storage doesn't support symbolic links or running programs from it, so some developer tools (for example `npm install`) may fail in a project there. Keep code projects in your home folder or `~/projects`, and use phone storage for documents, media and files you want to open with other apps.
-
-## Projects in the IDE
-
-The IDE's side panel has its own project chooser at the top. It shows the same list, plus **Browse / File Manager...** and **+ New Project**. Folders you added yourself have an × (**Remove project**): it takes the folder off the list, and doesn't delete it. See [Editor and Git](./05-editor-and-git.md#the-project-sidebar).
-
-## Troubleshooting
-
-:::details My folder isn't in the project list
-Tap **Refresh** in the list. Only folders inside `~/projects` show up by themselves. For a folder anywhere else, use **Browse or Open Other Folder...** once; after that it stays in the list.
-:::
-
-:::details I can't change the project of a chat
-A chat keeps its project after the first message. Tap **New chat** and pick the project there.
-:::
-
-:::details Cloning fails
-Check the address: it must start with `https://`. A private repository needs you to sign in in **Settings → GitHub** first. If the project name is taken, type another one in **Project name (optional)**. The log in the clone window shows git's own error message.
-:::
-
-:::details Phone storage is missing or shows nothing
-AntiGem doesn't have **All files access**. Turn it on for AntiGem in Android's settings (on most phones under **Apps → Special app access → All files access**), then go back and tap **Refresh**.
-:::
-
-:::cards
-- [Chat](./02-chat.md) — Start working in your project.
-- [Editor and Git](./05-editor-and-git.md) — Edit the project's files and commit.
-- [Start from a GitHub project](../07-guides/02-start-from-github.md) — Clone, open, build.
-- [Project checkpoints](../05-power-features/11-project-checkpoints.md) — Undo what an agent did to your files.
-:::
+**The project is right but a file is missing.** Compare paths in the editor and Files. Save unsaved edits, refresh the file list, check hidden files and verify the current [Git branch](/docs/using-the-app/git/).

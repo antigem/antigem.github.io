@@ -1,189 +1,93 @@
 ---
-title: "Chat history, sharing and exporting"
-sidebar: "Chat history"
-description: "The drawer: find, pin, fork, rename, archive, export, share and delete chats, plus artifacts, accounts and exiting the app."
-updated: 2.0.4-beta.2
+title: "Find and organize a conversation"
+sidebar: "Sidebar & chat history"
+description: "Search inside messages, sort chats into folders, reopen archived work or trace a subagent from its parent chat."
+updated: 3.0.0-beta.11
 ---
 
-Every chat you have with any agent is kept in the drawer. From there you can open an old chat, search all of them, and copy, export, share or delete them. The drawer also holds the buttons for Settings, Themes, Mini Apps and your accounts.
+Tap the menu at the top left of **Chat**. Tap a conversation to reopen it. To act on a chat, **hold its title in the sidebar** or open that chat and tap **⋮** in its header. The **Options** button beside the Settings gear controls the sidebar as a whole.
 
-**Where:** on the Chat screen, tap **☰** (top left), or swipe right from the left edge of the screen.
+## Find a missing chat
 
-![The drawer: the header icons, the agent filters, a chat, and the bottom bar with Settings, Themes, Mini Apps and the accounts button](/screens/drawer_chat_list.webp "frame")
+1. If the chat is already open, use **Options → Current Chat** when available to jump to its place in the sidebar.
+2. Reset **All chats**, **All projects** and **All folders**. A single remaining filter can hide results. Expand a collapsed folder or project.
+3. Tap **Search** at the bottom. Try a word from the title. Use **Advanced Search** below if you remember only a phrase inside the conversation.
+4. Check **All chats → Show Archived Chats**. To bring a conversation back, hold its row, choose **Unarchive**, then return to **Show Chats**.
+5. Check **Settings → Agents → Manage agents**. If the agent is disabled, its history is hidden. Save active work before applying a change that restarts AntiGem.
+6. Check **Settings → Connections** and the account in use. Reconnect to the original phone environment, PC or server. A conversation stored on another machine can disappear from this list until you reconnect.
 
-## The drawer header
+If you never sent the first message, check [Offline messages](/docs/using-the-app/message-queue/) before looking for a transcript. If **Unable to load chats** appears, [restore the connection](/docs/using-the-app/chat-troubleshooting/) before changing or deleting data.
 
-At the top: the name **AntiGem**, then four icons on the right.
+### Search message contents
 
-### Search
+Suppose the title is “Fix startup” and you remember the phrase “port already in use.” A quick title search can miss that chat.
 
-The magnifier (**Search**) opens a search field, **Search chats**. As you type, the list shows only chats whose title matches, with "3 chats found" above it. **Clear** (×) empties the field. Tap **Search** again to close it.
+1. Tap **Options → Advanced Search**, or tap the sliders beside the active sidebar search.
+2. Type the phrase. Start with **All** and **All projects**. To shorten a long search, choose **Today**, **Past 7d** or **Past 30d** and the project. The time filter uses the chat's last activity.
+3. Immediate results can match titles, summaries, agent roles or models. Tap **Search message contents** to read the transcripts in the chosen set. Stay connected while the progress count advances. **Stop** ends the scan.
+4. Read the short preview and tap the matching chat. The result opens the conversation. Use [Prompts](/docs/using-the-app/revisit-a-chat/) to move among questions.
 
-For a deeper search, tap **Advanced Search** (the icon at the end of the field) or **Advanced Search ›** under it. See [Advanced search](#advanced-search).
+A scan can skip chats it cannot load. Reconnect, clear unnecessary filters and scan again. A different phrase or filter starts a new search. For a [Teams](/docs/power-features/teams/) conversation, try its title or a member's name in the main sidebar search.
 
-### Group by Workspace
+## Separate the project, folder and grouping
 
-The folder icon (**Group by Workspace**) sorts the list into groups, one per project folder. Chats without a project go into **General**, and pinned chats into **Pinned** at the top. Each group shows its number of chats and its 5 newest; tap **Show 3 more** (or the group's name) to see all of them, and **Show less** to fold it again. Tap the icon again (**Disable Workspace Grouping**) for one plain list.
+| Control | What changes |
+| --- | --- |
+| **Select Project** on a new chat | The working directory the agent will use. |
+| **All projects** in the sidebar | Which chats appear in the list. |
+| Folder icon beside **All projects** | Which personal collection of chats appears. |
+| **By date**, **By project**, **By folder** | How matching chats are arranged. |
 
-**Default:** off (one list, newest first).
+For example, put chats about a website and an Android project in one folder called *Release*. Filtering by *Release* and the website project together shows only the website conversations in that folder. **All projects** brings both projects back. Moving a chat never moves the project's files or interrupts a reply.
 
-### Show Archived Chats
+## Create and manage chat folders
 
-The box icon (**Show Archived Chats**) shows only your archived chats, under the title **Archived chats · 4**. Tap **Back to chats** (or the icon again, **Show Chats**) to go back to the normal list. See [Archive](#archive).
+1. Tap the folder icon beside **All projects → Manage folders** or choose **All chats → Manage folders**.
+2. Tap **New folder**. Enter a name, choose an icon and color, then save. Use the arrows in **Manage folders** to reorder folders.
+3. Hold a chat and choose **Move to folder**. Select the new folder. Choose **General** later to remove the assignment. A pinned chat stays near the top, and subagents follow their parent.
+4. To move several at once, hold a chat, tap **Select chats**, select more rows, then tap **Move to folder**.
+5. Switch to **By folder**. Hold the drag handle beside a chat and drop it on another visible heading. Tap the handle instead to pick from the full list. Tap a heading to collapse or expand it.
 
-### Exit App
+Hold a folder heading to edit or delete it. Deleting the folder returns its conversations to **General**. Use **Undo** immediately to reverse a move or folder deletion. Another change to folders ends the undo window.
 
-The red power icon (**Exit App**) closes AntiGem completely. It asks first: **Exit AntiGem?**. Exiting stops all background services, the local server, the agents and the terminals. Tap **Exit App** to confirm.
+### Start a draft in the right folder
 
-When you use the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md), the dialog has one more checkbox, **Also stop the Ubuntu chroot**. With it off, the agents in the chroot keep working while AntiGem is closed.
+Choose **New chat** from **Manage folders**, or select the folder filter and use **+** at the top of the sidebar. Use the new draft's **⋮ → Folder** to change the assignment. Pick the actual working project in the header before sending.
 
-## The agent filters
+### Change folder icons, counts and filters
 
-Under the header, a row of filters: **All**, then one per agent you use (**Antigravity**, **Claude**, **OpenCode**, **Codex**). Tap one to see only that agent's chats. With [Jarvis](../05-power-features/01-jarvis.md) turned on, a **Jarvis** filter lists Jarvis' chats and has a **New Jarvis chat** button. The row is hidden when there is only one agent.
+Open **Settings → Chat & navigation → Sidebar**. Use **Group chats by** for your usual layout. Choose whether to show the folder filter, names beneath titles, icons, icon colors, chat counts, running counts and drag handles. With the folder filter hidden, go to **All chats → Folder filter**.
 
-## The chat list
+**Show agent filter row** puts an agent selector above the list. Swipe sideways for more agents. The first icon restores **All chats** and keeps your project filter. Set color for this row separately from **Show agent icons on chats** and **Use color for chat icons**. You can show agent names, project names and time since activity independently. A project already selected or used for grouping can be omitted beneath each title.
 
-Chats are listed newest first, pinned chats on top. Tap a chat to open it.
+### Save your folder layout
 
-Each row shows the chat's title and how long ago it was last used. It may also show:
+In **Settings → Chat & navigation → Sidebar**, choose **Back up chat folders** and save the file privately. It contains folder names, order, icons and chat assignments on this device. Use [Backups](/docs/power-features/backups/) separately for conversations and project files.
 
-| You see | It means |
-| :--- | :--- |
-| A green dot | The agent is working in this chat right now. |
-| An amber dot | The chat has work going on in the background. |
-| **RUNNING** (green badge) | An Antigravity process for this chat is running. Tap it to see it, or stop it (see below). |
-| An orange chat icon | A Claude Code chat. |
-| A cloud | An Antigravity cloud chat. |
-| A pin | The chat is pinned to the top. |
-| A number with an arrow | The chat started subagents. Tap the arrow (**Expand subagents**) to list their chats under it, and again (**Collapse subagents**) to hide them. |
+Before choosing **Restore chat folders**, save your current layout. Restoring a trusted folder file replaces the organization for **all hosts and accounts on this phone**. Reconnect to each matching account and host to see the conversations. Restoring the layout cannot recover a deleted chat.
 
-### Active CLI Process
+## Keep, copy or remove a conversation
 
-Tap a chat's **RUNNING** badge to open **Active CLI Process**. It shows the chat, the model, how long it has been running (**Uptime**) and its process number.
+Open the chat's **⋮** menu or long-press its sidebar row.
 
-- **Terminate & Free RAM**: stops the process now, to free memory. The chat itself is not deleted.
-- **Keep Running**: closes the dialog.
+- **Rename** changes the title after you tap **Save**. Try a project name and outcome you can remember.
+- **Pin to top** moves a chat to **Pinned**. **Unpin** restores the usual order. To put a chat beside your app pages, [pin it to the bottom bar](/docs/using-the-app/main-screen/#pin-a-conversation-for-one-tap-access).
+- **Add to home screen** creates an Android launcher shortcut for an eligible top-level chat. Accept the launcher prompt. You can also hold the title at the top of an open chat.
+- **Archive** takes a chat out of the main list. Use **Show Archived Chats** to find it again.
+- **Fork Conversation** creates a separate conversation where supported. Give the copy a different title and confirm which one is open. Both can refer to the same project files. Make a separate project copy first if you need isolated changes.
+- **Restart chat** in Claude Code reloads the process for that conversation while keeping its history. Let current work finish before applying provider or tool changes.
+- **Copy Conversation ID** copies the identifier. Keep it private when posting screenshots.
+- **Share**, **Export Markdown (.md)** and **Export Standalone HTML** create readable copies. [Choose an export format](/docs/guides/share-or-export-a-chat/) before deleting anything.
+- **Delete Conversation** asks for confirmation. This removes the chat's messages permanently. It cannot reverse file edits. Archive instead if you may need the chat later.
 
-## The chat menu
+Read-only sessions, subagents and Teams chats have fewer or different actions. If a running Antigravity session offers **Active CLI Process**, inspect the title, model and uptime. Choose **Keep Running** to leave it alone. **Terminate & Free RAM** ends that running instance.
 
-Each chat has a **⋮** button (**Options**) at the right end of its row. Subagent chats, which are read only, have none.
+## Find a Codex subagent
 
-### Pin to top
+A subagent is an extra worker started by a parent conversation. To see what it did, expand the number and arrow beside the parent in the sidebar, then tap the child. A child with its own number can expand again. Use Back to return.
 
-Keeps the chat at the top of the list (in the **Pinned** group when grouping is on). **Unpin** puts it back in its normal place.
-
-### Copy Conversation ID
-
-Copies the chat's ID. You need it when a guide or a bug report asks for the conversation ID.
-
-### Fork Conversation
-
-Makes a copy of the chat, with everything said so far, and opens the copy. Use it to try a different direction without changing the original chat.
-
-### Rename
-
-Opens **Rename chat**. Type the new name and tap **Save**.
-
-### Restart chat
-
-**Claude Code chats only.** Restarts the Claude Code process of this chat, so its next message uses your current provider settings. Use it after you changed a provider or API key in Claude Code's settings. A message says "Restarted: the next message uses the current provider settings".
-
-### Export Markdown (.md)
-
-Saves the chat as a Markdown text file. The file goes to `Download/AntiGem/Exports` on your phone. A message at the bottom says where it was saved, with **Open**.
-
-### Export Standalone HTML
-
-Saves the chat as one HTML web page you can open in any browser, also in `Download/AntiGem/Exports`.
-
-### Share
-
-Saves the chat as an `.antigem` file in `Download/AntiGem/Exports` and opens Android's share menu, so you can send it to someone. See [Open a shared chat](#open-a-shared-chat).
-
-> [!CAUTION]
-> A shared or exported chat contains everything in it: your messages, the agent's replies, commands and file contents it showed. Check it before you send it to anyone.
-
-### Archive
-
-Moves the chat out of the main list without deleting it. Its subagent chats move with it. Find archived chats with **Show Archived Chats** in the header. **Unarchive** brings a chat back.
-
-### Delete Conversation
-
-Deletes the chat. It asks first: **Delete Conversation?** "This will permanently remove all messages and trajectory data." Tap **Delete** to confirm. This can't be undone. Files the agent made in your project are not deleted.
-
-## Advanced search
-
-The **Search Conversations** window searches more than titles: it also looks in the chat's topic summary and its model name. It says how many chats it searches ("120 total chats indexed").
-
-- Type in **Search by title, topic, or model...**.
-- Pick a time: **All**, **Today**, **Past 7d** or **Past 30d**.
-- Pick a project folder, when your chats use more than one.
-
-It shows "5 matches", or **No conversations found**. Each result shows how many turns the chat has. Tap a result to open that chat.
-
-## Open a shared chat
-
-Open an `.antigem` file on a phone with AntiGem: tap it in a file manager or a messaging app, or share it to AntiGem. AntiGem shows **Opening Shared Chat** while it reads it (**Don't Open** cancels), then opens it in a viewer marked **READ-ONLY**, with "24 messages · AntiGem Shared Trajectory". You can read it all, but not continue it. **Close** (×) closes the viewer.
-
-See the guide [Share or export a chat](../07-guides/20-share-or-export-a-chat.md).
+If a tool card in the parent identifies a single thread, tap **Open subagent chat** there. If an update is missing, reopen the parent to load saved activity. Clear all three filters if the parent seems to have disappeared. [Read the work behind a reply](/docs/using-the-app/chat-controls/) for command output and approvals.
 
 ## Artifacts
 
-**Artifacts** are files the agent made along the way: plans, walkthroughs and generated images (see [Artifacts](../01-getting-started/02-key-concepts.md#artifacts)).
-
-**Where:** under a reply, tap **View Artifacts** (the layers icon). It is shown when the chat has artifacts.
-
-The artifacts drawer slides in from the right, titled **Artifacts** with their number and "Generated files, plans & media". Plans show as **Implementation Plan**, walkthroughs as **Walkthrough**.
-
-- Tap an artifact to open it. Images open full screen.
-- The download button (**Download to Downloads/AntiGem**) saves a copy to `Download/AntiGem` on your phone.
-- **Close** (×) or the Back button closes the drawer.
-
-An empty drawer says **No artifacts generated yet**.
-
-## The drawer's bottom bar
-
-### Settings
-
-The gear (bottom left) opens Settings. See [Settings overview](../06-settings/01-overview.md).
-
-### Themes
-
-The palette icon opens a floating theme picker over the drawer and chat, so you can try themes and see them live. See [Themes](../06-settings/02-themes.md).
-
-### Mini Apps
-
-Opens your mini apps: small apps that run inside AntiGem. See [Mini Apps](../05-power-features/09-mini-apps.md).
-
-### The PC button
-
-Shown when **Connect to PC** is turned on. It shows which PC you use, lets you switch to another one or back to this phone, and add a PC. See [Connect to PC](../05-power-features/03-connect-to-pc.md).
-
-### Accounts
-
-The button at the bottom right shows your agents' accounts. Tap it to open **Accounts**: each agent with its state, your email and plan, and its CLI version. Each has **Sign out** (or a sign-in button when you are signed out) and **Settings**, which opens that agent's settings page.
-
-## Troubleshooting
-
-:::details A chat is missing from the list
-Check three things: the agent filter at the top (tap **All**), the archive (**Show Archived Chats**), and the search field (clear it). A subagent's chat is listed under the chat that started it: tap the arrow next to that chat to show it.
-:::
-
-:::details The list shows "Unable to load chats"
-AntiGem couldn't reach the agents' server. Tap **Retry**. If it keeps failing, close the drawer, tap the status dot in the chat header and **Restart server**.
-:::
-
-:::details Where are my exported files?
-In `Download/AntiGem/Exports` on your phone's storage. Open them with any file manager, or with AntiGem's **Files** screen (Places → Download).
-:::
-
-:::details Can I restore a deleted chat?
-No. Deleting a chat removes it for good. Archive chats you might need later instead, or [back them up](../05-power-features/12-backups.md).
-:::
-
-:::cards
-- [Chat](./02-chat.md) — Everything inside a chat.
-- [Share or export a chat](../07-guides/20-share-or-export-a-chat.md) — Step by step.
-- [Backups](../05-power-features/12-backups.md) — Keep your chats safe.
-- [Jarvis](../05-power-features/01-jarvis.md) — Voice control and Jarvis chats.
-:::
+When an agent makes a document or other output available as an artifact, tap the layers icon beneath a completed reply. [Open and save rich replies](/docs/using-the-app/rich-replies/) explains the difference between an artifact, a file link and a preview.

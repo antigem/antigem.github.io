@@ -1,276 +1,75 @@
 ---
-title: Chat
-description: "The message box, attachments, voice, queued messages, and everything a reply can show: thinking, tool cards, approvals, questions, plans and errors."
-updated: 2.0.4-beta.2
+title: "Start a chat and guide the agent"
+sidebar: "Chat"
+description: "Pick an agent and project, send your first message, follow the reply and decide when to interrupt it."
+updated: 3.0.0-beta.11
 ---
 
-The chat is where you work with an agent. You type (or speak) what you want, and the agent answers. While it works, you see each step it takes: its thinking, the commands it runs, the files it reads and changes, and the questions it asks you.
+Try this in a new chat. It asks for an answer you can recognize and gives the agent no reason to touch your files.
 
-**Where:** the first screen of the app. From anywhere else: the floating switcher → **Chat**.
+> Explain what a project folder is in two short sentences. Use an example called garden. Please answer from this message alone.
 
 ## Start a chat
 
-:::steps
-### Pick the agent
+1. Open the **sidebar → +** or use **New chat** in the header or its **⋮** menu. Your old conversation stays in [chat history](/docs/using-the-app/chat-history/).
+2. Tap **Choose agent** or an agent icon on the empty chat. An **agent** is the program that handles your conversation and any tools it can use. A saved conversation keeps its agent. To switch agents, start a new one.
+3. Tap **Select Project** under the title if you want the agent to work on files. Pick a recent folder or choose **Open Folder**, browse to it and tap **Use this folder**. You can also [clone a repository or start without a workspace](/docs/using-the-app/projects/). For the example above, leave the project unset.
+4. Tap the model name in the message box. Pick a model you have access to. A **model** generates the reply. A **provider** supplies that model and can charge for its use.
+5. Open the sliders beside the model name. For a first question, keep approvals conservative. In Codex, for example, choose **Approvals → Read only**. See [controls for each agent](/docs/using-the-app/chat-controls/) for the other choices.
+6. Type the example and tap the **Send** arrow. Wait for a reply about the *garden* folder. A second message in this chat can refer to the first. Try “Now give me three possible filenames for that project.”
 
-A new, empty chat shows a tab for each agent you turned on. Tap the one you want to talk to. See [Choosing an agent](../02-agents/01-overview.md).
+If a **Sign in**, **Install** or **Set up** prompt replaces the empty chat, follow [the setup guide for your agent](/docs/agents/overview/) first. If you can type but cannot send, use [chat troubleshooting](/docs/using-the-app/chat-troubleshooting/).
 
-### Pick a project
+### Choose another agent or change the picker
 
-Tap **Select Project** in the header and choose the folder the agent should work in. You can skip this to just ask questions. See [Projects](./04-projects.md).
+Open **Settings → Agents → Manage agents**. Select at least one agent. Finish running replies before choosing **Apply and restart app → Restart app**. An agent you turn off and its history disappear from the picker and list. Its chats stay on disk.
 
-### Type and send
+In **Settings → Chat & navigation → Agent picker**, choose **Compact** for a menu or **Icon row** for direct selection. Swipe the row for more choices. **Use color in the icon row** changes the badges. The status dots keep their colors. With a single choice the row may be absent. Close an expanded text box to see the picker again.
 
-Type your message in the box at the bottom and tap the orange arrow (**Send**). The reply streams in live.
-:::
+### Work on a file for the first time
 
-To start over at any time, tap **New chat** (top right). Your old chats stay in the drawer (**☰**). See [Chat history](./03-chat-history.md).
+Open a fresh chat with a [coding agent](/docs/agents/overview/) and select a project you control. Check the folder in the header and **Settings → Connections** to confirm where the agent runs. Try this on a sample project with a README.
+
+> Read README.md and tell me how to open this project. Quote the line that helped you decide. Leave the files as they are and ask before running any commands.
+
+Expand the agent's steps to confirm which file it read. Then ask for a proposed edit in chat. If you want to apply it, specify the exact file and change. Review any request and inspect the result in [IDE](/docs/using-the-app/editor-and-git/). For an undo option on Git projects, set up [project checkpoints](/docs/power-features/project-checkpoints/) before asking for changes.
 
 ## The message box
 
-The rounded box at the bottom. The text field is on top. The row under it has, from left to right: **+**, the model chip, the voice buttons, and the send button. The placeholder text says who you are talking to, for example "Reply to Claude...".
+Tap inside the box to type or paste text. After three displayed lines, tap **Expand the text box** for more space. **Shrink the text box** or Back returns to the conversation with the draft intact.
 
-![The message box: + for attachments, the model chip with its usage badge, and the voice buttons](/screens/chat_input_bar.webp)
+| Tap or type | Use it for |
+| --- | --- |
+| **+** | [Add files or pictures](/docs/using-the-app/attachments/), [record a voice note](/docs/using-the-app/voice-and-audio/), [use a preset](/docs/using-the-app/chat-presets/) or find [Offline messages](/docs/using-the-app/message-queue/). |
+| `@` followed by a name | Look up a file or folder in the current project. |
+| `/` followed by a name | Find commands, shortcuts, skills and enabled plugins. |
+| Model name | Search available models or switch providers. Check any warning about sending conversation history. |
+| Sliders | Change [thinking, effort, approvals and modes](/docs/using-the-app/chat-controls/), see context use or jump to earlier prompts. |
+| Waveform or call button | [Dictate, record or make a supported voice call](/docs/using-the-app/voice-and-audio/). Look under the message box's **⋯** on small screens. |
 
-### Add attachments (+)
+### Ask for help inside the app
 
-The **+** button (bottom left) opens **Add to Chat**:
+Type `/` at the beginning of a message. Choose `/antigem` and add a question such as “How do I find chats that I archived?” Send it. The built-in guide gives the agent app-specific instructions. Always check the active agent and connection when a procedure depends on them.
 
-| Option | What it does |
-| :--- | :--- |
-| **Camera Photo** | Take a photo with the camera and attach it. |
-| **Photo / Image** | Pick an image. The model sees the image directly. Big photos are shrunk first. |
-| **Document / File** | Pick any file. It is copied from your phone to the agent's machine. Avoid large files here: copying takes time and storage. |
-| **From Files** | Pick files from the agent's own machine (the Files browser opens, titled **Attach files**). Nothing is copied: the agent opens the original file, so any size works. |
+### Use a slash command
 
-Attached files show as small cards above the text. While a file is still being prepared or copied, the card says **Preparing attachment…** or **Copying 45%**, and you can't send until it is ready. Tap a card to preview it, or **Remove** (×) to take it off.
+Type more of the command name to narrow the list. Read the action shown on the row. A shortcut can open a page immediately, an argument-free command can run on tap and a text expansion can go into your draft for editing. Back closes the suggestions.
 
-> [!NOTE]
-> If the model you picked can't read images, a line under the attachment says so: "… can't read images, so it won't see this one. Tap to switch model, or send anyway." Claude models also can't read audio or video files; remove them, or dictate instead.
+Try `/playground` with “Make a small checklist I can tick off here.” Use `/plu:` to browse enabled plugins and their skills. A slash command can describe a task, but the agent still needs the tool and any required permission. See [Slash commands](/docs/tools-and-extensions/slash-commands/) and [MCP explained](/docs/tools-and-extensions/mcp-explained/).
 
-### Mention a file with @
+## While the agent replies
 
-When the chat has a project, type `@` and the start of a file or folder name. A list of matching files from the project appears above the box. Tap one to put its path in your message, so the agent knows exactly which file you mean.
+- **Watch work.** Tap the progress summary above a reply, then an action to inspect it. Read [tool output and permission requests](/docs/using-the-app/chat-controls/) when a reply seems to be waiting.
+- **Add a follow-up.** Type the next request. [Queue it](/docs/using-the-app/message-queue/) to send after the current work or use the early-send option where available. Confirm an interruption only if you want to stop work.
+- **Ask a quick question.** In a supported conversation, send `/btw` followed by the question. [Side questions](/docs/using-the-app/revisit-a-chat/#ask-a-side-question) use the chat's context and can consume model credits.
+- **Catch up.** Scroll up to read a previous answer. Use **Jump to Bottom** to see the latest one. To change where the button sits, open **Settings → Chat & navigation → Jump to bottom** and adjust **Position**, **Distance from edge** or **Height above input**. Try **Background opacity**, **Idle opacity** and **Fade after** if the button obscures text. **Try fade** previews the result and **Reset** restores the defaults.
 
-### Slash commands
+### Stop a reply
 
-Type `/` at the start of a word to open the command list above the box. It shows your **Custom commands**, **Custom AntiGem plugins**, **Skills & plugins**, the agent's own **Commands**, and commands that **Opens in the app** (they open a screen of AntiGem instead of going to the agent). Each line shows the command, what it expects after it, and a short description.
+Tap the square **Stop** button while a reply runs. Read the confirmation and choose **Stop Output** if shown. When you are typing a follow-up, look for Stop beside the send or queue button. Stopping a turn can interrupt tools. A command already running in the background may continue. [Check running commands](/docs/using-the-app/chat-controls/#stop-a-command-or-the-whole-turn) separately.
 
-Tap a command to put it in the box. Some commands are marked **runs**: they run as soon as you tap them. Commands marked **opens** open something in the app. Type `/plu:` to browse your custom plugins and their skills.
+The outgoing bubble can appear during preparation. If cancellation happened before submission, look for the returned draft and files. If delivery is uncertain, reopen the conversation and read the latest messages before sending again. Check the queue separately. Files already changed stay changed.
 
-See [Slash commands](../04-tools-and-extensions/06-slash-commands.md) to make your own.
+## After the reply
 
-### The model chip
-
-The pill in the middle of the bottom row (**Switch Model**). It shows the model this chat uses. When your plan has usage limits, a small colored badge shows how much is left: for example `62%` for the 5-hour limit, or `7d 40%` for the weekly one. Tap the chip to pick another model, also in the middle of a chat. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
-
-### Agent controls above the box
-
-Claude Code, OpenCode, Codex and DeepSeek Harness chats show a row of small chips right above the message box. Depending on the agent, they set the permission mode, the effort or reasoning level, thinking on or off, and plan mode, and Claude Code also shows the cache, the context used and your 5-hour usage. You can change them during a chat. Each agent's page explains its chips: [Claude Code](../02-agents/03-claude-code.md), [OpenCode](../02-agents/04-opencode.md), [Codex](../02-agents/05-codex.md).
-
-## Voice
-
-The voice buttons sit right of the model chip. Which ones you see depends on the agent. AntiGem asks for the microphone the first time.
-
-| Agent | Voice call | Live Dictation | Mic button |
-| :--- | :---: | :---: | :--- |
-| Antigravity | ✅ | ✅ | **Record voice note**: sends audio |
-| Claude Code | | ✅ | **Record and transcribe**: sends text |
-| Codex | | ✅ | **Record and transcribe**: sends text |
-| OpenCode | | | none |
-
-### Start voice call
-
-The headset button, Antigravity chats only. It starts a live spoken conversation with the agent. During a call the button turns blue (**Open voice call**) and opens the call again. A small call pill shows above the message box while a call runs minimized. See [Antigravity](../02-agents/02-antigravity.md).
-
-### Live Dictation
-
-The sound-wave button. Tap it and speak: your words appear in the text box as you talk. A banner says **Listening... Speak now**, with **Pause** / **Resume** and **Stop**. Tap the wave button again (**Stop Dictation**) or **Stop** to finish, then edit the text and send it. Live Dictation is hidden while the agent is working.
-
-### Record voice note
-
-The round mic button on the right, shown while the text box is empty. In Antigravity chats it records an audio clip that the model hears. While recording, the box shows a red dot, the time and a live wave, with four buttons:
-
-- **Pause** / **Resume**: pause the recording.
-- **Cancel recording**: throw it away.
-- **Stop & Attach**: stop and add the clip to your message as "Voice Note (0:12)", so you can add text before sending.
-- **Send voice note**: stop and send it at once.
-
-### Record and transcribe
-
-In Claude Code and Codex chats the mic button records and turns your speech into text, because these models can't take audio. The recording shows a small **Transcribe** badge. **Stop & Attach** puts the text in the box; **Send voice note** sends the text right away. "No speech recognized" means it heard nothing it could turn into words.
-
-## Send, stop and queue
-
-### Send
-
-The orange arrow (**Send**) appears as soon as you type something or attach a file. When it is faint, you can't send yet, and tapping it tells you why: you are signed out, the server is offline, or an attachment isn't ready.
-
-### Stop
-
-While the agent works and the text box is empty, the send button becomes an orange square (**Stop**). Tapping it asks **Stop Generation?**. **Stop Output** stops the reply at once; what the agent already did stays done.
-
-### Messages sent while the agent works
-
-You don't have to wait. Type and tap **Send** while the agent is working: the message waits in a card above the box that says **Sends when the agent is done**, and goes out when the current reply ends. Some agents (Claude Code) can take it in during the turn instead.
-
-Each waiting message has two buttons:
-
-- **Send now** (arrow): stops the current work and delivers this message now.
-- **Delete** (trash): removes it before it is sent.
-
-## The conversation
-
-![A finished reply: the folded steps (Worked 17s · 3 tool calls), the answer with links to the files, the message stats and the actions under it](/screens/chat_reply.webp "frame")
-
-### Your messages
-
-Tap one of your messages to show its actions under it:
-
-- **Copy**: copies the text.
-- **View full prompt**: shows the message exactly as it was sent, including the hidden parts AntiGem adds (for example your global context).
-- **Undo and edit prompt**: takes the chat back to right before this message and puts its text in the box, so you can change it and send again. If replies come after it, AntiGem asks first (**Edit Message?**): everything after this message is removed from the chat. Files the agent changed stay as they are.
-- **Restore to before this message**: shown when a project checkpoint was saved before this message. It puts the project's files back as they were. See [Project checkpoints](../05-power-features/11-project-checkpoints.md).
-
-A small **Restore point** label under a message means a checkpoint exists for it. Messages you said in an Antigravity voice call show a **Voice** badge.
-
-### Replies and their actions
-
-Under every reply there is a row of small buttons:
-
-- **Copy message**: copies the reply as text.
-- **Select text**: opens the whole reply in a sheet where you can select any part of it.
-- **Regenerate response**: asks first (**Regenerate response?**), then sends the same message again and replaces this reply with a new one.
-- **View Raw Request Payload**: shows the raw data behind the reply, when there is any. **Wrap: ON/OFF** wraps long lines, **Copy JSON** copies it.
-- **View Artifacts**: shown when the chat has artifacts; opens the artifacts drawer. See [Chat history](./03-chat-history.md#artifacts).
-
-Above these buttons, a line of message stats shows the tokens in and out, the cache hits and the time. Tap it for **Reply details**: the model, input and output tokens, cache read and write, total, time and (when known) the cost. You can hide the stats in **Settings → Appearance → Show Message Stats**.
-
-### Thinking
-
-When the model thinks before answering, a fold-out shows **Thinking...** while it thinks, then **Thought for 12s**. Tap it to read the thoughts, tap again to fold them away.
-
-### Tool cards
-
-![The steps opened: thinking, two Read file cards and a Ran bash card with its command, exit code and output](/screens/chat_tool_cards.webp "frame")
-
-Every action the agent takes is a card: **Ran bash**, **Read file**, **Edited file**, **Listed directory**, **Searched code**, **Web search**, **Read page**, **Generated image**, **MCP tool** and so on. While it runs, the card says what is happening ("Editing file...", "Searching web..."). A card that went wrong says **Failed:**, **Rejected:** or **Stopped:**. Commands show their exit code (`exit 1`) and how long they took.
-
-- **Tap a card** to open it and see the command or file and its full output. Tap again to close it.
-- **Copy Output** copies the output.
-- A generated image shows right in the card: tap it to see it full size.
-
-### Stop command
-
-A running command card has a small red stop button (**Stop command**). In Antigravity chats it stops only that command and asks what to do next (**Command Terminated**): type an optional note for the agent, then **Send to AI & Proceed** to let it continue, or **Stop Turn Here** to end the reply. In the other agents' chats it stops the whole reply.
-
-### Grouped steps
-
-Steps in a row fold into one pill, so long replies stay short. While the agent works the pill says **Working 12s · 5 tool calls · 2 running**; when it is done, **Worked 40s · …**. The second line shows the latest step. Tap the pill (**Show steps**) to see every step, and again (**Hide steps**) to fold them.
-
-Turn this off, or choose after how many steps it folds, in **Settings → Appearance → Group Agent Steps**. See [Appearance](../06-settings/03-appearance.md).
-
-### Subagents
-
-A subagent is a helper the agent starts for part of a job (see [Subagent](../01-getting-started/02-key-concepts.md#subagent)). In Claude Code chats, a chip above the message box says how many are working ("2 agents", with a green dot). Tap it to list the chat's subagents, and tap one to open its chat. A subagent's chat is read only: a note says "… · read only. It worked for the chat it is listed under; continue there." Tap **Back** (top left) to return. In the drawer, subagent chats are listed under their main chat.
-
-### Approvals
-
-When the agent wants to do something that needs your OK (run a command, edit a file, use a tool), a panel slides up above the message box. It shows:
-
-- what the agent wants to do, for example **Run a command?** or **Edit a file?**, with the agent's name and the tool;
-- the file, web address or command it is about;
-- a preview: the command, or the change, with added lines in green and removed lines in red;
-- sometimes the agent's reason.
-
-Then choose:
-
-- **Allow**: allow this one time.
-- **Always…**: allow it and don't ask again. The menu offers the choices this agent supports. For Antigravity: **For this conversation**, **In this workspace** or **Everywhere**. Claude Code, Codex and OpenCode offer similar options for this session or this project.
-- **Deny**: refuse. A box opens where you can tell the agent what to do instead (optional), then tap **Deny** again. **Back** returns to the choices.
-
-When several requests wait, the panel shows **1 of 3**, and its **⋮** menu has **Allow all 3** and **Deny all 3**.
-
-How often you are asked depends on the agent's [permission mode](../01-getting-started/02-key-concepts.md#permission-mode). See each agent's page for its approval settings.
-
-### Plan approval
-
-In [plan mode](../01-getting-started/02-key-concepts.md#plan-mode), the agent first writes a plan and asks you to approve it. The approval panel shows the plan (scroll it to read it all) and stacked choices. In Claude Code these are:
-
-- **Approve · auto-accept edits**: start, and make the file edits without asking.
-- **Approve · review each edit**: start, but ask before each edit.
-- **Keep planning…**: say what should change in the plan; the agent goes on planning.
-
-### Questions from the agent
-
-Sometimes the agent asks you to choose, for example between two ways to build something. A panel slides up above the message box: "Claude Code has a question" (or "has 3 questions", with **1 of 3**).
-
-- Tap an option. **Choose one** means a single answer, **Choose any** means you can pick several.
-- **Other…** lets you type your own answer.
-- **Next** goes to the next question (it says **Skip question** when you haven't answered), **Back** to the previous one, **Submit** sends your answers.
-- **Skip** (or **Skip all**) answers nothing; **Dismiss question** (×) closes the questions.
-
-In the chat itself, the question shows as a card that says **Waiting for your answer**, then **Answer sent** or **Question dismissed**.
-
-### Errors
-
-When something goes wrong, the reply shows a red error card with a title (for example **Agent Execution Error**), the message and sometimes a code. **Copy Error Details** copies everything, to paste into a bug report. Tap the card to see the full error. Some errors offer a fix button, such as **Reconnect in Settings** for an account that needs signing in again.
-
-To try again, tap **Regenerate response** under the reply, or send your message again.
-
-### Connection banners
-
-- **Antigravity Disconnected**, with **Reconnect**: the chat lost its connection to the Antigravity hub. Tap **Reconnect**. While it tries, it says **Connecting to Antigravity...**.
-- **Unable to Load Chat**, with **Retry**: an old chat couldn't be loaded. Tap **Retry**.
-
-### Jump to top or bottom
-
-While you scroll, a round arrow button appears: **Jump to Bottom** takes you to the newest message, **Jump to Top** to the first.
-
-## What chats can show
-
-Replies are formatted, not plain text:
-
-- **Text formatting**: headings, lists, task lists, tables, quotes, notes and warnings, fold-out sections and math formulas.
-- **Code blocks** with colors for the language and a line count. **Copy code** copies it. Long blocks are cut short: **Show all N lines** opens them. **Fullscreen** shows the code on its own screen.
-- **Shell commands** (bash, sh…) have a **Run in terminal** button: you can edit the command, then **Run** opens it in a new terminal session.
-- **Web code** (HTML, SVG) gets **Code** and **Preview** tabs: Preview shows the page live, **Reload preview** loads it again.
-- **Interactive apps**: the agent can put a small working app in the chat, with **App** and **Code** tabs, **Restart App** and **Open Fullscreen**.
-- **Diagrams** (Mermaid): tap **Expand** to see them full screen with **Zoom In**, **Zoom Out** and **Reset Zoom**.
-- **STEM blocks**: chemistry, graphs, geometry, simulations and circuits. See [STEM and diagrams](../05-power-features/16-stem-and-diagrams.md).
-- **Images**: tap one to see it full screen.
-- **Audio**: a player with **Play** / **Pause** and the time.
-- **Video**: plays in AntiGem's own player. YouTube links play in the chat, with **Open in YouTube**.
-- **File paths**: tap a path the agent mentions to open the file. Text files open in the [code editor](./05-editor-and-git.md); other files ask how to open them (see [Files](./09-files-and-notes.md#opening-files)).
-- **Memory notes**: when the agent saves something to its memory, a small chip shows it, with **Undo**. See [Agent memory](../04-tools-and-extensions/08-agent-memory.md).
-
-To make the chat text bigger or smaller, use **Settings → Appearance → Chat Text Scaling**.
-
-## Troubleshooting
-
-:::details The Send button is faint and nothing happens
-Tap it once: a message says why. "Please sign in first to send messages." means the agent is signed out: tap the status dot in the header and **Sign in**. "Wait until the attachments are ready." means a file is still copying. An "offline" message means the local server or the agent isn't running: tap the status dot, then **Start** or **Restart server**.
-:::
-
-:::details I don't see the voice buttons
-OpenCode chats have no voice input. Live Dictation is hidden while the agent is working, and the mic button only shows while the text box is empty. **Start voice call** is only in Antigravity chats.
-:::
-
-:::details "Microphone permission required for speech recognition"
-AntiGem may not use the microphone. Allow it in Android's settings: **Settings → Apps → AntiGem → Permissions → Microphone**.
-:::
-
-:::details The agent keeps asking for approval
-That is the agent's permission mode. Use **Always…** to stop being asked for the same thing, or change the permission mode in the chips above the message box or in the agent's settings. See your agent's page.
-:::
-
-:::details The reply stopped in the middle with an error
-Read the error card: it usually says what happened (a usage limit, a sign-in problem, a network error). Fix that, then tap **Regenerate response**. If it keeps failing, tap **Copy Error Details** and [ask for help](../08-help/04-get-help.md).
-:::
-
-:::cards
-- [Chat history](./03-chat-history.md) — Find, fork, rename, export and share chats.
-- [Models, thinking and usage limits](../02-agents/07-models-and-usage.md) — Pick a model and read your limits.
-- [Slash commands](../04-tools-and-extensions/06-slash-commands.md) — Your own / commands.
-- [Global context](../04-tools-and-extensions/07-global-context.md) — Instructions every chat gets.
-:::
+[Copy a sentence, edit a prompt or repeat a request](/docs/using-the-app/revisit-a-chat/). For code, tables, images, playable media and downloadable results, see [Read rich replies](/docs/using-the-app/rich-replies/). Use [Share or export a chat](/docs/guides/share-or-export-a-chat/) to keep a readable copy.

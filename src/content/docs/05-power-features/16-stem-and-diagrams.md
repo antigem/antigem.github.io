@@ -1,68 +1,56 @@
 ---
-title: STEM and diagrams
-description: Chemistry, molecules, graphs, geometry, physics simulations, circuits and Mermaid diagrams drawn right in the chat, offline.
-updated: 2.0.4-beta.2
+title: "Draw formulas, graphs and diagrams in chat"
+sidebar: "Math & diagrams"
+description: "Preview each format, install the optional offline drawing tools and request diagrams that work on your phone."
+updated: 3.0.0-beta.11
 ---
 
-Chats can show more than text. Turn these on and the agents can answer with chemical equations, molecule drawings, function graphs, draggable geometry, physics simulations you can touch, circuits and other TeX figures, and diagrams. Great for study notes. Everything runs on the phone, offline.
+Open **Settings → Chat & navigation → Math & diagrams**. You can try an example here before asking an agent. This is useful if you want to tell whether a drawing problem comes from the app settings or from the answer.
 
-**Where:** ☰ → **Settings** → **STEM & diagrams**
+## Start with a simple diagram
 
-## Set it up
+1. Tap **Preview format** and choose **Function plots**. The preview shows the source when that format is off. Choosing the example leaves the switch unchanged.
+2. Scroll to **Offline bundle → Download bundle**. This download is about 9.3 MiB. AntiGem checks the download and unpacks the drawing libraries into private storage on this device. Wait for **Installed**.
+3. Go back and turn on **Function plots** under **Requires the offline bundle**. Look for the small parabola in the preview.
+4. Open **Syntax & examples** and choose **Format → Function plots**. This uses the same drawing code as a reply. You can select and copy the example.
+5. Start a fresh chat and ask “Use a functionplot block to draw y = x² and y = 2x on the same axes. Describe where they meet.” Check the curve, straight line and explanation together.
 
-:::steps
-### Download the offline bundle
+**Ordinary math** can use `$x^2$` in a sentence or `$$y=x^2$$` on its own line. The **Chemical equations** switch works without downloading the bundle. Other optional drawing features start off. The bundle makes their rendering available offline. Your chosen agent may still need internet access to generate the answer.
 
-Tap **Download bundle**. It downloads the drawing libraries (SmilesDrawer, function-plot, JSXGraph, Matter.js, TikZJax and Mermaid, at fixed versions) from AntiGem's GitHub release, checks them against a fixed checksum, and keeps them in the app's private storage.
+## Choose the right format
 
-### Turn on what you want
+| Switch | What to ask the agent for |
+| --- | --- |
+| **Chemical equations** | “Show the balanced water equation using `\ce{2H2 + O2 -> 2H2O}` inside math.” |
+| **Molecule structures** | “Use a `smiles` block to draw cyclohexane, `C1CCCCC1`, with a caption.” |
+| **Function plots** | “Use a `functionplot` block to compare a curve and its derivative.” |
+| **Interactive geometry** | “Make a `jsxgraph` triangle with draggable corners and label its angles.” |
+| **Physics simulations** | “Use a `matter` block for a ball falling onto a floor. Let me drag it.” |
+| **TikZ, circuits & figures** | “Draw a labeled rectangle with a diagonal in a `tikz` block.” This also supports circuit and textbook-style figures. |
+| **Offline Mermaid** | “Create a `mermaid` flowchart that goes from draft to review to publish.” Turn this on to use the bundled copy without fetching the library over the internet. |
 
-Under **What to use**, switch on the kinds of blocks you need. All are off at first. A block that's off shows as plain code, and agents aren't told about it.
+A block is a section of the reply labeled with a format name. For example, this is the complete text to request for a simple plot. The word after the opening backticks tells AntiGem which drawing tool to use.
 
-### Tell the agents
+````text
+```functionplot
+{"data":[{"fn":"x^2"},{"fn":"2*x"}]}
+```
+````
 
-Keep **Tell agents about these blocks** on: every chat gets a short list of the blocks that work here, with their exact versions (in the [global context](../04-tools-and-extensions/07-global-context.md), on the first message). **Show exactly what is sent** shows the text.
-:::
+## Use the drawing in a reply
 
-Then ask, for example: "Explain photosynthesis with the chemical equation", "Plot sin(x) and its derivative", "Simulate a ball bouncing down stairs".
+Switch between **Diagram** and **Code** to inspect what the agent supplied. Use **Copy** to keep the source and **Fullscreen** for a larger view. Drag a movable point in an interactive geometry drawing. For a physics simulation, tap **Restart** to return to its initial state. A Mermaid diagram also offers zoom and **Reset Zoom**.
 
-## The blocks
+## Tell agents which formats are available
 
-| Block | What it draws | Library |
-| :--- | :--- | :--- |
-| **Chemical equations** | `\ce{…}` reactions and formulas inside `$…$`, drawn natively (no download needed) | mhchem syntax |
-| **Molecule structures** | 2D structures from SMILES strings (` ```smiles `) | SmilesDrawer 2.4.1 |
-| **Function plots** | Graphs, derivatives, tangents, areas (` ```functionplot `) | function-plot 1.26.0 |
-| **Interactive geometry** | Draggable geometry, loci, graphs (` ```jsxgraph `) | JSXGraph 1.14.3 |
-| **Physics simulations** | 2D rigid-body simulations you can touch (` ```matter `) | Matter.js 0.20.0 |
-| **TikZ, circuits & figures** | TikZ, circuitikz, pgfplots, chemfig, tikz-cd (` ```tikz `), compiled once with TeX and cached | TikZJax 1.0.0-beta24 |
-| **Offline Mermaid** | Mermaid diagrams use the bundled copy instead of loading it from the internet | Mermaid 10.9.8 |
+Open **Math & diagrams → Agent instructions**. Turn on **Tell agents about these blocks**. With at least one format active, tap **Show exactly what is sent** to inspect the short format and version list. Supported chats receive it with their initial context. Start a new conversation after setup or name the format directly in an existing request. Jarvis doesn't receive this extra list.
 
-Normal math (`$…$` and `$$…$$`) works without any of these.
+## Fix a missing or slow drawing
 
-**Guide: syntax and live examples** opens the **STEM & diagrams guide** with the syntax of each block and examples that run.
+- **I see code.** Match the label on the block to the table above. Confirm the bundle shows **Installed** if required and that the matching format is enabled. Open **Syntax & examples**. If that works, ask the agent to rewrite its block using the example's syntax.
+- **A Mermaid diagram works only online.** Download the bundle and turn on **Offline Mermaid**. The usual online version can fail if the library cannot load.
+- **The download failed.** Check free space and your connection to GitHub. Reopen **Offline bundle** and tap **Try again**. If AntiGem rejects a damaged download, let it download the official copy again.
+- **TikZ is waiting or failed.** The phone compiles one TeX figure at a time. Allow the first one to finish. For **Couldn't compile this TikZ picture**, read the message, tap **Retry** or ask for a simpler drawing using packages shown in **Syntax & examples**.
+- **Scrolling is slow.** Switch off formats you rarely use. Under **Offline bundle**, **Clear TikZ cache** frees saved drawings. They'll compile again when viewed. **Remove** deletes the bundle and compiled drawings. Download it again to restore those drawing libraries.
 
-## Performance
-
-> [!WARNING]
-> These blocks are heavy on the phone. Each diagram block runs in its own web view, and TikZ pictures run TeX on the phone. Chats with many diagrams can lag or scroll less smoothly, especially on older phones. Switch off what you don't use.
-
-**Clear TikZ cache** frees the space used by compiled TikZ pictures (they're compiled again when shown).
-
-## Remove the bundle
-
-**Remove** deletes the downloaded libraries. Blocks that need them show as code until you download the bundle again. Compiled TikZ pictures are removed too.
-
-## Troubleshooting
-
-:::details A block shows as code instead of a drawing
-Its kind is switched off under **What to use**, or the bundle isn't downloaded. Turn it on, or tap **Download bundle**.
-:::
-
-:::details The download fails
-Check your connection and tap **Try again**. The bundle comes from GitHub; if GitHub is blocked on your network, try another network.
-:::
-
-:::details The agent never uses these blocks
-Keep **Tell agents about these blocks** on and start a new chat (it's sent on the first message). Ask for it directly: "draw it as a molecule" or "show a graph".
-:::
+For an interactive checklist, form or multi-file site, use an [interactive web reply](/docs/using-the-app/rich-replies/#try-an-interactive-web-app-in-chat).

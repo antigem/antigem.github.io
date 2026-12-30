@@ -1,243 +1,97 @@
 ---
-title: Files and notes
-description: "The Files screen (folders, places, tabs, search, copy and move, ZIP, open with), files shared into AntiGem from other apps, and Notes and to-do lists."
-updated: 2.0.4-beta.2
+title: Find, open and organize files
+sidebar: Files and notes
+description: Browse a project, search subfolders by name, view media, show hidden files and change how a file opens.
+updated: 3.0.0-beta.11
 ---
 
-**Files** is AntiGem's file manager: browse the agents' folders and your phone's storage, copy and move, zip and unzip, and open files in the right place. **Notes** keeps notes and to-do lists, which agents can read and update too.
+Open **Files** from the navigation bar, floating switcher or Pages overview. This is AntiGem's file manager. **Notes** is a separate page for [notes and to-do lists](/docs/using-the-app/notes-and-to-dos/).
 
-**Where:** the floating switcher → **Files** (the folder icon), or → **Notes** (the note icon).
+| I want to… | Start here |
+| --- | --- |
+| Get a file into AntiGem or copy it to another device | [Move and share files](/docs/using-the-app/moving-files/) |
+| See what's filling a folder or disk | [Storage Analyzer](/docs/using-the-app/storage-analyzer/) |
+| Recover an accidental deletion | [Recycle bin](/docs/using-the-app/recycle-bin/) |
+| Find text inside project files | [Search and replace](/docs/using-the-app/search-and-replace/) |
+| Work on a folder in chat | [Choose a project](/docs/using-the-app/projects/) |
 
-## Files
+## Browse the right machine
 
-![The Files screen: the top bar, the path bar with the Places button, a list of folders and files, and the round Create button](/screens/files_list.webp "frame")
+**Places** is the storage icon beside the path. Tap it to jump to your home, a storage drive, **Projects**, **Favorites** or **Recent**. The available folders depend on where you're connected. A drive can show its free space beside its name.
 
-Files shows the folders of the machine where the agents run: this phone's Linux environment, or your server or PC. With a [server](../05-power-features/02-server-mode.md) or a [PC](../05-power-features/03-connect-to-pc.md), it also has a **Phone** tab for this phone's files, so you can copy files between the two.
+- **Working on this phone** gives you the Linux environment's home, plus accessible shared storage. To browse two folders at once, tap **Open folders in tabs** in the top bar. Tap **+** in the tab row for another tab, then navigate to a different folder. **Turn off tabs** keeps the folder currently on screen.
+- **Connected to a PC or server** gives you separate tabs for that machine and **Phone**. Use the tab row's **+** to choose which side to browse. A download from your Android browser will usually be under the phone's **Download** folder.
+- **Using Ubuntu** gives you paths inside that environment. Check the path and mounted folders before changing anything. A shared folder can point to real files on the phone.
 
-### The top bar
+Tap a folder to enter it. Tap a name in the path bar to go up to that level. Long-press a name in the bar to copy the current folder's path. Use **Back** to retrace your navigation. Tap **⋮ → Refresh** or pull down to see changes made elsewhere.
 
-From left to right:
+To find the same location next time, tap **⋮** on a file or folder and choose **Add to favorites**. Open **Places → Favorites** to return. Tap the star there to remove the shortcut. The item stays in its folder.
 
-- **Back**: go to the folder you were in before. With nothing to go back to, it closes Files.
-- The name of the current folder.
-- **Search**: search this folder (see [Search](#search)).
-- **Open folders in tabs** (this phone only): turn tabs on, to keep several folders open. **Turn off tabs** turns them off. **Default:** off.
-- **Grid view** / **List view**: show files as a grid of tiles or a list.
-- **More** (⋮):
-  - **New folder**, **New file**
-  - **Select all**
-  - **Show hidden files** (files whose name starts with a dot, like `.git`)
-  - **Sort & view…** (see [Sort and view](#sort-and-view))
-  - **Refresh**
-  - **Open this folder in IDE**: open the folder as a project in the code editor
-  - **Copy folder path**
-  - **Folder details**
+## Search all subfolders
 
-You can also pull the list down and let go to refresh it.
+Suppose you downloaded a logo and remember only the word “logo.”
 
-### The path bar
+1. Open **Places**, then choose the folder where you want to start. A smaller starting folder makes the search quicker.
+2. Tap **Search** and enter `logo`. Typing filters names in the current folder.
+3. Press the **Search** key on your keyboard to search **All subfolders**. Wait for the search to finish before deciding a file is missing.
+4. Tap a match to open it. Use the item's **⋮ → Details** to check the full path if several have the same name.
 
-Under the top bar, the folders from the top down to where you are, for example **Home**, `projects`, `my-app`. Tap one to jump to it. Long-press it to copy the current folder's path. The first one is **Home**, **Internal storage** or **Root** (`/`), depending on where you are.
+If the results say there are more matches, start in a smaller folder or use a more specific name. To search for a phrase inside files, use **IDE → ☰ → Search**.
 
-### Places
+## Show hidden files and change the view
 
-The storage button at the left of the path bar (**Places**) opens a list of places to jump to:
+Open the **⋮** menu at the top of the folder. **Show hidden files** reveals names beginning with a dot, such as `.gitignore` and `.env`. If the message says **Only hidden files here**, this switch is the first place to look. Hide these again before showing someone your screen.
 
-- **Home**, **Projects**, **Internal storage**, **Downloads**, **Documents**, **Camera**, **Pictures**, **Movies**, **Music**, an **SD card**, and **Root**: each one only when it exists. Storage places show how much space is free; the bar turns red below 10%.
-- **PROJECTS**: your recent IDE projects.
-- **RECENT**: folders you opened lately.
+Choose **Sort & view…** to sort by **Name**, **Date modified**, **Size** or **Type** and choose a direction. Turn on **Folders first** to group folders together. Use the list/grid icon in the top bar to switch layouts. Turn off **Image thumbnails** when you want to avoid displaying private pictures.
 
-Phone storage needs Android's **All files access** (AntiGem asks on first launch). On the **Phone** tab, without it you see **Allow access to this phone's files** with an **Allow** button, which opens the right Android page.
+## Create a file or folder
 
-### Tabs
+1. Open the destination and check its path.
+2. Tap the round **+ → Folder**. Name it `drafts` and choose **Create**.
+3. Open **drafts**, then choose **+ → File**. Include the extension, for example `ideas.md`.
+4. Tap the new file and choose **Code editor**. Type a line and tap **Save File**. Reopen it with **Preview** to see the formatted Markdown.
 
-With tabs on, each tab keeps its own folder. **New tab** (+) opens one; **Close tab** (×) closes it. Tabs are named **Home**, **Phone**, **Internal storage** or after their folder. With a server or PC, tabs are always on: the first is that machine, the second is this phone, and **New tab** asks which one. AntiGem remembers your tabs and last folders.
+The folder menu also has **New folder** and **New file**. If **+** is missing, close search or clear your selection. For starter code, choose **Project from template** on the agent's machine.
 
-### Search
+## Opening files
 
-Tap **Search** and type in **Search in <folder>**:
+Tap a file to see choices for its type. On the agent's machine, use **⋮ → Open in code editor** to jump straight into the [IDE](/docs/using-the-app/editor-and-git/). To open a whole folder as an editor project, enter the folder and choose **⋮ → Open this folder in IDE**.
 
-- **This folder** (**default**): filters the list by name as you type.
-- **All subfolders**: searches everything below this folder. Pressing the keyboard's search key switches to it. Results show which subfolder they are in.
+| Type | What to choose |
+| --- | --- |
+| Code, configuration, plain text | **Code editor** to edit and save on the current host. |
+| Markdown (`.md`) | **Preview** for rendered text, **Code editor** for the source. |
+| PDF | **View in AntiGem** to read it or ask about a page. Use **Open in PDF reader** for protected files. |
+| Image | **View in AntiGem** to zoom, save or share. **Open in gallery** uses an Android app. |
+| Audio or video | **Play in AntiGem** or choose a player on the phone. Audio can keep playing through its notification. |
+| ZIP or another supported archive | **View contents** to inspect names before extracting. |
+| Mini App (`.agapp`) | **Install mini app** opens the [Mini App review](/docs/power-features/mini-apps/). Check its developer and permissions. |
+| Android package (`.apk`) | **Install app** opens Android's installer. Only install software from a source you trust. |
 
-Hidden files are only searched when **Show hidden files** is on. **Clear** empties the field, **Close search** (the back arrow) closes it.
+The remote **Phone** tab has fewer editor choices. [Copy the file](/docs/using-the-app/moving-files/) onto the host first if you need to edit it there. Opening a remote file in another Android app may require downloading a copy.
 
-### Sort and view
+### Change the default app
 
-**More** → **Sort & view…**:
+Choose **Always open .… files this way** only when you want the same action for that extension. For a one-time exception, use the file's **⋮ → Open with…**.
 
-| Option | Choices | Default |
-| :--- | :--- | :--- |
-| **Sort by** | **Name**, **Date modified**, **Size**, **Type** | Name |
-| Order | **Ascending**, **Descending** | Ascending |
-| **Layout** | **List**, **Grid** | List |
-| **Folders first** | on / off | On |
-| **Show hidden files** | on / off | Off |
-| **Image thumbnails** | on / off | On |
+To reset AntiGem's remembered choices, open the folder menu **⋮ → Sort & view… → Forget "always open with" choices**. The number shows how many choices will be cleared. Android may still have its own default for an external app.
 
-Names sort the way people count: `file2` comes before `file10`.
+## Rename, duplicate or inspect
 
-**Forget "always open with" choices** clears the apps you chose with **Always open .ext files this way** (see [Opening files](#opening-files)).
+Open the item's **⋮** menu. Swipe the row of quick actions sideways on a narrow screen.
 
-### Select files
+- **Rename** changes the name in the same folder. Keep the extension unless you mean to change it. Renaming `photo.png` to `photo.jpg` does not convert the image.
+- **Duplicate** creates another copy alongside the original. Use this before making experimental edits.
+- **Copy path** copies the address. **Copy** prepares the item to paste into another folder.
+- **Details** shows the location, size, modification time, access and permissions. For a link, look at **Links to**. For the folder you are in, choose **⋮ → Folder details**.
+- **Executable** appears for files on the host. It sets Unix permissions to `755` when on and `644` when off. Both modes can broaden who can read the file. Leave private files and credentials alone.
 
-- **Long-press** a file or folder to start selecting. Then tap others to add or remove them.
-- **More** → **Select all** selects everything here.
+## Fix a file that won't open
 
-The selection bar shows **3 selected** and:
+**Files are not available.** Read the message below the heading. Tap **Retry** or **Go home**. If other host folders fail too, check **Settings → Connections**, reconnect to the same host and reopen Files. If the bridge reports an outdated version, update and restart the bridge on that machine.
 
-- **Clear selection** (×), **Select all**
-- **Copy**, **Cut**, **Delete** (red)
-- **More** (⋮): **Share**, **Compress to ZIP**, **Copy to…**, **Move to…**, **Copy paths**, and for one item **Rename** and **Details**
+**The phone tab asks for access.** Tap **Allow** if you want to grant shared-storage access. Return to Files and refresh. If only the SD card is missing, reconnect it and reopen **Places**.
 
-### Copy, cut and paste
+**The editor shows binary data or a size warning.** Cancel and use a viewer for the actual file type. Saving binary data as text can damage the file. For size limits, see [Editor and Git](/docs/using-the-app/editor-and-git/).
 
-After **Copy** or **Cut**, open the folder where the files should go (in any tab). A bar at the bottom says what you are copying or moving, with **Paste** and **Cancel**. Tap **Paste**.
-
-When files with the same name are already there, AntiGem asks what to do:
-
-- **Keep both**: the new ones get a number, like "name (1)".
-- **Skip**: leave the existing ones alone.
-- **Replace**: the existing items are deleted first.
-
-**Copy to…** and **Move to…** do the same with a folder picker: open the target folder, then tap **Copy here** or **Move here**.
-
-### The item menu
-
-In list view, each item has a **⋮** (**More for <name>**). Its top row has **Open**, **Share** (files), **Copy**, **Cut**, **Rename** and **Delete**. Below:
-
-- Folders: **Open folder in IDE** ("Use it as the active project").
-- Files: **Open with…** ("Choose the editor or another app") and **Open in code editor**.
-- ZIP and other archives: **View contents**, **Extract here** ("Into a new folder next to it") and **Extract to…**.
-- Always: **Compress to ZIP**, **Copy to…**, **Move to…**, **Duplicate**, **Copy path** and **Details**.
-
-In grid view there is no ⋮: long-press to select, and use the selection bar.
-
-### Create a file or folder
-
-Tap **Create** (the round + button, bottom right) and choose:
-
-- **Folder**: type its name, tap **Create**.
-- **File** ("Empty file, any extension"): type a name with its extension, for example `main.py`. After it is made, **Edit** opens it in the IDE.
-- **Project from template**: a new project folder from a template. See [Projects](./04-projects.md#make-a-new-project).
-
-### Delete
-
-**Delete** asks first, with the names of what you delete. Deleting is **permanent**: there is no recycle bin. For a folder with files in it, or more than 5 items, you must also tick **I understand, delete permanently**. Open editor tabs of deleted files close.
-
-### Rename, compress, extract and details
-
-- **Rename**: type the new name. For a file, only the part before the extension is selected, so you don't change it by mistake.
-- **Compress to ZIP**: type the ZIP's name and tap **Compress**. It is saved in the same folder (renamed if the name is taken).
-- **View contents**: see what is inside an archive, with **Extract here** and **Extract to…**.
-- **Details**: the location (**Copy path**), size, what it contains, the date it was changed, the type, the permissions and the access. On the agents' machine, files also have an **Executable** switch, to let a script run (`chmod +x`).
-
-Folders can't be shared directly: compress them to ZIP first.
-
-### Opening files
-
-Tap a file to open it. AntiGem asks how, with the best choice marked **Recommended**:
-
-| Choice | For |
-| :--- | :--- |
-| **Code editor** ("Edit in the IDE") | Text and code files |
-| **Preview** ("Rendered Markdown") | Markdown files |
-| **View in AntiGem** ("Built-in viewer: zoom, save, share") | Images |
-| **Play in AntiGem** ("Built-in player: full screen, seek, speed") | Videos |
-| **View contents** | ZIP and other archives |
-| **Open in …** / **Install app** / **Install mini app** | Another app on the phone: gallery, PDF reader, music player, the APK installer, the mini app installer |
-| **Share** ("Send it to another app") | Anything |
-
-Tick **Always open .<ext> files this way** to skip the question next time for that file type. Change it later with **Sort & view…** → **Forget "always open with" choices**.
-
-Files the agent mentions in the chat open the same way when you tap their path: text files go straight to the code editor.
-
-> [!NOTE]
-> The code editor opens text files up to 20 MB, and other files up to 2 MB. Opening a file that isn't text shows **Not a text file**: the editor may show garbled text, and saving can damage the file. Choose **Open anyway**, **Other app** or **Cancel**.
-
-## Share files into AntiGem
-
-You can send files and text to AntiGem from any other app: tap **Share** (or **Open with**) in that app and pick **AntiGem**.
-
-- **A shared chat** (`.antigem` file) opens in the chat viewer. See [Chat history](./03-chat-history.md#open-a-shared-chat).
-- **A mini app** (`.agapp` file) opens the mini app installer. See [Mini Apps](../05-power-features/09-mini-apps.md).
-- **Anything else** opens **File received** (or **3 files received**): "What would you like to do with it?"
-
-The choices:
-
-- **Open in code editor** ("Edit now, save it anywhere later"): for text and code. Shared text without a file becomes a new file too.
-- **Preview** ("Rendered Markdown"): for Markdown files.
-- **View in IDE** ("Image viewer with zoom"): for images.
-- **Save to a folder…** / **Save all to a folder…** ("Pick any folder, like a project or Downloads"): copy the files to a folder on the agents' machine. Pick the folder, check the **File name**, and tap **Save** (or **Save here** for several files).
-- **Cancel**.
-
-When saving is done, AntiGem says **Saved** (or **Saved 3 files**), with **Open in IDE**, **Show in Files** and **Done**.
-
-## Notes
-
-![Notes: the All, Notes and To-dos filters, a pinned to-do list and two notes](/screens/notes_list.webp "frame")
-
-Notes holds two kinds of items: **notes** (a title and text) and **to-do lists** (a title and items you can check off). They are saved on the phone, inside AntiGem.
-
-### The list
-
-- **Search** (top right): find notes by their title, text or to-do items. Type in **Search notes**; **Clear search** empties it.
-- **All**, **Notes**, **To-dos**: filter the list. Each shows its number.
-- Notes are listed by the last change, newest first. Pinned ones are on top under **PINNED**, the others under **OTHERS**.
-- Each card shows the title (or **Untitled**), up to 4 lines or to-do items, the time it was changed, and for to-do lists how many are done ("2/5 done").
-
-With nothing there, it says **No notes or to-do lists yet**, with "Tap + to add one, or ask an agent with the Notes MCP".
-
-### Make a note or a list
-
-Tap **+** (bottom right) and choose **Note** or **To-do list**. Type a **Title** and the **Note** text, or the list's items.
-
-Everything saves by itself as you type: there is no Save button. Tap **Back** to go back to the list. A new note you left empty is thrown away.
-
-### To-do lists
-
-- Tap the box in front of an item to check it. Checked items are crossed out.
-- Type an item in **List item**. The keyboard's Next key adds a new item under it. **Add item** at the end adds one too.
-- **Remove item** (×) removes one.
-- The list shows how many are done ("2 of 5 done").
-
-### The note menu
-
-In an open note, the top bar has **Pin** / **Unpin** (keep it on top of the list) and **More** (⋮):
-
-- For to-do lists: **Check all**, **Uncheck all**, **Clear completed** (removes the checked items).
-- **Turn into note** / **Turn into to-do list**: change the kind. A list becomes lines like `[x] item`; a note becomes one item per line.
-- **Delete**: deletes the note at once. A message says **Note deleted** (or **To-do list deleted**) with **Undo**.
-
-### Notes and agents
-
-Agents can read, create and update your notes and to-do lists through the **Notes & To-dos** MCP server ("Read & edit your notes"). Add it with one tap in your agent's MCP settings. Changes made by an agent show up live, even in the note you have open. Agents are told to ask before deleting anything they didn't make. See [Built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md).
-
-## Troubleshooting
-
-:::details "Files are not available"
-Files couldn't read the folder from the agents' machine; the message under it says why. Tap **Retry**, or **Go home**. If the local server is down, restart it from the status dot in the chat header.
-:::
-
-:::details I don't see a file I know is there
-It may be hidden (its name starts with a dot): turn on **More** → **Show hidden files**. If the folder says **Only hidden files here**, that is the case.
-:::
-
-:::details "Folders cannot be shared. Compress them to ZIP first."
-Android can only share files. Select the folder, **More** → **Compress to ZIP**, then share the ZIP.
-:::
-
-:::details A file opens in the wrong app every time
-You ticked **Always open .ext files this way** for it. Clear it in **More** → **Sort & view…** → **Forget "always open with" choices**.
-:::
-
-:::details I deleted a note by mistake
-Tap **Undo** in the message right after deleting. After that message is gone, the note can't be brought back.
-:::
-
-:::cards
-- [Projects](./04-projects.md) — Open a folder as the chat's project.
-- [Editor and Git](./05-editor-and-git.md) — Edit the files you open.
-- [Built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md) — Let agents use your notes.
-- [Connect to PC](../05-power-features/03-connect-to-pc.md) — Copy files between the phone and a PC.
-:::
+**A file disappeared after an operation.** Check the path on both sides and any renamed duplicates. If you used **Delete**, open **Places → Recycle bin** on the original machine.

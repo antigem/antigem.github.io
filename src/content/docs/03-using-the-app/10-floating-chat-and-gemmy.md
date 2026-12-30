@@ -1,135 +1,52 @@
 ---
-title: "Floating chat, switcher and Gemmy"
-sidebar: "Floating chat and Gemmy"
-description: "The floating chat window over other apps, the floating app switcher and its gestures, and Gemmy, the buddy that reacts while your agent works."
-updated: 2.0.4-beta.2
+title: "Open chat over another app"
+sidebar: "Floating chat & Gemmy"
+description: "Use Float to check a reply, open the editor in the same window or reach a waiting chat from a pet."
+updated: 3.0.0-beta.11
 ---
 
-Three things in AntiGem float: the **floating chat**, a chat window you open on top of any other app; the **floating switcher**, the button for moving between AntiGem's screens; and **Gemmy**, a little buddy who keeps you company while the agent works.
-
-**Where:** the floating chat opens from AntiGem's notification (**Float**). The switcher and Gemmy float over every screen of the app.
+When you're reading something in another app, expand AntiGem's ongoing notification and tap **Float**. A chat window opens over what you were doing. Tap the space outside its card to return to the other app.
 
 ## The floating chat
 
-Talk to your agent without leaving the app you are in, for example to ask about a web page or an error while you look at it.
+1. Open AntiGem once and check that your conversation is available. Leave with Home.
+2. Pull down the notification shade. Find **AntiGem**, expand it and tap **Float**. Tapping the body of the notification opens the main app instead.
+3. Confirm the chat title and project. Open the sidebar if you need another conversation. You can read an answer, review an approval or send a follow-up here.
+4. Open **⋮ → Minimize to Bubble** or tap outside the card to dismiss the window. To reopen it, use **Float** again. Use **⋮ → Open Full Screen** for the main Android window.
 
-### Open it
+Closing the floating window leaves the task running if the host and background service remain available. Use [Stop](/docs/using-the-app/chat/#stop-a-reply) to interrupt a reply. To attach a screenshot of the other app, use [Share → AntiGem](/docs/using-the-app/attachments/). Opening a window by itself does not send a screenshot.
 
-:::steps
-### Pull down the notification shade
+### Switch to the editor, terminal or browser
 
-From any app, swipe down from the top of the screen.
+Open **Settings → Chat & navigation → Header shortcuts**. Enable **IDE**, **Terminal** and **Web Browser** as needed. In a floating chat, use the visible shortcut or **⋮** to open one inside that window. Back follows the pages you visited there.
 
-### Tap Float
-
-AntiGem's notification (titled **AntiGem**) has three buttons: **Exit**, the wake lock button, and **Float**. Tap **Float**.
-
-### Chat
-
-A chat window opens over the app you were using. It is the same chat as in the full app: the same chats, drawer, message box, attachments and voice buttons.
-:::
-
-![The floating chat window over another app, with the Minimize to Bubble and Open Full Screen buttons at the top right](/screens/floating_chat_window.webp "frame")
-
-### Its buttons
-
-The window's header has two extra buttons at the top right:
-
-- **Minimize to Bubble** (−): closes the window and returns you to the app below. The agent keeps working. Open the window again with **Float**.
-- **Open Full Screen** (the arrow box): opens the full AntiGem app on the same chat.
-
-Tapping outside the window, or Back on the chat, closes it too.
-
-### Other screens in the window
-
-The chat header's shortcuts for the **IDE**, **Terminal** and **Browser** work inside the floating window: they open in the window, and Back returns to the chat. Notes, Files and the Run screen are only in the full app: tap **Open Full Screen** for them.
-
-> [!NOTE]
-> The floating chat needs AntiGem's notification. If you don't see it, allow AntiGem's notifications in Android's settings and open AntiGem once. See [Running in the background](./11-background-and-notifications.md).
+Use **Open Full Screen** for other pages such as **Files**, **Notes & To-dos** or **Run**, and for the normal bottom navigation bar. If a long draft fills the window, tap **Shrink the text box** to restore the header. In a narrow window, swipe the message box's action row or open its **⋯** menu.
 
 ## The floating switcher
 
-The small round button with an arrow, on the right edge of every screen of the full app. It is how you move between Chat, IDE, Terminal, Browser, Notes, Files and Run.
-
-![The switcher opened: a column of screen icons with the Chat icon highlighted, and the arrow to fold it](/screens/main_switcher_expanded.webp "frame")
-
-### Gestures
-
-| Do this | What happens |
-| :--- | :--- |
-| Tap the button (**Expand Switcher**) | It opens and shows one icon per screen. The screen you are on is highlighted. |
-| Tap an icon | Go to that screen. |
-| Double-tap the button | Jump back to the screen you were on before. |
-| Tap the arrow at its end (**Collapse Switcher**) | It folds up again. |
-| Drag it, open or folded | Move it anywhere. It stays there, also after a restart. |
-| Hold an icon or the arrow for half a second | Switch between a column and a row (**Toggle switcher orientation**). |
-
-It opens toward the middle of the screen, so it never goes off the edge.
-
-### Change it
-
-In **Settings → Appearance → Floating App Switcher** you can choose:
-
-- **Layout Orientation**: **Vertical** (**default**) or **Horizontal**.
-- **Auto-Collapse Timeout**: fold up by itself after 3 to 15 seconds. **Default:** **Never**.
-- **Customize Icons & Order**: which screens it shows, and in what order. **Default:** Chat, IDE, Terminal, Browser, Notes and Files. Add **Run** here.
-- **Reset Screen Position to Right-Center**: put it back in its first place.
-
-See [Appearance](../06-settings/03-appearance.md).
+A pill or small handle along the screen edge switches pages inside AntiGem. To reposition it, drag it or open **Settings → Chat & navigation → Navigation pills → Position & lock**. If it keeps covering your text, enable **Keep above the input box**. [Navigation settings](/docs/using-the-app/main-screen/#adjust-the-floating-switcher) covers the side handle, lock button and two-finger gesture.
 
 ## Gemmy
 
-**Gemmy** is the little purple buddy who floats over the app. Gemmy has no job: it is there for fun, and to show at a glance whether your agent is working.
+Gemmy is a companion you can use as a shortcut to a chat. A pet can react to tasks, alert you to a waiting question and appear outside AntiGem if you choose.
 
-![Gemmy floating over the chat, watching while the agent works](/screens/gemmy_working.webp "frame")
+### Open a waiting chat by double-tapping your pet
 
-### Meet Gemmy
+1. Open **Settings → Appearance → Pets**. Turn on **Show pet**, then choose a companion in **My pets**.
+2. Open **Outside the app → Show over other apps**. If **Allow** appears, tap it, select AntiGem in Android's permission screen and allow display over other apps. This permission is for keeping the pet visible outside the app.
+3. Set **When** to **Always** or **While an agent works**. Choose **Double-tap → Floating window**.
+4. Leave AntiGem while a chat is active. Double-tap the pet. The shortcut favors a chat waiting for your answer, then a working chat. To choose a different one, open the sidebar.
+5. To change the shortcut, choose **Open in AntiGem** for the full app or **Nothing (spin)** to keep the animation alone. Turn off **Show over other apps** to keep the pet inside AntiGem.
 
-After the first-launch setup, AntiGem asks once, **Meet Gemmy 👋**. Leave **Show Gemmy** on and tap **Let's go!**, or turn it off and tap **Continue without Gemmy**. Gemmy only appears after you answer.
+You can also hold the pet over another app. Choose **Open chat** or **Float** on a chat entry when offered. To speak with [Jarvis](/docs/power-features/jarvis/), choose **Talk** or set **Double-tap → Talk to Jarvis**. Enable **Turn on Jarvis** and **Floating button & voice** and grant microphone access when requested. End an existing voice call first.
 
-### Play with Gemmy
+### Find a missing or motionless pet
 
-- **Drag** Gemmy anywhere, or **fling** it: it bounces off the edges of the screen. Shake it and it gets dizzy.
-- **Tap** it for a random reaction: a hop, hearts, a "Boop! 👉". Poke it five times fast and it gets angry.
-- **Double-tap** it to make it spin ("Wheee! ✨").
-- **Long-press** it to open its menu:
-  - **💃 Dance**
-  - **😴 Nap**: it falls asleep.
-  - **👋 Hide**: it waves goodbye and disappears until the app starts again.
+- If you used **Hide**, reopen AntiGem and check **Settings → Appearance → Pets → Show now**.
+- If the pet disappears when the keyboard opens, check **Behavior → Hide while typing**.
+- If it leaves shortly after a task finishes, check **Outside the app → When**. **While an agent works** shows it only around active work.
+- If the pet goes still, check **Power → Goes still after**. Use **Try action** on a pet's customization page to preview a reaction. See [Pets](/docs/power-features/pets/) to import, customize or change a pet.
 
-The menu closes by itself after a few seconds, or when you tap Gemmy.
+### The Float button is missing
 
-Left alone, Gemmy wanders around, waves, hops, spins and yawns, and falls asleep after about a minute without being touched.
-
-### While the agent works
-
-When the agent starts working in the open chat, Gemmy starts thinking: its antenna glows, dots circle around it, and sometimes it says "On it! 🛠️", "Thinking… 🤔" or "Agent is cooking 🍳". When the agent finishes, Gemmy jumps, sparkles and cheers: "Done! ✨", "Ta-da! 🎉" or "All finished! 🙌".
-
-### Battery
-
-Gemmy uses almost no battery. A few seconds after you last touch it, it stops moving and the app stops drawing it, waking only for a blink or a small trick now and then. It stops completely while AntiGem is in the background.
-
-### Turn Gemmy off
-
-Turn off **Gemmy** in **Settings → Appearance**. **Default:** on. **Hide** in its menu only hides it until the next start. See [Appearance](../06-settings/03-appearance.md).
-
-## Troubleshooting
-
-:::details There is no Float button in the notification
-AntiGem's notification is missing or folded. Allow notifications for AntiGem in Android's settings, open AntiGem once so its background service starts, then expand the notification to see its buttons.
-:::
-
-:::details The switcher is gone or off screen
-It is always on, but it may be behind the keyboard or in a corner. Close the keyboard, or use **Settings → Appearance → Floating App Switcher → Reset Screen Position to Right-Center**.
-:::
-
-:::details Gemmy disappeared
-You may have tapped **Hide**: Gemmy comes back the next time AntiGem starts. If it doesn't, check that **Gemmy** is on in **Settings → Appearance**.
-:::
-
-:::cards
-- [The main screen](./01-main-screen.md) — The screens and how to move around.
-- [Appearance](../06-settings/03-appearance.md) — Switcher, header icons and Gemmy settings.
-- [Running in the background](./11-background-and-notifications.md) — The notification and its buttons.
-- [Jarvis](../05-power-features/01-jarvis.md) — Talk to the app hands-free.
-:::
+Look for the persistent service notification with the session count. Individual chat completion alerts have different actions. Open AntiGem, check Android's permission for notifications, then expand the service notification. If the service disappears after leaving the app, see [Background work and notifications](/docs/using-the-app/background-and-notifications/).

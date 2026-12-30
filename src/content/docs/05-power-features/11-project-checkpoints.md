@@ -1,99 +1,77 @@
 ---
-title: Project checkpoints
-description: Save the project's files before every message, and go back to before any message, with a preview of what changes.
-updated: 2.0.4-beta.2
+title: Save and restore project checkpoints
+sidebar: Project checkpoints
+description: Save a project's files before chat messages, preview a restore, manage history and limit storage on the project host.
+updated: 3.0.0-beta.11
 ---
 
-Agents sometimes break things. With **checkpoints** on, AntiGem saves a hidden copy of the project's files before every message you send (to Claude Code, Codex, OpenCode or Antigravity). Each message then gets a **restore point**: go back to before it, with a preview of every file that changes. Your own git history, branches, staging and stashes are never touched.
+A **checkpoint** records project files around the time you send a message. If an agent changes more than you wanted, you can compare the current files with that saved point before deciding whether to restore them.
 
-**Where:** ☰ → **Settings** → **Project checkpoints**
+Checkpoints are off by default. Enable them **before** the work you want to protect. For an existing problem, start with [Undo what an agent did](/docs/guides/undo-what-an-agent-did/).
 
-## Turn it on
+## Turn on checkpoints for one project
 
-### Checkpoints
+1. Check **Settings → Connections**. Connect to the machine containing your project. Its bridge keeps the checkpoint copies there.
+2. Open your project in **IDE → ☰ → Git**. A cloned Git repository is ready. For a new project that you want to track, choose **Initialize Git Repository**. Check the path before initializing.
+3. Open **Settings → Data & recovery → Project checkpoints → Checkpoints** and choose **Projects I choose**.
+4. Start a new chat with a coding agent such as Claude Code, Codex, OpenCode or Antigravity. Select that project. When **Keep checkpoints for…?** appears, check the path and choose **Keep checkpoints**.
+5. Send a message. A saved copy adds **Restore point** under the message. In Settings, check **Projects** for **Saving checkpoints**, the count and the time of the latest copy.
 
-**Default:** **No checkpoints are made**.
+**Not for this project** records a decision to skip it. Change it later with the project's switch. To include eligible Git projects by default, select **All git projects** and turn off individual exceptions. **Off** stops new checkpoints.
 
-- **Projects I choose**: a new chat in a project asks once (**Keep checkpoints for …?**) whether to keep checkpoints for it.
-- **All git projects**: every git project gets checkpoints (turn single projects off in the list below).
+## Preview a restore from chat
 
-Checkpoints work in **git projects** only (a folder where `git init` was done). Nested repositories inside a project are saved too. Not a git project yet? Run `git init` in it, or ask the agent to.
+> [!WARNING]
+> A file restore affects the project folder shared by your editor, other chats and running processes. It can remove newer files and overwrite later edits by you or a different agent. Save work and make a separate copy of anything you need to keep.
 
-## Go back to before a message
+1. Stop the active turn. Check for other chats, commands and tools writing to the same folder.
+2. Find the message that **started** the work you want to reverse. Tap **Restore point** under that message. The comparison goes back to the point before it.
+3. Read all warnings. Tap a changed file to inspect the diff. A plus marks text that will come back. A minus marks text that will go away. Check files listed for removal or recreation separately.
+4. Under **What goes back**, select the scope you want. The options below depend on how you opened the preview.
+5. Confirm with **Restore files**, **Restore chat** or **Restore chat & files**. If any change surprises you, tap **Cancel** instead.
 
-:::steps
-### Tap the restore point
+| Choice | Result |
+| --- | --- |
+| **Files only** | Restores saved project files. Keeps the conversation so you can explain what went wrong. |
+| **Chat only** | Rewinds the conversation and puts the chosen message back in the composer. Files stay as they are. |
+| **Chat and files** | Rewinds the conversation and restores project files. Later turns can disappear from the chat. |
 
-Under a message that has a checkpoint, tap **Restore point** (the clock icon, **Restore to before this message**).
+The file list is a preview. Tapping a file shows details without limiting the restore to that file. If you only want one change back, consider copying the relevant lines from [Git history](/docs/using-the-app/git/#read-an-older-version).
 
-### Choose what goes back
+## Undo a restore
 
-Under **What goes back**:
+Read the result before leaving the screen. **Files restored** summarizes the work. **Files restored, with problems** means you need to inspect the reported paths. Avoid repeating the operation blindly.
 
-- **Chat and files**: the chat goes back to before this message (its text returns to the message box), and the files go back too.
-- **Files only**: only the project files go back; the chat stays as it is.
-- **Chat only**: only the chat goes back; the files stay as they are now.
+When an undo point was saved, tap **Undo restore** after a file-only restore, or **Undo files** after restoring both chat and files. Both actions put the files back as they were immediately before the restore. The chat rewind cannot be undone here.
 
-### Check the preview
+If you already closed the result, open **Settings → Data & recovery → Project checkpoints**, find the project and tap **History**. Look for a **Before a restore** entry marked **undo point** and check the timestamp. Tap it to preview the file changes. A restore from this history affects files only.
 
-The app compares the project with the checkpoint and lists every file that would change. Tap a file to see exactly what changes in it. **No file changes** means the files are already as they were.
+## Understand the limits
 
-### Restore
+- Checkpoints cover eligible files saved on disk in the selected Git project, including nested repositories. They leave your Git branches, commit history, staging and stashes alone. After a restore, changes can show up in Git again.
+- Ignored files and common dependency or cache folders such as `node_modules`, `.gradle` and `.venv` are excluded. Oversize or unreadable files may also be skipped. Check the preview warnings.
+- **Sent while working** means earlier work may have been in progress when the copy was made. A late checkpoint can already include some first edits. Compare the contents before relying on that point.
+- Checkpoints cannot reverse installed packages, running processes, files outside the project or external actions such as a push. For long-term protection, keep Git commits and a separate [backup](/docs/power-features/backups/).
 
-Tap **Restore chat & files**, **Restore files** or **Restore chat**. When it's done: **Files restored**.
-:::
+## Set how much history to keep
 
-### Undo a restore
+In **Project checkpoints → Retention**, adjust the following choices. One limit can remove an old checkpoint even if another limit allows it.
 
-A restore first saves the files as they are, so **Undo that restore** always works: the files go back to how they were right before it.
+| Control | Default | Choices |
+| --- | --- | --- |
+| **Delete checkpoints older than** | 30 days | 7, 30 or 90 days, or Never |
+| **At most per chat** | 100 | 50, 100, 200 or No limit |
+| **Space per project** | 500 MB | 200 MB, 500 MB, 1 GB, 2 GB or No limit |
+| **Skip files larger than** | 20 MB | 5, 20, 50 or 100 MB |
 
-> [!NOTE]
-> The agent must not be working in that chat: stop it first, then restore.
+Under **Projects**, check the path, number of checkpoints and space used. **Clean old** lets you remove copies older than a chosen interval for one project. To remove one checkpoint, open **History**, tap the entry and choose **Delete** only after checking the date and preview.
 
-## What isn't undone
+**Delete all** removes that project's checkpoint history while leaving its current files and Git history intact. If tracking stays enabled, the next eligible message can create a new copy. **Also forget my answer for this project** clears the saved choice.
 
-- Only files **inside the project** go back. Packages the agent installed, files outside the project, servers it started or things it sent (messages, pushes) are not undone.
-- Files your `.gitignore` ignores (and `node_modules`, `.gradle`, caches) are not saved, and never changed by a restore.
-- Going back in a chat with **Edit** only changes the chat. Files go back only through a restore point.
+## Find a missing restore point
 
-## Storage options
-
-Old checkpoints are removed automatically (the oldest first when a project uses too much space). Deleting old ones never breaks newer ones: each checkpoint is complete on its own.
-
-### Delete checkpoints older than
-
-**Default:** 30 days.
-
-### At most per chat
-
-**Default:** 100 checkpoints.
-
-### Space per project
-
-**Default:** 500 MB.
-
-### Skip files larger than
-
-**Default:** 20 MB. Bigger files aren't saved.
-
-The list at the bottom shows each project with checkpoints, where you can turn single projects on or off and delete their checkpoints. The copies live with the bridge (`~/.antigem_bridge/checkpoints`), on the machine where the project is.
-
-## Checkpoints vs. git
-
-| | Checkpoints | Git |
-| :--- | :--- | :--- |
-| Made | Automatically, before every message | When you (or the agent) commit |
-| Good for | "Undo what the agent just did" | Your project's real history |
-| Touches your git? | Never | — |
-
-Use both: checkpoints for quick undo, commits for the milestones. See [Undo what an agent did](../07-guides/10-undo-what-an-agent-did.md).
-
-## Troubleshooting
-
-:::details There's no Restore point under my messages
-Checkpoints are off, the project isn't a git project, or this project isn't chosen (with **Projects I choose**). Check this page, then send a new message: restore points start from the next message.
-:::
-
-:::details "Restore failed: nothing was changed"
-Nothing was changed, so your files are safe. Try again; if it keeps failing, check that the bridge is running (the coloured dot next to **Select Project**).
-:::
+- **No button on old messages** — Enabling checkpoints cannot recreate earlier states. Check **History** for the first saved message.
+- **Not a git repository** — Confirm the exact chat project. Open its Git tab before initializing anything. A sidebar chat folder alone isn't a project.
+- **Off for this project** — Review the mode and the project's switch. For selective tracking, answer the prompt in a fresh chat.
+- **The bridge did not answer** — Reconnect to the original host. Open **Settings → About & help → Troubleshoot**, then return to checkpoints and tap **Try again**. Update the host's bridge if AntiGem reports an older version.
+- **No file changes** — The files covered by this point already match. Check for excluded files, an unsaved editor tab, a different working folder or the wrong timestamp.

@@ -1,145 +1,78 @@
 ---
-title: "Running in the background"
-sidebar: "Background and notifications"
-description: "What keeps working when you leave AntiGem, its notification and buttons, wake locks, battery settings, phones that close apps, and Android 12's process limit."
-updated: 2.0.4-beta.2
+title: "Keep work running and get notified"
+sidebar: "Background & notifications"
+description: "Choose alerts for approvals and finished chats, keep work going with the screen off and recover if Android stops a process."
+updated: 3.0.0-beta.11
 ---
 
-Agents can work for a long time: a big task, a build, a server. AntiGem keeps them going while you use other apps or turn the screen off. This page explains how, and what to do when Android stops them anyway.
+When you want to leave AntiGem while an agent works, use Android's **Home** action. Save important edits first. Pull down the notification shade and check for the ongoing **AntiGem** notification. **Exit** stops local services and terminal sessions.
 
-**Where:** AntiGem's notification in the notification shade. Exit is also in the drawer: **☰** (top left) → the red power icon.
+## Get an alert when a chat needs you
 
-## How it works
+Open **Settings → Notifications & alerts**.
 
-AntiGem runs a **background service**: a part of the app that Android keeps alive while its notification is shown. As long as it runs, these keep working when you leave the app:
+1. Turn on **Chat notifications**. This reveals the individual alert settings.
+2. Enable **Notify when a chat needs you** for questions, approvals and plans awaiting review. Enable **Notify when a chat finishes** for completed replies and errors.
+3. Choose **Banner while AntiGem is open** to see alerts about other chats at the top of the app. The chat already on screen normally shows the request in place.
+4. Under **Presentation**, use **Notification sound** for a short chime. Control vibration separately with **Vibrate when a chat needs you** for two short buzzes and **Vibrate when a chat finishes** for one light buzz.
+5. If prompted, allow AntiGem notifications in Android. To check the result, send a harmless question, leave the chat and wait for the answer.
 
-- the agents, and the local server they run in;
-- terminal sessions;
-- commands on the Run screen;
-- the browser's tabs, your open files and everything else you left open.
+A notification can show the start of a reply or a proposed action. If others can see your lock screen, review Android's lock-screen notification privacy settings.
 
-Pressing **Back** on the Chat screen only moves AntiGem to the background. It doesn't stop anything.
+### Answer from a banner or notification
 
-The service starts when you allow notifications. That's why the first-launch screen asks for them (**Notifications**: "Keeps the background service running and shows progress") and doesn't continue without them (**Allow notifications to continue**).
+Tap an alert to open the relevant chat. Some requests offer **Approve**, **Deny** or simple question choices directly. Unlock your device if requested. Open the conversation first if you cannot see the complete command, path, website or permission scope. [Review approvals](/docs/using-the-app/chat-controls/#review-a-request-above-the-message-box) for the available choices.
 
-> [!NOTE]
-> With [server mode](../05-power-features/02-server-mode.md), the agents run on your server, so they keep working even when the phone is off. Antigravity's [cloud agents](../02-agents/02-antigravity.md) run in Google's cloud. The [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md) runs outside the app and can keep running after you exit AntiGem.
+A finished reply can offer **Reply**. Check the title before sending. If another device already answered the request, the alert may disappear. [Jarvis](/docs/power-features/jarvis/) and [Teams](/docs/power-features/teams/) have additional alert preferences.
 
-## The notification
+### The alert is silent or never appears
 
-AntiGem's notification is titled **AntiGem**. Its text counts your terminal sessions and running commands, for example **2 sessions · 1 running**, and adds **(wake lock held)** while a wake lock is on. Tap it to open the app.
+- Check **Chat notifications** and the individual event switches. Turning off **Notification sound** quiets the chime while keeping the other choices.
+- Check the volume for notifications, silent mode and Do Not Disturb. Under **Android sound and pop-up**, inspect Android's status for chat alerts.
+- Tap **Android notification settings**. Check both **A chat needs you** and **Chat finished** where Android lists separate channels. Your earlier channel choices may still apply.
+- A request already shown on screen can move to the notification shade quietly. Opening that chat won't replay the chime.
+- If the agent stopped when you left the app, address the background problem below before relying on a completion alert.
 
-![AntiGem's notification, expanded, with the Exit, Acquire wakelock and Float buttons](/screens/notification_service.webp)
+## The ongoing AntiGem notification
 
-Expand it to see three buttons:
+This is a separate status notification for local sessions, running commands and work. Look for **AntiGem Terminal & Execution Service** in Android's notification settings. The notification can show a session count, a working chat or an active wake lock. Tap it to return to the main window, or expand it for these actions.
 
-### Exit
+- **Float** opens [floating chat](/docs/using-the-app/floating-chat-and-gemmy/).
+- **Acquire wakelock** starts a manual CPU wake lock. **Release wakelock** ends the manual request.
+- **Exit** stops the local server, services and terminal sessions. To leave without shutting them down, return with Home.
 
-Stops everything and closes AntiGem: the local server and agents, all terminal sessions, running commands and the wake lock. With the Ubuntu chroot, its own exit setting decides whether it stops too.
+## Keep working with the screen off
 
-The same thing from inside the app: **☰** → the red power icon (**Exit App**) → **Exit App**. That dialog also asks about the Ubuntu chroot when you use it.
+A **wake lock** asks Android to keep the processor available for work. It consumes extra battery. Start with automatic controls and use a short manual timeout for tasks you need to supervise.
 
-### Acquire wakelock
+1. Open **Settings → Battery & background → Manage battery optimization**. If work routinely pauses, allow unrestricted battery use for AntiGem in Android's prompt or app list. You can return here to restore optimization.
+2. Turn on **Keep working with the screen off** for agent replies, Teams work, local generation, Jarvis tasks and Read aloud. The automatic CPU request starts when you leave the app or switch off the display during this work.
+3. Set **Automatic timeout** to the time you need. The default is one hour. Work that ends earlier releases its request. Pausing Read aloud also releases its request.
+4. Choose **Keep the screen on during work** separately if you want to follow progress visibly. Tap the sun in the chat header, or **⋮ → Screen stays on**, to see what is keeping it lit.
 
-Keeps the phone's processor and Wi-Fi awake, so jobs don't slow down or stop while the screen is off. It lasts **up to 1 hour**, then ends by itself. A message says **Wake lock activated for 1 hour**, and the button becomes **Release wakelock**.
+The display timer starts when work begins. The background timer starts the first time you leave or turn the screen off. Returning releases the automatic CPU request without resetting either timer for that same work. You can still lock the screen yourself.
 
-If AntiGem isn't allowed to ignore battery optimization yet, Android also asks for that: allow it.
+### Keep a separate terminal task awake
 
-Tap **Release wakelock** when your job is done, to save battery (**Wake lock released**).
+Set **Manual wake lock timeout** and enable **Hold a manual CPU wake lock**. You can also tap **Acquire wakelock** in the ongoing notification or run `termux-wake-lock` in the local terminal. When finished, turn the switch off, tap **Release wakelock** or run `termux-wake-unlock`. This releases the manual request. Independent tasks can still hold their own automatic requests.
 
-From the terminal, `termux-wake-lock` and `termux-wake-unlock` do the same.
-
-### Float
-
-Opens the floating chat over the app you are using. See [Floating chat, switcher and Gemmy](./10-floating-chat-and-gemmy.md#the-floating-chat).
-
-> [!TIP]
-> The notification is quiet: it makes no sound and shows no badge. In Android's notification settings it is called **AntiGem Terminal & Execution Service**. Don't turn it off: without it, Android may stop the service.
-
-## Things that keep the screen on
-
-- **An agent working.** While an agent replies or a task runs, the screen doesn't turn off by itself. A small sun in the chat header shows it; tap it to see why. See [The main screen](./01-main-screen.md#screen-stays-on).
-- **A command running** on the Run screen. It also keeps the processor awake for up to 3 hours. See [The Run screen](./06-run.md#while-runs-keep-going).
-
-Once the work is done, the screen turns off normally again.
+Automatic and manual timeouts range from one minute to 24 hours. The manual default is one hour. Use the minus and plus controls for precise changes. Above two hours, review the battery and heat warning. **Wi-Fi performance lock** can increase power use. On Android 10 and later, low latency needs Wi-Fi with AntiGem visible and the screen on. A wake lock cannot guarantee a network connection or protect a process from every Android limit.
 
 ## When Android stops AntiGem anyway
 
-Android and many phone makers stop apps in the background to save battery. If agents or terminals stop while AntiGem is in the background, work through these:
+If every reply stalls only after switching apps, check the phone's app information under **Battery** or **Background power**. Some phones offer additional options, such as **Allow high background power consumption** on vivo. Check whether a VPN, Wi-Fi change or lost connection interrupted the request. Use **Settings → About & help → Troubleshoot** to identify the failing layer.
 
-### Battery optimization
+If only a terminal program or X11 session disappears while many others are active, check for Android child process restrictions.
 
-Set AntiGem's battery use to **Unrestricted** (on some phones **Don't optimize** or **No restrictions**). On most phones: **Android Settings → Apps → AntiGem → Battery**. Tapping **Acquire wakelock** once also asks for this.
+### Android 12 and newer, the process limit
 
-### Phones that close apps
+Start by closing unused sessions and saved work you no longer need running. If the phone still kills child processes, open **Settings → Battery & background → Child process restrictions**. Changing this limit affects every app and can increase memory use and battery drain. Use only a device you control.
 
-Some brands (for example Xiaomi, Huawei, Samsung, OnePlus, Oppo, Vivo) have their own extra app killers, with settings like "Autostart", "Background activity" or "Sleeping apps". Allow AntiGem in each of them, and lock it in the recent apps screen if your phone offers that. The site [dontkillmyapp.com](https://dontkillmyapp.com) has the steps for each brand.
+- **Open Developer options** leads to Android's system settings. If your phone offers **Disable child process restrictions**, turning it on can help with this specific problem. Turn it back off to reverse the change. Skip this route if your device lacks that system control.
+- If you already use [Device access](/docs/power-features/device-access/), connect ADB to this device. Return to **Battery & background**, choose **Check ADB tools** and read the result. **Turn off the limit** asks you to confirm the target device. **Remove the ADB override** clears the related override, including a custom value. Some devices may reset or ignore it.
 
-### Android 12 and newer: the process limit
+### Stop all local work intentionally
 
-Android 12 and newer stop the extra processes of apps once there are more than 32 in total. Many terminals, servers and builds at the same time (or a Linux desktop) can reach that limit, and Android then closes some of them.
+Save editor changes and inspect active commands before choosing **sidebar → Options → Exit App**. Confirm the scope. A rooted Ubuntu environment follows its own exit choice. Work on a remote PC, server or cloud host can continue independently. Verify and stop it on that host if needed.
 
-You can turn this limit off once, over ADB. It stays off until you turn it back on or reset the phone:
-
-:::steps
-### Connect ADB
-
-Set up **Settings → ADB Connect**, so the terminal's `adb` reaches this phone. See [ADB Connect, Shizuku and root](../05-power-features/07-device-access.md).
-
-### Turn off the limit
-
-Open **Settings → Termux Support → X11 Desktop** (with the Ubuntu chroot: **Settings → X11 Desktop**). Under **If the desktop closes by itself**, tap **Turn off the limit**.
-:::
-
-See [Linux desktop (X11)](../05-power-features/14-x11-desktop.md).
-
-## Keep a long job alive
-
-:::steps
-### Allow notifications
-
-AntiGem's notification must be there. If it isn't, allow notifications for AntiGem in Android's settings and open the app once.
-
-### Remove battery limits
-
-Set AntiGem's battery use to **Unrestricted**, and allow it in your phone maker's extra settings (see above).
-
-### Hold a wake lock
-
-Tap **Acquire wakelock** in the notification, or run `termux-wake-lock`. Remember it lasts up to 1 hour; tap it again for longer jobs.
-
-### Leave with Back or Home
-
-Don't use **Exit**, and don't swipe AntiGem away if your phone stops apps that way.
-:::
-
-See the guide [Keep long jobs running](../07-guides/12-keep-long-jobs-running.md).
-
-## Troubleshooting
-
-:::details There is no AntiGem notification
-The background service isn't running, usually because notifications are off for AntiGem. Allow them in **Android Settings → Apps → AntiGem → Notifications**, then open AntiGem. The service starts by itself when the app opens.
-:::
-
-:::details My agent or build stopped while the screen was off
-Android paused or closed AntiGem to save battery. Remove the battery limits, hold a wake lock, and check your phone maker's app killer (see [When Android stops AntiGem anyway](#when-android-stops-antigem-anyway)).
-:::
-
-:::details Terminals close by themselves when many things run
-That is likely Android 12's process limit. Turn it off as shown in [Android 12 and newer: the process limit](#android-12-and-newer-the-process-limit).
-:::
-
-:::details The wake lock turned itself off
-It lasts at most 1 hour. Tap **Acquire wakelock** again.
-:::
-
-:::details How do I stop everything to save battery?
-Tap **Exit** in the notification, or **☰** → the red power icon → **Exit App**. Nothing keeps running after that, except the Ubuntu chroot if you chose to keep it running.
-:::
-
-:::cards
-- [Keep long jobs running](../07-guides/12-keep-long-jobs-running.md) — A step-by-step guide.
-- [The Run screen](./06-run.md) — Builds and servers that keep going.
-- [Terminal](./07-terminal.md) — Sessions that live in the background.
-- [Server mode](../05-power-features/02-server-mode.md) — Run the agents on a server instead.
-:::
+When returning after an unexpected stop, reopen the original conversation, check its last reply and look for [queued messages](/docs/using-the-app/message-queue/) before sending again.

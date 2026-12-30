@@ -1,53 +1,74 @@
 ---
 title: Build a web app and preview it
-description: Ask an agent for a web app, let it run a dev server on the phone, and open the result in the built-in browser.
-updated: 2.0.4-beta.2
+sidebar: Your first web app
+description: Make a pocket checklist with an agent, inspect the three project files, preview on a phone and stop the local server.
+updated: 3.0.0-beta.11
 ---
 
-At the end you'll have a small web app built by an agent, running on your phone, open in AntiGem's browser.
+You'll make a small checklist called **Pocket List**. Start with AntiGem's Web template so you can see a working page before the agent changes anything. The editor preview works without installing a JavaScript framework or starting a server.
 
-**Before you start:** one agent installed and signed in ([Your first chat](../01-getting-started/07-first-chat.md)), and Node.js in the terminal (`pkg install nodejs`; the Full environment usually has it).
+For this walkthrough, use the phone's Linux environment with a [coding agent ready for a first chat](/docs/getting-started/first-chat/). Use only sample tasks while learning where the page stores them.
 
-:::steps
-### Make a project
+## 1. Create the three starter files
 
-Tap **Select Project** at the top of the chat and create a new project, for example `todo-app`. See [Projects](../03-using-the-app/04-projects.md).
+1. Open a new chat and choose your coding agent.
+2. Tap **Select Project → Open folder**. Use **Places** to choose your home or projects folder.
+3. Tap **+ → Project from template**. Name the project `pocket-list`, choose **Web** and tap **Create & open**.
+4. Go to **IDE → ☰ → Explorer**. Open `index.html` and tap **Preview HTML**. Look for **Hello Web IDE!**.
 
-### Ask for the app
+The project's `index.html` holds the text and controls. `style.css` controls their appearance. `app.js` makes them respond when tapped. Open each file in the IDE to see the starting point.
 
-Send something like:
+## 2. Ask the agent to make the checklist
 
-```text title="Prompt"
-Make a to-do list web app with Vite and plain JavaScript: add, check off and
-delete items, saved in localStorage. Then start the dev server so I can open it,
-and tell me the address.
+Return to the same chat. Check that the project displayed is `pocket-list`. Send a scoped request.
+
+```text
+Turn the starter page into Pocket List, a checklist that works on a phone.
+Use only index.html, style.css and app.js in this folder.
+Add a labelled input, an Add button, checkboxes and a Delete button per item.
+Save the list in localStorage. Make it readable on a narrow screen.
+Use plain HTML, CSS and JavaScript, with no external services or packages.
+Show me which files you changed. Leave the server stopped.
 ```
 
-Approve the commands it wants to run (creating files, `npm install`, starting the server). See [Chat](../03-using-the-app/02-chat.md).
+Review any requested permissions. The work should fit inside those three files. If the agent asks to install software or change unrelated paths, pause and ask why.
 
-### Keep the server running
+## 3. Preview the result in the editor
 
-Dev servers keep running in the background. If the agent started it in its own command, it may stop when the reply ends: ask it to "start the dev server in a terminal tab" (with the [Terminal MCP](../04-tools-and-extensions/02-built-in-mcp-servers.md#terminal)), start it yourself in the terminal (`npm run dev`), or use the [Run screen](../03-using-the-app/06-run.md).
+1. Open **IDE → Explorer**. Refresh the file tree if necessary.
+2. Inspect the three files. Save any changes you made yourself. If the IDE warns about conflicting edits, [resolve the conflict](/docs/using-the-app/editor-and-git/#resolve-an-edit-conflict) before overwriting anything.
+3. Open `index.html`. If the old preview is still showing, tap **Edit HTML Source**, then **Preview HTML** again.
+4. Add “Pack charger” and “Fill water bottle.” Check the first item. Turn the preview off and on again to see whether the list persists.
+5. Delete one item and check that the other remains. Try a long task name to see whether it fits beside the buttons.
 
-### Open it in the browser
+If something is off, describe one visible failure at a time. A useful follow-up is “Long task names push Delete off the right edge. Make the text wrap. Keep the saved data format.”
 
-Open the **Browser** from the app switcher and go to the address the server printed, usually `http://localhost:5173`. Tap a link to the address in the chat to open it directly. See [Browser](../03-using-the-app/08-browser.md).
+## 4. Open it in Browser with a local server
 
-### Change it
+This is optional for a static page. A local server gives the page an address you can open in AntiGem's [Browser](/docs/using-the-app/browser/) and use with browser tools.
 
-Back in the chat: "make the buttons bigger and add a dark mode". Vite reloads the page by itself when the files change.
-:::
+1. In a local **Terminal** tab, run `python3 --version`. If Python is missing, install it with `pkg install python` and review the package prompt.
+2. Open **Run → Commands**. Select only the `pocket-list` folder. The server can serve files inside this folder, so keep unrelated or private files out of it.
+3. Tap **New command**. Set **Name** to `Preview Pocket List`, leave **Folder (optional)** empty and paste the following under **Command**.
 
-## Let the agent check its own work
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-Add the **Browser** preset to your agent ([Built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md#browser)) and ask: "Open the app in the browser, add three items, check one off, and tell me if anything is broken." See [Let the agent test your site](./06-test-your-site-in-the-browser.md).
+4. Choose **This project → Save**. Tap **Preview Pocket List** to start it. Keep its tab running.
+5. Open **Browser** on the same phone. Enter `http://127.0.0.1:8000/`. Add and check a sample item, then reload the page.
+6. When finished, open **Run → Runs**, select **Preview Pocket List** and tap **Stop**. Wait for **Stopped**.
 
-## If something goes wrong
+The address `127.0.0.1` points to the device opening it. A server running on your PC needs a connection or port forward to reach it from the phone. See [Server mode](/docs/power-features/server-mode/) if the project is remote.
 
-:::details The page doesn't load
-Check the server still runs (terminal or Run screen) and use the exact port it printed. If it listens on another address, start it with `npm run dev -- --host 0.0.0.0`. See [Troubleshooting](../08-help/01-troubleshooting.md#browser).
-:::
+## Common surprises
 
-:::details npm install fails
-See [Troubleshooting → Linux and packages](../08-help/01-troubleshooting.md#linux-and-packages) (broken npm, mirrors, space).
-:::
+**The list is empty in Browser.** The editor preview and the local server have different web addresses. Browser storage is separate for each address, including a different port. Use the same address when checking persistence.
+
+**Only a directory listing appears.** Check the working folder in **Run**. It should contain `index.html` directly. Stop the command, choose the right folder and run again.
+
+**The service says the address is already in use.** Look for a running copy in **Runs** or Terminal. Stop your own earlier server if appropriate. Otherwise edit the command to use port `8001` and open `http://127.0.0.1:8001/`.
+
+**The page has no styles or the buttons do nothing.** Check spelling and capitalization in the linked file names, then save the CSS and JavaScript and reload. Use **Browser → More options → DevTools** to look for a script error or a missing file.
+
+Once the page works, try [asking an agent to check the site in Browser](/docs/guides/test-your-site-in-the-browser/) or [saving the result in Git](/docs/using-the-app/git/).

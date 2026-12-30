@@ -1,141 +1,110 @@
 ---
-title: "The Run screen"
-sidebar: "Run"
-description: "A folder's commands in one place: run builds, servers and scripts, watch their live output, and send a failed run to the chat."
-updated: 2.0.4-beta.2
+title: Save commands, run them and inspect output
+sidebar: Run
+description: Set a working folder, create a repeatable command, switch between runs and send a failure to chat for help.
+updated: 3.0.0-beta.11
 ---
 
-The **Run** screen keeps a folder's commands in one place: build the app, start the dev server, run the tests. Tap a command and its live output opens in a tab. Runs keep going while you use other screens, and a failed run can go straight to the agent to fix.
+Use **Run** for a command you expect to repeat, such as starting a project or checking a script. **Commands** lists what you can launch. **Runs** shows the output of each launch in its own tab. For a sequence of commands you type yourself, open [Terminal](/docs/using-the-app/terminal/).
 
-**Where:** the chat header's **Open Run panel** icon, the IDE's **▾** → **Open Run screen**, or the floating switcher → **Run** (add it first in **Settings → Appearance → Floating App Switcher**).
+> [!IMPORTANT]
+> Tapping a command or suggested row starts it immediately. If you want to read or edit a saved command, tap **⋮** or long-press the row. Treat commands in a downloaded project like any other code you might run.
 
-![The Run screen: the folder card, the Project / Global / Suggested filters, a list of commands and the New command button](/screens/run_commands.webp "frame")
+## Save your first command
 
-## How it works
+Try a harmless command that reports the folder and lists its files.
 
-- **Commands belong to a folder.** You pick a folder at the top, and see the commands saved for it.
-- **Project commands** are saved in the folder's `.antigem/run.json`. The IDE's run profiles and the agents use the same file, so a command saved in one place shows up everywhere.
-- **Global commands** work in any folder, for example `adb devices` or a backup script. They are saved in `~/.antigem/global-run.json` and run in the folder picked at the top.
-- **Suggested commands** are found by AntiGem in the folder itself (see [Suggested](#suggested)).
-- **Each run gets a tab** with a real terminal. Runs keep going when you leave the screen.
+1. Open **Run → Commands** from the page switcher.
+2. Tap **Choose a folder** or the folder name at the top. Choose the **IDE project**, a **Recent** folder or **Browse…**. Check the path.
+3. Tap **New command**. Under **Name**, enter `Show project files`.
+4. Under **Command**, enter `pwd && ls -la`. The first part prints the current directory. The second lists files, including hidden ones.
+5. Leave **Folder (optional)** empty. Under **Save to**, choose **This project**, then tap **Save**.
+6. Open **Project** and tap **Show project files**. You should see the expected path and filenames, followed by **Done** and **exit 0**.
 
-## The header
+If the path is wrong, open **Commands** and choose the intended folder before starting another run. The Run page remembers its own folder, so changing the chat project alone may leave Run pointing elsewhere.
 
-- **Back** (←, top left): returns to the screen you came from. Runs keep going.
-- **Commands** / **Runs**: switch between the list of commands and the open runs. The Runs button shows how many there are (**Runs (2)**), or how many are running (**Runs · 1 running**).
+## Choose where a command belongs
 
-## Commands
+| Choice | What it does |
+| --- | --- |
+| **This project** | Saves the command in `.antigem/run.json` inside the project. Project commands can travel with the project in Git. |
+| **Global (any folder)** | Saves the command under `~/.antigem/global-run.json` in AntiGem's local home. The command runs in the folder selected in Run. |
+| **Folder (optional)** | Changes the working directory. For example, use `frontend` to run in the project's `frontend` subfolder. |
 
-### The folder card
+The working directory is where the program looks for relative paths such as `package.json`. An explicit absolute path must exist on the machine where the command runs. In a remote session, check that the folder belongs to that host. A separate Terminal SSH login does not move your project there.
 
-The card at the top shows the folder in use, or **Choose a folder**. Tap it (**Change folder**) for a list of folders: the IDE's project, folders you used recently, and your projects. **Browse…** opens a folder browser for any other folder.
+To edit a saved command, tap **⋮ → Edit** or long-press it. Use **Duplicate** to experiment under a new name. Saving with a matching name can replace the original. Changing **Save to** moves the entry between scopes. **Delete** removes the saved command. Stop any active run separately.
 
-**Default:** the folder you used last time, or else the IDE's open project.
+Keep passwords, tokens and private URLs out of command names, command text and saved configuration. Commands can appear in the project, the run output and a chat draft.
 
-### The filters
+## Suggested
 
-Three pills under the folder card: **Project**, **Global** and **Suggested**, each with its number of commands. **Default:** Project. When the folder has no saved commands but AntiGem found some, it shows **Suggested** by itself.
+Choose **Commands → Suggested** to see commands inferred from the selected folder. With no saved project commands, Run may open this section automatically.
 
-### Run a command
+- A `package.json` can supply scripts under names like `npm run dev`. Check which package manager the project actually uses before installing dependencies.
+- Python markers such as `main.py`, `app.py`, `manage.py` or `requirements.txt` can produce script, server and package suggestions.
+- Folders with `go.mod`, `Cargo.toml`, a Gradle configuration or a `Makefile` can offer build and test actions.
 
-**Tap a command** (or its ▶ button, **Run <name>**) to run it. The screen switches to **Runs** and shows its output. Each row shows the command's name, the command itself, and the folder it runs in when that isn't the project's top folder.
+Tap the bookmark beside a suggestion (**Save to this project**) if you want to review or adapt it before starting it. Read both the command and any script it calls. Detecting a project type does not guarantee its tools are installed.
 
-### Edit, Duplicate, Delete
-
-Long-press a command, or tap its **⋮** (**More**):
-
-- **Edit**: change it.
-- **Duplicate**: make a copy named "<name> copy".
-- **Delete**: asks `Delete "<name>"?`, then **Delete**.
-
-### New command
-
-The **New command** button at the bottom opens a form:
-
-- **Name**: what the list shows, for example "Build debug APK".
-- **Command**: what to run, for example `adev ./gradlew assembleDebug`.
-- **Folder (optional)**: a sub-folder to run it in, for example `android`. Empty means the project folder.
-- **Save to**: **This project** (saved in the project's `.antigem/run.json`) or **Global (any folder)** (saved in the app, runs in the folder picked on the screen). Without a folder picked, only Global is possible.
-
-Tap **Save**. It is enabled once **Name** and **Command** are filled.
-
-### Suggested
-
-AntiGem looks at the folder's files and suggests the usual commands:
-
-| It finds | It suggests |
-| :--- | :--- |
-| `package.json` | one **npm run <script>** per script, and **Install packages** |
-| A Flutter project (`pubspec.yaml`) | **Flutter run (hot reload)**, **Get packages**, **Clean**, and the Android items |
-| A React Native project | **Start Metro**, **Install npm packages**, **Clean**, and the Android items |
-| An Android Gradle project | the Android items, **Clean** |
-| Another Gradle project | **Build**, **Run**, **Test** |
-| `go.mod` or `Cargo.toml` | **Run**, **Build**, **Test** |
-| `manage.py`, `main.py`, `app.py` or `requirements.txt` | **Django server** (with `manage.py`), **Run main.py** or **Run app.py**, **Install requirements** (with `requirements.txt`) |
-| `Makefile` | **make** |
-
-The **Android items** are **Build debug APK**, **Build, install & open**, **Install & open**, **Install with Android's installer** (no adb needed: tap Install on the screen that opens) and **App log (logcat)**. The install items need adb connected to this phone (**Settings → ADB Connect**). Android, Flutter and React Native commands need the Android build tools: if they are missing, a note says "These need the Android build tools: set them up in Settings → Android Development first." See [Android development](../05-power-features/05-android-development.md).
-
-Tap a suggestion to run it once. Tap its bookmark (**Save to this project**) to keep it in the project's commands.
-
-## Runs
-
-**Where:** the **Runs** button in the header. Starting a command opens it too.
-
-### Run tabs
-
-One tab per run. Each shows a spinner while it runs, then **Done**, **Failed** or **Stopped**, and the run's name. The × on a tab (**Stop and close**, or **Close** when it is done) stops the run and removes the tab.
-
-### The info row
-
-Under the tabs: the command, and a status line such as **Running · 12s · my-app**, **Done in 40s · exit 0 · my-app** or **Failed after 3s · exit 1 · my-app**. Next to it:
-
-- **Stop**: shown while it runs. It sends Ctrl+C first, and ends anything still running a few seconds later.
-- **Send output to chat**: shown when the run is over (see below).
-- **Run again**: run the same command again in the same tab.
-
-### The output
-
-A full terminal with the same key rows as the [Terminal](./07-terminal.md) screen. You can type into it when the program asks for input. Tap it to open the keyboard. When the program has finished, pressing Enter closes the tab.
-
-### Send output to chat
-
-When a run fails, a banner says **Failed. Send the output to the chat so the agent can fix it**. Tap it (or **Send output to chat**): AntiGem switches to the chat and puts a message in the box with the command, how it ended, and the last 80 lines of its output. It doesn't send it yet, so you can add a note first. Then tap **Send**.
-
-With nothing running, the Runs view says **Nothing running.**, with **Show commands**.
+If **Nothing recognised** appears, select the exact folder containing the project files, or add the command yourself. A simple folder of HTML and CSS can use [a small local web server](/docs/guides/build-a-web-app/).
 
 ## While runs keep going
 
-Runs don't stop when you leave the Run screen or switch apps:
+Switch to another AntiGem page and leave a program running. The floating Run bubble shows activity, a count for multiple running commands and a result after completion. Drag it out of the way or tap it to return. Android can still interrupt work under memory or background restrictions.
 
-- **The Run bubble.** On every other screen a small round button floats while a command runs, with a spinner and the number of runs. When a run ends, it shows ✓ (**Runs finished**) or ✗ (**A run failed**) until you look. Tap it to open the Run screen on that run. Drag it out of the way if it covers something.
-- **The chat header's Run icon** gets a spinning ring while something runs.
-- **The screen stays on** and the phone doesn't go to sleep while a command runs (for up to 3 hours).
-- **AntiGem's notification** counts them: "1 session · 1 running".
+In **Runs**, swipe the row of tabs sideways to see every run. Tap a tab to inspect the command, folder, elapsed time and output. Tap the terminal area to type if the program is waiting for input.
 
-Runs live in the app's memory. If AntiGem is closed (for example with **Exit App**), they stop and their tabs are gone. See [Running in the background](./11-background-and-notifications.md).
+- **Stop** interrupts this run and keeps the tab so you can read the output. If the process doesn't exit promptly, AntiGem tries to terminate it.
+- **Run again** replaces the session in the same tab. If it is still running, the previous command is stopped first. Save any output you need before restarting.
+- **×** means **Stop and close** on a running tab or **Close** on a finished one. This removes the tab and its displayed output. Pressing Enter after a run ends can also close it.
 
-## Troubleshooting
+A server can stay **Running** for as long as it is listening for requests. **Done · exit 0** indicates the program reported success. **Failed** can include a nonzero exit code. **Stopped** means the run was interrupted. Read the surrounding output to see what actually happened.
 
-:::details ".antigem/run.json in this folder isn't valid JSON"
-The file was edited by hand (or by an agent) and has a mistake. Open it in the IDE (**▾** → **Edit run.json in Editor**), fix it, or delete it to start fresh.
-:::
+## Send a failure to chat
 
-:::details "This PC doesn't let the phone run commands"
-You are connected to a PC whose AntiGem for VS Code doesn't allow commands from the phone. Turn on **Allow terminal from phone** in VS Code, or switch back to this phone. See [Connect to PC](../05-power-features/03-connect-to-pc.md).
-:::
+1. Open the failed run. Find the **first** useful error and note the folder and command.
+2. Tap the failure banner or **Send output to chat** on a finished run.
+3. Review the draft. It can contain the command, path, exit status and up to the last 80 lines. Add an earlier error manually if the important line scrolled out of that excerpt.
+4. Remove tokens, environment values, private addresses, paths and unrelated output. Check the target conversation and project.
+5. Add a question such as “Explain the first error and suggest the smallest fix. Wait before editing or running anything.” Send the draft when ready.
 
-:::details Some of my IDE profiles don't show here
-Profiles that use the IDE's open file (`${file}` and similar) only make sense in the IDE, so the Run screen hides them and says how many it hid.
-:::
+If the command lost its connection midway, check whether the operation already completed on that machine before running it again. This matters for commands that upload, publish or delete data.
 
-:::details The run fails with "command not found"
-The tool isn't installed. Install it in the terminal (for example `pkg install nodejs`), or for Android builds set up **Settings → Android Development**.
-:::
+## Run the current file from the IDE
 
-:::cards
-- [Editor and Git](./05-editor-and-git.md#run-a-file) — Run the open file and make run profiles.
-- [Terminal](./07-terminal.md) — The full Linux shell.
-- [Keep long jobs running](../07-guides/12-keep-long-jobs-running.md) — Builds and servers that take hours.
-- [Build an APK](../07-guides/15-build-an-apk.md) — Build and install an Android app on the phone.
-:::
+Open and save the file, then tap **Run Active File**. The open file's extension selects a runner. You need the corresponding program installed on the execution host.
+
+| File extension | Default program |
+| --- | --- |
+| `.py`, `.pyw` | `python3` |
+| `.js`, `.mjs`, `.cjs` | `node` |
+| `.ts`, `.mts`, `.cts` | `npx tsx`, which may request a download |
+| `.sh`, `.bash`, `.zsh` | `bash`, including for a `.zsh` file |
+| `.c`, `.cpp`, `.cc`, `.cxx`, `.c++` | `gcc` or `g++`, then the compiled program |
+| `.rs`, `.go` | `rustc` then the program, or `go run` |
+| `.java`, `.kts` | `javac` then `java`, or `kotlinc -script` |
+| `.php`, `.rb`, `.lua`, `.r` | `php`, `ruby`, `lua`, `Rscript` |
+
+For a script that relies on a particular shell or a file with **No default runner**, create a profile. For plain HTML, use **Preview HTML** in the editor.
+
+### Add a run configuration
+
+1. Open a project in **IDE**. Tap the arrow beside ▶, then **Add Run Configuration…**.
+2. Pick a **Quick Preset** or fill in **Profile Name**, **Command to Execute** and **Working Directory (CWD)**. For a Python file, enter `python3 "${file}"` and use `${fileDirname}` for the working directory.
+3. Choose **Set as default run profile** if appropriate. Tap **Save Profile**. Check the selected profile before pressing ▶.
+4. Use **Run Configurations → Edit run.json in Editor** to inspect the project's saved commands. **Open Run screen** opens the folder in Run. Selecting **Auto: Run Active File** can immediately run the active file.
+
+AntiGem fills in `${workspaceFolder}` with the project directory. For the editor's active file, `${file}` is the full path, `${fileDirname}` its parent folder, `${fileBasename}` its name with extension and `${fileBasenameNoExtension}` its name without the extension. Project profiles that require a current file are available through the IDE because Run has no active editor tab.
+
+## Troubleshoot a command
+
+**The wrong program starts.** Look for a named IDE profile beside ▶. A saved profile can remain selected when you change files. Review it before switching to automatic mode.
+
+**Command not found.** Open a terminal on the same machine and check that the executable is installed there. Local Run uses Bash. Shell aliases or environment changes made in another interactive tab may be absent. Use the actual executable and verify the working folder.
+
+**The PC won't let the phone run commands.** Open the PC connection's permission controls on the computer. Enable shell access only if intended, then reconnect. Otherwise use a project copied to the phone.
+
+**Project commands disappeared.** Verify the folder, then look for `.antigem/run.json` using **Files → ⋮ → Show hidden files**. If Run reports invalid JSON, duplicate the file before repairing it. Check commas, quotes and brackets. Check IDE-only profiles in the IDE's run menu.
+
+**It stops when I close the IDE panel.** The IDE closes its own runner when you dismiss it. Start a longer-lived command from **Run → Commands** and switch pages instead. See [background and notifications](/docs/using-the-app/background-and-notifications/) if Android pauses work.
