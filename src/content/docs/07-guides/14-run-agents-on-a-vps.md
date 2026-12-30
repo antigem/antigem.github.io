@@ -68,6 +68,12 @@ Transfer that file to the SSH account using your normal secure file transfer met
 5. Tap **Save Server & Security Settings**. Review the changed destination, confirm **Save** if asked and tap **Reopen Now**.
 6. Check **Settings → Connections → Running on**, then **Where agents run → Server control**. Look for **Bridge running on the server**. Try **Addresses → Test Bridge** after SSH connects.
 
+:::gallery
+![Use the saved profile and security controls for the intended host.](/screens/b11-ssh-details.webp "frame")
+
+![Port forwards shows the saved target. A different draft does not retarget it.](/screens/b11-ssh-forwards.webp "frame")
+:::
+
 ## 4. Start one agent
 
 Open **Settings → Agents → Manage agents** and make sure your chosen agent is enabled. Use its install and sign-in page on the server. The [agent setup table](/docs/power-features/server-mode/#install-the-agents-on-the-server) gives the exact path for each agent.

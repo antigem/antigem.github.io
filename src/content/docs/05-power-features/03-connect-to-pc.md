@@ -34,6 +34,12 @@ In **Add a PC**, tap **Not listed? Enter the address shown on the PC**. Enter ex
 
 Use the pairing address displayed by **Connect phone**. The SSH port and the agent bridge address serve other purposes. Manual entry can help when discovery is blocked, but it cannot bypass network isolation.
 
+:::gallery
+![The switch exposes Add a PC. This phone remains active until you connect.](/screens/b11-pc-start.webp "phone")
+
+![Keep the code on your computer private and enter it on your own phone.](/screens/b11-pc-guide.webp "frame")
+:::
+
 ## Check the connection before working
 
 A paired computer can exist in the list while disconnected. Use these indicators to decide what to do next.

@@ -39,6 +39,12 @@ SSH gives you a command prompt on another machine. Use this option when you want
 
 For agent access to remote files and tools, see [Connect to PC](/docs/power-features/connect-to-pc/) and [Server mode](/docs/power-features/server-mode/).
 
+:::gallery
+![Check which machine will receive a new terminal tab.](/screens/b11-terminal-connection.webp "phone")
+
+![Review Host verification before using Test SSH Connection or saving a new destination.](/screens/b11-term-ssh-extra.webp "phone")
+:::
+
 ## Add a key or a macro
 
 Open **Settings → Terminal → Keyboard & shortcuts → Extra keys and shortcuts**. The sample lets you try keys without sending text to a live terminal.
@@ -66,6 +72,12 @@ Under **Session shortcuts**, enter one character beside **New session**, **Next 
 
 Defaults are **Ctrl+T** for new, **Ctrl+1** for previous and **Ctrl+2** for next. Each assignment intercepts that combination before a program can use it. If an editor's shortcut stops working, clear the matching assignment. Resolve duplicate assignments and save or cancel pending shortcut changes before importing a layout.
 
+:::gallery
+![Use the preview to try keys without sending anything.](/screens/b11-term-keys.webp "frame")
+
+![Set the shortcut or extra key on its own page.](/screens/b11-term-extra.webp "frame")
+:::
+
 ## Adjust text, history and gestures
 
 - **Text & cursor** — Use the sample to set **Font Size** and **Cursor Style**. Choose a block, underline or bar. **Use app theme** follows AntiGem's terminal colors. Turn it off for Termux colors from `~/.termux/colors.properties`. For the typeface, open **Settings → Appearance → Custom fonts**.
@@ -74,6 +86,12 @@ Defaults are **Ctrl+T** for new, **Ctrl+1** for previous and **Ctrl+2** for next
 - **Keyboard & shortcuts** — **Character-Based Input** helps when an Android keyboard doubles or drops letters. With it enabled, use long-press Paste or the sideways text box to access clipboard text.
 
 For a separate launcher entry, open **Settings → Home screen → Terminal icon**. Enable **Separate Terminal App Icon** and choose **Launcher Icon & Name Style**. **AntiTerm** and **Termux** both open AntiGem's terminal.
+
+:::gallery
+![Use Try opening the drawer to test the selected swipe area.](/screens/b11-term-gestures.webp "frame")
+
+![Scrollback Buffer controls how much output you can revisit.](/screens/b11-term-history.webp "frame")
+:::
 
 ## Start a command when AntiGem launches
 
@@ -106,3 +124,5 @@ With TalkBack, choose **Read terminal output** to open a selectable copy and reo
 ## Add phone and desktop integration
 
 Under **Settings → Terminal → Linux integrations**, open **Termux Support** for [Termux:API](/docs/power-features/termux-api/) and [X11 Desktop](/docs/power-features/x11-desktop/). In Ubuntu, X11 Desktop is directly under **Linux integrations**. These integrations run on the phone even when an agent is connected elsewhere.
+
+![Add command sets up future launches. Inspect the destination before enabling it.](/screens/b11-term-startup.webp "phone")

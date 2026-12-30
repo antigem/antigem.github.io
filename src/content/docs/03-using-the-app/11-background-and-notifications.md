@@ -41,6 +41,8 @@ This is a separate status notification for local sessions, running commands and 
 - **Acquire wakelock** starts a manual CPU wake lock. **Release wakelock** ends the manual request.
 - **Exit** stops the local server, services and terminal sessions. To leave without shutting them down, return with Home.
 
+![Acquire wakelock requests a manual lock. Remember to release it when work ends.](/screens/b11-notice-float.webp "phone")
+
 ## Keep working with the screen off
 
 A **wake lock** asks Android to keep the processor available for work. It consumes extra battery. Start with automatic controls and use a short manual timeout for tasks you need to supervise.

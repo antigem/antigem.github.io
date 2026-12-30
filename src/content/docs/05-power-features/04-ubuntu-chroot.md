@@ -20,6 +20,8 @@ The x86_64 APK includes the Ubuntu bridge. A working root manager must still gra
 4. Check the processor, **Mount tools** and **Free on /data**. Setup checks for at least 1 GiB free. Allow extra room for the downloaded archive, extraction, packages and your projects.
 5. Choose **New installation** to set up a fresh system. If you already have a compatible environment, see [Reuse an existing installation](#reuse-an-existing-installation). For a saved archive, see [Backup and restore](#backup-and-restore).
 
+![Add or find Ubuntu and Restore a backup are separate choices. This example stops before root setup.](/screens/b11-chroot-draft.webp "phone")
+
 ## Install Ubuntu
 
 ### Source & location

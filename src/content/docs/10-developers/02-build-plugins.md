@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 A plugin adds callable tools or instructions to AntiGem. A **worker** is JavaScript that runs inside the plugin host and handles tool requests. **Skills** are Markdown guides that explain a task. A package can contain either or both.
 
+![Find the repository guide and SDK ZIP under For plugin authors.](/screens/b11-plugin-author.webp "phone")
+
 If you want a standalone screen with buttons and saved data, [build a Mini App](/docs/developers/build-mini-apps/). A plugin's primary interface is its tools and skills. Standard Chrome toolbar popups and side panels are unavailable.
 
 ## Choose how to build

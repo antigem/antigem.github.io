@@ -46,6 +46,14 @@ AntiGem expects the executable at `~/.antigem/agy_ide_bridge` by default. The `~
 
 In this mode, the app forwards the phone's loopback ports to the server through SSH. The SSH host goes in **SSH access**. The addresses use `http://127.0.0.1` with two distinct ports. The tunnel carries that traffic. Do not use a public HTTP URL for these requests.
 
+:::gallery
+![The draft marks your proposed host. In use still marks the active environment.](/screens/b11-host-ssh.webp "frame")
+
+![Review the SSH host, port, user and authentication for this machine.](/screens/b11-ssh-login.webp "frame")
+
+![Check the addresses expected on the far end of the tunnel.](/screens/b11-ssh-addresses.webp "frame")
+:::
+
 ## Confirm the connection
 
 1. Return to **Settings → Connections** and check **Running on**. It should name the server. This is the first check if the phone's old chat list disappears.

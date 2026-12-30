@@ -22,6 +22,12 @@ Open **Settings → Chat & navigation → Header shortcuts**. Enable **IDE**, **
 
 Use **Open Full Screen** for other pages such as **Files**, **Notes & To-dos** or **Run**, and for the normal bottom navigation bar. If a long draft fills the window, tap **Shrink the text box** to restore the header. In a narrow window, swipe the message box's action row or open its **⋯** menu.
 
+:::gallery
+![Expand the ongoing notification and tap Float.](/screens/b11-notice-float.webp "phone")
+
+![The floating conversation appears over the launcher. This is a sample chat.](/screens/b11-float-active.webp "frame")
+:::
+
 ## The floating switcher
 
 A pill or small handle along the screen edge switches pages inside AntiGem. To reposition it, drag it or open **Settings → Chat & navigation → Navigation pills → Position & lock**. If it keeps covering your text, enable **Keep above the input box**. [Navigation settings](/docs/using-the-app/main-screen/#adjust-the-floating-switcher) covers the side handle, lock button and two-finger gesture.

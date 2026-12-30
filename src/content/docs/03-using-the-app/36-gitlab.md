@@ -17,6 +17,8 @@ A **GitLab host** is the website that stores your remote repositories. **Runs on
 4. If the page asks you to install on Ubuntu or a server, open **Install guide** and install the CLI on that machine. The on-screen commands depend on its operating system.
 5. Tap **Refresh**. If the CLI is present but Git is missing, install Git on the same machine. In a local Termux tab, use `pkg install git`.
 
+![Install glab on the machine that will work with the repositories.](/screens/b11-gitlab.webp "phone")
+
 ## Choose the host and sign in
 
 1. On the sign-in page, keep **GitLab host** set to `gitlab.com` or enter your organization's domain, such as `gitlab.example.com`. Use the domain alone, without the project path.
@@ -32,6 +34,8 @@ Treat the device code as private. If the domain or account is wrong, cancel befo
 If **glab** does not support browser device sign-in, update the CLI or choose **Use a personal access token instead**. Check the selected domain, then tap **Create a token on GitLab**.
 
 Beta.11 describes `api` and `write_repository` for full integration. A read-only repository token can cover clone and pull operations while leaving repository browsing or writing unavailable. Choose the smallest scope allowed by your organization for your task and set an expiration. Enter the value only in **Token**, then tap **Sign in with token**.
+
+![Confirm GitLab host before choosing browser or token sign-in.](/screens/b11-gitlab-ready.webp "frame")
 
 ## Configure Git identity
 

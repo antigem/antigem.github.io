@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 AntiGem includes its own Termux-based Linux environment. For everyday terminal commands, coding agents and the built-in browser, you can start with AntiGem alone.
 
+![Use Linux integrations to find the display and phone tool settings.](/screens/b11-integrations.webp "phone")
+
 ## Which download do I need?
 
 | What you want | What to use |

@@ -9,6 +9,8 @@ A preset prepares the connection to a tool for one agent. Open **Settings → Ag
 
 Choose a preset, review the target and tap **Save** or **Add**. Start a fresh chat with a tool-capable model. Ask for one specific action and expand its tool card to inspect the result. If a preset is marked **Added**, find its existing row instead of creating another copy.
 
+![Agent tools lists separate settings for each enabled agent. Choose MCP servers under the intended one.](/screens/b11-tools-agent.webp "frame")
+
 ## Browser
 
 Lets the agent work inside AntiGem's browser. It can inspect page text, follow links, interact with controls, fill forms, take screenshots and inspect page errors. It can reach tabs where you are signed in.

@@ -30,6 +30,12 @@ sudo apt install git gh
 
 If AntiGem reports that Git itself is missing in local Termux, open the local [Terminal](/docs/using-the-app/terminal/) and run `pkg install git`. A terminal set to SSH may be connected somewhere else. Check the session before installing.
 
+:::gallery
+![Check the machine first. Install gh makes the GitHub command-line tool available there.](/screens/b11-github.webp "phone")
+
+![The page changes to Not signed in when the CLI is ready. Sign in with browser starts authorization.](/screens/b11-github-ready.webp "phone")
+:::
+
 ## Sign in with your browser
 
 1. Under **Sign in to GitHub**, tap **Sign in with browser**.
@@ -50,6 +56,8 @@ If your organization requires a token or the browser flow is unavailable, start 
 2. Review the repositories, permissions and expiration. Choose only the access you need. Beta.11's help lists `repo` and `read:org` for classic tokens and `workflow` for changes to GitHub Actions workflows. A fine-grained token can limit access to selected repositories.
 3. Return to AntiGem, enter the token in **Token** and tap **Sign in with token**. Keep it out of repository URLs, chat prompts and command history.
 4. Open **GitHub account**, then **Repositories**, to check the account and access you expected.
+
+![Expand the token alternative only if needed. Check the scopes and keep the token private.](/screens/b11-gh-token.webp "phone")
 
 ## Set up Git and choose a private commit email
 

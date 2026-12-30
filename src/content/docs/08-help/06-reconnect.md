@@ -25,6 +25,8 @@ A **bridge** connects the Android app to the computer or phone running the agent
 | **An older bridge is running** | Finish active jobs and restart the local server so the installed version can run. Check again. |
 | **The bridge answers, but the chat shows it offline** | Return to chat and tap **Retry**. Check the live connection result. If needed restart the local server once and run the checks again. |
 
+![On this local installation both services answer. The addresses and ports shown belong to this build.](/screens/b11-server-address.webp "frame")
+
 ## Connected PC
 
 - **Pairing code expired** — Keep the PC's **Connect phone** page open. Start a fresh pairing on the phone. Do not share the code.

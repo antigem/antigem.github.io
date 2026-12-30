@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Create a shortcut called `/explain_one` to ask for a short explanation in everyday language. You can reuse it with a different subject each time.
 
+![Add command creates the shortcut. Restore defaults changes built-in shortcuts.](/screens/b11-custom-commands.webp "frame")
+
 ## Create the command
 
 1. Open **Settings → Extensions → Custom commands → Add command**.
@@ -23,11 +25,19 @@ Use only the text I supplied. Do not run tools.
 5. Check **Preview**. AntiGem uses a sample argument such as `main.kt` so you can see where the replacement goes. This preview does not send a message.
 6. Leave **Plugin** set to **None** and tap **Save**.
 
+:::gallery
+![The preview substitutes main.kt for the argument. Check the result before saving.](/screens/b11-command-ready.webp "frame")
+
+![The saved shortcut appears in the list with a Custom label.](/screens/b11-command-saved.webp "phone")
+:::
+
 ## Try it in a chat
 
 Open a coding chat. Type `/explain` and select **/explain_one** from **Custom commands**. Add a topic so the message reads `/explain_one a Git branch`. Send it.
 
 The model receives your instructions with **a Git branch** in place of `$ARGUMENTS`. The conversation shows the compact command. Tap the sent message and choose **View full prompt** where available to check the expansion. This can reveal other instructions and private project information, so keep it out of shared screenshots.
+
+![Type part of the command name and check its description before selecting it.](/screens/b11-chat-slash.webp "phone")
 
 ## How the placeholder works
 

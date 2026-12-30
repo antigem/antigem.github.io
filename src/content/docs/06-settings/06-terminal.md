@@ -19,6 +19,8 @@ Open **Settings → Terminal**. The terminal runs commands on a particular machi
 
 [Terminal walkthrough](../03-using-the-app/07-terminal.md) · [Detailed keyboard and session settings](../03-using-the-app/37-terminal-settings.md) · [Termux Support](./07-termux-support.md)
 
+![Check the sample prompt to see font size and cursor changes.](/screens/b11-term-text.webp "frame")
+
 <!-- release reference -->
 
 ## On the main page

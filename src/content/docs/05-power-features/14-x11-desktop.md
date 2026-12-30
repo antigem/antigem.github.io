@@ -30,6 +30,12 @@ In the built-in environment, find **termux-x11 command** and tap **Install antig
 
 If Ubuntu is active, skip this step. AntiGem starts the display itself and shares it with Ubuntu. You still need the Android display app.
 
+:::gallery
+![The display app and terminal command are separate components.](/screens/b11-x11.webp "frame")
+
+![Choose the desktop environment after the prerequisites above it.](/screens/b11-x11-more.webp "phone")
+:::
+
 ## 3. Choose a desktop
 
 1. Under **Desktop**, choose **XFCE** for a first setup or **LXQt** if you prefer that desktop.

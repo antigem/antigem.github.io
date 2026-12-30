@@ -25,6 +25,8 @@ The first displays a brief Android message. The second prints battery informatio
 
 If your Terminal normally uses SSH, open the sessions drawer and long-press **+** for a local **Termux** tab when available. A command on a server runs in that remote environment.
 
+![Here the command package is installed and the built-in handler is active. The companion app is a separate choice.](/screens/b11-termux-api.webp "frame")
+
 ## Built-in commands
 
 | Command | What it can do |

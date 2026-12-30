@@ -32,6 +32,8 @@ A store listing, a successful load or a small number of requested permissions ca
 4. Tap **Install** for a package you trust. Wait for startup. Under **Installed**, check the plugin name, ID, version and tool or skill count. Use **Details** to review its access again.
 5. If an approval warning keeps the plugin off, verify the files and source before turning on its switch. Installing from the app is preferable to placing executable files in shared storage.
 
+![Add ZIP installs a local package. Repositories opens the catalog.](/screens/b11-app-plugins.webp "phone")
+
 ## Install from a repository
 
 1. Open **App plugins → Repositories**. In **GitHub repository**, enter a trusted public source in `owner/repo` form, a GitHub URL or `owner/repo@branch` for a particular branch or tag.
@@ -40,6 +42,8 @@ A store listing, a successful load or a small number of requested permissions ca
 4. Later, use the refresh icon to **Check for updates**. The pencil opens **Edit repository**. Removing a repository stops checking that source for updates. Installed plugins stay on the device.
 
 A GitHub source for a regular app or another agent's marketplace may have no AntiGem plugin list. Check the repository address, branch and whether it contains a compatible package.
+
+![Before adding a GitHub source, review the owner and the code you will run.](/screens/b11-plugin-repos.webp "phone")
 
 ## Give a plugin to a coding agent
 

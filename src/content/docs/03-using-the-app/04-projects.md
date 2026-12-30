@@ -27,6 +27,8 @@ Compare the response with **IDE → ☰ → Explorer**. If you recognize the nam
 
 ![Choose a recent project, Clone repo or Open folder. No workspace clears the folder selection.](/screens/b11-project-picker.webp "phone")
 
+![Use the breadcrumb to check the folder and confirm with Use this folder.](/screens/b11-clone-location.webp "frame")
+
 ## Make a new project
 
 1. From the new chat, open **Select Project → Open folder**. Open the **parent** folder where you want to keep the project. **Places → Projects** is a good starting point when available.

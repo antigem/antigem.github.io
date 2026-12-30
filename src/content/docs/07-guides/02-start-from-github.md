@@ -21,8 +21,16 @@ https://github.com/antigem/antigem.github.io.git
 
 2. In AntiGem, choose a new chat and a coding agent. Confirm the intended host under **Settings → Connections**.
 3. Tap **Select Project → Clone repo**. Paste the URL into **Repository URL**.
-4. Leave **Project name (optional)** blank to use the repository's name, or enter `docs-practice` for a separate copy.
+4. Leave **Project name (optional)** blank to use the repository's name, or enter `website` for a separate copy.
 5. Tap **Clone**. Read the progress log and note the destination folder. After a successful clone, check the new chat's project name.
+
+:::gallery
+![Paste the HTTPS address and choose a local folder name.](/screens/b11-clone-dialog.webp "phone")
+
+![The log shows the source and destination while Git works.](/screens/b11-clone-working.webp "frame")
+
+![The checkmark shows the selected folder after cloning this website.](/screens/b11-clone-projects.webp "phone")
+:::
 
 ### From your GitHub account
 

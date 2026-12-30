@@ -19,6 +19,8 @@ Open **Settings → Connections**. **Running on** identifies the machine you are
 | Run Ubuntu on a rooted phone | [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md). Review what mounts expose before starting. |
 | Change only the shell | [Terminal connection](./06-terminal.md). A terminal-only SSH connection leaves chat on its previous host. |
 
+![Choose the environment on the device that will run the agents.](/screens/b11-where-run.webp "frame")
+
 ## Apply changes and reconnect
 
 1. Save open files and let active requests finish. Under **Where agents run** select or edit the profile. A loaded **Draft** is pending.
@@ -28,6 +30,8 @@ Open **Settings → Connections**. **Running on** identifies the machine you are
 5. If the PC owns the active connection, use its connection controls. To return to the phone, leave the PC connection and select the local environment. Reopen the original chat to review pending sends.
 
 Git hosting is separate. Use [GitHub](../05-power-features/10-github.md) or [GitLab](../03-using-the-app/36-gitlab.md) to connect a repository account on the intended host.
+
+![Keep Editing returns to the draft. Discard Changes leaves the original host selected.](/screens/b11-host-back.webp "phone")
 
 <!-- release reference -->
 
