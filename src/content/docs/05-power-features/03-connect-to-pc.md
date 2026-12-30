@@ -1,119 +1,90 @@
 ---
-title: Connect to PC
-description: "Use the agents on your PC from your phone with AntiGem for VS Code: pair once with a 6-digit code, switch in one tap, the same chats on both."
-updated: 2.0.4-beta.2
+title: Connect your phone to a PC
+sidebar: Connect to PC
+description: Pair AntiGem with a computer, continue its chats, find the right files and reconnect when SSH fails.
+updated: 3.0.0-beta.11
 ---
 
-With [AntiGem for VS Code](../09-other-apps/01-vscode-extension.md), the agents run on your PC and the phone becomes a second screen for the same chats. Start a chat in VS Code and continue it on the phone, or the other way round. Replies stream live on both.
+Use **Settings → Connections → Connect to PC** when [AntiGem for PC](/docs/other-apps/vscode-extension/) already runs the agents you want. The PC keeps the projects, agent accounts and chat history. Your phone connects to that workspace over SSH.
 
-**Where:** ☰ (top left) → **Settings** → **Connect to PC**
-
-## How it works
-
-- **The PC runs everything.** AntiGem in VS Code runs the bridge and the agents (Antigravity, Claude Code, OpenCode and Codex) on the PC. The phone shows their chats, with subagents, images and files.
-- **The phone connects over SSH with its own key.** It gets the key when you pair; no PC password is stored on the phone. The key can only reach AntiGem on the PC (plus a shell if you allow the terminal).
-- **Pairing is safe on shared Wi-Fi.** The 6-digit code is checked with SPAKE2: both sides prove they know it without sending it, so nobody on the Wi-Fi can learn it.
-- **The phone never starts, stops or installs anything on the PC.** When you switch back to the phone, the PC keeps running its agents for VS Code.
-
-While you use a PC, the phone's own settings for [Where agents run](../06-settings/04-where-agents-run.md) are kept as they were, and used again when you switch back.
+For a Linux host you manage yourself, see [Server mode](/docs/power-features/server-mode/). For a remote command line with your agents still on the phone, use [Terminal connection](/docs/using-the-app/terminal-settings/#connect-only-the-terminal-over-ssh).
 
 ## What the PC needs
 
-- **AntiGem for VS Code**, opened once (it starts the agents).
-- **The PC's SSH server**, turned on:
-  - Linux: `sudo systemctl enable --now sshd` (on Ubuntu, install `openssh-server` first).
-  - macOS: **System Settings → General → Sharing → Remote Login**.
-  - Windows: **Settings → Optional features → OpenSSH Server**.
-- The phone and the PC on the **same Wi-Fi** while you pair.
+- AntiGem running on the PC with at least one working agent. Start it from VS Code or the PC setup that provides **Connect phone**.
+- The PC's SSH server running and reachable. This provides the connection after pairing. A computer can display a pairing code even when its SSH service is unavailable.
+- Both devices on the same trusted Wi-Fi or accessible local network for pairing. Guest Wi-Fi can prevent devices from reaching one another.
 
-## Set it up
+Check [Prepare the computer](/docs/other-apps/vscode-extension/) if your PC doesn't have these yet. Save open edits and finish important local tasks before switching. AntiGem reopens and stops agents running on the phone when you switch to a PC.
 
-:::steps
-### Turn on Connect to PC
+## Pair for the first time
 
-On the phone, open **Settings → Connect to PC** and switch on **Connect to PC**. This adds a PC button to the side bar (☰). Nothing connects until you pick a PC.
+1. On the phone, open **Settings → Connections → Connect to PC**. Enable **Connect to PC**. This adds a computer button to the chat sidebar. You still choose which computer to use.
+2. On the computer, open AntiGem's **Connect phone**. Keep that screen open while it shows the six-digit code.
+3. On the phone, tap **Add a PC**. Choose the correct computer from the list. If it doesn't appear, use [manual entry](#enter-the-pairing-address-manually).
+4. Check the computer name. Enter the **6-digit code shown on the PC** and tap **Pair**.
+5. Wait for the code check and connection test. On Windows, look for an administrator prompt on the PC and review it before approving. When you see **Paired with** and the correct name, choose **Connect now**. **Later** saves the pairing without switching.
+6. Review the switch confirmation. Tap **Reopen now**. When AntiGem returns, open **Settings → Connections** and check **Running on**. On the **Connect to PC** page, look for the computer's name and **Connected**.
 
-### Start pairing on the PC
+Pair only with a computer you trust. Keep the code private. AntiGem uses a key for this phone, so the phone doesn't need your PC account password for this flow.
 
-In VS Code, open AntiGem, then **Connect phone** (**Start pairing**). It shows a 6-digit code. The code only works while **Connect phone** is open.
+### Enter the pairing address manually
 
-### Add the PC on the phone
+In **Add a PC**, tap **Not listed? Enter the address shown on the PC**. Enter exactly the hostname or address and pairing port shown on the computer, for example `192.168.1.10:1250`. Tap **Next**, then enter the current code.
 
-Tap **Add a PC**. The phone looks for PCs on this Wi-Fi ("Looking for PCs on this Wi-Fi…") and lists them. Tap yours.
+Use the pairing address displayed by **Connect phone**. The SSH port and the agent bridge address serve other purposes. Manual entry can help when discovery is blocked, but it cannot bypass network isolation.
 
-If it isn't listed (for example on a guest Wi-Fi that blocks this), tap **Not listed? Enter the address shown on the PC** and type it, like `192.168.1.10:1250`, then **Next**.
+## Check the connection before working
 
-### Type the code
+A paired computer can exist in the list while disconnected. Use these indicators to decide what to do next.
 
-Type the **6-digit code shown on the PC** and tap **Pair**. When it says **Paired with *name***, tap **Connect now** to use it at once (AntiGem reopens), or **Later**.
-:::
+| Status | Meaning and next step |
+| --- | --- |
+| **Reachable** | The phone can reach the PC's SSH port. Tap **Connect** to use its workspace. |
+| **In use · connected** | AntiGem is using this PC. Open a familiar chat or project to confirm. |
+| **In use · not reachable** | The selected PC has lost contact. Reconnect before resending a message or retrying a file transfer. |
+| **terminal on PC** | The PC has also allowed a shell from this phone. Check the current terminal tab before running commands. |
 
-![Settings → Connect to PC with one paired PC](/screens/connect_pc.webp "frame")
+Try [Continue a PC chat on Android](/docs/guides/use-agents-on-your-pc/) to confirm that the correct chat and project are open.
 
-## Using it
+## Use files and the terminal
 
-### Switch between the PC and this phone
+**Files** has separate tabs for the PC and **Phone**. Open one, choose **Copy**, switch tabs, enter the destination and choose **Paste**. Verify the copied file before deleting the original. See [Copy between machines](/docs/using-the-app/moving-files/).
 
-Tap the PC button in the side bar. It lists your paired PCs: tap one, and confirm **Use *name*?** with **Reopen now**. AntiGem reopens connected to that PC. Agents running on this phone stop; nothing on the PC is stopped.
+**Terminal** needs additional permission. If you intend to run commands from this phone, review **Allow terminal from phone** on the computer, then reconnect. When the PC allows a shell and SSH is connected, **Open terminal on PC** appears on the phone's **Connect to PC** page.
 
-To go back, pick **Use this phone** (or **Use my server** if you normally use [server mode](./02-server-mode.md)). AntiGem reopens with your own settings again.
+Without shell permission, new terminal tabs use the phone. The **Run** page can report that the PC doesn't allow the phone to run commands. A working chat alone doesn't establish shell access.
 
-**Manage PCs…** in the same list opens **Settings → Connect to PC**.
+## Switch between the PC and this phone
 
-### Paired PCs
+Open the computer button in the chat sidebar.
 
-**Settings → Connect to PC** shows **NOW USING** and **PAIRED PCS**. Each PC shows its address, its state (**In use · connected**, **In use · not reachable**, **Reachable** or **Not reachable**), when you last used it, and **terminal on PC** if the terminal is allowed. **Connect** switches to it; its menu has **Rename** and **Remove**. You can pair several PCs.
+- To switch to another paired PC, tap its name and confirm **Reopen now**.
+- To return, choose **Use this phone**, **Use this phone (AntiGem)**, **Use this phone (Ubuntu chroot)** or **Use my server**, whichever matches your saved setup. Confirm **Reopen now**.
+- To manage the list, choose **Manage PCs…**. On the **Connect to PC** page, the same list appears under **Paired computers**.
 
-### Copy files between the phone and the PC
+Returning to the phone restores your previous host settings. The PC's own agents can keep working there. Checking the chat history on one host doesn't move chats to another. While a PC is active, the saved **Where agents run** configuration is kept for your return.
 
-While you use a PC, the Files screen has a **This phone** tab next to the PC's files. Copy or cut on one side and paste on the other, folders too. See [Files and notes](../03-using-the-app/09-files-and-notes.md).
+## Rename, disconnect or revoke access
 
-### The terminal on the PC
+**Rename** in a computer's **⋮** menu changes its display name on this phone. Use distinct names for machines with similar names.
 
-With **Allow terminal from phone** on in VS Code, the app's terminal and Run configurations open on the PC. Off (the default), they stay on the phone.
+To hide the PC switcher, turn off **Connect to PC**. If the PC is active, confirm **Turn off & reopen**. This keeps the pairings for later.
 
-## Options
-
-### Connect to PC
-
-Turns the feature on and adds the PC button to the side bar. **Default:** off. Turning it off while you use a PC asks **Turn off Connect to PC?**: **Turn off & reopen** goes back to your own settings and keeps the paired PCs for later.
-
-### Rename
-
-Gives a paired PC another name on this phone (up to 40 characters).
-
-### Remove
-
-The phone forgets the PC and its key for it. You can't remove the PC you are using: switch back first. To block the phone completely, also remove it on the PC (VS Code → AntiGem → **Connect phone**): that locks it out at once.
+To forget the computer, switch back first, then use **Paired computers → ⋮ → Remove**. To revoke the phone's access, also remove the phone in the computer's **Connect phone** screen. If the phone is lost, do the computer-side removal immediately.
 
 ## Troubleshooting
 
-:::details The PC doesn't show under Add a PC
-**Connect phone** must be open on the PC, and both devices on the same Wi-Fi. Some networks (guest Wi-Fi, office networks) block the search: tap **Not listed? Enter the address shown on the PC** and type the address VS Code shows.
-:::
+**The computer isn't listed.** Keep **Connect phone** open on the PC. Check both devices are on the same network, tap **Retry** and try manual entry. If that also fails, check local network isolation and whether the PC's firewall permits the intended local connection.
 
-:::details Pairing fails
-The code is only valid while **Connect phone** is open on the PC, so open it again for a fresh code, then tap **Try again** and type the new code. Check that the PC's SSH server is on (see What the PC needs).
-:::
+**The code expired or was refused.** Use the code currently displayed. A code can change after three wrong attempts or when you reopen the pairing screen. Tap **Try again**. If the computer sends an unexpected reply, update AntiGem on the PC and reopen pairing.
 
-:::details "*name* is not reachable"
-The phone can't reach the PC. Is the PC on, with VS Code and AntiGem running, and on the same Wi-Fi as the phone? Tap **Retry**, **Keep waiting**, or switch back to this phone.
-:::
+**Paired. SSH login failed.** The phone can already have the PC saved. Fix the PC's SSH service, host access or network first. Use **Retry SSH** in the pairing dialog, or choose **Later** and connect from the saved list. Repeating the code won't start a stopped SSH server.
 
-:::details The chats are not the ones I expected
-While you use a PC, the chats come from the PC. Your phone's own chats come back when you pick **Use this phone**.
-:::
+**The PC's SSH host key changed.** Stop and verify the identity of the computer. If you know the PC or its SSH server was reinstalled and confirmed the change, pair the computer again. If the change is unexpected, ask its owner before proceeding.
 
-:::details The terminal opens on the phone, not on the PC
-**Allow terminal from phone** is off in VS Code (it is off by default). Turn it on there.
-:::
+**PC not reachable.** Wake the computer, start AntiGem there, check SSH and restore the network. Choose **Retry** or **Keep waiting**. If you need local work immediately, use the offered switch back to your saved setup. When reconnecting, reopen the original chat and check for the missing reply before sending it again.
 
-:::details I lost the phone
-Remove the phone in VS Code → AntiGem → **Connect phone**. Its key stops working at once.
-:::
+**SSH works but no chat answers.** Check the PC's AntiGem session and agent account there. On the phone, open **Settings → About & help → Troubleshoot**. A successful connection to the computer can coexist with a stopped bridge, an unavailable agent or an expired provider login.
 
-:::cards
-- [AntiGem for VS Code](../09-other-apps/01-vscode-extension.md) — The extension on the PC.
-- [Use agents on your PC](../07-guides/13-use-agents-on-your-pc.md) — A step-by-step guide.
-- [Server mode](./02-server-mode.md) — Run the agents on a server instead.
-:::
+**My phone's chats disappeared.** Check **Running on**. Switch back to the original host, then clear any project, folder and agent filters in the sidebar.

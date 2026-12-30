@@ -1,72 +1,77 @@
 ---
-title: Termux:API
-description: Use termux-* commands in the terminal (toast, clipboard, vibrate, notifications and more), built in or with AntiGem's Termux:API companion app.
-updated: 2.0.4-beta.2
+title: Use Termux:API commands from AntiGem
+sidebar: Termux:API
+description: Install the shell commands, try the built-in handler and select the companion for additional Android features.
+updated: 3.0.0-beta.11
 ---
 
-`termux-*` commands let scripts in the terminal (and agents) use phone features: show a toast, read the clipboard, vibrate, post a notification, take a photo, get the location. The common ones are built into AntiGem. The rest need **AntiGem's Termux:API app**.
+Termux:API lets a local terminal command ask Android to do something, such as show a brief message or return battery information. It uses command-line programs inside AntiGem and a handler on the phone. This is separate from the provider API used to send a chat message.
 
-**Where:** ☰ → **Settings** → **Termux Support** → **Termux:API**
+Open **Settings → Terminal → Linux integrations → Termux Support → Termux:API**. Use the phone's built-in Termux environment for this guide.
 
-## Who handles the commands
+## Check the command package
 
-One of the two, never both:
+1. Look under **termux-api package**. If the Linux environment is missing, install it first through **Settings → Connections → Where agents run → AntiGem environment**.
+2. If the command package says **Not installed**, tap **Install termux-api**. Wait for the installation output and check for **Installed**.
+3. Choose **Built-in**. This uses AntiGem itself for supported actions.
+4. Open a local **Terminal** tab and try the following commands one at a time.
 
-### Built-in
+```bash
+termux-toast "Hello from AntiGem"
+termux-battery-status
+```
 
-**Default.** No app needed. AntiGem itself handles clipboard, toast, torch, vibration, text to speech, battery, volume and notifications. Other commands (location, camera, sensors, SMS…) say they need AntiGem's Termux:API app.
+The first displays a brief Android message. The second prints battery information in the terminal. A command that displays a notification or a toast may return to the prompt without printing text.
 
-### AntiGem's Termux:API app
-
-Every `termux-*` command goes to the companion app, all of them supported. Install the app first (**Get the app**); until it's installed, the commands say so. You can switch back to **Built-in** any time, without reinstalling anything.
+If your Terminal normally uses SSH, open the sessions drawer and long-press **+** for a local **Termux** tab when available. A command on a server runs in that remote environment.
 
 ## Built-in commands
 
-| Command | Does |
-| :--- | :--- |
-| `termux-toast "Hi"` | Shows a short message on screen |
-| `termux-vibrate` | Vibrates the phone |
-| `termux-clipboard-get` / `termux-clipboard-set` | Reads / sets the clipboard |
-| `termux-torch on` | Turns the flashlight on or off |
-| `termux-tts-speak "Done"` | Speaks text aloud |
-| `termux-notification` / `termux-notification-remove` | Posts / removes a notification |
-| `termux-volume` | Reads or sets volumes |
-| `termux-battery-status` | Battery level and state |
-| `termux-open` / `termux-open-url` | Opens a file or a link in another app |
-| `termux-wake-lock` / `termux-wake-unlock` | Keeps the phone awake for a long job |
+| Command | What it can do |
+| --- | --- |
+| `termux-toast` | Display a short on-screen message. |
+| `termux-battery-status` | Return the phone's battery information. |
+| `termux-clipboard-get` and `termux-clipboard-set` | Read or replace clipboard text. Keep secrets away from commands that print the clipboard. |
+| `termux-vibrate` | Request vibration on supported hardware. |
+| `termux-torch` | Switch a supported camera light on or off. |
+| `termux-tts-speak` | Speak text using Android's text-to-speech service. |
+| `termux-volume` | Set a supported audio stream's volume. |
+| `termux-notification` and `termux-notification-remove` | Post or remove a notification by ID. |
 
-```bash title="Example: tell me when a long build ends"
-npm run build && termux-notification -t "Build done" -c "Your build finished" && termux-vibrate
+To try a notification that you can remove, first make sure AntiGem has Android notification permission. Use a spare notification ID.
+
+```bash
+termux-notification --id 731 --title "Practice" --content "The task finished"
 ```
 
-## The terminal commands
+Look in the Android notification shade, then run the following to remove the sample.
 
-The `termux-*` commands come from Termux's `termux-api` package, which AntiGem installs during setup. If they're missing, **Install termux-api** on this page installs it.
+```bash
+termux-notification-remove 731
+```
 
-## Installing the companion app
+Hardware features vary by device. Your agent's tool permissions and the permissions Android grants an app are separate. Only run a script after checking which phone features and data it requests.
 
-For location, camera, sensors, SMS, Wi-Fi and the other hardware commands:
+## Install the optional companion
 
-1. Download **AntiGem's Termux:API app** from its [releases page](https://github.com/Santoshkurmi/termux-api/releases) and install it.
-2. In **Settings → Termux Support → Termux:API**, choose **AntiGem's Termux:API app**.
-3. Give the companion app the Android permissions each command asks for (location, camera…).
+If a command reports that its method isn't built into AntiGem, check whether you need the Android companion. Location, camera and sensor commands are examples that can require it.
 
-> [!IMPORTANT]
-> It must be **AntiGem's build**: it shares AntiGem's Linux user to talk to it. The official Termux:API app, or the companion made for the old `com.termux` AntiGem, doesn't work with the current app. See [Termux:API and Termux:X11 for AntiGem](../09-other-apps/03-termux-companions.md).
+1. Under **Companion app**, tap **Get the app**. This opens [AntiGem's Termux:API releases](https://github.com/antigem/termux-api/releases).
+2. Choose the AntiGem companion APK for the installed release. Confirm the Android install prompt after checking the source. The release package expected by beta.11 is `ai.antigem.api`.
+3. Return to **Termux:API** in AntiGem and let the status refresh. Check **Companion app → Installed**.
+4. Choose **AntiGem's Termux:API app** as the handler. Check that **termux-api package** is also installed.
+5. Repeat a harmless command such as `termux-battery-status` from the phone's local Termux tab. Review each Android permission request individually when using additional features.
 
-> [!NOTE]
-> With the [Ubuntu chroot](./04-ubuntu-chroot.md) running the phone, this page shows **Termux only**.
+The selected handler receives Termux:API calls, including common commands. If you remove the companion later, return to this page and select **Built-in** to restore supported local commands.
 
 ## Troubleshooting
 
-:::details A command says it needs AntiGem's Termux:API app
-It's not one of the built-in commands. Install the companion app and choose it on this page.
-:::
+**Command not found.** Check the terminal tab's destination. In local Termux, inspect **termux-api package** and install it if requested. The APK alone does not put commands in your shell. If package downloads fail, [change the Termux package mirror](/docs/using-the-app/terminal-settings/#change-a-package-mirror-or-update-linux).
 
-:::details "command not found" for termux-* commands
-Tap **Install termux-api** on this page (or run `pkg install termux-api`).
-:::
+**The command says the app isn't installed.** Confirm which handler is selected. Check the Android package on the **Companion app** card. A separate Termux installation can have its own similarly named companion. Choose **Built-in** if you only need supported commands.
 
-:::details The companion app is installed but commands do nothing
-Check it's AntiGem's build (not the official Termux one or the old `com.termux` one), that **AntiGem's Termux:API app** is chosen on this page, and that the app has the Android permission the command needs.
-:::
+**Access was denied.** Check Android permissions for the selected handler and whether the feature exists on the device. Try a simple toast before troubleshooting a hardware action. Some actions depend on the phone being unlocked or AntiGem being visible.
+
+**The built-in notification is missing.** Check Android's notification permission and the **Termux API Notifications** channel for AntiGem. An in-chat notification setting does not control every Android channel.
+
+**The page is missing in Ubuntu.** Termux commands belong to the built-in environment. Save work before changing **Where agents run**. See [Choose the right companion](/docs/other-apps/termux-companions/) for the available options.

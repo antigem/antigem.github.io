@@ -1,301 +1,141 @@
 ---
-title: Ubuntu chroot
-description: "Rooted phones: run the bridge, the agents and the terminal in a real Ubuntu (apt, glibc, sudo) at full speed. Risks, setup, every option and troubleshooting."
-updated: 2.0.4-beta.2
+title: Set up and manage Ubuntu on a rooted phone
+sidebar: Ubuntu chroot
+description: Install or restore Ubuntu, switch the agent host, choose shared folders and recover a stopped session.
+updated: 3.0.0-beta.11
 ---
 
-On a rooted phone (Magisk, KernelSU or APatch), AntiGem can run its bridge, the agents (Antigravity, Claude Code, OpenCode, Codex) and the terminal inside a **real Ubuntu** instead of its built-in [Linux environment](../01-getting-started/02-key-concepts.md#linux-environment). Ubuntu is unpacked into a folder on `/data` and entered with `chroot` through your root manager. Programs run natively at full speed, with Ubuntu's own `apt`, `glibc` and `sudo`.
+**Ubuntu chroot** runs a separate Ubuntu filesystem on this Android device. It uses the Android kernel and has its own Linux home, packages, projects and agent sign-ins. This can help when a tool needs Ubuntu's `apt` packages or `glibc`.
 
-**Where:** ☰ (top left) → **Settings** → **Where agents run** → **This phone → Ubuntu chroot**
+The x86_64 APK includes the Ubuntu bridge. A working root manager must still grant AntiGem root access. For ordinary coding and terminal use without root, choose **AntiGem environment** in **Settings → Connections → Where agents run**.
 
-It is optional. AntiGem's built-in environment needs no root and is the right choice for most people.
+> [!WARNING]
+> Root access and writable shared folders can expose real phone files to programs and agents inside Ubuntu. A chroot is unsuitable for running untrusted software in isolation. Keep separate backups. Avoid sharing a whole home directory, private account folders or more phone storage than the task needs.
 
-## Risks: read this first
+## Choose a new or existing installation
 
-> [!CAUTION]
-> **Root inside the chroot is root of your phone.** A chroot is not a sandbox. A process running as root inside Ubuntu (through `sudo`, or the **Root shell**) can leave the chroot and change anything on the phone: system files, other apps' data, the root manager.
+1. Finish active work and save your files. If using a [paired PC](/docs/power-features/connect-to-pc/), switch back to your own setup.
+2. Open **Settings → Connections → Where agents run**. Under **Agents run on**, select **Ubuntu chroot**.
+3. Tap **Add or find Ubuntu**. On **This phone**, tap **Check access and refresh**. Review your root manager's prompt and allow only if you intend to give this app that access.
+4. Check the processor, **Mount tools** and **Free on /data**. Setup checks for at least 1 GiB free. Allow extra room for the downloaded archive, extraction, packages and your projects.
+5. Choose **New installation** to set up a fresh system. If you already have a compatible environment, see [Reuse an existing installation](#reuse-an-existing-installation). For a saved archive, see [Backup and restore](#backup-and-restore).
 
-- **sudo without a password** is on by default, so agents can `apt install` what they need. An agent that runs `sudo` then has that power. Agents are told never to use `sudo` or `su` on their own and to ask you first, but that is an instruction, not a lock. To make it a lock, set a password and turn off **sudo without a password** (on the chroot's page, under **User**).
-- **Your files:** with **Phone storage at /sdcard** and **/storage** on, programs in Ubuntu (and agents) can change and delete your phone's files. Turn on **Read-only** if they should only read them.
-- **Shared folders are the real folders.** Deleting something in one inside Ubuntu deletes it on the phone.
-- **Deleting the Ubuntu folder:** always use **Delete this Ubuntu…** on the chroot's page. With the **Global** mount namespace, deleting the folder another way (a root file manager, `rm -rf`) while it is mounted would delete the contents of `/sdcard`, USB drives and shared folders.
-- **SELinux** doesn't protect the phone from the chroot: its processes run in your root manager's unrestricted context.
-- **USB:** with an OTG cable, programs in the chroot talk to USB devices directly. A wrong `fastboot flash` can break the device it targets.
+## Install Ubuntu
 
-## Should you use it?
+### Source & location
 
-| | AntiGem (built in) | Ubuntu chroot | [Your server](./02-server-mode.md) |
-| :--- | :--- | :--- | :--- |
-| Root needed | No | **Yes** | No |
-| Packages | `pkg install` (Termux packages) | `apt install` (all of Ubuntu) | Whatever the server has |
-| Linux programs from the web | Often don't run | Run (glibc, arm64 / x86_64 builds) | Run |
-| Speed | Native | Native | The server's |
-| Storage on the phone | Light | About 1 to 3 GB | Nothing |
-| Isolation from the phone | The app's own sandbox | **None for root** | A separate machine |
+For a first installation, start with **Ubuntu 24.04 LTS (Noble)**. The app looks for an official Ubuntu Base archive for your architecture and checks its checksum. Other release choices depend on available images. The x86_64 build uses Ubuntu's **amd64** archives.
 
-Stay on **AntiGem** if it does what you need. Choose the **Ubuntu chroot** when you need a package only Ubuntu has, a prebuilt Linux tool that doesn't run in the built-in environment, or `apt`, `sudo` and a normal Linux layout for the agents. Both can be installed at the same time; switching takes one tap.
+- **AntiGem Ubuntu (prebuilt)** offers preconfigured tools when a compatible image has been published. If it is unavailable, use an official Ubuntu Base option.
+- **Another URL** accepts a compatible Linux root filesystem archive. Use a trusted source and its published SHA-256 digest in the checksum field. A root filesystem is unpacked with elevated privileges.
+- **A file on this phone → Choose a file** lets you select a compatible `.tar.gz` or `.tar.xz` archive. ZIPs for the built-in Termux environment belong in the Termux restore flow.
 
-## What you need
+Review **Location** before continuing.
 
-- **A rooted phone** with Magisk, KernelSU or APatch that grants AntiGem root. Your root manager asks the first time.
-- **The chroot build of AntiGem** (`AntiGem-v2.x.x-chroot.apk`), or the x86_64 build, which includes it. See [Downloads](../01-getting-started/04-downloads.md).
-- **Free space on `/data`:** at least 1 GB, 2 to 3 GB is comfortable.
-- **An arm64 phone** (or the x86_64 build on an x86_64 device).
-- For the recommended **Private** mount namespace: the `unshare` and `nsenter` tools. Magisk, KernelSU and APatch ship them, and recent Android has them. The setup page checks it.
+| Choice | What happens |
+| --- | --- |
+| `/data/local/antigem/<name>` | The recommended location. It can survive clearing AntiGem data or uninstalling the app. AntiGem can find it again after reinstalling. |
+| **AntiGem's app storage** | Removed when the app is uninstalled or its data is cleared. Requires a private mount namespace. |
+| **Another folder on /data** | For a custom, dedicated installation path. Choose a fresh folder away from Android and root-manager files. |
 
-## Set it up
+Use a unique name such as `ubuntu-work`. Check **Installs into**. The root filesystem needs Linux file permissions and cannot live on `/sdcard`.
 
-:::steps
-### Get the chroot build
+### User & access
 
-Open **Settings → Where agents run → Ubuntu chroot**. On the normal build, the page says **Needs the chroot build of AntiGem**. Tap **Download and install the chroot build**, then confirm in Android's installer. It is the same app with the same signature: it installs over this one and keeps your chats, settings and environment. Its updates are chroot builds too.
+Enter a **User name** such as `ubuntu`. The bridge, coding agents and normal terminal use this account. AntiGem associates the account with its own Android user ID.
 
-### Open the setup page
+Review **sudo: no password** carefully. With this option enabled, a program using the account can request elevated privileges without typing a password. To require a password, set one here and turn off that option. Keep passwords out of chat.
 
-Tap **Install or find an Ubuntu chroot** (or pick **Ubuntu chroot (root)** on the first-launch screen). Accept your root manager's prompt. **This phone** checks root, the CPU, SELinux, the mount tools and the free space.
+### Storage & mounts
 
-### Pick the source
+Review **Phone storage at /sdcard**. Leave it off if Ubuntu does not need phone files. If it only needs to read them, enable **Read-only**. This also disables the broad **USB drives and SD cards (/storage)** mount to avoid a second writable path.
 
-**Ubuntu 24.04 LTS (Noble)** is the recommended choice (see Source below). If **Found on this phone** lists an Ubuntu you installed before, tap **Use this** instead.
+Use **Shared folders** for narrower access. Mounting a folder makes the real files available inside Ubuntu. Deleting a file through a writable mount also deletes it on the phone.
 
-### Check the options
+### Network & isolation
 
-The defaults are fine for most people: **Location** `/data/local/antigem/<name>`, user `ubuntu` with **sudo without a password**, phone storage at `/sdcard`, Python and Node.js. Change what you want (see the options below).
+Leave **Automatic DNS** enabled to refresh DNS servers from the phone at startup. If your network needs specific resolvers, turn it off and enter the approved addresses separated by commas.
 
-### Install
+For **Mount namespace**, choose **Private (recommended)** when supported. This limits where the mounts appear. If the device lacks the required mount tools, only **Global (whole phone)** may be available. Global mounts can be visible outside Ubuntu. Avoid app storage in that mode. Never manually delete a mounted Ubuntu folder with a root file manager.
 
-Tap **Install Ubuntu chroot**. The page shows each step with a live log: check root and space, download, verify the checksum, extract, set up Ubuntu and the user, install packages, finish. **Continue in background** hides the page; if a step fails, **Retry** continues from it.
+### Packages and review
 
-### Switch to it
+1. Keep **Essentials** and select the optional packages you need, such as Python or Node.js. Extra package names go in **More packages (space separated)**.
+2. Tap **Review Ubuntu setup**. Check the source, destination, account, elevated access, mounts and package list. Choose **Change options** if anything is wrong.
+3. Tap **Install**. Follow the download, checksum, extraction, user setup and package steps. **Continue in background** lets you leave the installer. Return to check the result.
+4. Wait for **Ubuntu chroot is ready**, then tap **Done**.
 
-When it is done, it is the one in use. Later, switch in **Settings → Where agents run → Agents run on**, tap **Save Server & Security Settings** and **Reopen Now**.
+## Switch to the installed Ubuntu
 
-### Install the agents
+Adding an installation from Settings places it in the draft. Apply it to start using it.
 
-Install each agent from its settings page as usual (**Settings → Claude Code → Account & CLI → Install Claude Code**, and so on). Inside the chroot, the app uses each agent's official Linux installer.
-:::
+1. In **Where agents run**, check **Ubuntu chroot** and select the correct installation by name and path.
+2. Tap **Save Server & Security Settings**. Review the location and choose **Save** if prompted, then **Reopen Now**.
+3. Check **Settings → Connections → Running on**. It should show the chosen Ubuntu installation.
+4. Open a new terminal tab and enter `pwd`. Check that it opens the expected account's home. If it opens an SSH server, check **Settings → Terminal → Terminal connection**.
+5. Open **Settings → Agents**, select a coding agent and install or sign in within this environment if needed. Select a project in Ubuntu for the new chat.
 
-## Setup options
+To switch back, choose **AntiGem environment** on the same page, save and reopen. Files in each environment stay under their original paths. Keep an independent copy of important work before switching.
 
-### Source
+## Reuse an existing installation
 
-| Choice | What it is |
-| :--- | :--- |
-| **AntiGem Ubuntu (prebuilt)** | Ubuntu 24.04 with sudo, git, curl, Node.js, Python and the Android fixes already set up. Says *not published yet* until it is available. |
-| **Ubuntu 24.04 LTS (Noble)** | Official Ubuntu Base (about 30 MB), checked against Ubuntu's checksums. **Recommended.** |
-| **Ubuntu 26.04 LTS** | The newest LTS, for newer packages. |
-| **Ubuntu 22.04 LTS (Jammy)** | The older LTS, only for tools that need it. |
-| **Another URL** | Any rootfs `.tar.gz` / `.tar.xz` (Debian, Kali, Arch ARM …), with an optional **sha256**. Advanced. |
-| **A file on this phone** | An AntiGem backup (keeps its user, home, settings and packages), or any rootfs archive. |
+On **Add or find Ubuntu → This phone**, run the access check. Under **Found on this phone**, read the path and architecture for each entry.
 
-### Location
+- For an AntiGem installation that already has its setup information, choose **Add installation** if offered.
+- For an existing Linux folder offered for adoption, back it up first. **Adopt…** stops its running processes, writes AntiGem's configuration and associates the selected user and home files with AntiGem's user ID. Review **User** before confirming.
 
-The rootfs needs Linux permissions, so it must be on `/data` (`/sdcard` can't hold it).
+Select the resulting installation under **Where agents run** and apply it. If you have several copies, the **in use** marker identifies the active one.
 
-- **`/data/local/antigem/<name>`** (recommended): stays when AntiGem is uninstalled or its data is cleared, and is found again after a reinstall.
-- **AntiGem's app storage**: removed together with the app (uninstall or **Clear data**). Private mount namespace only.
-- **Another folder on /data**: advanced.
+## Manage a session
 
-The **Name** (for example `ubuntu-24.04`) is the folder name and the label in the app.
+In **Where agents run → Ubuntu chroot**, tap **Manage** beside the intended installation. Use **Check access and refresh** to read the current state. Then open **Session**.
 
-### User
+- **Start** starts a stopped installation. **Restart bridge** can recover an unavailable bridge in the active Ubuntu. It interrupts agent replies.
+- **Terminal** opens a normal user session. **Root shell** requests an administrator shell. Keep everyday commands and agents on the normal user account.
+- **Stop** stops processes and unmounts folders. Save files and finish tasks before confirming.
 
-- **User name**: lowercase letters, digits, `_` and `-`. **Default:** `ubuntu`. It gets AntiGem's own user id, not Ubuntu's usual 1000 (on Android, 1000 is the system user), so files in shared folders belong to both sides.
-- **Password (optional)**: without one, the user can only become root through sudo without a password.
-- **sudo without a password**: "Agents can install packages without asking (recommended for agents)". **Default:** on. See Risks.
+Under **When AntiGem exits**, choose **Keep running**, **Stop the bridge and agents** or **Stop everything**. This applies to an explicit exit from the menu or notification. Swiping the app away does not perform a full Ubuntu shutdown.
 
-### Phone storage at /sdcard
+## Share just one folder
 
-Your phone's files (Download, DCIM …) inside Ubuntu. **Default:** on.
+1. Open **Manage → Storage & mounts → Shared folders → Add a folder**.
+2. For **The folder on the phone**, choose **Browse…** and select a folder containing only files you want to share.
+3. Under **Path inside Ubuntu**, enter a free location such as `/mnt/photos`. Enable **Read-only** for viewing.
+4. Tap **Add**, then **Save settings**. Check the other mounts so the same folder isn't also shared through a writable path. Drives mounted within a shared folder can retain their own settings.
+5. Save work and use **Session → Stop**, then **Start**. Reopen **Storage & mounts** to inspect **Mounts**. In Ubuntu Terminal, `ls /mnt/photos` should list the intended files.
 
-- **Read-only**: programs in the chroot can read the phone's files but never change or delete them. **Default:** off.
-- **USB drives and SD cards (/storage)**: every storage volume, including drives plugged in while the chroot runs. **Default:** on. Off while `/sdcard` is read-only.
+For permanent changes, edit the saved sharing list. **Unmount** affects a current mount and can interrupt programs using it. A bridge restart alone does not apply all mount and namespace changes.
 
-### Automatic DNS
+## Manage storage, packages and networking
 
-Uses the phone's DNS servers at every start, with 1.1.1.1 and 8.8.8.8 as fallbacks. **Default:** on. Turn it off to type your own **DNS servers (comma separated)**.
-
-### Mount namespace
-
-- **Private** (recommended): the chroot's mounts exist only for its own processes. Nothing outside can reach your files through the rootfs folder.
-- **Global (whole phone)**: the mounts are visible to the whole phone until the chroot is stopped. For advanced users. Not allowed in AntiGem's app storage. See Risks.
-
-### Shared folders
-
-**Add a folder** to see a phone folder inside Ubuntu:
-
-- **AntiGem home** (shown at `~/antigem_home`, so both environments see the same projects), **Download**, **Documents**, **DCIM**, **Pictures**, **Browse…** for any folder, Android's `/system`, `/vendor`, `/apex`, `/product` (read-only by default) and `/data/local/tmp`, or any path.
-- Where it shows up inside Ubuntu: Android's folders at the same place, everything else at `~/<folder name>`. You can change it.
-- **Read-only**, if Ubuntu should never change it.
-
-Folders Ubuntu needs (`/`, `/etc`, `/usr`, `/dev` …) can't be used as targets. A bad folder is skipped with a message; the chroot still starts.
-
-### Packages
-
-- **Essentials** (always): sudo, certificates, curl, wget, git, ripgrep and other basics the agents need.
-- **Python** and **Node.js 22 LTS**: on by default; most agents and MCP servers use them.
-- **Build tools**, **Command-line extras** (htop, tmux, jq, vim…) and **Android tools** (adb, fastboot, lsusb, for another phone over USB OTG).
-- **More packages (space separated)**: any Ubuntu package names.
-
-## The Ubuntu chroot page
-
-**Where:** **Settings → Where agents run → Ubuntu chroot → Manage** (one page per install)
-
-### Overview
-
-The state (**Running · N processes**, **Mounted, nothing running** or **Stopped**), how much space it uses, and whether the bridge runs.
-
-- **Stop**: stops every process in it (the bridge and agents too) and unmounts everything.
-- **Start**: for the install in use, starts the chroot and the bridge.
-- For the install in use: **Restart bridge**, **Terminal** (a shell as your user) and **Root shell** (`sudo -i`).
-- **Delete this Ubuntu…**: lists everything still mounted inside, unmounts it, refuses while anything stays mounted, and never crosses into another filesystem. You type the name to confirm. **Forget (keep files)** only removes it from AntiGem's list.
-
-### Mounts
-
-What is mounted inside it now, with **Unmount** for each.
-
-### Settings
-
-`/sdcard` (and read-only), `/storage`, DNS, the `/dev/shm` size (shared memory for browsers and Python, 256 MB by default), the mount namespace and the shared folders. They are saved inside the rootfs, so they travel with it and its backups. Mount changes apply at the next start: **Stop**, then **Start**.
-
-### Storage
-
-How much each part takes. **Clean apt cache** frees the downloaded packages and lists.
-
-### Packages
-
-Install the same bundles as at setup, any packages by name, or **Update & upgrade all**. AntiGem doesn't update Ubuntu's packages by itself.
-
-### User
-
-Set the password, and choose whether `sudo` asks for it.
-
-### When AntiGem exits
-
-The chroot's bridge and agents run as their own processes, so Android doesn't stop them when you leave or swipe away AntiGem. Agents can finish their work while the app is closed, and AntiGem reconnects when you open it again. Open terminal shells close with the app. Nothing starts when the phone boots: the next time AntiGem opens, it starts the chroot again.
-
-This option decides what **Exit** (side menu or notification) does:
-
-- **Keep running** (default): the bridge and the agents keep working.
-- **Stop the bridge and agents**: the mounts stay, so the next start is quick.
-- **Stop everything**: every process stops and the folders are unmounted.
-
-The **Exit** dialog also has **Also stop the Ubuntu chroot**, to choose for that one exit.
-
-### Processes
-
-Every process running in it, with **Kill**.
-
-### Repair
-
-Sets up Android's network groups, the user (moved to AntiGem's user id), DNS and this app's bridge again. Use it after restoring an old backup, after updating AntiGem, or when something inside stopped working.
-
-### About this phone
-
-The root manager, the mount tools, SELinux, the kernel and where the install came from.
+- **Storage & mounts → Storage** breaks down home, installed programs and APT data. **Measure again** refreshes the sizes. **Clean apt cache** removes downloaded package archives. Use [Storage Analyzer](/docs/using-the-app/storage-analyzer/) for a particular project.
+- **Packages & account** lets you choose package groups or enter names in **Packages (space separated)**, then **Install**. These actions run with root privileges inside Ubuntu. **Update & upgrade all** updates Ubuntu packages. Review output before starting another package operation.
+- To change the account password, fill **New password** and choose **Set password**. Set a password before using **sudo: ask password**.
+- **Network & isolation** controls DNS, the mount namespace and **/dev/shm size (MB)**. Leave shared-memory size unchanged unless a program needs a different limit. Choose **Save settings** and fully stop and restart Ubuntu after changing the namespace.
+- For graphical programs, see [X11 Desktop](/docs/power-features/x11-desktop/). The Termux:API setup page belongs to the built-in environment.
 
 ## Backup and restore
 
-On the chroot's page, **Backup & restore**.
+An Ubuntu backup includes its own home, settings, packages and Linux file ownership. It excludes phone storage mounts, external drives, virtual filesystems and shared folders. Back up those originals separately. The archive can include sign-ins and private project data. Keep it in a protected location.
 
-- **Back up…**: choose **.tar.gz (fast)** (default) or **.tar.xz (smaller, slow)** and where to save it. The file has everything of this Ubuntu: system, packages, your home, agent logins, chats and settings. It never contains `/proc`, `/sys`, `/dev`, `/sdcard`, `/storage`, `/tmp` or the contents of shared folders. It works while the chroot runs.
-- **Restore a backup…**: installs it as a **new copy** (nothing is overwritten). Its user moves to this app's user id, so it works on another phone too. Choose it in **Where agents run** to use it.
-- **Export a clean image…**: an image to share, without your home folders, logins, history, logs and caches.
+1. Save work and stop active processes. If Android-wide mounts are present, use **Session → Stop** before backing up.
+2. Open **Manage → Ubuntu backup & restore**. Choose **.tar.gz** for speed or **.tar.xz** for a smaller, slower archive.
+3. Tap **Back up…** and choose a destination outside the installation. Wait for a successful completion message. Keep another copy away from this device.
+4. To restore, choose **Restore a backup…** from that page or the Ubuntu section of **Where agents run**. Pick the archive, review root access and select a separate new folder.
+5. Review **Restore as a new copy**. After restoration, choose the new installation in **Where agents run**, save and reopen. Check your files, user, mounts and packages before deleting an older copy.
 
-> [!CAUTION]
-> A backup contains your agent logins and tokens. Keep it private.
+**Export a clean image…** is intended for a reusable installation image. It leaves out home folders, logins, history and other user data. Use a normal backup to preserve your own work. Review a clean export independently for private files before sharing it.
 
-AntiGem's built-in environment keeps its own backups in **Settings → Backups & Restore** (see [Backups](./12-backups.md)).
+## Troubleshooting and removal
 
-## Agents inside the chroot
+**No root access.** Check that your existing root manager grants AntiGem permission. Tap **Check access and refresh**. If root is unavailable, return to **AntiGem environment**.
 
-| Agent | Installed with | Default path |
-| :--- | :--- | :--- |
-| Antigravity | Google's install script | `~/.local/bin/agy` |
-| Claude Code | Anthropic's install script | `~/.local/bin/claude` |
-| OpenCode | OpenCode's official Linux build | `~/.opencode/bin/opencode` |
-| Codex | OpenAI's installer | `~/.local/bin/codex` |
+**Download failed or checksum mismatch.** Verify the source, internet connection and free space. Use **Retry** for a new attempt or **Change options** to select an official image. Avoid bypassing a failed checksum.
 
-Change the paths only if you moved an agent on purpose (**Where agents run → Agent paths in the Ubuntu chroot**). Agent logins and chats live in the chroot user's home, separate from AntiGem's built-in environment: each environment has its own. Share **AntiGem home** if you want the same projects in both.
+**Installing packages failed.** Read **Log**. Check DNS and available space, then tap **Retry**. The installer can continue from the package step. The Termux mirror setting is separate from Ubuntu's package sources.
 
-The chroot's bridge and hub use AntiGem's ports **+ 100** (for example 1336 / 1337), so a chroot bridge that still runs never blocks AntiGem's own after a switch. Leaving the chroot stops its bridge; its mounts stay until you stop it.
+**Mounted, nothing running.** Open **Manage → Session**. Confirm the installation is selected and saved, then choose **Start**. For a working Ubuntu with a stalled bridge, use **Restart bridge** after saving work. If it still fails, **Maintenance → Repair** reapplies account, network group, DNS and bridge setup. Back up important files before repair.
 
-### USB devices
+**A process won't exit.** In **Maintenance → Processes**, check the process name and ID. Close it normally if possible. **Kill** stops the selected process and can lose unsaved work. **About this phone** shows the mount tools and kernel details for troubleshooting.
 
-The chroot's user is in Android's `usb` group, so `fastboot` and `adb` work without `sudo`. Install the **Android tools** bundle, plug the other phone in over OTG and run `fastboot devices` or `adb devices`. Serial adapters (`/dev/ttyUSB*`) may need `sudo`.
-
-## What doesn't work in the chroot (yet)
-
-These use the tools of AntiGem's built-in environment, so they show a notice while the chroot is in use:
-
-- **Termux:API**
-- **Settings → Backups & Restore** (the chroot has its own)
-- **Settings → GitHub** (the GitHub CLI page). Cloning repositories still works.
-
-Also, `termux-*` commands don't exist inside Ubuntu, and mini apps and EGM keep their folders in AntiGem's built-in home (share **AntiGem home** if agents should work on them). [REA](./06-reverse-engineering.md), [Android development](./05-android-development.md) and the [X11 desktop](./14-x11-desktop.md) install into the chroot and work there.
-
-## Troubleshooting
-
-:::details "No root access"
-Allow AntiGem in your root manager (Magisk → Superuser; KernelSU or APatch → app list), then check again on the setup page.
-:::
-
-:::details "Needs the chroot build of AntiGem"
-You have the normal build. Tap **Download and install the chroot build**. If Android asks, allow AntiGem to install apps, come back and tap **Install**.
-:::
-
-:::details "The private mount namespace needs unshare and nsenter" or "Could not make the mount namespace a slave"
-Your root manager has no tools for the private namespace. Choose **Global** under **Options**, and mind its risk.
-:::
-
-:::details An install shows "Mounted, nothing running"
-Mounts left behind by an older launcher. **Stop** unmounts them.
-:::
-
-:::details Backing up asks you to Stop first
-Its mounts are visible to the whole phone (Global namespace or leftovers). Stop it, back up, then Start.
-:::
-
-:::details Delete refuses: "still mounted"
-The dialog lists what is mounted and where. **Stop**, then delete again. If it stays, restart the phone (that removes every mount), then delete.
-:::
-
-:::details The bridge doesn't come up
-Read its log (the *Server Runner* terminal, or `<rootfs>/.antigem/run/bridge.log`). Then tap **Repair**, and **Restart bridge**.
-:::
-
-:::details apt or downloads fail ("temporary failure resolving")
-Turn off **Automatic DNS** and type DNS servers your network allows. Check that the phone itself is online.
-:::
-
-:::details A USB drive isn't in /storage
-Turn on **USB drives and SD cards (/storage)** (not possible with read-only `/sdcard`), save, then **Stop** and **Start**.
-:::
-
-:::details fastboot or adb can't open the device
-Run **Repair** once (it adds the user to Android's `usb` group), then unplug and plug in again.
-:::
-
-:::details Codex runs, but its commands fail
-Codex runs its commands in a `bwrap` sandbox, and some Android kernels lack what it needs. Choose **Full access** in Codex's permissions: it runs without the sandbox, and also without asking you (see [Codex](../02-agents/05-codex.md)).
-:::
-
-:::details Magisk shows a "granted superuser" toast all the time
-AntiGem uses root for every terminal and status check. Turn off notifications for AntiGem in Magisk's superuser list.
-:::
-
-:::details After reinstalling AntiGem, my Ubuntu is gone from the list
-The folder in `/data/local/antigem` is still there. On the setup page, under **Found on this phone**, tap **Use this**.
-:::
-
-:::details Something inside stopped working after an update
-Tap **Repair** on the chroot's page.
-:::
-
-Still stuck? [Open an issue](../08-help/04-get-help.md) with the log from the setup page and the **About this phone** details.
-
-:::cards
-- [Where agents run](../06-settings/04-where-agents-run.md) — Switch between AntiGem, the chroot and a server.
-- [Server mode](./02-server-mode.md) — Run the agents on a server instead.
-- [Downloads](../01-getting-started/04-downloads.md) — Which APK to get.
-:::
+**I want to remove the installation.** Back up first. Switch to another environment and stop the old one. Under **Maintenance**, **Forget (keep files)** removes an inactive entry from AntiGem while preserving its files. **Delete this Ubuntu…** removes the installation, including its home, packages, agent sign-ins and chats. Confirm only after checking the full path and the list of mounts. If unmounting fails, stop and resolve that problem before trying again.

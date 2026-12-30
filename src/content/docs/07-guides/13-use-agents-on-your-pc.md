@@ -1,38 +1,57 @@
 ---
-title: Use the agents on your PC from the phone
-description: Pair the phone with AntiGem for VS Code, and use the same chats, agents and files on both.
-updated: 2.0.4-beta.2
+title: Continue a PC chat on Android
+sidebar: Continue a PC chat
+description: Pick up an existing conversation, check that the project is on the right computer and send a phone file to it.
+updated: 3.0.0-beta.11
 ---
 
-At the end, the AntiGem app on your phone uses the agents running on your computer. The same chats show on both, replies stream live on both, and you can copy files between them.
+Use this walkthrough when you have a working AntiGem project on a computer and want to continue it from your phone. Choose a small practice project and leave the PC awake.
 
-**Before you start:** a computer with VS Code (or VSCodium, Cursor…) and [AntiGem for VS Code](../09-other-apps/01-vscode-extension.md), on the same Wi-Fi as your phone. The computer needs its SSH server turned on (Linux: `openssh-server`; macOS: **Remote Login**; Windows: the **OpenSSH Server** feature). VS Code shows the steps for your system.
+## 1. Start with a recognizable conversation
 
-:::steps
-### On the computer: start pairing
+On the computer, open AntiGem and choose a coding agent that already works. Open a project you can identify by its files and start a new chat. Ask a read-only question.
 
-In AntiGem for VS Code, open **Settings → Connect phone → Start pairing**. It shows a 6-digit code.
+```text
+Give me a short tour of the top-level folders. Mention the project name.
+Leave the files unchanged.
+```
 
-### On the phone: add the PC
+Wait for the reply. Remember the conversation title and one filename.
 
-**Settings → Connect to PC**: turn it on, tap **Add a PC**, pick your computer from **Nearby PCs**, and type the 6-digit code. If the computer isn't listed (guest Wi-Fi), type the address shown on the computer.
+## 2. Switch the phone to that PC
 
-### Switch to the PC
+If this is the first connection, [pair the computer](/docs/power-features/connect-to-pc/#pair-for-the-first-time). The PC needs **Connect phone** open for the code step.
 
-The PC button in the side bar lists your paired PCs. Pick one to use its agents, or **Use this phone** to go back.
+If already paired, save phone work, open the chat sidebar and tap the computer button. Select the PC and confirm **Reopen now**. If the computer button is absent, enable **Settings → Connections → Connect to PC**.
 
-### Chat
+After reopening, check **Settings → Connections → Running on**. It should name the computer. This switch stops agents running on the phone, so finish any important local reply before confirming.
 
-Start a chat on the phone and continue it in VS Code, or the other way round. Every agent works, with its subagents, images and files.
-:::
+## 3. Continue the same conversation
 
-## Files and terminal
+1. Open the Android chat sidebar. Look up the title from the computer. Clear project, folder or agent filters if it isn't visible.
+2. Open the chat. Check the previous reply, the agent and the project path.
+3. Ask a follow-up, such as “Which file from your list would help a beginner get started? Explain why.”
+4. Check the same conversation on your computer. You should see that follow-up there too.
 
-- In this mode the **Files** screen has a **This phone** tab next to the PC's files: copy or cut on one side, paste on the other, folders too.
-- With **Allow terminal from phone** on in VS Code, the app's terminal and Run configurations open on the PC. Off (the default), they stay on the phone.
+If you want to use a different project, start a new chat. Selecting a different project in the IDE leaves the existing chat attached to its earlier folder.
 
-## Is it safe?
+## 4. Send a phone file to the project
 
-The phone connects over SSH with its own key; no PC password is stored. The pairing code is checked so that nobody on the Wi-Fi can learn it. The key can only reach AntiGem on the PC (plus a shell if you allow the terminal). Remove the phone in VS Code to lock it out at once.
+Use a harmless sample image without private information.
 
-See [Connect to PC](../05-power-features/03-connect-to-pc.md) for every option and troubleshooting.
+- To ask about the image in chat, choose **+ → Photos** and check the attachment and destination. Choosing the PC chat can copy the file to the computer before you send the message.
+- To keep the image at a specific project path, open **Files → Phone** and choose **⋮ → Copy** on the image. Switch to the computer tab, open the project folder and tap **Paste**. Confirm the path in Files. You can now use **+ → From workspace** to reference the copy.
+
+For transfers in the other direction, see [Move and share files](/docs/using-the-app/moving-files/).
+
+## 5. Confirm where the terminal opens
+
+For a machine that explicitly allows shell access, use **Settings → Connections → Connect to PC → Open terminal on PC**. Type `pwd` and compare the path with the intended machine. New tabs can start in the account's home folder. Use the project's **IDE → Explorer → Terminal** action to open its folder.
+
+If the PC allows chat only, the phone can still have its own terminal. Check **Settings → Terminal** for **New tabs open in…** before installing or starting a tool.
+
+## 6. Switch back or reconnect
+
+Tap the sidebar computer button and choose the offered **Use this phone** or **Use my server** option. Confirm **Reopen now**. Your local or server chat list returns and the PC retains its work.
+
+If Wi-Fi drops while waiting for a reply, reconnect the original PC and choose **Retry**. Open the chat and check its latest messages and pending approvals before repeating the request. If the PC is saved but its SSH login failed, follow [PC connection troubleshooting](/docs/power-features/connect-to-pc/#troubleshooting).

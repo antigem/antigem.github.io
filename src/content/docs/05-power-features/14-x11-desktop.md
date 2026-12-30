@@ -1,114 +1,80 @@
 ---
-title: "Linux desktop (X11)"
-description: "Run an XFCE or LXQt Linux desktop and Linux GUI apps (a browser, an IDE, office apps) with AntiGem's build of Termux:X11, also in the Ubuntu chroot."
-updated: 2.0.4-beta.2
+title: Run a Linux desktop with Termux:X11
+sidebar: X11 Desktop
+description: Install XFCE or LXQt, connect the Android display app, open desktop programs and recover a session that closes.
+updated: 3.0.0-beta.11
 ---
 
-AntiGem can run a full **Linux desktop**, with windows, a taskbar and Linux apps such as a web browser, an IDE or office apps. The desktop is shown by **Termux:X11**, a separate app. AntiGem uses its own build of it, which runs inside AntiGem, so Android keeps the desktop running at full speed while you use it.
+**X11 Desktop** displays graphical Linux apps on this Android device. AntiGem runs the local Linux programs. Its matching Termux:X11 Android companion shows their windows. This is a local desktop, separate from [Connect to PC](/docs/power-features/connect-to-pc/).
 
-**Where:** **Settings → Termux Support → X11 Desktop**. With the [Ubuntu chroot](./04-ubuntu-chroot.md) as your runtime: **Settings → X11 Desktop**.
+## Find the setup page
 
-The page title is **Linux desktop**, with **Running** while a desktop is on.
+- **Built-in Termux** — Open **Settings → Terminal → Linux integrations → Termux Support → X11 Desktop**.
+- **Ubuntu chroot** — Open **Settings → Terminal → Linux integrations → X11 Desktop**.
 
-## How it works
+Check **Linux desktop** at the top for the selected environment and the next missing component. If it says **Install the Linux environment first**, follow **Where agents run** and finish local setup. If you usually connect to a remote server, the desktop still uses the phone's Linux tools.
 
-```text
- AntiGem's terminal (or the Ubuntu chroot)        Termux:X11 app
-   desktop (XFCE / LXQt) + your Linux apps  ──►   shows the desktop
-          └── termux-x11 (the X server) ──────────┘
+Desktop packages can be a large download. Review free space in [Storage Analyzer](/docs/using-the-app/storage-analyzer/) and save work before starting. In local Termux, setup can upgrade existing packages too.
+
+## 1. Install the display app
+
+1. Under **Termux:X11 app**, tap **Download & install**.
+2. Check the Android installation prompt. If Android asks for permission to install apps from AntiGem, review that request and return to the installer.
+3. Return to **X11 Desktop**. Wait for **Installed** with a version number. **Update** downloads the compatible display app again when needed.
+
+For manual downloads, choose **Open the download page**. The [AntiGem X11 release](https://github.com/antigem/termux-x11/releases/latest) provides `antigem-termux-x11-sharedUid.apk`. A different Termux:X11 build can be incompatible even if its icon looks the same.
+
+## 2. Install the terminal command for Termux
+
+In the built-in environment, find **termux-x11 command** and tap **Install antigem-termux-x11**. Wait for the package status to update. The companion command launches the display from Linux.
+
+If Ubuntu is active, skip this step. AntiGem starts the display itself and shares it with Ubuntu. You still need the Android display app.
+
+## 3. Choose a desktop
+
+1. Under **Desktop**, choose **XFCE** for a first setup or **LXQt** if you prefer that desktop.
+2. Tap **Install XFCE** or **Install LXQt** and let the command finish. Check the output if a package fails to download.
+3. Wait for **Ready**. The selected desktop and its supporting packages must be present before the start button becomes available.
+
+To change desktops later, save open files and stop the active desktop first. Select and install the other desktop if necessary.
+
+## 4. Start, reopen and stop
+
+Under **Start the desktop**, tap **Start XFCE** or **Start LXQt**. Wait for the display and session to start. Termux:X11 should open. If you return to AntiGem while the desktop is still running, choose **Open desktop**.
+
+To launch a graphical program from the terminal, use a tab in the same local environment. For example, with XFCE's file manager installed and the desktop running, try the following.
+
+```bash
+DISPLAY=:0 thunar
 ```
 
-- **The Termux:X11 app** shows the desktop on screen. It must be AntiGem's build: the official Termux:X11 doesn't work with AntiGem.
-- **The `termux-x11` command** starts the X server in the terminal. It must match the app.
-- **The desktop** (XFCE or LXQt) and its apps run in AntiGem's Linux environment, or in the Ubuntu chroot.
+The application should appear on the X11 display. `DISPLAY=:0` tells the program which display to use. A remote SSH tab points to a different machine, so confirm the tab destination first.
 
-In the Ubuntu chroot, AntiGem starts the X server itself (from the Termux:X11 app) and shares its display with the chroot, so step 2 isn't needed there.
+To end the session, save every open desktop document. Return to **X11 Desktop → Stop desktop** and confirm. Stopping the display closes desktop applications.
 
-## Set it up
+## Optional desktop web browser
 
-AntiGem's Linux environment must be installed first ("Install the Linux environment first").
+Under **Web Browser**, choose **Chromium** or **Firefox** and tap the corresponding install button. Check the source and package changes first. The Termux option uses `tur-repo`. The Ubuntu option uses the `xtradeb/apps` package archive. **Reinstall** is available for an installed browser.
 
-:::steps
-### Termux:X11 app
-
-Tap **Download & install**: AntiGem downloads its build of Termux:X11 and opens Android's installer. The step then says **Installed** ("AntiGem's build, runs inside AntiGem"). **Update** gets a newer version.
-
-If it says **Wrong build** (**Official build**), you have the official Termux:X11: tap **Uninstall Termux:X11**, then install AntiGem's. **Open the download page** opens the releases page in a browser.
-
-### termux-x11 command
-
-Tap **Install …**: it installs the terminal part that goes with the app you installed. **Reinstall** puts it back. If it says **Wrong package**, reinstall it here. In the Ubuntu chroot this step says **Not needed**.
-
-### Desktop
-
-Pick **XFCE** ("a full, light desktop and a good place to start") or **LXQt** ("a light Qt desktop") and tap **Install XFCE** (or LXQt). It is a large download. In the Termux environment it comes from x11-repo; in the chroot, from Ubuntu (apt), running as your user. An installed desktop shows a ✓.
-
-### Start the desktop
-
-Tap **Start XFCE** (or LXQt). The step shows what it is doing, then **Running**. **Open desktop** switches to the Termux:X11 app; **Stop** shuts the desktop down.
-:::
-
-![The Linux desktop page with all four steps done and the desktop running](/screens/settings_x11_desktop.webp "frame")
-
-## Web Browser
-
-**Optional.** Install **Chromium** or **Firefox** to browse the web on your desktop: pick one and tap **Install …** (**Reinstall …** when it is there). In the Termux environment it comes from tur-repo. In the Ubuntu chroot it comes from the xtradeb/apps PPA, because Ubuntu's own packages of both are snaps, which don't run in a chroot. Install a desktop first.
-
-## If the desktop closes by itself
-
-**Optional, Android 12 and newer only.** Android 12 and newer stop the extra processes of apps once there are more than 32 in total. A desktop starts many, so Android may close it.
-
-You can turn this limit off once, over ADB. It stays off until you turn it back on or reset the phone:
-
-:::steps
-### Connect adb to this phone
-
-Tap **Set up ADB Connect** and follow it. See [ADB Connect, Shizuku and root](./07-device-access.md).
-
-### Turn off the limit
-
-Back on this page, tap **Turn off the limit**. The output shows the new values.
-:::
-
-This also helps when many terminals, servers and builds run at once. See [Running in the background](../03-using-the-app/11-background-and-notifications.md#android-12-and-newer-the-process-limit).
+For ordinary Android web previews or Browser MCP, you can use [AntiGem's built-in Browser](/docs/using-the-app/browser/) directly.
 
 ## Set up manually
 
-**Show** under **Set up manually** lists the same steps as terminal commands. For the Termux environment they are:
+Expand **Set up manually → Show**. The displayed commands follow your current environment and selected desktop. Use their copy buttons and run each step in the intended local shell. Read the output before continuing.
 
-```bash title="Terminal"
-pkg install x11-repo
-apt install ./antigem-termux-x11-*-all.deb
-pkg install dbus xfce4
-termux-x11 :0 -xstartup "dbus-launch --exit-with-session xfce4-session"
-```
-
-Get `antigem-termux-x11-sharedUid.apk` and `antigem-termux-x11-*-all.deb` from the [AntiGem Termux:X11 releases](https://github.com/Santoshkurmi/termux-x11/releases/latest) first, install the APK, then run the commands and open Termux:X11.
-
-> [!WARNING]
-> Don't install `termux-x11-nightly` from x11-repo: it only works with the official Termux:X11, not AntiGem's build.
+- In Termux, the matching terminal package has a name like `antigem-termux-x11-…-all.deb`. Install it from the folder containing that download. The `termux-x11-nightly` package is intended for a different display app.
+- In Ubuntu, the app shows the desktop package command for that installation. Use **Start** on the X11 page afterward so AntiGem connects the display to Ubuntu.
 
 ## Troubleshooting
 
-:::details The Termux:X11 step says "Wrong build"
-You have the official Termux:X11 (or one made for the old `com.termux` app). Uninstall it with **Uninstall Termux:X11** and tap **Download & install** for AntiGem's build.
-:::
+**Wrong build.** Check the Android display app's identity. If AntiGem offers **Uninstall Termux:X11**, save work and confirm that removing that companion won't disrupt another setup. Install AntiGem's matching APK. Keep your main AntiGem installation.
 
-:::details Moving from the old com.termux app
-The Termux:X11 app and `.deb` you installed for the old app only work with it. Install them again for AntiGem from this page, or from the [AntiGem Termux:X11 releases](https://github.com/Santoshkurmi/termux-x11/releases/latest).
-:::
+**Wrong package.** In **termux-x11 command**, install the named package or choose **Reinstall**. This repairs the Linux command. Check the Android app separately.
 
-:::details The desktop closes by itself after a while
-Android 12+ stopped its processes. Turn off the limit as shown in [If the desktop closes by itself](#if-the-desktop-closes-by-itself).
-:::
+**Start is disabled.** Read the next missing component under **Linux desktop**. Finish any active installation. If the packages are already present but a library fails to load, stop the desktop and choose **Repair desktop packages**. For download errors, check storage and the [Termux mirror](/docs/using-the-app/terminal-settings/#change-a-package-mirror-or-update-linux).
 
-:::details Open desktop shows a black screen
-The desktop may still be starting: wait a moment. If it stays black, tap **Stop**, then **Start XFCE** (or LXQt) again, and read the output on the page for errors.
-:::
+**The desktop opens and immediately closes.** Return to the page and read the last lines of the start log. If you use Ubuntu, check root access and the active installation. If the session stops only under load, inspect **If the desktop closes by itself** and [Android child process restrictions](/docs/guides/keep-long-jobs-running/#when-android-stops-child-processes). Changing the process limit affects all apps on the connected device.
 
-:::cards
-- [Termux:API](./15-termux-api.md) — The other Termux Support page.
-- [ADB Connect, Shizuku and root](./07-device-access.md) — Needed to lift the process limit.
-- [Ubuntu chroot](./04-ubuntu-chroot.md) — Run the desktop in a real Ubuntu.
-- [Terminal](../03-using-the-app/07-terminal.md) — Where the desktop's commands run.
-:::
+**It crashes while returning to a desktop.** If the crash mentions `BadParcelableException`, `ViewPager$SavedState` or a missing `CREATOR`, include the Termux:X11 companion version and Android version in your report. Check the companion release page for an update. Review the report for private information before sharing.
+
+**A program cannot open the display.** Confirm **Running**, the chosen desktop, the terminal's host and `DISPLAY=:0`. If you restarted Ubuntu, stop and start the desktop from AntiGem so it can share the display again.
