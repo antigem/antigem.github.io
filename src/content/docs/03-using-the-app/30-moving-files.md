@@ -29,6 +29,12 @@ The same steps work in the other direction. On a single machine, navigate betwee
 
 A transfer can partly succeed. If the result says some items failed, compare both folders before you try again. During a move between machines, AntiGem tries to remove each original after copying it. If removal fails, both copies can remain.
 
+:::gallery
+![Long-press the first item and tap others. Check the selection count.](/screens/b11-file-multi.webp "frame")
+
+![Open More for the destination picker or a ZIP archive.](/screens/b11-fm-multi-actions.webp "phone")
+:::
+
 ## Share a file out of AntiGem
 
 1. Tap the file's **⋮ → Share**, or long-press to select several files and tap **Share**.
@@ -48,6 +54,8 @@ To send a folder with all its contents, review it for private files first. Hidde
 To unpack an archive, review the names and unpacked size in **View contents**. A plus sign beside the file count can indicate a partial listing. Choose **Extract here** for a new folder beside the archive, or **Extract to…** to select a destination on the same machine. Tap **Open** on the completion message.
 
 The **Phone** tab beside a PC or server supports ZIP for archive browsing and extraction. The host side also handles formats such as `.tar`, `.tar.gz` and `.tgz`. To unpack on another machine, copy the archive there first.
+
+![For an archive choose View contents to inspect the files before extracting.](/screens/b11-zip.webp "phone")
 
 ## Share into AntiGem from Gallery, Files or another app
 
@@ -76,6 +84,14 @@ If a file is too large for direct editing, save it to a folder and choose an app
 2. Browse to the destination on the machine where your agents run. Check **File name** for a single file. Pick an unused name if a replacement warning appears.
 3. Tap **Save** or **Save here**. Check how many succeeded and review any failures.
 4. Use **Show in Files** to inspect the destination. **Open in IDE** may also be available for one file.
+
+:::gallery
+![Choose Add to chat, open the document or save a copy.](/screens/b11-incoming-share.webp "frame")
+
+![Confirm the selected attachments and pick a conversation or a new chat.](/screens/b11-share-choice.webp "frame")
+
+![Review the draft. The cross removes the attachment before sending.](/screens/b11-share-draft.webp "phone")
+:::
 
 ## Open AntiGem files from another Android app
 

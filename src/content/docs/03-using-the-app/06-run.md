@@ -14,7 +14,7 @@ Use **Run** for a command you expect to repeat, such as starting a project or ch
 
 Try a harmless command that reports the folder and lists its files.
 
-1. Open **Run → Commands** from the page switcher.
+1. Open **Run → Commands** from the page switcher. If Run is missing, open **IDE** and tap the arrow beside the green play button, then **Open Run screen**. To keep it in the switcher, use **Settings → Chat & navigation → Navigation pills → Pages & order**.
 2. Tap **Choose a folder** or the folder name at the top. Choose the **IDE project**, a **Recent** folder or **Browse…**. Check the path.
 3. Tap **New command**. Under **Name**, enter `Show project files`.
 4. Under **Command**, enter `pwd && ls -la`. The first part prints the current directory. The second lists files, including hidden ones.
@@ -22,6 +22,12 @@ Try a harmless command that reports the folder and lists its files.
 6. Open **Project** and tap **Show project files**. You should see the expected path and filenames, followed by **Done** and **exit 0**.
 
 If the path is wrong, open **Commands** and choose the intended folder before starting another run. The Run page remembers its own folder, so changing the chat project alone may leave Run pointing elsewhere.
+
+:::gallery
+![The folder above the command tabs is where this project command will start.](/screens/b11-run-page.webp "frame")
+
+![Name the command, enter the command itself and choose its scope.](/screens/b11-run-create.webp "phone")
+:::
 
 ## Choose where a command belongs
 
@@ -87,6 +93,8 @@ Open and save the file, then tap **Run Active File**. The open file's extension 
 | `.php`, `.rb`, `.lua`, `.r` | `php`, `ruby`, `lua`, `Rscript` |
 
 For a script that relies on a particular shell or a file with **No default runner**, create a profile. For plain HTML, use **Preview HTML** in the editor.
+
+![The arrow beside the IDE play button lists project profiles and Open Run screen.](/screens/b11-ide-run.webp "phone")
 
 ### Add a run configuration
 

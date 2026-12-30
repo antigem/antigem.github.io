@@ -27,6 +27,12 @@ Tap a folder to enter it. Tap a name in the path bar to go up to that level. Lon
 
 To find the same location next time, tap **⋮** on a file or folder and choose **Add to favorites**. Open **Places → Favorites** to return. Tap the star there to remove the shortcut. The item stays in its folder.
 
+:::gallery
+![Tap the location icon at the left of the breadcrumbs to open Places.](/screens/b11-file-places.webp "frame")
+
+![The folder button at the top reveals tabs. Tap the plus in the tab row for another location.](/screens/b11-fm-tabs.webp "phone")
+:::
+
 ## Search all subfolders
 
 Suppose you downloaded a logo and remember only the word “logo.”
@@ -38,11 +44,19 @@ Suppose you downloaded a logo and remember only the word “logo.”
 
 If the results say there are more matches, start in a smaller folder or use a more specific name. To search for a phrase inside files, use **IDE → ☰ → Search**.
 
+![The highlighted All subfolders option searches deeper than the current view.](/screens/b11-file-search.webp "phone")
+
 ## Show hidden files and change the view
 
 Open the **⋮** menu at the top of the folder. **Show hidden files** reveals names beginning with a dot, such as `.gitignore` and `.env`. If the message says **Only hidden files here**, this switch is the first place to look. Hide these again before showing someone your screen.
 
 Choose **Sort & view…** to sort by **Name**, **Date modified**, **Size** or **Type** and choose a direction. Turn on **Folders first** to group folders together. Use the list/grid icon in the top bar to switch layouts. Turn off **Image thumbnails** when you want to avoid displaying private pictures.
+
+:::gallery
+![Tap the three dots at the top right to work with the current folder.](/screens/b11-file-options.webp "frame")
+
+![Choose the order and layout. Scroll for more file display options.](/screens/b11-sort-view.webp "phone")
+:::
 
 ## Create a file or folder
 
@@ -75,6 +89,12 @@ The remote **Phone** tab has fewer editor choices. [Copy the file](/docs/using-t
 Choose **Always open .… files this way** only when you want the same action for that extension. For a one-time exception, use the file's **⋮ → Open with…**.
 
 To reset AntiGem's remembered choices, open the folder menu **⋮ → Sort & view… → Forget "always open with" choices**. The number shows how many choices will be cleared. Android may still have its own default for an external app.
+
+:::gallery
+![Choose Open with from the file's own menu.](/screens/b11-item-options.webp "frame")
+
+![Open an HTML file in the editor or choose another app. Leave Always open unchecked to ask each time.](/screens/b11-fm-open-with.webp "phone")
+:::
 
 ## Rename, duplicate or inspect
 

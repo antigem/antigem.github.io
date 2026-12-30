@@ -17,6 +17,8 @@ Suppose you renamed your site from “Pocket List” to “Daily List.” First,
 4. Tap a result to open the matching line in the editor. Return to **☰ → Search** for another result.
 5. If an agent changed the project meanwhile, tap **Search again**. For a long search, **Stop** ends the search so you can narrow it.
 
+![A result shows the matching file, line number and text.](/screens/b11-ide-search-results.webp "phone")
+
 ## Limit the search
 
 Tap **Filters** to show **Include files** and **Exclude files**. Separate patterns with commas. Leave an input empty to remove that filter. Closing **Filters** alone keeps filled-in filters active.
@@ -45,6 +47,12 @@ The `.*` button enables regular expressions, a way to match a pattern. Turn it o
 6. Read **Replacement results**. Review any skipped files and their reasons. Run the search again to see which old names remain. In a Git project, review the [changed lines](/docs/using-the-app/git/) before committing.
 
 The replacement is literal text even with regular expressions enabled. For example, `$1` would insert those characters. An empty replacement can remove matching text, so check the preview carefully.
+
+:::gallery
+![Use Filters to include or exclude files.](/screens/b11-ide-filters.webp "phone")
+
+![Review each replacement and clear the checkbox for any file you want to keep unchanged.](/screens/b11-ide-preview-change.webp "frame")
+:::
 
 ## Troubleshoot search
 

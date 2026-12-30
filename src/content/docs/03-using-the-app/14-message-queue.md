@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 A **queue** holds messages for later. Type a follow-up while an agent replies and look at the button on the right of the message box. **Add to queue** saves the follow-up in AntiGem. **Send** can deliver it to the agent immediately, depending on the agent and your settings.
 
+![Choose when to send, whether to keep queued items after a restart and when to pause.](/screens/b11-queue.webp "frame")
+
 ## Queue the next question
 
 1. Open **Settings → Chat & navigation → Message queue**. Turn on **Enable message queue**. To decide yourself when each message goes out, turn off **Send automatically**.
@@ -59,6 +61,8 @@ If you are sure the message never went out and the draft chat is gone, move it t
 4. Review the message and its files, then send it manually. A recovered item cannot send itself.
 
 If delivery is unconfirmed, resolve that first in the original chat. Moving a possibly delivered task can repeat it.
+
+![Offline messages lists saved items. This is what the empty list looks like.](/screens/b11-offline-menu.webp "phone")
 
 ## Find out why a message is waiting
 

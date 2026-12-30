@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Pages → Private Space**. If you can't see it on your navigation strip, use the [Pages overview](/docs/using-the-app/main-screen/#find-a-page-missing-from-the-bar). The page is protected against screenshots and screen recording. A blank capture is expected. Follow the labels on your own device and keep your passwords, recovery key and records out of chats and support requests.
 
+![Private Space opens from Pages. Android protects the contents from screenshots.](/screens/b11-pages-list.webp "frame")
+
 Private Space stores text records on this phone, including logins, API keys, secure notes, SSH keys and Wi-Fi details. The app provides no MCP tool for an agent to read these records. Saving an API key here does not configure an agent. To use a provider, open that agent's [provider setup](/docs/agents/bring-your-own-models/) and enter the credential only in the intended field.
 
 ## Create your space

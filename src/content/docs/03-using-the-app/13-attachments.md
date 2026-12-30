@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 In an editable chat, tap **+ → Add to chat**. First check the active chat and project. When you work on a connected PC or server, files you attach can leave this phone as soon as you select a destination.
 
+![Choose Files to copy from the device, or From workspace to reference a file already on the host.](/screens/b11-composer-plus.webp "phone")
+
 ## Choose how to share a file
 
 | You have | Choose | What the agent receives |
@@ -45,6 +47,8 @@ Removing an attachment from a draft doesn't guarantee that a copy already transf
 
 This saves upload time for large files. A reference still needs a readable file and an agent capable of accessing that format. A text-only on-device chat can work with an excerpt pasted directly into the message.
 
+![Choose a folder on the active host. Here the projects folder is under Home.](/screens/b11-from-workspace.webp "phone")
+
 ### Mention a project file with @
 
 Type `@read` where the name should go. Pause briefly and tap a matching result such as `README.md`. Include a slash, as in `@src/menu`, to narrow by path. AntiGem inserts the project-relative path when possible. Finish your question around it.
@@ -59,6 +63,14 @@ If nothing appears, type more than the bare `@`, check that the chat has a proje
 4. Choosing the destination starts copying the files to that host. Check the model, project, message and attachment chips before tapping **Send**. If you had an unsent draft, your earlier text stays above the shared text.
 
 A shared link is text. If the agent cannot open the webpage, paste the relevant public excerpt or use the [browser](/docs/using-the-app/browser/) with the appropriate tools. For links with private access tokens, remove the sensitive part before sharing.
+
+:::gallery
+![Long-press the file in Android Downloads and tap the Share icon in the toolbar.](/screens/b11-android-select.webp "frame")
+
+![Tap AntiGem Beta in the Android share sheet.](/screens/b11-android-share.webp "phone")
+:::
+
+[See a PDF shared from Android Downloads, including the file preview and draft](./30-moving-files.md#share-into-antigem-from-gallery-files-or-another-app).
 
 ### Save or edit a shared file without sending it
 

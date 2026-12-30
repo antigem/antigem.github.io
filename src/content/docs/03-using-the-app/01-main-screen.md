@@ -51,6 +51,12 @@ For [Mini Apps](/docs/power-features/mini-apps/), open the **sidebar → Mini Ap
 
 Inside **Settings**, the floating controls and bottom bar disappear so you can use the whole screen. Press Back to leave Settings. In **Web Browser**, the upper row controls the webpage and the lower row switches app pages. The tab count opens browser tabs.
 
+:::gallery
+![A three-column overview fits more pages on the screen.](/screens/b11-pages-grid.webp "frame")
+
+![Pick the list icon to show page names and current status.](/screens/b11-pages-list.webp "frame")
+:::
+
 ## Choose a bottom bar or floating controls
 
 Open **Settings → Chat & navigation → Bottom navigation**. Set **Navigation style** to **Bottom bar**, **Floating pills** or **Both**. This changes the main Android window. You can use **Try the bottom bar** while using floating pills to try the gestures without switching layouts.

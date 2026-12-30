@@ -17,6 +17,8 @@ For a single answer, tap **Copy message** under it or [select just the portion y
 
 A chat file can include much more than the visible answer. Check the title, prompts, paths, account details, tool results, file contents and generated material. For a public question, use a short reviewed excerpt or edit a Markdown copy to remove sensitive details. Never attach sign-in files or a backup containing credentials to a support request.
 
+![Long-press a chat to choose Share, Export Markdown or Export Standalone HTML.](/screens/b11-history-actions.webp "frame")
+
 ## Save Markdown or HTML
 
 1. Open the [sidebar](/docs/using-the-app/chat-history/) and locate your chat. Confirm that the original host is connected. Wait for active work to finish if you want the final answer included.

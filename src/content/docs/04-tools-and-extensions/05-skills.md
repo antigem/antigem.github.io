@@ -21,6 +21,8 @@ A skill supplies instructions. To give the agent an action it cannot already per
 
 If the imported skill is for release notes, a useful first request is **“Use the release-notes skill to turn these three changes into a draft. Read only the text I paste here and don't publish anything.”** Compare the result with the documented format.
 
+![Search a GitHub repository, then review which skills are on or off.](/screens/b11-codex-skills.webp "phone")
+
 ## Which skills are visible?
 
 **Claude Code, OpenCode and Codex** have **Filter skills → All / On / Off**. A skill marked **Added by hand** has no saved GitHub source for automatic updates. A **Plugin** marker identifies instructions supplied with a plugin.

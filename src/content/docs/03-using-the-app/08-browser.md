@@ -34,6 +34,12 @@ The browser toolbar has **Back**, **Forward**, **Home**, the tab count and **Mor
 
 Android Back first dismisses the address editor or tab overview, then follows the active tab's history. When there is no more history, it can return to the page you came from.
 
+:::gallery
+![Tap a tab to return to it, or use New tab to keep the original open.](/screens/b11-browser-tabs.webp "frame")
+
+![The browser menu contains Desktop, File uploads, DevTools and cache controls.](/screens/b11-browser-more.webp "frame")
+:::
+
 ## Save an address
 
 **Home** opens the browser start page. Tap **Add** and fill in **Name** and **URL** in **Add Shortcut**. Tap **Add** again. To remove a browser shortcut, long-press it and choose **Remove**.
@@ -61,6 +67,8 @@ For a website that accepts a picture or document, use its upload button and choo
 On a page you control, choose **More options → DevTools**. AntiGem includes the Eruda inspector. Open **Console** for errors, **Elements** for page structure or **Network** for failed requests. Repeat the action that failed and check the first relevant error. **Resources** and **Sources** can help inspect storage and scripts.
 
 Tap **DevTools** again to hide or reopen the panel. A floating entry can remain on this tab. Close the tab to finish the session. Google sign-in pages restrict these tools. Keep cookies, headers, private URLs and form data out of bug reports.
+
+![This address stopped responding after the local server stopped. Restart the server before reloading.](/screens/b11-browser-error.webp "phone")
 
 ## Take back a tab from an agent
 

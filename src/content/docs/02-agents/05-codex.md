@@ -37,7 +37,15 @@ The account may need device code sign-in enabled under its security settings. If
 
 ## Connect a Responses API
 
+The pictures below use a local simulated provider named **Sample**. Its address and model names belong to this demonstration. Enter the values issued by your provider.
+
 Use this route for an API key, a company gateway or a local model server. The endpoint must support **OpenAI Responses** with the model you select. If it supports only Chat Completions, use [OpenCode](/docs/agents/opencode/) instead.
+
+:::gallery
+![The provider page has presets and a Custom option.](/screens/b11-codex-providers.webp "frame")
+
+![Supply the base address under Connection. This agent requires Responses support.](/screens/b11-codex-custom.webp "frame")
+:::
 
 1. Open **Settings → Agents → Codex → Providers → Add a provider**. Choose **+ Custom** or a matching preset such as **+ OpenRouter**, **+ Ollama** or **+ LM Studio**.
 2. In **Connection**, enter a recognizable **Name**. Use the provider's **Base URL**. If the full request address ends in `/v1/responses`, enter the part through `/v1`. Codex appends `/responses` itself.
@@ -47,7 +55,19 @@ Use this route for an API key, a company gateway or a local model server. The en
 6. Tap **Test** beside that model, or return to **Connection → Test connection** for the first model. This sends a short request with your configured credentials and may incur a charge. Look for **Connected** and a reply. A successful list fetch alone can't confirm a Responses request will work.
 7. Tap **Save**. Start a new Codex chat, open the model picker and choose your model under the provider name. Ask the one-sentence question above.
 
+:::gallery
+![Choose a model from the list, then tap Add with the count.](/screens/b11-codex-options.webp "phone")
+
+![Only enable image input and reasoning levels your model supports.](/screens/b11-codex-details.webp "frame")
+:::
+
 **Not signed in · Custom API configured** can be expected here. It means you have configured API models without a ChatGPT login. To use ChatGPT as well, sign in separately.
+
+:::gallery
+![A green result means this short test succeeded. The example uses a local simulator.](/screens/b11-codex-test.webp "frame")
+
+![Select the saved model in a new chat. Sample and demo-a are simulated names.](/screens/b11-codex-pick.webp "frame")
+:::
 
 ### Edit an endpoint or key
 
@@ -83,6 +103,8 @@ Choose **Settings → Agents → Codex → Permissions → Approvals** for new c
 | Full access | Act without the Codex sandbox or permission prompts, including network use |
 
 **Allow for this turn** ends with the current turn. **Allow for this session** lasts until a restart. **Always allow** saves the displayed command rule and can cover future commands with that prefix. Prefer the narrowest choice. See [Permission examples](/docs/agents/permissions/).
+
+![Open Approvals to change the current chat. The checkmark indicates the current mode.](/screens/b11-codex-approvals.webp "phone")
 
 ## Reasoning, context and usage
 

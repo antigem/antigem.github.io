@@ -28,6 +28,8 @@ Tap **+** beside an action under **Add**. Move it up or down in the selected lis
 
 The voice-notes shortcut opens the library. Tap **Record** yourself to start recording. Reconfigure after renaming or removing a preset or Mini App. A button doesn't grant extra app permissions.
 
+![Choose what the Quick Settings tile opens. This is separate from granting permissions.](/screens/b11-quick-actions.webp "frame")
+
 ### Widget look and privacy
 
 In **Settings → Home screen → Widget look**, choose **AntiGem theme** or **Wallpaper colors** where available. Choose **Solid** or **Glass** for the background. Enable **Hide chat names** to replace titles with a generic agent label and hide reply previews. Use this on a home screen other people can see.

@@ -31,6 +31,8 @@ A scan can skip chats it cannot load. Reconnect, clear unnecessary filters and s
 
 ![Options opens Advanced Search. Current Chat returns to the selected conversation.](/screens/b11-drawer-options.webp "phone")
 
+![Enter a word, select the time and project, then tap Search message contents to look inside transcripts.](/screens/b11-history-search.webp "phone")
+
 ## Separate the project, folder and grouping
 
 | Control | What changes |
@@ -41,6 +43,12 @@ A scan can skip chats it cannot load. Reconnect, clear unnecessary filters and s
 | **By date**, **By project**, **By folder** | How matching chats are arranged. |
 
 For example, put chats about a website and an Android project in one folder called *Release*. Filtering by *Release* and the website project together shows only the website conversations in that folder. **All projects** brings both projects back. Moving a chat never moves the project's files or interrupts a reply.
+
+:::gallery
+![Filter by agent and choose how conversations are grouped.](/screens/b11-chat-filters.webp "frame")
+
+![The folder button opens Manage folders, grouping options and the current folder filter.](/screens/b11-chat-folders.webp "frame")
+:::
 
 ## Create and manage chat folders
 
@@ -67,6 +75,14 @@ Open **Settings → Chat & navigation → Sidebar**. Use **Group chats by** for 
 In **Settings → Chat & navigation → Sidebar**, choose **Back up chat folders** and save the file privately. It contains folder names, order, icons and chat assignments on this device. Use [Backups](/docs/power-features/backups/) separately for conversations and project files.
 
 Before choosing **Restore chat folders**, save your current layout. Restoring a trusted folder file replaces the organization for **all hosts and accounts on this phone**. Reconnect to each matching account and host to see the conversations. Restoring the layout cannot recover a deleted chat.
+
+:::gallery
+![Give a new folder a name, icon and color.](/screens/b11-folder-edited.webp "phone")
+
+![Move to folder changes the sidebar grouping. The files and project stay in place.](/screens/b11-folder-move.webp "phone")
+
+![Use Undo at the bottom if you moved the wrong conversation.](/screens/b11-folder-moved.webp "frame")
+:::
 
 ## Keep, copy or remove a conversation
 

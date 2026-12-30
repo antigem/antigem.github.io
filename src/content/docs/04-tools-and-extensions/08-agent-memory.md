@@ -14,6 +14,8 @@ Open **Settings → Agents → Agent memory & history**. There are two different
 
 The bridge stores these records on the machine where your agents run. Check the active host before adding or removing anything. Eligible coding agents on that host can use this information. Keep secrets out of both the notes and the conversations you choose to retain.
 
+![The Agent memory switch controls sharing across chats. Review its scope first.](/screens/b11-memory-history.webp "phone")
+
 ## Save a fact for a single project
 
 1. Turn on **Agent memory**. Under **Use with**, select the coding agents that should receive memories.

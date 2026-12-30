@@ -26,6 +26,8 @@ To put frequently used controls above the message box, open **Settings → Chat 
 
 **Thinking** in a reply shows only the steps the agent supplies. Raising the effort level does not guarantee a visible step. A missing step alone says little about whether the model worked on the question.
 
+![The sliders open this agent's controls. Here a model without reasoning options is selected.](/screens/b11-chat-sliders.webp "phone")
+
 ## Choose what the agent may do
 
 The choices below can affect future messages and other chats. Check the current host, project and saved rules before granting wider access. To ask for a plan, combine your instruction with an appropriate permission mode.

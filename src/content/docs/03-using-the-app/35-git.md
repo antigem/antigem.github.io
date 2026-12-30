@@ -20,6 +20,12 @@ If you already cloned the project, go straight to [Review the changes](#review-t
 
 Before committing a new project, exclude secrets and build outputs you don't want in Git. For example, a web project may need a `.gitignore` file containing `.env` and `node_modules/` on separate lines. An ignore rule doesn't erase a file that Git already tracks.
 
+:::gallery
+![Choose Initialize Git Repository only when you intend to start a new repository here.](/screens/b11-ide-git.webp "frame")
+
+![An initialized repository shows untracked files. The plus signs stage individual changes.](/screens/b11-git-project.webp "frame")
+:::
+
 ## Review the changes
 
 Save open tabs first and pause any agent still editing. In the **Git** panel, tap **Refresh**. Expand a section by tapping its title.
@@ -34,6 +40,12 @@ Save open tabs first and pause any agent still editing. In the **Git** panel, ta
 Tap a filename to open its **diff**, the lines that changed between versions. A plus marks an addition and a minus marks a removal. Look for accidental deletions, unrelated changes and private information. Use **Open Current File (Editable)** to make corrections, **Open Revision File (Read-Only)** to inspect the earlier version, or **Close Diff** to return.
 
 An empty diff can mean the file is binary or there is no comparison available. Inspect any new file directly in **Explorer** before including it.
+
+:::gallery
+![One file is staged. The other four are still untracked.](/screens/b11-git-staged.webp "frame")
+
+![Tap the staged file to review the additions before committing.](/screens/b11-git-diff.webp "frame")
+:::
 
 ## Commit one file without the others
 
@@ -50,6 +62,8 @@ Suppose you changed `index.html`, but `draft.md` is still unfinished.
 > In beta.11, confirming **Commit** with an empty staging area can automatically stage **all** changes, including untracked files. **Stage All** under **CHANGES** can include untracked files too. For a selective commit, stage each intended file and verify that **STAGED CHANGES** contains exactly those files before confirming.
 
 **Working tree is clean** means Git sees no pending changes. It says nothing about whether you have pushed the commits.
+
+![The Git Configuration dialog separates commit identity, pull strategy and origin. Leave global scope off for project-only changes.](/screens/b11-git-identity.webp "frame")
 
 ## Create or switch branches
 

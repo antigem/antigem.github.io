@@ -34,6 +34,8 @@ Open a fresh chat with a [coding agent](/docs/agents/overview/) and select a pro
 
 Expand the agent's steps to confirm which file it read. Then ask for a proposed edit in chat. If you want to apply it, specify the exact file and change. Review any request and inspect the result in [IDE](/docs/using-the-app/editor-and-git/). For an undo option on Git projects, set up [project checkpoints](/docs/power-features/project-checkpoints/) before asking for changes.
 
+![Check the draft, agent and model before tapping the blue Send button.](/screens/b11-codex-draft.webp "phone")
+
 ## The message box
 
 Tap inside the box to type or paste text. After three displayed lines, tap **Expand the text box** for more space. **Shrink the text box** or Back returns to the conversation with the draft intact.
@@ -69,6 +71,12 @@ Try `/playground` with “Make a small checklist I can tick off here.” Use `/p
 Tap the square **Stop** button while a reply runs. Read the confirmation and choose **Stop Output** if shown. When you are typing a follow-up, look for Stop beside the send or queue button. Stopping a turn can interrupt tools. A command already running in the background may continue. [Check running commands](/docs/using-the-app/chat-controls/#stop-a-command-or-the-whole-turn) separately.
 
 The outgoing bubble can appear during preparation. If cancellation happened before submission, look for the returned draft and files. If delivery is uncertain, reopen the conversation and read the latest messages before sending again. Check the queue separately. Files already changed stay changed.
+
+:::gallery
+![The stop control replaces Send while the agent works.](/screens/b11-codex-working.webp "frame")
+
+![After a reply you can copy, play or regenerate it. This answer came from a local simulator.](/screens/b11-codex-sample.webp "frame")
+:::
 
 ## After the reply
 

@@ -17,6 +17,12 @@ Start with the folder that's giving you trouble. If a project suddenly gets much
 
 For example, if `pocket-list` takes 500 MB and `pocket-list/node_modules` takes 470 MB, most of the space belongs to installed packages. You can keep the source and dependencies while deciding whether you still need that project offline.
 
+:::gallery
+![Find Analyze this folder under Open this folder in IDE.](/screens/b11-file-options.webp "frame")
+
+![The path above the tabs confirms that only pocket-list was scanned.](/screens/b11-files-analyze.webp "frame")
+:::
+
 ## Scan the whole phone or a connected machine
 
 Open **Files → Places → Storage Analyzer** or **Settings → Data & recovery → Storage Analyzer**. Swipe across the location choices at the top and select the one you need.

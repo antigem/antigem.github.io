@@ -9,6 +9,8 @@ An environment variable is a name and value a program can read when it starts. A
 
 Use [global context](/docs/tools-and-extensions/global-context/) for instructions the model should read as text. For a service that already has an API key field, use its [provider setup](/docs/agents/bring-your-own-models/) unless its instructions specifically require an environment variable.
 
+![Add variable opens the editor. Check the host and how changes reach running programs.](/screens/b11-environment.webp "frame")
+
 ## Add a harmless practice value
 
 1. Open **Settings → Agents → Environment variables → Add variable**.

@@ -15,6 +15,8 @@ The machine details follow **Settings → Connections → Where agents run**. A 
 
 Tap **Preview** for the enabled entries grouped by first message and every message. The overview can show placeholders. To inspect their current values, use **Preview draft** inside a particular entry.
 
+![Review built-in instructions and variable replacements before adding your own.](/screens/b11-global-context.webp "frame")
+
 ## Add a preference
 
 1. Under **Your context**, tap **Add**. Enter a **Title** such as **Short answers**.

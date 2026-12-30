@@ -21,6 +21,8 @@ Open the **sliders beside the model** in chat. The control has a different name 
 
 The same label can mean different things. For example, **Ask first** in Codex allows project file edits. OpenCode's **Ask first** prompts for file changes. In Codex choose **Read only** if you need the chance to review a request for more access.
 
+![The Codex settings page explains the reach of each mode. Check the selection before starting work.](/screens/b11-codex-rules.webp "phone")
+
 ## Review a request above the message box
 
 1. Check the conversation, machine and project. An approval while connected to a computer can affect that computer's files.

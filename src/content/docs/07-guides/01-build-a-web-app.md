@@ -20,6 +20,8 @@ For this walkthrough, use the phone's Linux environment with a [coding agent rea
 
 The project's `index.html` holds the text and controls. `style.css` controls their appearance. `app.js` makes them respond when tapped. Open each file in the IDE to see the starting point.
 
+![The three files in this example are in the same project directory.](/screens/b11-file-project.webp "frame")
+
 ## 2. Ask the agent to make the checklist
 
 Return to the same chat. Check that the project displayed is `pocket-list`. Send a scoped request.
@@ -45,12 +47,18 @@ Review any requested permissions. The work should fit inside those three files. 
 
 If something is off, describe one visible failure at a time. A useful follow-up is “Long task names push Delete off the right edge. Make the text wrap. Keep the saved data format.”
 
+:::gallery
+![Open index.html and tap the eye in the toolbar.](/screens/b11-ide-html.webp "frame")
+
+![Test the page in the IDE. Use the code icon to return to the source.](/screens/b11-ide-preview.webp "frame")
+:::
+
 ## 4. Open it in Browser with a local server
 
 This is optional for a static page. A local server gives the page an address you can open in AntiGem's [Browser](/docs/using-the-app/browser/) and use with browser tools.
 
 1. In a local **Terminal** tab, run `python3 --version`. If Python is missing, install it with `pkg install python` and review the package prompt.
-2. Open **Run → Commands**. Select only the `pocket-list` folder. The server can serve files inside this folder, so keep unrelated or private files out of it.
+2. Open **Run → Commands**. If Run is missing from Pages, use the arrow beside the play button in IDE and select **Open Run screen**. Select only the `pocket-list` folder. The server can serve files inside this folder, so keep unrelated or private files out of it.
 3. Tap **New command**. Set **Name** to `Preview Pocket List`, leave **Folder (optional)** empty and paste the following under **Command**.
 
 ```bash
@@ -63,9 +71,19 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 The address `127.0.0.1` points to the device opening it. A server running on your PC needs a connection or port forward to reach it from the phone. See [Server mode](/docs/power-features/server-mode/) if the project is remote.
 
+:::gallery
+![The output should show the address and port. Leave this command running while you preview.](/screens/b11-run-live.webp "frame")
+
+![Pocket List running in Browser on the same device.](/screens/b11-browser-clean.webp "frame")
+
+![Stop ends the server. Earlier requests remain visible in the output.](/screens/b11-run-stop.webp "frame")
+:::
+
 ## Common surprises
 
 **The list is empty in Browser.** The editor preview and the local server have different web addresses. Browser storage is separate for each address, including a different port. Use the same address when checking persistence.
+
+**A 404 for favicon.ico appears in Runs.** A browser may request a site icon on its own. If the requests for the page, style.css and app.js returned 200 and the checklist works, a missing icon does not prevent the page from loading. Stopping the Python server can print “Keyboard interrupt received, exiting.” That is expected after **Stop**.
 
 **Only a directory listing appears.** Check the working folder in **Run**. It should contain `index.html` directly. Stop the command, choose the right folder and run again.
 

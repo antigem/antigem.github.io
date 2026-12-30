@@ -36,6 +36,12 @@ A template supplies files. You may still need a language runtime or compiler on 
 
 You can also create a project from the **+** button in **Files** on the agent's machine. If you only want an empty directory for photos or documents, choose **Folder** instead.
 
+:::gallery
+![The floating plus can create a file, folder or project.](/screens/b11-file-plus.webp "phone")
+
+![Select Web for a small HTML project. Name it before using Create & open.](/screens/b11-project-template.webp "phone")
+:::
+
 ## Clone a project from Git
 
 Cloning downloads a working copy and its Git history. You can edit that copy without publishing anything.

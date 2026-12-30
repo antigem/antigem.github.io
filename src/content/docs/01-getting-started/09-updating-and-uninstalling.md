@@ -15,6 +15,8 @@ If the updater cannot reach GitHub, download the [same APK variant](./04-downloa
 
 ![Check for Updates appears above the two beta preferences.](/screens/b11-updates.webp "frame")
 
+![If AntiGem is already installed, Android offers Update. Check the app name before you confirm.](/screens/b11-apk-confirm.webp "phone")
+
 ## Beta updates
 
 **Get beta updates** opts into previews for this release cycle. **Always get beta updates** keeps offering them across stable releases. Confirm with **Turn on**. Turning off the persistent option can leave the temporary one active.
@@ -30,6 +32,8 @@ Use **Check in the background**, **Every** and **Time unit** on the Updates page
 The Android app and the command-line agents have different versions. Use **Check agents now** under Updates. Confirm the affected host, select the agents and tap **Update selected**. An Antigravity update restarts the server. A connected PC manages its agents on that computer.
 
 **Later** defers a reminder. **Skip these versions** hides those versions from automatic reminders. A manual check still shows them. Automatic checks run while connected, open and idle, starting no earlier than two minutes after launch. The default interval is 30 days.
+
+![Check the current host and tick only the agents you want checked.](/screens/b11-agent-updates.webp "frame")
 
 ## Uninstalling
 

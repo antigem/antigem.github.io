@@ -35,6 +35,10 @@ This creates a folder called `antigem-practice` if it's missing. The second `cd`
 
 Use quotes around a name containing spaces, such as `cd "My Project"`. If a path fails, use **Files → ⋮ → Copy path** on the folder and confirm it's on the machine where you opened the tab.
 
+![The prompt changes after cd. Check the full path with pwd and use ls to read the filenames.](/screens/b11-terminal-project.webp "phone")
+
+On a fresh installation with Android gesture navigation, start the drawer swipe near the upper left edge just below the status bar. A swipe farther down can trigger Android Back instead. Change **Settings → Terminal → Gestures** to move the drawer area.
+
 ## Sessions
 
 A session is one terminal tab. You can leave a server running in one tab while you work in another.
@@ -56,6 +60,8 @@ The default shortcuts work with the extra **CTRL** key or a physical keyboard.
 | **Ctrl+2** | Next session |
 
 Customize them or assign **Rename session** and **Open the sessions menu** in [Terminal settings](/docs/using-the-app/terminal-settings/).
+
+![Swipe from the left edge just below the status bar. The plus at the bottom starts another session.](/screens/b11-terminal-drawer.webp "frame")
 
 ### Open a phone tab alongside SSH
 
@@ -86,6 +92,8 @@ The extra rows above the keyboard give you keys found on a computer keyboard.
 Swipe the extra-key rows sideways. A regular input field appears for your keyboard's suggestions, clipboard or voice typing. Type a single line such as `pwd`. Press Enter once to put the text into the shell line. Check the command. Press Enter again with the box empty to submit it. Swipe back for the extra keys.
 
 Long-press terminal text and drag the selection handles to **Copy** it. Use **Paste** to insert clipboard text. Review commands before pasting, especially text with line breaks that could run more than one command.
+
+![Swipe the extra keys sideways for a standard text entry field.](/screens/b11-terminal-entry.webp "phone")
 
 ### Read output with TalkBack
 

@@ -22,6 +22,8 @@ The **IDE** is AntiGem's code editor. Open it from the page switcher, tap a file
 
 Tap a folder in **Explorer** to expand or collapse it. Tap a file to open it. Under **FILES**, the **New File**, **New Folder** and **Terminal** buttons work at the project root. For the same actions inside a subfolder, open **⋮** beside that folder. **File Manager** opens the file browser and **Refresh** updates the tree.
 
+![The first button in the header opens Explorer, Search and Git. Tap a file to open it in the editor.](/screens/b11-ide-nav.webp "phone")
+
 ### Rename, share or remove
 
 Open the item's **⋮** menu. **Rename** changes the name on disk. **Details** shows the path, permissions and modification date. **Share** appears for files and opens Android's share sheet.
@@ -48,6 +50,8 @@ Tap another tab to switch files. Scroll the tabs sideways to reach more. A star 
 The line above the tabs shows the open file's path. Swipe sideways to read a long path or tap it to copy the full path. For an outside file, **Open folder** can make its parent the active project. Read the confirmation before tapping **Open**. The sidebar, Git and Run now use that folder. Your open tabs stay open, so check which file you're about to change.
 
 If the path says **From another app · not saved to a folder yet**, use **Save As…**, choose a location and confirm the name. This saves a copy of the shared item.
+
+![Use the editor menu to wrap long lines, search or go to a line number.](/screens/b11-ide-edit-menu.webp "phone")
 
 ## Find a line or phrase
 

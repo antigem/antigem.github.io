@@ -48,6 +48,12 @@ An HTTP number is a clue. Read the text beside it to learn which service respond
 
 For a network error with no HTTP status, check the address, port, network, DNS, VPN and whether the host is awake. If you see a certificate warning, verify the hostname, device time and certificate with the server operator before transmitting a key.
 
+:::gallery
+![An intentionally invalid test key stopped model discovery with HTTP 401.](/screens/b11-codex-401.webp "phone")
+
+![After correcting the key, the simulator returned two choices. Only the selected ones are added.](/screens/b11-codex-fetch.webp "phone")
+:::
+
 ## Fetch succeeds, but the chat fails
 
 **Fetch** usually reads a catalog. The chat sends a different request to a model.
@@ -59,6 +65,10 @@ For a network error with no HTTP status, check the address, port, network, DNS, 
 5. If text works but tools fail, try one small read in a practice project. Check the [agent's permission mode](/docs/agents/permissions/). Confirm the requested tool appears in the agent's own MCP server list. In OpenCode check **Tools** on the manual model.
 
 **Fetch fails, but you know the model ID?** Some servers have no public catalog. Enter the exact ID by hand and tap **+**. In Claude Code, use **Show the raw response** and **Field mapping & pagination…** when a successful list response contains entries the app can't interpret. Never post the raw response without reviewing it.
+
+**Why can Test work while chat fails?** The short test may contain only a question. A full chat can also send instructions, tool definitions, prior messages or reasoning options. In this example the simulator rejected a full request with `unsupported_operation` after accepting the short one. A gateway that implements only part of an API can behave this way. Check which request features it accepts, try a supported provider or adjust only the unsupported options. Replacing a working key is unlikely to help.
+
+![This sample server accepted a short test but rejected a full Codex request. Check for unsupported request features.](/screens/b11-mock-reply.webp "phone")
 
 ## Reconnect without losing or repeating work
 

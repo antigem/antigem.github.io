@@ -7,6 +7,12 @@ updated: 3.0.0-beta.11
 
 Tap a PDF attachment in chat, or open [Files](/docs/using-the-app/files-and-notes/) and choose **View in AntiGem** on a PDF. If you have a long report and need help with a single chart, open it from Files first. You can send just the chart as an image.
 
+:::gallery
+![Choose View in AntiGem to use the integrated reader.](/screens/b11-pdf-open.webp "phone")
+
+![The page counter, crop and question controls sit below the document.](/screens/b11-pdf-read.webp "frame")
+:::
+
 ## Jump to a page
 
 1. Tap the page counter at the bottom, such as **3 / 48**.
@@ -28,6 +34,12 @@ On **Android 15 or later**, tap **Find text** at the top, enter a word or short 
 
 If you see **No matches**, try a shorter word. A scanned image may have no searchable text. Use **Go to page** and share a region instead. If you're selecting an area, exit selection before looking for the search button.
 
+:::gallery
+![Change the layout or page color from Reading mode.](/screens/b11-pdf-modes.webp "frame")
+
+![On Android 15 and later use Find next to highlight a match.](/screens/b11-pdf-find.webp "frame")
+:::
+
 ## Ask about a page, visible area or selection
 
 Choose a page and use one of the three actions at the bottom.
@@ -46,6 +58,12 @@ AntiGem prepares a **PNG image** of that area. The reader's color mode and searc
 4. Send and compare the answer with the original. If the result misses a label or unit, send a wider crop including the legend or header.
 
 A crop gives the agent that picture. Include the surrounding paragraph or another page separately if the question depends on it.
+
+:::gallery
+![Drag across the relevant area, then check the blue selection.](/screens/b11-pdf-selection.webp "frame")
+
+![The preview contains only the chosen area. Select Add to chat to choose its destination.](/screens/b11-pdf-ask.webp "frame")
+:::
 
 ## Fix a PDF that won't open or share
 

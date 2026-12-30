@@ -9,6 +9,8 @@ updated: 3.0.0-beta.11
 
 Reviews use additional model requests. Each reviewer can read the document and relevant project files. For a small correction, ordinary chat can be enough.
 
+![Open Setup first, then review the process and instructions.](/screens/b11-egm.webp "phone")
+
 ## Install and configure a first review
 
 1. Open **Settings → Agents → Design reviews (EGM) → Setup**. Check the source and choose **Newest release** for the published package. **Development version (main)** tracks development changes and lacks a published release checksum.

@@ -42,6 +42,8 @@ Open **+ → Voice notes** and look for **Recovered audio · may be incomplete**
 
 Add **Quick actions** in Android Quick Settings. In **+ → Quick actions**, choose **Voice notes** under **Quick Settings tile opens**. A launcher shortcut is also available by searching Settings for **Pin Voice notes**. Opening the recorder leaves the microphone off until you tap **Record**.
 
+![Review the recording limit and tap Record when ready.](/screens/b11-voice-notes.webp "phone")
+
 ## Play or transcribe an audio file
 
 Tap a voice attachment or use **Files → Play in AntiGem** on an audio file. Tap the player title to expand it. Drag the player up or down to move it. Scrub to a time, use **−10 s** or **+10 s**, or tap the speed while playing. Swipe the action row sideways for more choices. The notification can pause or close playback outside the app. A paused player closes after five minutes.
