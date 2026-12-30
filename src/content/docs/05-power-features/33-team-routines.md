@@ -34,6 +34,8 @@ Turn the switch beside a routine off to pause it and on to resume. Turn **Run ro
 - The member can report `NOTHING NEW` when nothing changed since the previous run. In that case, AntiGem skips the chat post. Check **Tasks** and **Activity** before retrying.
 - If **Notify me** was off, look for an unread result in the destination chat. An alert can also be muted by the chat or Android notification settings.
 
+![Routines, import, export, Settings and Pause everyone are in the menu at the top of Teams.](/screens/b11-team-options.webp "phone")
+
 ## Set quiet hours
 
 Open **Settings → Teams → Notifications**.
@@ -44,6 +46,8 @@ Open **Settings → Teams → Notifications**.
 4. Turn on **Morning summary** and set **Time (HH:mm)** if you'd like one quiet notification about activity since the previous summary. It appears only when there was news and AntiGem is running.
 
 For one group, open **More** in that chat. Choose **Mute for 1 hour**, **Mute for 8 hours** or **Mute until I unmute**. Use **Unmute** to restore alerts. For general Android channel issues, see [Notifications](/docs/using-the-app/background-and-notifications/).
+
+![Check notification mode and quiet hours. The preview describes the current choices.](/screens/b11-team-alerts.webp "frame")
 
 ## Review what members learn
 
@@ -56,6 +60,8 @@ Open **Teams → People → member → Growth**. Check **Learns from feedback**.
 ### What every member knows
 
 Open **Settings → Teams → What members know about you**. Remove lines that no longer apply. **Import from Agent Memory** previews a copy of short excerpts from global notes. Review the count and intended audience before confirming. Project notes and previously imported names are skipped. The originals stay in Agent Memory, so review both places if you later remove sensitive details.
+
+![Review what every member can receive before importing personal notes.](/screens/b11-team-context.webp "phone")
 
 ## Start fresh with a summary
 

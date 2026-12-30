@@ -14,6 +14,8 @@ Go to **Settings → Battery & background**. First check that work continues whi
 
 A wake lock uses battery and cannot keep a network connection alive on its own. Check for VPN changes, Wi-Fi handoffs and Android's background data limits as well.
 
+![The CPU and screen have separate switches. Check the automatic timeout before leaving the app.](/screens/b11-battery.webp "frame")
+
 <!-- release reference -->
 
 ## On the main page

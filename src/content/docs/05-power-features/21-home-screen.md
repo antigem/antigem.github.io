@@ -14,6 +14,12 @@ Open **Settings → Home screen** in AntiGem. A **widget** shows information or 
 3. Pick its options when prompted and tap **Done**. Hold the widget to resize it. On Android 12 or later, compatible launchers can also let you change the setup from this menu.
 4. If you see **Open AntiGem once**, open the app and let your chats load before returning to the launcher.
 
+:::gallery
+![Start from Widgets to see which types you can add.](/screens/b11-widgets.webp "frame")
+
+![Hide chat names changes the widget preview as well as the text shown on the launcher.](/screens/b11-widget-look.webp "phone")
+:::
+
 ### Chats
 
 Choose **All chats** for pinned conversations followed by recent ones. **Pinned chats** shows only conversations marked **Pin to top** in the [sidebar](/docs/using-the-app/chat-history/). A bottom-bar shortcut alone won't populate this widget. Select an agent to limit the list to that agent.
@@ -43,9 +49,17 @@ In **Settings → Home screen → Widget look**, choose **AntiGem theme** or **W
 
 Chat shortcuts can follow a renamed conversation. If a chat was deleted, remove its gray or inactive icon. Removing a shortcut in Android leaves the conversation alone.
 
+:::gallery
+![Choose the destination of a pinned launcher icon.](/screens/b11-shortcuts.webp "frame")
+
+![The preview shows the long-press app menu, which is separate from the launcher shortcut.](/screens/b11-app-icon.webp "phone")
+:::
+
 ## Scripts
 
 Scripts are command files you can start with one tap. Review every line before adding one. Use a local terminal on this device and the correct environment. A remote PC or server project can have a different home directory.
+
+![Use Make the folders when you first set up local launch scripts.](/screens/b11-scripts.webp "phone")
 
 ### Try a harmless local script
 
@@ -89,3 +103,5 @@ On Android 11 or later, a compatible phone can also expose scripts in **Quick Se
 If you suspect that a home-screen link has leaked, go to **Home screen → Shortcut security → Link key → New key**. Review the prompt before confirming. AntiGem refreshes supported Android 8 and newer shortcuts and widgets. Android 7 shortcuts need to be added again. This is the key for launcher links, separate from the credentials used by your agents.
 
 To share into a conversation from another app, see [Android sharing](/docs/using-the-app/attachments/). To expose a home folder in Android's file picker, review **Settings → Data & recovery → File picker** and [Files and notes](/docs/using-the-app/files-and-notes/).
+
+![Replacing the link key affects existing shortcuts. Read the warning before continuing.](/screens/b11-security.webp "phone")

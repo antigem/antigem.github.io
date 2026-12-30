@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → Appearance**. Changes here affect this Android device. For navigation and message details, use [Chat & navigation](./12-chat-and-navigation.md).
 
+![Start with Appearance for fonts and backgrounds. Navigation choices are one level back.](/screens/b11-look.webp "phone")
+
 ## Make a chat easier to read
 
 1. Set the [theme](./02-themes.md) first. In **Text size**, compare app text with message text, pick a chat preset and tap **Apply**. Use **Reset** if a layout becomes too crowded.
@@ -15,6 +17,12 @@ Open **Settings → Appearance**. Changes here affect this Android device. For n
 4. If motion is distracting, open **Glass & motion**, switch off **Menu expansion** and use **Try menu**. Set **Blur strength** to zero to turn glass off. Android and some editor or private surfaces can keep a solid background.
 
 For an animated companion, start with [Show pet](/docs/power-features/pets/). Select a pet before opening its editor. Overlay access is optional and separate from showing it in AntiGem.
+
+:::gallery
+![Compare App and Chat separately, then review the preview.](/screens/b11-text-size.webp "phone")
+
+![Choose a target first. An imported font can apply to the editor separately from chat.](/screens/b11-fonts.webp "frame")
+:::
 
 <!-- release reference -->
 

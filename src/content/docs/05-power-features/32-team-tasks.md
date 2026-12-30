@@ -22,6 +22,8 @@ In a group or team chat, tap **Task** to insert `/task`. Add a member with **Men
 
 In an ordinary chat, choose **⋮ → Give as task…**. The brief can include a recent excerpt from that chat. Edit it for clarity and privacy before assigning it. The member may use another provider. Write the important instructions directly into the brief.
 
+![Choose the owner, define the work and say what counts as done before tapping Give.](/screens/b11-task-form.webp "phone")
+
 ## Follow progress and dependencies
 
 On **Tasks**, swipe across the filter row. **Open** shows unfinished top-level work. **Mine** shows tasks you requested. **To do**, **Doing**, **Waiting**, **Needs you** and **Review** narrow by stage. **Done** includes settled tasks. Inspect the actual status for failures or cancellations.
@@ -30,6 +32,12 @@ On **Tasks**, swipe across the filter row. **Open** shows unfinished top-level w
 - If the lead supplied dependencies, **Starts after** lists earlier tasks that must finish. Tap one to find what is blocking progress.
 - **Handed out** shows subtasks under a parent. A worker can be busy in another discussion. Review the active item before assigning the same job again.
 - If the same member receives an identical brief and you see an existing task, inspect it. AntiGem can reuse the matching request. Use a clearly different brief for a new scope.
+
+:::gallery
+![Check filters before assuming that a task has disappeared.](/screens/b11-teams-tasks.webp "frame")
+
+![Review the daily budget for work started by members.](/screens/b11-team-limits.webp "frame")
+:::
 
 ## Answer Needs you
 

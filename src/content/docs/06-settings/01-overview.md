@@ -20,6 +20,8 @@ Open the **chat sidebar** and tap the **gear**. The **Theme** card is a shortcut
 3. Tap the result. The app can take you to a specific row or to an option you need to enable first. Check the target before changing a switch in search.
 4. Go back to return to results. Recent searches and recently opened items are separate lists stored on this device.
 
+![Search in AntiGem for mirror. The result points to Change package mirror under Terminal.](/screens/b11-settings-search.webp "phone")
+
 ## Settings directory
 
 Start each path below from **Settings**. The links open help for that section.

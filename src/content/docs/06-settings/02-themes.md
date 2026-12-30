@@ -14,6 +14,8 @@ Open **Settings → Appearance → Theme & colors**. A theme is a group of color
 3. Pick **Accent color** and **Palette style** if available for this theme. Try a chat with a code block, a link and an approval prompt to see whether the highlighted text remains readable.
 4. For a black background in dark mode, enable **Pure black in dark mode**. Return to the previous palette or switch the option off to undo the change.
 
+![Tap a theme to preview it or choose a system-based color mode.](/screens/b11-theme.webp "phone")
+
 ## My wallpaper didn't change
 
 Open **Appearance → Chat wallpaper**. Choose **Follow light and dark mode** to switch scenes automatically or **None** to clear it. A manually chosen picture can remain in place after a theme change.

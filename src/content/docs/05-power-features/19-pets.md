@@ -30,6 +30,14 @@ Open **Behavior**. These controls affect the way pets behave across the app.
 
 Use **Restore pet defaults** only if you want to reset behavior, visibility, outside-app and power settings across pets. The chosen companion, names, looks and installed packs stay.
 
+:::gallery
+![Customize the selected pet or open My pets.](/screens/b11-pets.webp "frame")
+
+![Use selects another pet. The checkmark identifies the current companion.](/screens/b11-pets-mine.webp "frame")
+
+![Preview a reaction with Try action before editing the name or colors.](/screens/b11-pets-custom.webp "frame")
+:::
+
 ## Open a chat while using another app
 
 1. Enable **Show pet**, then open **Outside the app → Show over other apps**.
@@ -71,6 +79,8 @@ Open the installed picture pet in **My pets**.
 - Under **State animations**, pick which animation plays during each state. **Borrowed** means the pack lacks a dedicated animation for that state. Choose another provided animation or keep the fallback. Use **What it does while agents work** to preview the result.
 - Review **Where it comes from** and **Notes** when available. Tap **Export** to save a ZIP in a writable folder. **Delete** removes that pack from this phone but leaves exported files alone.
 
+![Choose a pack, an AI-assisted creation or the Pet Store.](/screens/b11-pets-add.webp "phone")
+
 ## Save power or find a missing pet
 
 In **Pets → Power**, try **Saver** or **Balanced** first. **Lively** stays animated longer. **Always on** keeps drawing the pet and can increase battery drain. For custom timing, use **Goes still after**, **Frame rate while floating** and **Frame rate while moving**.
@@ -78,3 +88,9 @@ In **Pets → Power**, try **Saver** or **Balanced** first. **Lively** stays ani
 For **Picture pets while an agent works**, choose **Full** for continuous movement, **Calm** for short bursts or **Still** for one frame per state. Android Battery Saver, disabled animations or a hot device can temporarily force still pictures.
 
 If you used **Hide**, return to **Pets → Show now** when offered or reopen AntiGem. Check **Show pet**, **Hide while typing** and **Outside the app → When**. If the selected pack is missing, choose another in **My pets**. If one catalog won't load, your other installed pets remain available.
+
+:::gallery
+![Check Hide while typing and Opacity if the pet disappears.](/screens/b11-pets-behavior.webp "frame")
+
+![The power preset changes how often the pet moves and when it goes still.](/screens/b11-pets-power.webp "phone")
+:::

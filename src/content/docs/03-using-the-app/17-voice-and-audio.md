@@ -71,6 +71,8 @@ For **OpenAI-compatible**, set the service's **Base URL**. For **Custom voice AP
 
 If playback fails after a host change, restore the old address or save a key for the new service. For a rejected request, check the key, voice ID, model, language code and credits. If the service returned data but you hear nothing, check the audio format and response field.
 
+![Check the speech engine and language, then try Test voice.](/screens/b11-read-aloud.webp "frame")
+
 ## Start and end a voice call
 
 1. Open a ready [Codex](/docs/agents/codex/) or connected, non-cloud [Antigravity](/docs/agents/antigravity/) conversation. Tap the headset, **Start voice call**. For the first Antigravity call, swipe through the voices and choose one.

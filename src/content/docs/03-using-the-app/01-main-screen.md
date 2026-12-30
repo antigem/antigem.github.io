@@ -74,6 +74,12 @@ Open **Settings → Chat & navigation → Bottom navigation**. Set **Navigation 
 
 **Pin to top** moves a conversation up the sidebar. **Add to home screen** puts a shortcut in Android's launcher. [Organize chat history](/docs/using-the-app/chat-history/) covers both.
 
+:::gallery
+![Navigation style is at the top. Pinned pages and chats are below the preview.](/screens/b11-bottom.webp "frame")
+
+![Scroll below Shown to find Available. Tick Run here to add it to the floating switcher.](/screens/b11-pages-unpinned.webp "frame")
+:::
+
 ## Adjust the floating switcher
 
 Open **Settings → Chat & navigation → Navigation pills**.
@@ -95,6 +101,14 @@ Choose which pages the switcher should show. Move frequently used pages near the
 ### Position & lock
 
 If the control covers **Send**, drag it away and enable **Keep above the input box**. If dragging does nothing, turn off **Lock the pills in place**. You can enable an open-panel lock button or **Long-press pill to lock** and adjust **Lock hold duration**. If you lose the control, choose **Reset main pill to right center**.
+
+:::gallery
+![Choose what opens on a tap and preview the layout.](/screens/b11-tap-actions.webp "frame")
+
+![Pick a floating control or right edge handle.](/screens/b11-main-pill.webp "frame")
+
+![Drag in the trial area to try a position before locking.](/screens/b11-pill-lock.webp "frame")
+:::
 
 ## Return to the last page or exit
 

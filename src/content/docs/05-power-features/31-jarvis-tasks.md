@@ -54,6 +54,8 @@ A voice approval requires the screen on and the device unlocked. Listen for the 
 
 In an ordinary chat currently on the screen, Jarvis handles requests by voice only when **Hands-free mode** is on. In a typed Jarvis chat, review the panel for tool requests beyond Jarvis's own controls. Delegated tasks can also send decisions back to their parent. Open the task chat for direct review.
 
+![Start with Ask me each time. App settings access is separate from the task approval policy.](/screens/b11-jarvis-approvals.webp "frame")
+
 ## Control what Jarvis reports
 
 Under **Settings → Jarvis → Tasks & announcements → Task results**, set **When a task finishes, fails or gets stuck**. **Just tell me** gives a brief announcement without an extra model turn. **Jarvis decides** sends the result to the model so it can summarize it and decide what to do next.
@@ -63,6 +65,8 @@ Choose **Approvals inside tasks → Use my approval rules** to follow your appro
 **Report a task with no progress after** sets the delay before a stalled-task warning. It starts at ten minutes. **No progress** means it needs inspection. The watcher can still receive a result.
 
 Under **Announcements**, enable **Say when any other chat finishes** for ordinary chats. **Not for the chat I'm looking at** avoids duplicate announcements. Keep **Also read the start of the reply** off around other people if replies may be private. **Warn when the 5-hour usage is almost gone** can warn once per Claude Code window with about 15% left.
+
+![Open Task results, Announcements or Command center to adjust one part of the workflow.](/screens/b11-tasks-page.webp "phone")
 
 ## Stop work without losing track of it
 

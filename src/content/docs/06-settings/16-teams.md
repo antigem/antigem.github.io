@@ -15,6 +15,8 @@ Use the [Teams page](../05-power-features/17-teams.md) to create and message mem
 
 ![Open Teams takes you to members and conversations. The rows below change team behavior.](/screens/b11-teams-settings.webp "phone")
 
+![Each agent can have different rules for carrying work into a fresh conversation.](/screens/b11-team-fresh.webp "frame")
+
 <!-- release reference -->
 
 ## Budget & permissions

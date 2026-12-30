@@ -23,6 +23,14 @@ Jarvis uses the selected agent and its provider. Messages, delegated work and so
 6. For voice use, tap **Allow microphone access → Allow** and approve Android's request. If you prefer typing, skip the microphone by using chat-only mode.
 7. Tap **Check setup again**. Look for **Required setup steps checked** on the Jarvis page. The optional Jarvis skill provides a separate guide. A fresh Jarvis chat already receives instructions with its first message.
 
+:::gallery
+![Enable Jarvis and choose an agent. Voice has an independent switch.](/screens/b11-jarvis-main.webp "frame")
+
+![Choose a ready agent and check its model before setup.](/screens/b11-jarvis-codex.webp "phone")
+
+![Check setup again after adding the server. Microphone access is for speech.](/screens/b11-jarvis-setup-ok.webp "frame")
+:::
+
 ## Ask your first question
 
 ### Type in a Jarvis chat
@@ -70,6 +78,12 @@ Choose **Start a fresh chat now** for the next message, or **New session** in th
 ### Find the previous session
 
 Open **Jarvis chat → Visibility → Jarvis chats in the chat list**. With **Only under Jarvis**, look in the Jarvis sidebar filter. **My Jarvis chats in All too** also lists your typed chats under **All chats** and their agents. **All Jarvis chats in All too** includes automatically opened voice chats. Ordinary task conversations remain separate. If Jarvis is disabled, look in **All chats**.
+
+:::gallery
+![Check what you want to share before adding personal instructions.](/screens/b11-jarvis-profile.webp "phone")
+
+![Visibility, Context & memory and Fresh chat are separate choices.](/screens/b11-jarvis-chat.webp "phone")
+:::
 
 ## Fix a missing connection
 

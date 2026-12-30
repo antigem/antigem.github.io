@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → Chat & navigation**. Start with one change. Use the page preview where available, then go back to the main chat to try it.
 
+![Message display and layout are separate groups on this page.](/screens/b11-chat-navigation.webp "frame")
+
 ## Bring a missing button back
 
 - **Agent picker** changes the compact selector or icon row in a new conversation. Enable **Show control chips above the message box** for quick access. Actual choices still depend on the agent.
@@ -14,11 +16,27 @@ Open **Settings → Chat & navigation**. Start with one change. Use the page pre
 - **Bottom navigation** offers **Bottom bar**, **Floating pills** or **Both**. Keep three or more pages selected. Drag their handles to reorder. To pin a chat, use the conversation menu in the sidebar. A chat shortcut doesn't count as one of the three pages.
 - **Navigation pills** lets you set the shape, position, tap action and page order. Try a two-finger tap for Pages when enabled. With TalkBack, use the focused tab's **Pages** action. The main navigation controls disappear while Settings is open.
 
+:::gallery
+![Pick header shortcuts and preview their placement.](/screens/b11-header.webp "frame")
+
+![Compare the compact menu with the icon row. The control chips are a separate choice.](/screens/b11-picker.webp "frame")
+
+![Change filters and labels in the sidebar preview.](/screens/b11-sidebar-settings.webp "frame")
+:::
+
 ## Change the reading or sending experience
 
 Open **Agent steps** to expand or fold tool output and **Message details** for information beneath a reply. Use **Jump to bottom** to move the button away from text. **Links** controls chat links. **Read aloud** controls playback, while Jarvis has its own speech settings.
 
 Before switching on [queue persistence](../03-using-the-app/14-message-queue.md), choose how sends should work while busy or disconnected. For [math and diagrams](../05-power-features/16-stem-and-diagrams.md), try a supported example before relying on a diagram from a model.
+
+:::gallery
+![Show Message Stats adds counters. Show cost is a separate switch.](/screens/b11-message-details.webp "phone")
+
+![Try expanding the preview before setting the fold threshold.](/screens/b11-agent-steps.webp "phone")
+
+![Set the position and fade behavior of the jump button.](/screens/b11-jump.webp "frame")
+:::
 
 <!-- release reference -->
 

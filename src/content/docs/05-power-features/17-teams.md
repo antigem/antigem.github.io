@@ -9,6 +9,12 @@ Open **Pages → Teams**, or **Settings → Teams → Open Teams** in the main a
 
 Use the **People** tab for profiles and teams, **Chats** for discussions, **Tasks** for assignments and **Activity** to see recent work. You can swipe between these tabs.
 
+:::gallery
+![Start in People and choose New member.](/screens/b11-team-start.webp "frame")
+
+![Choose a name, face, role and available agent for the new member.](/screens/b11-member-sample.webp "frame")
+:::
+
 ## Create your first member
 
 1. Make sure a [coding agent](/docs/agents/overview/) is enabled, connected and able to answer a regular chat. On-device chats don't support Teams.
@@ -37,6 +43,12 @@ The new-member editor initially selects **Edit**. Review this for each member an
 
 These levels control what Teams may let through. Check **Settings → Teams → Budget & permissions → Always allowed** before assuming that a previously approved action will ask again.
 
+:::gallery
+![Expand Advanced to review access and the work folder. Choose the narrowest access needed.](/screens/b11-member-access.webp "phone")
+
+![A member can exist before the agent is ready. Here the selected agent needs sign-in.](/screens/b11-member-created.webp "phone")
+:::
+
 ## Create a team or group
 
 A **team** has a lead, shared notes and a task board. Use a **group chat** for a discussion with several members and a host who replies when you name nobody.
@@ -57,6 +69,8 @@ Open **New → From a template** or **New member → From a template** on an emp
 
 Choose **New → New group chat**. Optionally name the group, select members and choose the **Host**. Tap **Create**. The host answers ordinary messages. To choose who replies, use **Mention** or type `@` and select a name. For example, send `@Rae Which step needs an example?` Use `@all` only when you want all available members to respond. Each response can use credits.
 
+![Choose New team for a reusable group, or New group chat for a conversation.](/screens/b11-team-new.webp "frame")
+
 ## Work in a group or team conversation
 
 - **See who's participating.** Tap the group title or **More → Members here**. Turn a member off to hold them in this discussion and turn them on to include them again. Use **Edit** beside the profile to change its agent or model.
@@ -71,6 +85,12 @@ Choose **New → New group chat**. Optionally name the group, select members and
 Tap the work summary below a reply or the activity row above the message box. Expand a step to see a command and its result. **View output** opens a longer result. **Previous steps** and **Next steps** move through paged activity. Thinking appears when the agent supplies it.
 
 Use **Open full chat** for a read-only view of that member's session. You can also expand the group in the chat drawer to reach a member directly or open **Earlier sessions**. Older replies can lack a direct work link. For a task with a reviewer, see [read the task report](/docs/power-features/team-tasks/#read-the-task-report).
+
+:::gallery
+![Set a team name and purpose. Select the members before confirming.](/screens/b11-team-form.webp "phone")
+
+![A group conversation has a separate member picker.](/screens/b11-team-group.webp "phone")
+:::
 
 ## Continue an ordinary chat with a member
 

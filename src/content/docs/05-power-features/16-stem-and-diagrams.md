@@ -17,6 +17,8 @@ Open **Settings → Chat & navigation → Math & diagrams**. You can try an exam
 
 **Ordinary math** can use `$x^2$` in a sentence or `$$y=x^2$$` on its own line. The **Chemical equations** switch works without downloading the bundle. Other optional drawing features start off. The bundle makes their rendering available offline. Your chosen agent may still need internet access to generate the answer.
 
+![Preview a format first. The page identifies the formats that need a download.](/screens/b11-math-diagrams.webp "frame")
+
 ## Choose the right format
 
 | Switch | What to ask the agent for |

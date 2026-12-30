@@ -23,11 +23,19 @@ The **accent** is the starting color. **Palette style** controls how it spreads 
 
 Choose **System** as the accent to follow supported Android colors. On versions before Android 12, the system accent falls back to blue. For the same starting color across devices, choose one of **Blue**, **Purple**, **Pink**, **Red**, **Orange**, **Yellow**, **Green** or **Teal**.
 
+![Compare Light and Dark before changing the palette.](/screens/b11-theme.webp "phone")
+
 ## Add a wallpaper
 
 Open **Appearance → Chat wallpaper**. Scroll below **Fade** and tap a scene such as **Moonlit Lake**. A checkmark identifies the active choice. Use **Follow light and dark mode** for **Mountain Mist** in light mode and **Nebula** in dark mode. **None** returns to plain chat.
 
 Use **Choose picture** for your own image. AntiGem keeps a local copy under **My picture**. Adjust **Fade** until messages and icons remain clear. The photo and built-in scenes have separate fade settings. **Soften the picture** can reduce distracting details.
+
+:::gallery
+![Test the scene behind the composer. Fade changes its visibility.](/screens/b11-wallpaper.webp "frame")
+
+![Compare the sample with and without glass effects.](/screens/b11-glass.webp "frame")
+:::
 
 ## Make the message box easier to read
 

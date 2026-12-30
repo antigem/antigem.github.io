@@ -30,6 +30,8 @@ Choose **Trigger → Wake phrase too** and enable **Hands-free mode**. Under **W
 
 Under **Wake phrase matching**, choose **Whole phrase** to reduce accidental activation. **The name alone** can activate on a shorter mention. Try saying the full phrase and a question in a quiet room. Check the transcript before enabling automatic sending.
 
+![Check Trigger and Hands-free mode before trying a headset button.](/screens/b11-wake-page.webp "frame")
+
 ## Decide when speech is sent
 
 Go to **Settings → Jarvis → Listening & sending → When to send**.
@@ -72,6 +74,12 @@ In **Listening & sending → Interruptions**, choose **Wait for it** to hold an 
 
 Under **Voice output → Delivery**, adjust **Speed**, **Pitch** or **Speak progress updates**. Some online engines limit speed or use pitch only for the fallback device voice.
 
+:::gallery
+![Adjust recognition and follow-up under Listening & sending.](/screens/b11-listen-page.webp "frame")
+
+![Quiet mode can mute replies. Test voice checks playback separately from recognition.](/screens/b11-voice-page.webp "frame")
+:::
+
 ## Move the orb or change its appearance
 
 Open **Settings → Jarvis → Screen & appearance**.
@@ -79,6 +87,8 @@ Open **Settings → Jarvis → Screen & appearance**.
 - **During a conversation** controls **Keep the screen on**, **Conversation view**, **Orb while idle**, vibration, status and transcript. Choose **Floating card** or **Full screen**. Drag the orb to either edge. **Hidden** shows the orb only during activity. Use the tile, headset or wake phrase to start.
 - **Outside the app → Float over other apps** needs Android's display-over-other-apps permission. Tap **Allow** when shown. Drag the outside orb onto **×** to hide it until you talk to Jarvis inside AntiGem again. It also hides during an Antigravity voice call.
 - **Custom avatar** accepts an **Idle** image as a fallback plus **Listening**, **Thinking**, **Speaking**, **Needs you** and **Banner**. For **Import a folder**, name the picture files `idle`, `listening`, `thinking`, `speaking`, `attention` and `banner` with their normal file extensions. Tap a picture to **Adjust**, drag, pinch or use **Picture zoom**, then **Save**. Use **Picture size in the orb** to scale it. Turning the custom avatar off keeps the pictures.
+
+![Screen & appearance has a preview. The live orb can appear separately when enabled.](/screens/b11-jarvis-screen.webp "frame")
 
 ## Fix listening and playback
 

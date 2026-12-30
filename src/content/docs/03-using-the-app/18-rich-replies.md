@@ -32,6 +32,8 @@ When **Open link with** appears, choose **Built-in browser** or **External brows
 
 A `localhost` link refers to the machine handling the connection. A site served on a PC may need a [port forward](/docs/power-features/server-mode/) before the phone can reach it. Check that the server is still running and use the correct port. [Web Browser](/docs/using-the-app/browser/) covers tabs and page errors.
 
+![Choose whether links open inside AntiGem or in another browser.](/screens/b11-chat-links.webp "phone")
+
 ## Read or copy code
 
 - Tap **Show all … lines** or **Expand full height** to unfold long blocks. **Collapse code block** shortens them again.
