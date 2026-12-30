@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket List</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="logo" aria-hidden="true">✓</span>
+      <p id="progress" role="status"></p>
+    </header>
+    <h1>Pocket List</h1>
+    <form>
+      <label for="task">Add a task</label>
+      <div>
+        <input id="task" placeholder="What do you need?" maxlength="200" required>
+        <button>Add</button>
+      </div>
+    </form>
+    <ul aria-label="My tasks"></ul>
+    <p id="storage"></p>
+  </main>
+</body>
+</html>

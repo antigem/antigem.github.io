@@ -262,7 +262,9 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
         const href = linkHref(t.href)
         const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''
         const title = t.title ? ` title="${esc(t.title)}"` : ''
-        return `<a href="${esc(href)}"${title}${ext}>${this.parser.parseInline(t.tokens)}</a>`
+        const extra = href.endsWith('.zip') && !ext ? ' download' :
+          href.startsWith(ctx.base + 'examples/') ? ' target="_blank" rel="noopener"' : ''
+        return `<a href="${esc(href)}"${title}${ext}${extra}>${this.parser.parseInline(t.tokens)}</a>`
       },
       blockquote(t) {
         const first = t.tokens[0] as Tokens.Paragraph | undefined

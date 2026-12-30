@@ -9,6 +9,8 @@ You'll make a small checklist called **Pocket List**. Start with AntiGem's Web t
 
 For this walkthrough, use the phone's Linux environment with a [coding agent ready for a first chat](/docs/getting-started/first-chat/). Use only sample tasks while learning where the page stores them.
 
+**Prefer a finished example?** [Open Pocket List](/examples/pocket-list/index.html) or [download the three files](/examples/pocket-list.zip). In Files, extract the ZIP to a new folder. Open that folder in the IDE and start at step 3. The example begins with three sample tasks. Changes are stored in the current browser when storage is available.
+
 ## 1. Create the three starter files
 
 1. Open a new chat and choose your coding agent.
