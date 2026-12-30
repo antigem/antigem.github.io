@@ -21,20 +21,20 @@ Start each path below from **Settings**. The links open help for that section.
 | Section | What you can change |
 | --- | --- |
 | [Appearance](./03-appearance.md) | Themes, wallpaper, fonts, text size, motion and pets |
-| [Chat & navigation](../03-using-the-app/01-main-screen.md) | Sidebar, agent picker, steps, links, queue, diagrams, read aloud, bottom bar and pills |
+| [Chat & navigation](./12-chat-and-navigation.md) | Sidebar, agent picker, steps, links, queue, diagrams, read aloud, bottom bar and pills |
 | [Languages](./11-language.md) | App translation, language editor and AI replies |
-| [Home screen](../05-power-features/21-home-screen.md) | Widgets, script shortcuts, terminal launcher and privacy |
-| [Notifications & alerts](../03-using-the-app/11-background-and-notifications.md) | Requests, finished chats, banners, vibration and sound |
-| [Battery & background](../07-guides/12-keep-long-jobs-running.md) | Background work, screen and CPU timers, Android process limits |
+| [Home screen](./13-home-screen.md) | Widgets, script shortcuts, terminal launcher and privacy |
+| [Notifications & alerts](./21-notifications.md) | Requests, finished chats, banners, vibration and sound |
+| [Battery & background](./20-battery.md) | Background work, screen and CPU timers, Android process limits |
 | [Agents](./05-agents.md) | Enabled agents, accounts, API providers, permissions, memory, context and reviews |
 | [Connections](./04-where-agents-run.md) | Host, server, SSH, PC, Ubuntu, GitHub and GitLab |
 | [Terminal](./06-terminal.md) | Shell, keyboard, gestures, startup, sessions and Linux integrations |
-| [Device tools](../05-power-features/07-device-access.md) | Device access, Android Automation, Network Interceptor and REA |
-| [Extensions](../04-tools-and-extensions/01-mcp-explained.md) | Agent tools, app plugins, repositories and custom commands |
-| [Jarvis](../05-power-features/01-jarvis.md) | Voice assistant, listening, approvals, memory, tasks and announcements |
-| [Teams](../05-power-features/17-teams.md) | Member access, budgets, fresh conversations, history and quiet hours |
-| [Data & recovery](../05-power-features/12-backups.md) | Backups, file picker, space, checkpoints, protection and reset |
-| **Privacy & analytics** | Inspect optional statistics, stop sharing or delete this installation's analytics record |
+| [Device tools](./14-device-tools.md) | Device access, Android Automation, Network Interceptor and REA |
+| [Extensions](./17-extensions.md) | Agent tools, app plugins, repositories and custom commands |
+| [Jarvis](./15-jarvis.md) | Voice assistant, listening, approvals, memory, tasks and announcements |
+| [Teams](./16-teams.md) | Member access, budgets, fresh conversations, history and quiet hours |
+| [Data & recovery](./19-data-and-recovery.md) | Backups, file picker, space, checkpoints, protection and reset |
+| [Privacy & analytics](./18-privacy.md) | Inspect optional statistics, stop sharing or delete this installation's analytics record |
 | [About & help](./10-about.md) | Package information, updates, changes, support and troubleshooting |
 
 ## Why is the setting missing?

@@ -1,39 +1,16 @@
 ---
-title: Diagnostics & Performance
-description: The network inspector, the floating network bubble and the diagnostics HUD, for finding out why something is slow or stuck.
-updated: 2.0.4-beta.2
+title: "Check a connection and read the results"
+sidebar: "Connection checks"
+description: "Use the visible Troubleshoot screen to identify the first failure and decide whether a restart is useful."
+updated: 3.0.0-beta.11
 ---
 
-Tools for looking inside the app when something is slow, stuck or failing. You don't need them day to day. For the whole debugging toolbox (agent status, server logs, crash reports), see [Debugging tools](../08-help/02-debugging.md).
+Open **Settings → About & help → Troubleshoot**. Checks start when this page opens. Keep the page in the foreground. Tap **Cancel** to stop checking or **Run again** after fixing the cause.
 
-**Where:** ☰ → **Settings** → **Diagnostics & Performance**. The row shows **HUD on** while the HUD is shown.
+1. Read the first warning. Expand a section to compare the expected host and the actual result.
+2. For local setup errors, confirm the Linux environment is installed. For a PC or server, confirm that machine is awake and reachable.
+3. If a bridge restart is offered, first save open files and wait for jobs to finish. A restart can interrupt work. Check again after it comes back.
+4. If only one agent fails, follow its installation and account checks. A healthy bridge can coexist with an invalid API key. Use [provider errors](../02-agents/10-provider-errors.md).
+5. Open **Logs** to read the most recent failure. Review the report before **Share**. Remove private details even if automatic masking has run.
 
-## Network Inspector (Live Logs)
-
-**Default:** off. Records every call between the app, the bridge and the Antigravity hub, live: what was sent, what came back, and how long it took. It's marked **ACTIVE** while on.
-
-Turning it on or off asks to **Restart App**: the recorder is added to (or fully removed from) the app's network code at start, so with it off the app runs at full speed with no recording at all.
-
-**Open Network Inspector (N calls recorded)** shows the list of calls.
-
-### Floating Network Bubble
-
-A small draggable pill on screen with the live number of calls and open streams. Needs the Network Inspector on.
-
-## Floating Diagnostics HUD
-
-**Default:** off (**DISABLED** / **VISIBLE**). A live on-screen monitor of threads, queues and connections. Turn it on while you make a slow or stuck state happen, then take a screenshot for your bug report.
-
-The page also shows a **Current Telemetry Snapshot**:
-
-| Line | What it shows |
-| :--- | :--- |
-| **Active JVM Threads** | How many threads the app is running. Keeps climbing = something is stuck. |
-| **AgyHub Stream / RPCs** | Antigravity requests running (`Run`) and waiting (`Q`). |
-| **AgyHub Connection Pool** | Open connections to the Antigravity hub. |
-| **IDE Bridge Sockets** | Open connections to the bridge. |
-| **Event Loop IO Latency** | How quickly the app responds. High = the app is busy or blocked. |
-| **Thread Breakdown** | Threads grouped by what they do. |
-
-> [!TIP]
-> When you report "AntiGem gets slow after a while", turn on the HUD, use the app until it gets slow, and send a screenshot with the HUD visible. It helps a lot.
+[Debug a stalled turn](../08-help/02-debugging.md) · [What to include when asking for help](../08-help/04-get-help.md)

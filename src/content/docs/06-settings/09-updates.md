@@ -1,33 +1,15 @@
 ---
-title: Updates and What's new
-description: Beta updates, background update checks, and the list of every version and what changed.
-updated: 2.0.4-beta.2
+title: "Choose app and agent updates"
+sidebar: "Updates"
+description: "Find release notes and keep the Android installer separate from the command-line agent versions."
+updated: 3.0.0-beta.11
 ---
 
-**Where:** ☰ → **Settings** → **Updates**, and ☰ → **Settings** → **About & Info** → **What's new**
+Open **Settings → About & help → Updates**.
 
-How updates work (the update dialog, critical updates, updating by hand) is explained on [Updating and uninstalling](../01-getting-started/09-updating-and-uninstalling.md). This page lists the options.
+- **Check for Updates** looks for a compatible Android release. Read the release notes before tapping **Update**.
+- **Get beta updates** opts into the current cycle. **Always get beta updates** continues after a stable release. While a beta is installed a newer compatible release can be required. [Read the return-to-stable steps](../01-getting-started/09-updating-and-uninstalling.md#beta-updates).
+- **Check in the background** controls update notices. If nothing appears, verify that Android permits notifications.
+- **Check agents now** checks installed agent versions on the selected host. Select what to update, finish active turns and choose **Update selected**. PC users update on the computer.
 
-## Beta updates
-
-### Get beta updates
-
-**Default:** off. Early versions with new features before everyone else. They can have bugs.
-
-Turning it on asks **Get beta updates?**: once a beta is installed you can't go back to the stable version until the next stable release (uninstalling would delete your data). Tap **Turn on** to confirm.
-
-The text under the switch says where you are:
-
-- **You get the stable releases only.**
-- **You get each new beta as soon as it's out, and the stable releases.**
-- On a beta with betas turned off: **No more betas. You stay on this one until the next stable release, which then comes as a normal update.**
-
-## Background checks
-
-### Check in the background
-
-**Default:** on, every 12 hours. Notifies you when a new version is out, even when AntiGem is closed. Set how often: a number from 1 to 999 and a unit. Off: **No background checks. AntiGem still checks every time you open it.**
-
-## What's new
-
-**About & Info → What's new** lists every AntiGem version, newest first, with what changed. Your version is marked **Installed**, the newest **Latest**, and a beta that isn't out yet **Not released yet**. Tap a version to **Expand** or **Collapse** its notes. The top line says **You're on vX, the latest** or which version you're on.
+Open **About & help → What's new** to read changes by version. If installation fails, check the existing package and free storage before considering removal.

@@ -1,19 +1,20 @@
 ---
-title: Termux Support
-description: The two Termux companion features, Termux:API and the X11 desktop, and where to set them up.
-updated: 2.0.4-beta.2
+title: "Which Linux integration do I need?"
+sidebar: "Termux Support"
+description: "Find the optional phone integration and desktop components for your current environment."
+updated: 3.0.0-beta.11
 ---
 
-AntiGem's Linux environment is built from Termux packages, and two Termux extras work with it: **Termux:API** (phone features from the terminal) and **Termux:X11** (a Linux desktop). This page is a menu for both.
+Open **Settings → Terminal → Linux integrations → Termux Support** in the local Termux environment. You can run an ordinary terminal or a web development server without either companion.
 
-**Where:** ☰ → **Settings** → **Termux Support**
+## Phone features from a script
 
-| Row | What it's for | Page |
-| :--- | :--- | :--- |
-| **Termux:API** | How `termux-*` commands are handled: **Built-in** or **AntiGem's Termux:API app** | [Termux:API](../05-power-features/15-termux-api.md) |
-| **X11 Desktop** | Linux desktop apps with Termux:X11 | [Linux desktop (X11)](../05-power-features/14-x11-desktop.md) |
+Open [Termux:API](../05-power-features/15-termux-api.md). Check the command package and the companion app separately. Some common commands have built-in handlers. For features that require a companion use AntiGem’s own release and grant only the Android permission the command needs.
 
-> [!NOTE]
-> With the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md) running the phone, **Termux Support** and **Termux:API** show **Termux only**, and the main settings list shows **X11 Desktop** directly instead (the desktop works in the chroot too).
+## Graphical Linux programs
 
-Both companion apps must be AntiGem's own builds, not the official Termux ones. See [Termux:API and Termux:X11 for AntiGem](../09-other-apps/03-termux-companions.md).
+Open [X11 Desktop](../05-power-features/14-x11-desktop.md). Follow the app and package checks, start a desktop and open its display. Save your work before stopping the desktop. Closing the display and stopping the session are different actions.
+
+## Missing page
+
+With Ubuntu chroot active on the phone, **X11 Desktop** is directly under **Linux integrations**. The Termux-specific tools require the corresponding local environment. Check **Settings → Connections** before changing the setup.

@@ -1,69 +1,111 @@
 ---
-title: Appearance
-description: Chat text size, how agent steps are grouped, message stats, the floating app switcher, Gemmy, the terminal icon and the chat header buttons.
-updated: 2.0.4-beta.2
+title: "Appearance, fonts and pets"
+sidebar: "Appearance"
+description: "Change colors, wallpaper, glass effects, type and the companion that appears while you work."
+updated: 3.0.0-beta.11
 ---
 
-How the chat and the app look and feel. For colors, see [Themes](./02-themes.md).
+Open **Settings → Appearance**. Changes here affect this Android device. For navigation and message details, use [Chat & navigation](./12-chat-and-navigation.md).
 
-**Where:** ☰ → **Settings** → **Appearance**
+## Make a chat easier to read
 
-## Chat
+1. Set the [theme](./02-themes.md) first. In **Text size**, compare app text with message text, pick a chat preset and tap **Apply**. Use **Reset** if a layout becomes too crowded.
+2. For a local font, open **Custom fonts → Import font**. Choose a font file you trust. Review chat text and code separately. **Remove imported font** restores the built-in choice.
+3. Under **Chat wallpaper**, try a scene or **Choose picture**. AntiGem keeps a copy on the phone. Adjust **Fade** and **Soften the picture**. Pick **None** for a plain background.
+4. If motion is distracting, open **Glass & motion**, switch off **Menu expansion** and use **Try menu**. Set **Blur strength** to zero to turn glass off. Android and some editor or private surfaces can keep a solid background.
 
-### Chat Text Scaling
+For an animated companion, start with [Show pet](/docs/power-features/pets/). Select a pet before opening its editor. Overlay access is optional and separate from showing it in AntiGem.
 
-**Default:** 100% (**Normal**). Makes messages, Markdown and code blocks bigger or smaller: **Small**, **Normal**, **Medium**, **Large** or **Huge**, or drag the slider. The **Live Preview** under it shows the result. **Reset (1.0x)** goes back to normal.
+<!-- release reference -->
 
-### Group Agent Steps
+## Chat wallpaper
 
-**Default:** on. While an agent works, its thinking and tool calls in a row fold into one pill that shows the progress; tap it to see the steps. Off: every step is its own tile in the chat. Turn it off if you like to watch every step.
+**On this screen** Preview · Follow light and dark mode · Background · Choose picture · Fade · None · My picture · Autumn Leaves · Deep Sea · Desert Dawn · Dune Night · Ember Peaks · Firefly Forest · Green Meadow · Lavender Fields · Moonlit Lake · Mountain Mist · Nebula · Neon Skyline · Ocean Dusk · Seaside · Starry Night · Sunny Sky · Twilight Peaks · Winter Night
 
-### Fold after (steps in a row)
+- **Soften the picture** — A light blur, so a busy picture doesn't compete with the text
 
-**Default:** 2. How many steps in a row it takes before they fold into a pill (1 to 10). Only with **Group Agent Steps** on.
+## Custom fonts
 
-### Show Message Stats
+**On this screen** Import font · Replace font · Remove imported font
 
-**Default:** on. Shows the token counts, the cache percentage and the time under each reply. Tap them for the details. Turn it off for a cleaner chat. See [Models, thinking and usage limits](../02-agents/07-models-and-usage.md).
+- **Terminal font** — Use a monospace font to keep columns aligned. Imported fonts are saved to \~/.termux/font.ttf.
+- **App font** — Menus, settings, navigation and dialogs
+- **Chat font** — Messages and the composer. Code in chat keeps JetBrains Mono.
+- **Code editor font** — Code and line numbers. A monospace font keeps indentation aligned.
 
-## Floating App Switcher
+## Glass & motion
 
-The floating pill, on every screen, for switching between Chat, IDE, Terminal, Browser, Notes and more. **Default:** on. See [Floating chat, switcher and Gemmy](../03-using-the-app/10-floating-chat-and-gemmy.md).
+**On this screen** Preview · Try menu · Reset glass adjustments
 
-### Layout Orientation
+- **Menu expansion** — Expand menus from the button. Turn off for a lighter fade and zoom.
+- **Blur strength** — 100% is the default. Set to 0% to turn off Glass effects.
+- **Glass effects** — Blur content behind headers, chat controls and menus. Turn off for smoother scrolling.
+- **Translucent message box** — Show the background behind the message box when it is collapsed.
+- **Translucent chat header** — Show the background behind the chat title and project.
+- **Liquid glass** — Bends the background around glass edges. May cause severe lag.
+- **Edge refraction** — Refraction bends the sun’s rings at the edge of the glass.
+- **Color saturation** — Saturation changes the intensity of the sunset colors.
+- **Surface tint** — Tint adds more of your theme’s surface color behind the text.
 
-**Default:** **Vertical**. **Vertical** or **Horizontal**.
+## Pets
 
-### Auto-Collapse Timeout
+**On this screen** Show now
 
-**Default:** **Never**. Folds the switcher into a small arrow handle after it's not used for **3s**, **5s**, **10s** or **15s**. Tap the handle to open it again.
+- **Show pet** — Drag, fling, tap, double-tap or long-press it. It reacts while the agent works.
 
-### Customize Icons & Order
+### Pets → Add a pet
 
-Which screens the switcher shows, and in what order: **Chat**, **IDE (Code Editor)**, **Terminal**, **Web Browser**, **Notes & To-dos**, **Files (file explorer)** and **Run (build & run commands)**. Turn each on or off and use **Move Up** / **Move Down**. **Default:** Chat, IDE, Terminal, Browser, Notes and Files.
+**On this screen** Agent · Copy prompt · Your pet · Start chat
 
-### Reset Screen Position to Right-Center
+- **Import a pack** — Import a compatible pet ZIP.
+- **Make one with AI** — Describe it, an agent draws it
 
-Puts the switcher back at the middle of the right edge, if you dragged it somewhere awkward.
+### Pets → Behavior
 
-## Gemmy
+**On this screen** Tricks on its own · Bubble time · Vibrate on touch · Opacity · Restore pet defaults · Size · Falls asleep when left alone · Speech bubbles
 
-**Default:** on. A floating cartoon buddy across the app: drag or fling it, tap, double-tap or long-press it. It reacts while the agent works and rests (using almost no battery) when left alone. Turn it off here if you don't want it. See [Floating chat, switcher and Gemmy](../03-using-the-app/10-floating-chat-and-gemmy.md).
+- **React to the agent** — Thinks while the agent works and celebrates when it finishes
+- **Effects** — Hearts, sparkles and each pet's own effects (foxfire, snow, bubbles…)
+- **Hide while typing** — Out of the way while the keyboard is open
+- **Wander around** — Off: it stays where you put it
 
-## Separate Terminal App Icon
+### Pets → My pets
 
-**Default:** off (you chose this on first launch). Shows a dedicated terminal icon on your home screen and in the app drawer, which opens the terminal in one tap.
+Try its moves, pick its colors and name
 
-### Launcher Icon & Name Style
+### Pets → My pets → Customize pet
 
-How that icon looks:
+Try its moves, pick its colors and name
 
-- **AntiTerm**: the modern AntiGem-style icon and name.
-- **Termux**: the classic `>_` prompt icon and name.
+**On this screen** Name · Brightness · Delete · Export · Hue · Face the other way · Reset colour · Saturation · Speed · What it does while agents work · Colors · Reset its look and name · Size · State animations · Try action
 
-## Chat Header Icons
+### Pets → Outside the app
 
-Shortcut buttons in the chat's top bar, next to the project name. **Default:** only **New Chat**. Turn any on or off (all off is fine) and set their order, left to right: **New Chat**, **IDE (Code Editor)**, **Terminal**, **Web Browser**, **Notes & To-dos**, **Files (file explorer)**, **Run (build & run commands)**. Use **Move Up** / **Move Down** to order them.
+**On this screen** Allow · Double-tap · When
 
-> [!TIP]
-> If you switch screens a lot, add your favorites as header icons and set the floating switcher to **Auto-Collapse** after a few seconds: more room for the chat.
+- **Show over other apps** — Stays on the home screen and over other apps after you leave AntiGem. Only the pet itself takes touches.
+
+### Pets → Pet Store
+
+**On this screen** + Add source · Open on GitHub · Refresh · All · Manage sources · Sources
+
+- **Make your own pet** — These pets live in the AntiGem Pets repository on GitHub. See how to make one and share yours there.
+
+### Pets → Power
+
+**On this screen** Picture pets while an agent works · Goes still after · Frame rate while floating · Frame rate while moving
+
+- **Power** — Lower frame rates save battery. Higher rates make movement smoother.
+
+## Text size
+
+**On this screen** Apply · Reset · Chat text presets
+
+- **App text size** — Settings, lists, menus and dialogs. Chat messages keep their own size. Apply restarts the screen once.
+- **Chat text size** — Scales messages, markdown, and code blocks
+
+## Theme & colors
+
+**On this screen** Color Theme · Accent color · Pure black in dark mode · Palette style
+
+- **Monet colors** — Build a palette from your system colors or a saved accent.

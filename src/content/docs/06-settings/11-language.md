@@ -1,26 +1,40 @@
 ---
-title: Language
-description: "Use AntiGem in your language: languages made by the community, your own translation, and AI agents that translate the app for you."
-updated: 2.0.5
+title: "Change the app or reply language"
+sidebar: "Languages"
+description: "Install a translation, edit a personal copy and choose the language an agent should answer in."
+updated: 3.0.0-beta.11
 ---
 
-Every text in the app can be translated. The app itself ships only English; every other language is made by the people who use AntiGem and downloaded from the [AntiGem Languages](https://github.com/antigem/antigem_languages) repository, so a language can be added or fixed at any time without a new app version.
+Open **Settings → Languages**. There are three separate choices. The interface language changes buttons and search. **AI replies** adds a language instruction to chat. Voice recognition uses the speech service and its own language list.
 
-**Where:** ☰ → **Settings** → **Language**
+## Use a community translation
 
-## Use a language
+1. Open **Download more languages**. Connect to the internet and pick a compatible translation. Review how many strings are translated.
+2. Select **Use**. Open a familiar screen and try Settings search in the new language. English is built in if you want to switch back.
+3. If an entry is outdated, check for a newer translation. Missing text can fall back to the built-in language.
 
-Tap **Get more languages**, then **Download** on the language you want. The app switches at once, with no restart. Each language shows who made it, and updates arrive in the app.
+## Make corrections
 
-AI agents also answer in your language when you pick one.
+Open the translation and choose **Duplicate** before editing a community copy. Under **Language texts** search for a visible word, edit its translation and check it in the app. Preserve placeholders such as `{name}` exactly. Use **Save to a file** before deleting or replacing a copy.
 
-## Make or fix a language
+Use **Create or import** to start a language or import a compatible file or clipboard copy. Save to a file when the translation is too large for the clipboard. To translate with an agent, enable the **Language** MCP preset in its own settings. Review a few translations first, especially confirmations, file names and destructive actions.
 
-- **Make your own**: start a new language, or duplicate a downloaded one (downloaded languages can't be edited, so an update never overwrites your changes). Edit its texts, and import, export or share language files.
-- **Let an AI agent translate it**: add the **Language** preset to an agent's MCP servers and ask it to translate the app. You watch the app change while it works.
-- **Share it with everyone**: **Send to the community** in the language's ⋮ menu, or follow the guide in the AntiGem Languages repository.
+<!-- release reference -->
 
-:::cards
-- [Appearance](./03-appearance.md) — Themes, text size and more.
-- [Built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md) — The presets agents can use.
-:::
+## On the main page
+
+- **AI replies** — The language agents write to you in. It is added to the app context of every chat, for every agent and Jarvis.
+
+## Create or import
+
+**On this screen** Import · New language
+
+- **Translate with AI** — Turn on the Language MCP server for your agent (its MCP settings → Language), then ask it to translate. The app changes on screen while it works.
+
+## Download more languages
+
+- **Download more languages** — Community translations come from GitHub. To edit a downloaded language, duplicate it first.
+
+## Language texts
+
+Every text of the app with its translation

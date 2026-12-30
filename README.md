@@ -118,3 +118,7 @@ Every Android help article is authored in Markdown. To show one article without 
 For a custom reader, the production build publishes [docs/manifest.json](https://antigem.github.io/docs/manifest.json). Each article has a stable slug, section, title, heading IDs, page URL and Markdown path. Resolve the URL and path against the deployment root. Relative Markdown links use the source file's directory. For a screenshot like `/screens/example.webp`, use `screens/480/example.webp` or `screens/960/example.webp` relative to the deployment root. The source supports front matter and the containers in the Markdown guide. Use the article view if you need the same rendering and interactive image controls as the website.
 
 Search loads article text only when opened. Include visible labels and likely symptom wording in the relevant section so a search can link directly to it.
+
+### Settings reference
+
+The walkthroughs above each release reference are hand-written. Refresh the label lists from a matching copy of the Android guide with `node scripts/settings.mjs ../antiGem/app-guide/beta/references/settings.md`. Read the visibility rules in the script before changing editions. Content below the release marker is replaced. Keep explanations and screenshots above it. Device, host and agent choices can change which rows appear together.
