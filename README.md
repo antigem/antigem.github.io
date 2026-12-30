@@ -1,4 +1,6 @@
 # AntiGem website
+[Android documentation plan and release coverage](DOCS-PLAN.md)
+
 
 The website of [AntiGem](https://github.com/antigem/antigem): home page, showcase, how it works, and the docs. Built with [SolidJS](https://solidjs.com) and Vite.
 
