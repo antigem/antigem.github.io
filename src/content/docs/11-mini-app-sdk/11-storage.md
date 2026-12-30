@@ -1,8 +1,12 @@
 ---
-title: "Storage"
-description: "A mini app keeps its data natively, outside the WebView: `localStorage`, `sessionStorage` and `AntiGem.storage` live in a native key-value store, IndexedDB is stored in SQLite, cookies are in the app's own persistent…"
-updated: 2.0.4-beta.2
+title: "Store Mini App data"
+sidebar: "Storage and IndexedDB"
+description: "Choose between key-value storage, IndexedDB, files and cookies. Understand persistence, storage events, quotas and cleanup."
+updated: 3.0.0-beta.11
 ---
+
+Use `AntiGem.storage` for a small JSON preference. For larger structured collections, use IndexedDB. Use [files](./12-files.md) for images, documents and other binary data.
+
 A mini app keeps its data natively, outside the WebView: `localStorage`, `sessionStorage` and `AntiGem.storage` live
 in a native key-value store, IndexedDB is stored in SQLite, cookies are in the app's own persistent jar, and files go
 in the app's private `data/` folder (see [files](./12-files.md)). None of this needs a permission. Each app's data is

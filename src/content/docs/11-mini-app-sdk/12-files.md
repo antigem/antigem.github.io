@@ -1,8 +1,12 @@
 ---
-title: "Files"
-description: "`AntiGem.fs` reads and writes real files natively."
-updated: 2.0.4-beta.2
+title: "Read, write and pick local files"
+sidebar: "Files and folders"
+description: "Use AntiGem.fs to work with private files, picked folders, file URLs and content shared by other apps."
+updated: 3.0.0-beta.11
 ---
+
+Start with the private `data/` directory. For one file chosen by the user, use `AntiGem.fs.pick()`. Ask for a folder only when later access to the originals is necessary.
+
 `AntiGem.fs` reads and writes real files natively. Every app has a private `data/` folder it may always use. Folders
 outside it (shared storage like `/sdcard/Download`, the AntiGem home `~/`) are reachable only when the manifest
 declares them and the user grants them, or when the user picks a folder at runtime. Every path is checked natively,
@@ -27,12 +31,12 @@ reported back as its real path, `/storage/emulated/0/…`.
 The same forms (`app:<id>/…` included) work for `AntiGem.ui.viewMedia` items and for notification images (`icon`,
 `smallIcon`, `image`), with the same checks.
 
-Never reachable, whatever is granted:
+AntiGem applies additional restrictions to these locations.
 
 - AntiGem's own folder `~/.antigem/` (settings, the browser profile, uploads, other apps' data; only the `data/`
   folders of the app's shared group are reachable) and every app's code (`~/mini-apps/`),
 - hidden folders directly in home (`~/.ssh`, `~/.codex`, …), unless the manifest declares that folder or one inside
-  it, for example `{ "path": "~/.gemini", "access": "read" }`, and the user grants it. "All files" and picked folders
+  it and the user grants the narrow declaration. "All files" and picked folders
   never open them. Apps not signed with the official AntiGem mini apps key need the typed confirmation for these,
 - anything outside AntiGem's home and the phone's shared storage (`/storage/emulated/0`), such as system folders or a
   removable SD card.
@@ -132,7 +136,7 @@ granted folder itself, home and `/sdcard` (`NotAllowedError`).
 - `delete(path, {recursive: true})` removes links inside the folder, never what they point to.
 - `move` across storages skips symlinks when it copies.
 
-## Showing files: AntiGem.fs.url()
+## Display files with AntiGem.fs.url()
 
 `AntiGem.fs.url(path, {thumb?})` returns a same-origin URL (synchronously) that streams the file natively. Use it in
 `<img>`, `<video>`, `<audio>`, CSS, or `fetch()`.
@@ -157,6 +161,8 @@ const blob = await (await fetch(AntiGem.fs.url('data/report.pdf'))).blob();
 - Thumbnails are cached in the app's data folder (`thumbs/`), keyed by file, size, modification time and thumbnail
   size. They are cheap to request again.
 - Workers have `url(path, {thumb?})` too.
+
+For a PDF or audio file, use [`AntiGem.ui.viewFile`](./14-ui.md#preview-a-pdf-or-play-audio) with a local path directly from a tap. For a reviewed chat attachment, use [`AntiGem.chat.draft`](./20-chat.md). A file URL cannot substitute for a path in either call.
 
 ## Picking files
 

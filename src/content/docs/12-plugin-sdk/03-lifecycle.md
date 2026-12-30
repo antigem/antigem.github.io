@@ -1,8 +1,14 @@
 ---
-title: "Packages, identity and lifecycle"
-description: "Do not depend on unlisted manifest keys."
-updated: 2.0.4-beta.2
+title: "Package a plugin and manage its worker"
+sidebar: "Packages and lifecycle"
+description: "Understand manifest fields, plugin identities, file layout, activation, reloads, data persistence and content scripts."
+updated: 3.0.0-beta.11
 ---
+
+A plugin ZIP packages a manifest with its worker, dependencies and optional skill files. Choose a stable ID and version before distribution. The extension host runs the enabled worker and registers its tools with AntiGem.
+
+Start with the [Hello MCP example](./01-overview.md). For local runs, make sure Node.js is available in AntiGem's Linux environment. For remote server mode, verify the connected bridge and server-side Node.js installation. Only install trusted code. The worker can start before a tool call.
+
 ## Manifest contract
 
 | Field | Contract |
@@ -27,39 +33,33 @@ Do not depend on unlisted manifest keys. CRX signatures, extension-store updates
 
 The app owns and supplies the extension runtime. Extension authors do not need to distribute, import or edit its implementation files.
 
-The bundled Flow package comes from `extensions/google-flow/`. Installed ZIPs go to local terminal home `~/extensions/<folder>`. Directory discovery order is:
+The active bridge installs managed plugins under `~/extensions/<folder>`. It keeps developer drafts under `~/extension-projects/<project_id>/src`. The active host's home folder can differ from a PC editor's working directory. When both a managed and a bundled copy exist, the managed installation takes priority. A shared Android downloads folder is for transferring an archive. Placing files there doesn't activate a worker.
 
-1. `~/extensions`
-2. `<projects>/antiGem/extensions` when present
-3. private `files/extensions`
-4. bundled private `files/browser-extensions`
-5. `/sdcard/antiGem/extensions` when present
+**Settings → Extensions → App plugins → Add ZIP** reviews a package. Enabled installations need user approval for their files. A new folder or changed files outside the normal installation process can appear as **Not approved** and stay off. Inspect the changes before enabling them.
 
-The first manifest with a given ID wins. A home package can override a bundled package without modifying the APK. The per-root `extensions.json` file stores disabled IDs. The host's private `.antigem-state/<ID>.json` stores `local`, locally persisted `sync`, version and alarms. Folder renaming does not change the ID or state filename.
+Worker state is associated with the stable plugin ID. Persistent `chrome.storage.local`, locally persisted `sync` values and alarms survive reloads. A folder rename keeps the stable ID. **Update ZIP** preserves the selected installation's identity, stored state and enabled state. **Install as new** creates a separate ID and requires a separate agent connection.
 
-ZIP extraction rejects traversal, absolute/drive paths, canonical duplicates and ambiguous enclosing packages. Limits: 5,000 entries, 32 MiB per unpacked file, 128 MiB total. Installation validates the manifest and background files before replacing a package. An enabled replacement must load successfully; otherwise the previous files and worker are restored. Updating a disabled package validates its package but does not execute its worker until enabled.
-
-**Rename folder** changes the actual managed directory, not the manifest's display name or stable ID. A bundled/read-only-root extension is copied into the managed home directory as an override. Existing MCP URLs remain valid. **Update ZIP** preserves the selected extension's ID even if the downloaded manifest uses another ID. It preserves local/sync storage and enabled state. **Refresh** discovers folders and reconciles enabled workers; use **Reload** after changing files in an existing folder.
+An archive may have at most 5,000 entries, 32 MiB per unpacked file and 128 MiB in total. Use relative paths and one unambiguous manifest root. Traversal, absolute paths, drive paths and duplicate canonical names are rejected. AntiGem checks the manifest and background files. If an enabled replacement fails to load, the older files and worker are restored. A disabled package waits until enabled for execution.
 
 ## App and worker lifecycle
 
-1. App initialization copies the bundled runtime and starts one Node host on loopback port 8867 (the phone-tools port + 100; 8868 in the debug build). A healthy existing host is reused. The host is tied to the parent app process.
-2. Enabled workers load immediately, before an MCP call. Top-level code, timers and lifecycle listeners can run. `onInstalled` fires for a new ID or changed manifest version; `onStartup` fires on each load in this implementation.
-3. The host polls native tabs about every 300 ms. Tab events can fire without MCP. Declarative/dynamic content scripts can run on matching pages without MCP. Plain workers with no such scripts do not automatically inject page code.
-4. The bundled Flow worker has no declarative content scripts or startup generation. Opening the browser alone does not configure Flow or submit a prompt. Its helper is installed lazily by a Flow tool call.
-5. A scoped MCP call is delivered to the selected background worker as `{type:"mcp_tool_call",tool,args}`. It may query tabs, inject code, use storage, make network requests and return results.
-6. Disable/unload removes that worker's tool registry, timers, ports and content contexts, cancels future content registrations and releases automation ownership. It cannot undo arbitrary DOM changes, network requests or generation already accepted by a website.
-7. Reload/update replaces the worker and its contexts. JavaScript variables and session storage reset; durable storage stays. Jobs held in worker memory must be polled to completion before reloading if their results are needed.
+1. AntiGem starts or reuses a Node.js plugin host. In phone mode the host is tied to the Android app process. In server mode it can run on the connected server through the authorized connection.
+2. An enabled worker loads immediately. Top-level code, timers and listeners can run before a tool request. `runtime.onInstalled` fires on a new ID or changed version. `runtime.onStartup` runs on each worker load.
+3. The host polls browser tabs at approximately 300 ms intervals. Registered content scripts can run on matching pages without an MCP call.
+4. A tool call arrives as `{type:"mcp_tool_call", tool, args}`. The worker should validate arguments, perform the authorized action and return a result.
+5. **Refresh** checks installed entries and their enabled state. **Reload** restarts the installed worker after a code change. Updating the source draft still requires installing its new package.
+6. Disabling or unloading removes registrations, timers, ports and active contexts. Reloads reset worker variables and session storage. Keep recoverable job state in durable storage before restarting.
+7. Stopping a worker cannot reverse completed web requests, file changes or actions already accepted by a site.
 
-A worker remains alive while the host does; it does not use Chrome's idle service-worker suspension model. Android process/background restrictions still apply. Alarms do not wake a stopped app. Repeating alarms resume from persisted schedules when the worker loads.
+Workers stay available while the host runs. Android can stop a background process. Plugin alarms cannot wake a stopped application. Persisted schedules can resume when the worker loads.
 
 ## JavaScript environment
 
-Workers have `chrome`, `browser` (same object), `self`, `globalThis`, `console`, timers, `fetch`, URL utilities, TextEncoder/Decoder, Blob, FormData, Request/Response/Headers, AbortController/Signal, Web Crypto, performance, structuredClone, atob/btoa, Event/EventTarget/MessageEvent, navigator and location. WebSocket is present only if the embedded Node version provides it. It is a WebSocket **client**, not a listening server.
+Workers have `chrome`, `browser` (same object), `self`, `globalThis`, `console`, timers, `fetch`, URL utilities, TextEncoder/Decoder, Blob, FormData, Request/Response/Headers, AbortController/Signal, Web Crypto, performance, structuredClone, atob/btoa, Event/EventTarget/MessageEvent, navigator and location. WebSocket is present only if the embedded Node version provides it. It provides outgoing WebSocket connections only.
 
 No worker DOM, window, document, localStorage, IndexedDB, Node `require`, `process`, arbitrary built-in module imports or Node HTTP/TCP listen APIs are provided. Use `chrome.storage` instead of localStorage. Package dependencies as relative files. Static ES imports must be relative and stay in the package; dynamic relative imports and classic `importScripts(...relativeFiles)` use the same package boundary. Module initialization is limited to ten seconds of synchronous VM execution. Async page/API operations have their own deadlines.
 
-This compatibility VM is for user-installed code and is not a hardened hostile-code sandbox. File privileges and website access should be declared deliberately. `fetch` is the Node host's network fetch and does not automatically inherit WebView cookies or enforce manifest host patterns; perform authenticated website fetches inside a permitted page when that is needed.
+Install code only from trusted sources. The worker compatibility environment cannot safely isolate a malicious plugin. File privileges and website access should be declared deliberately. `fetch` is the Node host's network fetch and does not automatically inherit WebView cookies or enforce manifest host patterns; perform authenticated website fetches inside a permitted page when that is needed.
 
 ## Content scripts
 

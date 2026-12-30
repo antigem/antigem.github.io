@@ -1,9 +1,13 @@
 ---
-title: "Shared data (`shared_id`)"
-description: "Apps of one developer can share files, like Android apps with the same `sharedUserId`."
-updated: 2.0.4-beta.2
+title: "Share files between your Mini Apps"
+sidebar: "Shared data"
+description: "Use shared_id with compatible signing identities and app paths. Check what other members can change and what happens on removal."
+updated: 3.0.0-beta.11
 ---
-Apps of one developer can share files, like Android apps with the same `sharedUserId`. Give each app the same `"shared_id"` in its manifest and each can read and write the others' `data/` folder through `app:<id>/…` paths, without a permission prompt. Sharing is limited on purpose: installed apps share only with installed apps signed with the same key, development apps only with development apps, and only the `data/` folder is shared.
+
+Mini Apps that belong to the same developer can share files in their private `data/` directories. Use the same `shared_id` for related apps only. A data group permits **both reading and writing**. Keep unrelated projects in separate groups.
+
+For installations, check that every member uses the same signing key. Development folders can share with eligible development folders. A signed app cannot join a development copy's group.
 
 ## Declaring it
 
@@ -76,7 +80,7 @@ const shared = (await AntiGem.fs.folders()).filter(f => f.source === 'shared');
 
 The list is current: an app that was just installed or deleted appears or disappears on the next call.
 
-## Example: a suite with a common inbox
+## Build a shared inbox
 
 Notes collects items, Tasks drops new ones into Notes' inbox.
 

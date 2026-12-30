@@ -1,166 +1,101 @@
 ---
-title: "Mini Apps"
-description: "Small apps made of HTML and JavaScript that AntiGem runs like real Android apps: the Mini Apps screen, installing .agapp files, permissions, App info, updates, Developer mode and where data lives."
-updated: 2.0.4-beta.2
+title: Install, use and manage Mini Apps
+sidebar: Mini Apps
+description: Find a Mini App, install a signed package, control its access, review a chat request and fix a missing app or delayed reminder.
+updated: 3.0.0-beta.11
 ---
 
-A **mini app** is a small app made of HTML, CSS and JavaScript that AntiGem opens full screen, like a real Android app. It gets its own card in Android's recent apps, its own home-screen icon if you want one, native screens and dialogs, storage, files, notifications and reminders. Agents build them on the phone in minutes, and finished apps are shared as signed `.agapp` files that install and update like APKs.
+A **Mini App** is a small app that runs inside AntiGem on Android. It can have its own home-screen icon, Recents card, saved data and reminders. Open the chat sidebar and tap **Mini Apps**, the grid icon.
 
-This page is about using mini apps. To build them, see [Build mini apps](../10-developers/01-build-mini-apps.md), or the guide [Make a mini app and share it](../07-guides/17-make-a-mini-app.md).
+An **.agapp** file is a Mini App package. Open it with AntiGem's installer. You need AntiGem on the receiving phone. To make your own, follow [Build and share a Mini App](/docs/guides/make-a-mini-app/).
 
-**Where:** the drawer (**☰**, top left) → the **Mini Apps** icon in the bottom bar.
+## Find an app in the catalog
 
-## How it works
+1. In **Mini Apps**, tap the storefront icon, **Get apps**. An empty grid can also offer a **Get apps** button.
+2. In **Get mini apps**, read the description, developer and requested access. **Open** launches an existing app. **Update** offers a newer release.
+3. Tap **Install** for the one you want. Wait for the download and package check.
+4. Review the name, version, **Signed by** developer, key fingerprint and permissions. A signature lets AntiGem recognize the same signing key on later updates. Decide whether you trust the author and the requested access before installing.
+5. Confirm **Install**. When **App installed** appears, choose **Open** or **Done**. The app now appears in the Mini Apps grid.
 
-- **Two kinds of apps.**
-  - **Installed apps** come from a signed `.agapp` package. Their code is kept read-only in AntiGem's private storage, and every file is checked against the developer's signature each time it loads. They always run.
-  - **Development apps** are folders in `~/mini-apps/` that an agent (or you) is still working on. They aren't signed, they reload as you edit them, and they only run with [Developer mode](#developer-mode) on. They have a **DEV** label.
-- **Permissions like a small Android.** An app can only use what it declared, and you allow or deny each permission. See [Permissions](#permissions).
-- **Each app is its own window.** It has its own card in recent apps with its name, icon and color, and a splash screen.
-- **Its data is separate from its code.** Updating or replacing an app never touches its data.
+If the catalog offers **Replace**, a development folder on this phone already uses the app ID. **Delete and install** removes the development folder and risks losing its data. Cancel and back up your work first.
 
-## The Mini Apps screen
+## Install a file someone sent you
 
-A grid of your apps. Tap one to open it. **Long-press** one for its [App info](#app-info).
+Choose the route that matches what you received.
 
-Under each icon: the version (installed apps), **DEV · <version>** (development apps), or a red **modified** (an installed app whose files were changed; see [Troubleshooting](#troubleshooting)). Dimmed icons can't run right now.
+| You have | What to do |
+| --- | --- |
+| An `.agapp` file in Downloads | In **Mini Apps**, tap the install icon, **Install or update an app (.agapp) → Install from a file**. Pick the package. |
+| A package in a message or another Android app | Tap the file and choose **Mini app installer** or **AntiGem**. You can also share the package to **Mini app**. |
+| A file in AntiGem's file explorer | Open it and choose **Install mini app**. |
+| A download link | Choose **Install from a link**, paste the direct HTTPS URL to the package and tap **Download**. A website with a download button is a different URL from the file itself. |
 
-The top bar, right side:
+Read the same install review as for the catalog. If the installer warns about leftover data, a fresh installation will clear it. Save anything important before proceeding. A ZIP of source files, a developer key backup and an Android APK cannot be used as a Mini App package.
 
-- **Get apps** (the shop icon): the AntiGem mini app catalog. See [Get apps](#get-apps).
-- **Developer mode** (`</>`): turns development apps on or off. See [Developer mode](#developer-mode).
-- **Install or update an app (.agapp)** (the install icon): **Install from a file** or **Install from a link**.
-- **Developer key** (the key icon): for people who sign their own apps. See [Build mini apps](../10-developers/01-build-mini-apps.md).
-- **Refresh**: read the list again.
+## Open an app and review its permissions
 
-With no apps it says **No mini apps yet**, with **Get apps**, and suggests asking an agent: "make me a habit tracker mini app".
+Tap the app icon. When it asks for access, check each switch. For example, a weather app might need one website. It can usually show today's weather without access to every folder on your phone.
 
-## Get apps
+- Choose only the access you trust and tap **Continue**. A single later request may offer **Allow** or **Don't allow**.
+- A **Required** permission must be granted for that app to run. If you decline, use **Review permissions** later or leave it closed.
+- Read folder paths and access levels. A write grant can allow changing or deleting files. Broad or sensitive access can require typing a confirmation phrase.
+- A camera, microphone or notification feature may also require Android's own permission for AntiGem.
+- Check any **Shared data** notice. Eligible apps in the same group can read and change one another's shared files.
+- For actions using AntiGem tools, inspect the server, tool and arguments before approving. Prefer a one-time **Allow** for actions you want to review again.
 
-**Get apps** (**Get mini apps**) lists the apps published in AntiGem's mini app repository on GitHub. Each shows its developer, version, size and what it **Asks for**, with **Install**, **Update** or **Open**. Installing goes through the normal install screen, after the download is checked against the catalog. The icon at the top opens the repository on GitHub.
+To revisit decisions, long-press the icon in **Mini Apps** and open **App info**. Change individual switches, remove a directory under **Folders you picked** or use **Reset permissions** to ask again. **Ask before each call** adds a separate check when a tool runs.
 
-If you have a development copy with the same id, the button is **Replace**: it asks **Replace the development copy?**, then deletes that folder and its data and installs the published app.
+## Review requests to use a chat
 
-## Install an app
+A Mini App can ask for two separate capabilities. You choose what crosses each boundary.
 
-You can install an `.agapp` file the way you install an APK:
+### Prepare chat drafts
 
-- **Tap the file** in a messaging app, email, a file manager or your browser's downloads, and pick **Mini app installer** (or **AntiGem**).
-- **Share** the file to AntiGem.
-- In AntiGem's **Files**: tap the file → **Install mini app** ("Check the developer's signature, then install or update").
-- **Mini Apps → Install or update an app (.agapp)** → **Install from a file**, or **Install from a link** ("An https:// link to an .agapp file (a release page download, your server, a cloud drive's direct link)") → **Download**.
+1. Tap the Mini App's action. Review the proposed message and file names.
+2. Tap **Choose chat** and pick the intended conversation. Choosing a destination can start copying attachments to that host.
+3. Check the message and attachment chips in AntiGem. Edit or remove anything you don't want, then send it yourself. Handing off a draft doesn't send a message automatically.
 
-Links must be `https://`. Files over 100 MB are refused.
+### Request an agent reply
 
-### The install screen
+1. First open a supported existing Antigravity hub, Claude Code, OpenCode or Codex conversation. For Codex, close an open side conversation before trying a Mini App question.
+2. Return to the Mini App and tap its question action. Read the agent, model, chat and prompt. **Ask once** can use paid model credits. Cancel if it points to the wrong chat.
+3. Keep the page visible while the agent answers. Review the returned text. Tap **Share reply** only if that content is safe for the Mini App. Cancel to withhold it. Cancelling can't undo model usage already incurred.
 
-AntiGem checks the package's signature first, then shows what will happen:
+The question asks for text. If you want the agent to use tools, change files or work with attachments, choose a reviewed draft. Codex stops its temporary read-only request if the task needs approval. See [Chat API and limits](/docs/mini-app-sdk/chat/).
 
-| Screen | When | What happens |
-| :--- | :--- | :--- |
-| **Install <name>?** | A new app. | "A new app from this developer. Only packages signed with the same key can update it." It lists the permissions it will ask for. |
-| **Update <name>?** | Same developer, newer version. | "Same developer as the installed version. Its data and permissions are kept." New permissions are listed. |
-| **Reinstall <name>?** | Same developer, same version. | Files replaced, data and permissions kept. |
-| **Go back to an older <name>?** | Same developer, older version. | The red **Downgrade** button installs it. Its data is kept. |
+## Pin an app or share it
 
-The screen always shows **Signed by <developer>**, the developer's **Key** (a short fingerprint like `AB12:CD34:EF56:7890`) and the version. After installing: **App installed.** or **App updated.**, with **Open** and **Done**.
+Long-press the app in the grid and choose **Add to home screen**, then confirm with your launcher. A running app can also appear in Android's Recents. To add several apps to one widget, add the **Quick actions** widget through your launcher, choose the apps and resize the widget. A shortcut opens an app without granting extra permissions.
 
-### Updates and the developer key check
+For a signed app, use **App info → Share app**. This shares the saved signed package. Personal data such as your saved checklist is separate. For a **DEV** app, use [Export signed package](/docs/guides/make-a-mini-app/) after setting up your developer key.
 
-An installed app can only be updated by a package signed with **the same developer key**. This keeps anyone else from replacing an app you trust with their own. A package from another developer is refused: "This package is signed by a different developer than the installed …". Only the original developer can update it; if you trust the new one, uninstall the old app first (its data is deleted).
+To share ordinary text, links or files **into** a Mini App, use Android's Share action and choose **Mini app**. Only running-capable apps that accept this kind of content appear. An `.agapp` package goes to the installer.
 
-To update an app, open the newer package the same way you installed it. The installer shows **Update**.
+## Update or remove a Mini App
 
-## Permissions
+A matching app ID and signing key let AntiGem propose **Update** for a higher version or **Reinstall** for the same version. Review newly requested permissions on the next opening. **Downgrade** installs an older version. Preserve important data first, especially if its format might have changed.
 
-Each app lists what it may use. On its first launch, a dialog **<App> wants to** lists them, each with a switch ("You can change these later in App info."). Tap **Continue**, or **Deny all**. Later, an app can ask for one with **Allow <App> to use this?** (**Allow** / **Don't allow**).
+Open **App info** and review the action you need.
 
-| Permission | What it allows |
-| :--- | :--- |
-| **Internet** | Connect to the listed websites, or to any website (with a warning) |
-| **Local servers** | Servers running on this phone |
-| **Folder <path>** | One folder of your storage: "Read only", "Write (not read)" or "Read and change" |
-| **All files** | All your shared storage and home folder (a warning, and you must type to confirm) |
-| **Notifications** | Show notifications and set reminders |
-| **Run in the background** | "Do tasks while closed, up to 48 times a day" |
-| **Clipboard** | Read your clipboard |
-| **Camera**, **Microphone** | Use them (with a warning) |
-| **AntiGem tools: <server>** | Use one of AntiGem's MCP servers, for example your notes |
+| Action | Effect |
+| --- | --- |
+| Reset permissions | Forget permission decisions. The app can ask again. |
+| Clear data | Delete the Mini App's storage, databases, files and logs while leaving the app installed. |
+| Uninstall | Remove the installed Mini App and its data, tasks, notifications and reminders. Back up any needed data first. |
 
-An app needs no permission for its own storage, dialogs, writing to the clipboard and sharing text.
-
-Some permissions can be **required**: "Required: the app won't open without it". If one is off, the app shows **<App> can't run without** and the missing ones, with **Review permissions** and **Close**.
-
-### What a mini app can never reach
-
-Whatever you allow, a mini app can never read other mini apps' code or data, AntiGem's own folder (`~/.antigem`, with your settings and the browser profile), hidden folders like `~/.ssh` or `~/.claude` (unless it declares one and you allow it), AntiGem's private files, or AntiGem's own local servers.
-
-## App info
-
-**Long-press** an app in Mini Apps. (In a development app, also through the developer bubble → **App info & permissions**.) It shows the name, version and id, the description, and:
-
-- **Permissions**: one switch per permission. Required ones are marked **Required**; turning one off asks first (**<App> needs this**). **Folders you picked** lists folders the app was given, with **Remove**. An app without permissions says "This app asks for no permissions. It can only use its own storage."
-- **Storage**: where its code and data are.
-- **Clear data** (**Clear <name>'s data?**): "Its storage, databases, files and logs are deleted. The app itself stays." Its permissions are kept.
-- **Reset permissions**: forgets every decision and picked folder. The app asks again next time. Its data stays.
-- **Add to home screen**: puts the app's own icon on your home screen.
-- **Share app** (installed apps): sends the exact signed package it was installed from, as `<Name>-<version>.agapp`.
-- **Uninstall** (installed apps): see below.
-- **Export signed package** (development apps): for developers, see [Build mini apps](../10-developers/01-build-mini-apps.md).
-
-## Developer mode
-
-**Mini Apps → `</>`** (**Developer mode**). It decides whether development apps can run. **Default:** on in the beta.
-
-- **On:** "Developer mode on: development apps run, with developer tools". Development apps open with a developer bubble.
-- **Off:** "Developer mode off: only installed (signed) apps run". Development apps are dimmed, and opening one explains that it only runs with Developer mode on. Their background tasks don't run.
-
-Turn it off if you only use apps from others and don't build your own.
-
-## Uninstall
-
-- **Installed apps:** App info → **Uninstall** → **Uninstall <name>?** "The app and all its data (storage, files, reminders, background tasks, notifications) are removed." Its permissions and home-screen icon go too.
-- **Development apps:** delete the app's folder in `~/mini-apps` (in Files or the terminal). Its data stays until you use **Clear data** first.
-
-## Where things live
-
-| What | Where |
-| :--- | :--- |
-| Development apps | `~/mini-apps/<folder>/` |
-| Installed apps' code | AntiGem's private storage (read-only) |
-| Every app's data | `~/.antigem/mini-apps/<id>/` |
-| Packages exported from the phone | `~/mini-apps-dist/` |
-| Developer key backups | `Download/AntiGem/antigem-key-*.agkey` |
+A development app is an editable folder marked **DEV**. To hide development access without deleting code, open **Mini Apps → `</>`** and turn off **Developer mode**. The folder stays on disk, but the app and its background tasks cannot run. Signed apps work independently of this setting.
 
 ## Troubleshooting
 
-:::details An app is marked "modified" and won't open
-Its files were changed after it was installed, so they are no longer the ones the developer signed. Uninstall it and install it again from its developer.
-:::
+| Symptom | First checks |
+| --- | --- |
+| Empty grid or catalog error | Tap **Refresh**. Open **Get apps** and use **Try again** when connected. You can also install a trusted `.agapp` file. |
+| Can't install | Check the complete download, direct HTTPS link, package size and developer fingerprint. Files over 100 MB are refused. Obtain a fresh signed package from the author. |
+| Different developer | Verify the source. Ask for an update signed with the original key. Uninstalling to replace it would erase its data. |
+| Modified | The installed files failed an integrity check. Stop using the copy and obtain the original signed release. Preserve any recoverable data before removal. |
+| A DEV app is dimmed | Check **Developer mode**. Read any folder or duplicate ID warnings in the grid. |
+| Reminder is late | In **App info → Background**, check the next reminder. If shown, **Fix** opens Android's alarms and reminders setting. Also check notification permissions. |
+| A background task didn't run | Inspect its last result, run count, required permissions and battery restrictions. **Run now** really runs the task. Use it only when the task is safe to repeat. |
+| A question fails or times out | Stay on the same page with one active request. Check the account, current chat and permissions. The time limit is two minutes and each app can make five approved requests per ten minutes. |
 
-:::details A DEV app won't open
-Development apps only run with **Developer mode** on: tap `</>` in Mini Apps.
-:::
-
-:::details "<App> can't run without …"
-A permission the app needs is off. Tap **Review permissions** and allow it, or long-press the app → App info → **Permissions**.
-:::
-
-:::details The install is refused: "signed by a different developer"
-Only the original developer can update an installed app. If you trust the new package, uninstall the installed app first (its data is deleted), then install.
-:::
-
-:::details "Can't install"
-The package failed the signature check, is broken, or is over 100 MB. Get it again from its developer. A link must start with `https://`.
-:::
-
-:::details Reminders or notifications come late or silent
-Android limits apps in the background. Remove AntiGem's battery limits (see [Running in the background](../03-using-the-app/11-background-and-notifications.md)) and check the app's **Notifications** permission.
-:::
-
-:::cards
-- [Make a mini app and share it](../07-guides/17-make-a-mini-app.md) — Have an agent build one.
-- [Build mini apps](../10-developers/01-build-mini-apps.md) — The SDK, manifest, signing and publishing.
-- [Files and notes](../03-using-the-app/09-files-and-notes.md) — Open .agapp files from Files.
-- [Built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md) — The tools mini apps can ask for.
-:::
+For folder, manifest and developer errors, see [Mini App troubleshooting](/docs/mini-app-sdk/troubleshooting/).

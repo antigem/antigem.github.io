@@ -1,17 +1,24 @@
 ---
-title: "Create extensions through the developer MCP"
-description: "Add Custom AntiGem Plugin Developer from the app's MCP presets once."
-updated: 2.0.4-beta.2
+title: "Build and inspect plugins through MCP"
+sidebar: "Developer MCP"
+description: "Create a draft, read the bundled SDK, package files, request an install, exercise tools and collect worker errors."
+updated: 3.0.0-beta.11
 ---
-Add **Custom AntiGem Plugin Developer** from the app's MCP presets once. The model can then retrieve this SDK, create/edit draft files, package, install/update, enable/disable, reload, test and inspect logs through MCP. It does not need the app source tree or a separate Terminal MCP for a basic extension.
 
-The developer server is separate from each extension's normal MCP server. Its endpoint is `http://127.0.0.1:8767/extension_developer` in AntiGem (8768 in the debug build), with the app's `X-Device-Id` header. The preset supplies these values; other app variants use their own local bridge port. It exposes only the developer tools listed below, not all installed extension tools.
+Use **Plugin Developer** when a coding agent needs to create or inspect an AntiGem plugin. The finished plugin has its own **Custom Plugin MCP** entry. Enabling the authoring tools doesn't expose all installed plugin tools to the agent.
+
+## Connect an authoring agent
+
+1. Open **Settings → Agents** and choose your coding agent. Check the host first. Draft files are handled by the active IDE bridge. For phone development, finish local Linux setup with Node.js available. For server mode, confirm the server and its plugin host are reachable.
+2. Open **MCP servers**. In **Quick presets**, choose **Plugin Developer**. Antigravity calls this section **Quick Presets & Templates**. Complete **Save** or **Add**. In Claude Code, check that the selected scope includes this project.
+3. Start a new chat. Ask the agent to read the SDK using `webview_extension_docs`. Check the tool result. The documentation is bundled with the app, so reading it doesn't need a running worker.
+4. Before installation, inspect the manifest, site origins and worker code. Plugin installation and updates require approval in AntiGem. Keep the phone available to review the request.
 
 ## Tell the model
 
-> Use Custom AntiGem Plugin Developer MCP to create an extension for: [describe the task and website]. Start by calling webview_extension_docs and reading developer-mcp.md, lifecycle.md and the relevant API reference. Create a draft, implement and validate its tool arguments, write skills/*.md guides for how to use those tools (read skills.md), install it, inspect the registered tools, and test the requested behavior. Use the error logs to fix and update it until it works. Tell me the final extension ID, what it does, and the test results.
+> Use Plugin Developer to create a draft in my active plugin workspace. Read README.md, developer-mcp.md, lifecycle.md and the relevant API reference first. Add a tool that counts the words in a string, validates its input and uses no external services. Show the manifest, worker and skill before requesting installation. After I approve, call the tool with known inputs and report the observed results.
 
-The initial MCP setup is the only manual app configuration needed for this development loop. A model must actually have the developer MCP attached; mentioning its name alone does not connect a server. An installed extension's own MCP can be added later through **Custom AntiGem Plugin MCP → choose extension** for normal use.
+See [the guided word counter](/docs/guides/make-a-plugin/) for concrete inputs and expected outcomes.
 
 ## Complete development loop
 
@@ -20,7 +27,7 @@ The initial MCP setup is the only manual app configuration needed for this devel
 3. Inspect with `webview_extension_read_file({"project_id":"my-helper"})` to list files; supply `path` to read one. Replace/add complete UTF-8 files with `webview_extension_write_files({"project_id":"my-helper","files":[{"path":"worker.js","content":"..."},{"path":"manifest.json","content":"..."}]})`. Include every imported JS module, CSS file, locale or other resource in the draft. Use narrow website permissions and only implemented APIs. There are no popup, toolbar or side-panel interfaces. Add skills in the same draft as `skills/<name>.md` files; see [Add skills](#add-skills) below. Give the plugin an icon (`"icon": "icon.png"` in manifest.json plus the image file; write_files takes UTF-8 text, so use an SVG icon written as text, or ask the user to add a PNG).
 4. Optionally call `webview_extension_package({"project_id":"my-helper"})` for a ZIP to export. Call `webview_extension_install({"project_id":"my-helper"})` to package and install in one step. Installation checks worker startup; a failed enabled update restores the previous installed package/worker. A disabled package is not executed until enabled.
 5. Call `webview_extension_test({"extension_id":"my-helper"})`. It returns discovered tools without invoking them; with skills present, the list includes `get_skills`, `get_skill` and `get_skill_file`. Call `get_skills` to check each skill's name and description came out right. Call again with `tool_name` and `arguments` to actually exercise one tool through the same scoped dispatcher used by the extension's normal MCP.
-6. On failure, call `webview_extension_logs({"extension_id":"my-helper"})`, read/edit the draft, raise `version` in manifest.json (e.g. `1.0.0` → `1.0.1`; optional but shown to users so they know which package they have), then `webview_extension_install({"project_id":"my-helper","extension_id":"my-helper"})`. The second ID selects the existing installation to update and preserves its stable ID, folder, stored data and enabled state. No app restart or manual ZIP picker is required.
+6. On failure, call `webview_extension_logs({"extension_id":"my-helper"})`, read/edit the draft, raise `version` in manifest.json (e.g. `1.0.0` → `1.0.1`; optional but shown to users so they know which package they have), then `webview_extension_install({"project_id":"my-helper","extension_id":"my-helper"})`. The second ID selects the existing installation to update and preserves its stable ID, folder, stored data and enabled state. Keep AntiGem visible for approval. A successful update does not require restarting the whole app.
 7. Repeat tests. Call `webview_extension_set_enabled` to enable/disable. Use `webview_extension_reload` after changing files directly in an installed directory; **reload does not copy draft edits into the installation**. Draft edits require install/update first.
 8. Report the final stable ID, registered tools, skills, test evidence and any remaining limitations. To publish it for others, put the source folder in a GitHub repository as described in [plugin-repository.md](./05-plugin-repository.md). Add the finished extension's own MCP through the chooser when it should be available to the model independently of developer tools.
 
@@ -59,11 +66,11 @@ A tool test is a real call and can perform the operation that tool implements. `
 
 ## Tool reference
 
-[developer-tools.json](https://github.com/santoshkurmi/antigem/blob/standalone/extension_docs/developer-tools.json) contains the exact complete MCP schemas. Tools return text content containing JSON, except a test call with `tool_name`, which forwards the tested extension's MCP content/error result directly.
+[developer-tools.json](https://github.com/antigem/antigem/blob/v3.0.0-beta.11/extension_docs/developer-tools.json) contains the exact complete MCP schemas. Tools return text content containing JSON, except a test call with `tool_name`, which forwards the tested extension's MCP content/error result directly.
 
 | Tool | Inputs and result |
 | --- | --- |
-| `webview_extension_docs` | `path?` defaults README.md; `list_only?`, `offset?`, `limit?` (1–40000, default16000). Returns available `files`, selected `path`, `content`, `total_characters`, `next_offset`. Only bundled SDK files are readable. No Node host is required to read docs. |
+| `webview_extension_docs` | `path?` defaults README.md; `list_only?`, `offset?`, `limit?` (1–40000, default 16,000). Returns available `files`, selected `path`, `content`, `total_characters`, `next_offset`. Only bundled SDK files are readable. No Node host is required to read docs. |
 | `webview_extension_list` | `refresh?` defaults false. Returns installed `extensions` with enabled/loaded state and MCP URL, draft `projects`, and `host_error` if the host cannot be reached. refresh=true reconciles disk and live workers. |
 | `webview_extension_create` | Required `project_id`,`name`; optional `description`,`tool_name` (default hello). Creates a complete template and returns `source_dir`, `suggested_zip_path`, next steps. Existing source folders are never overwritten by create. |
 | `webview_extension_read_file` | Required `project_id`; optional relative `path`,`offset`,`limit`. Omit path to list all source files with byte sizes. Reads UTF-8; offsets count string characters as in docs pagination. |
@@ -74,9 +81,9 @@ A tool test is a real call and can perform the operation that tool implements. `
 | `webview_extension_reload` | Required `extension_id`. Restarts an enabled worker; disabled packages remain disabled. Persistent local/sync storage survives, memory/session/jobs do not. |
 | `webview_extension_rename` | Required `extension_id`,`folder_name`. Renames the installed folder and preserves ID, storage and MCP connection. It does not rename the draft project. |
 | `webview_extension_test` | Required `extension_id`; optional `tool_name`,`arguments`. Omit tool_name for discovery only. With a name, forwards the real tool result, including isError/image content. Disabled/unloaded extensions cannot be called. |
-| `webview_extension_logs` | Optional `extension_id`, `limit` (1–200, default50). Returns matching console/error entries with extension_id, epoch-ms time, level and message, plus retained count/capacity. Host retains the last500 entries globally in memory, each message truncated to8000 characters. Failed worker-start errors are included; logs reset on host restart. |
+| `webview_extension_logs` | Optional `extension_id`, `limit` (1–200, default 50). Returns matching console/error entries with extension_id, epoch-ms time, level and message, plus retained count/capacity. Host retains the last 500 entries globally in memory, each message truncated to 8,000 characters. Failed worker-start errors are included; logs reset on host restart. |
 
-Project IDs use 1–64 letters, numbers, underscores or hyphens. Installed folder names must start with a letter or number; pass folder_name when a project ID does not satisfy that requirement. Draft file paths must be relative, with no empty/. /.. components, drive prefixes or backslashes. Symlink paths are rejected. Package limits: 5000 files, 32 MiB per file, 128 MiB total. Write calls enforce the same byte limits; packaging enforces the whole source tree's limits. Outputs live outside src, so an earlier ZIP is not accidentally included in its replacement.
+Project IDs use 1–64 letters, numbers, underscores or hyphens. Installed folder names must start with a letter or number; pass folder_name when a project ID does not satisfy that requirement. Draft file paths must be relative, with no empty, `.` or `..` components, drive prefixes or backslashes. Symlink paths are rejected. Package limits: 5000 files, 32 MiB per file, 128 MiB total. Write calls enforce the same byte limits; packaging enforces the whole source tree's limits. Outputs live outside src, so an earlier ZIP is not accidentally included in its replacement.
 
 ## Updating and debugging
 
@@ -86,6 +93,6 @@ Calls to reload, update or disable interrupt in-memory work. Generations/network
 
 ## PC development
 
-Without the app source, download the SDK on the phone (**Custom AntiGem Plugins → Repositories → Plugin SDK for PC**) and follow [pc-development.md](./06-pc-development.md). When working in a cloned repository, read `extension_docs/README.md` and follow its links. The normal app runtime sources remain in their existing repository location; no copies are needed in this SDK or in an extension ZIP. The SDK's example files and JSON schemas are already inside this folder.
+Without the app source, download the SDK on the phone (**Settings → Extensions → App plugins → Repositories → For plugin authors → Download plugin SDK ZIP**) and follow [pc-development.md](./06-pc-development.md). When working in a cloned repository, read `extension_docs/README.md` and follow its links. The normal app runtime sources remain in their existing repository location; no copies are needed in this SDK or in an extension ZIP. The SDK's example files and JSON schemas are already inside this folder.
 
-To test PC-authored code on the phone, use an existing ADB/device connection, transfer the ZIP into the phone's terminal home/shared storage, then call install with zip_path. Alternatively use create/write_files through this MCP, which writes directly on the phone. MCP file paths always refer to the phone, not the PC filesystem. The app must be running; an external client needs access to the forwarded bridge port and the correct device header.
+For a local installation, transfer the ZIP to a readable location on the phone or use **Settings → Extensions → App plugins → Add ZIP**. In server mode, ensure the ZIP or draft is accessible from the active bridge. Keep private headers and connection URLs out of logs and chat messages.

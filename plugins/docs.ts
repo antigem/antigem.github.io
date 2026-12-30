@@ -270,6 +270,7 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
         // Send old shared URLs to the corresponding visible choice or setup page.
         for (const [old, current] of Object.entries({
           'agents/deepseek-harness': 'agents/overview',
+          'plugin-sdk/google-flow': 'plugin-sdk/overview',
           'power-features/android-development': 'settings/device-tools',
           'guides/build-an-apk': 'guides/build-a-web-app',
         })) {

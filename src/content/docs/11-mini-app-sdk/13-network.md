@@ -1,8 +1,12 @@
 ---
-title: "Network"
-description: "A mini app page can only connect to its own origin by itself (a strict Content Security Policy)."
-updated: 2.0.4-beta.2
+title: "Connect a Mini App to the network"
+sidebar: "Network"
+description: "Declare hosts and ports, make fetch or WebSocket requests, load resources and diagnose blocked redirects and cookies."
+updated: 3.0.0-beta.11
 ---
+
+List only the hosts and ports your feature needs in [manifest.json](./03-manifest.md). Handle a refused grant before making a request. Check both the initial address and any redirects.
+
 A mini app page can only connect to its own origin by itself (a strict Content Security Policy). Everything else goes
 through AntiGem's native network stack: the SDK replaces `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` and
 `navigator.sendBeacon`, and `https` images, styles, fonts and scripts are fetched natively too. You write ordinary web
@@ -38,8 +42,9 @@ Host rules:
   Reaching them needs `localhost` (with that port), and, since the name or IP in the URL is also a host, `network`
   with that host. The address is checked when the socket connects, for every connection: `fetch` and XHR,
   subresources, WebSocket handshakes and redirects.
-- AntiGem's own local servers can never be reached, even with `localhost: true`: ports `1236`, `1237`, `8767` and
-  `8867` in AntiGem (`ai.antigem`; the debug build uses `1238`, `1239`, `8768`, `8868`).
+- Internal AntiGem ports stay blocked even with a localhost grant. These include the bridge, hub, phone tools, plugin host, chroot services and other registered internal ports. Choose a distinct port for your own local test server.
+- Unrestricted localhost access needs a typed confirmation. Prefer a narrow `ports` list.
+
 - Widening the hosts or ports in the manifest asks the user again; narrowing them keeps the user's choice. See
   [permissions](./04-permissions.md#when-a-declaration-changes).
 
@@ -200,6 +205,7 @@ The app has one persistent cookie jar (see [storage](./11-storage.md#cookies)):
 | `SharedArrayBuffer`, cross-origin isolation | Not available: Android WebView doesn't grant cross-origin isolation. See [threads](./18-threads.md) |
 | Plain `http://` subresources (`<img>`, CSS, scripts) | Blocked by the page's policy; use `fetch` |
 | `<iframe>` of other sites, `<form action>` to other sites | Blocked: frames and form posts may only target the app itself |
+| `AntiGem.*` inside an `<iframe>` (also `srcdoc` / `blob:` frames of the app itself) | Never available: only the app's top page talks to AntiGem, so HTML the app shows in a frame (an email, a reader view) gets none of its permissions |
 | Navigating the page to another site | Blocked. A link the user taps opens in the system browser instead (after a confirmation if the app has no `network` permission) |
 | `navigator.geolocation` | Always denied |
 | Upload progress, request body streaming | Request bodies are sent in one piece |

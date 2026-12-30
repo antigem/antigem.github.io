@@ -1,8 +1,12 @@
 ---
-title: "Threads and Web Workers"
-description: "Heavy work (parsing, image processing, search, math) can run on other CPU cores so the page never stutters."
-updated: 2.0.4-beta.2
+title: "Move work off the UI thread"
+sidebar: "Threads and Web Workers"
+description: "Choose a pooled task or Web Worker, transfer data, handle errors and understand which SDK APIs are available."
+updated: 3.0.0-beta.11
 ---
+
+Use a worker for CPU-heavy calculations. Keep the controls and permission requests in the visible page. Transfer only the data the worker needs.
+
 Heavy work (parsing, image processing, search, math) can run on other CPU cores so the page never stutters. Standard
 Web Workers work, and the SDK is loaded inside every worker of the app, so `fetch`, `XMLHttpRequest`, `WebSocket`,
 `EventSource`, `indexedDB` and most of `AntiGem` behave there exactly as in the page, with the same permissions. On top

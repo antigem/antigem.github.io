@@ -1,9 +1,13 @@
 ---
-title: "Developing on a PC"
-description: "The phone is the runtime: a mini app only runs inside AntiGem on Android."
-updated: 2.0.4-beta.2
+title: "Develop Mini Apps on a PC"
+sidebar: "PC development"
+description: "Write source on a computer, sign and verify packages with agapp.mjs and run them on your Android device."
+updated: 3.0.0-beta.11
 ---
-The phone is the runtime: a mini app only runs inside AntiGem on Android. From a PC you can still do most of the work. You can write the code there and keep it in git, sign and check packages with the Node tool `agapp.mjs` (same format and same keys as the phone), and let an agent on the PC build and test apps on the phone through the Mini App Developer MCP. This page covers the tool, sharing one key between the phone and the PC, and the ways to get files onto the phone.
+
+Write Mini App source on a computer, then run it in AntiGem on Android. Use the phone's authoring tools for live changes, or copy a development folder. For distribution use `agapp.mjs` with the same signing key on both machines.
+
+Keep the signing key outside the source folder. Review [signing and backups](./06-signing-and-distribution.md) before creating or importing a key.
 
 ## What runs where
 
@@ -19,10 +23,10 @@ The phone is the runtime: a mini app only runs inside AntiGem on Android. From a
 
 ## agapp.mjs
 
-A single file, Node 18 or newer, no dependencies. Get it from:
+The signing tool uses Node 18 or later and has no package dependencies. Choose a source matching the app version.
 
 - the phone: `~/mini-apps/tools/agapp.mjs` (AntiGem puts it there and updates it with every AntiGem version, so copy it again after an update);
-- the AntiGem source tree: `app/src/main/assets/mini-apps/tools/agapp.mjs`.
+- [the beta.11 source file](https://github.com/antigem/antigem/blob/v3.0.0-beta.11/app/src/main/assets/mini-apps/tools/agapp.mjs) under `app/src/main/assets/mini-apps/tools/`.
 
 Copy it anywhere on the PC.
 
@@ -56,7 +60,7 @@ node agapp.mjs sign ./tally --key dev.agkey
 ```
 
 ```
-Signed com.example.tally 1.0.0 (code 1000000, 5 files) as Your Name AB12:CD34:EF56:7890
+Signed com.example.tally 1.0.0 (code 1000000, 4 files) as Your Name AB12:CD34:EF56:7890
 → com.example.tally-1.0.0.agapp
 ```
 
@@ -72,7 +76,7 @@ node agapp.mjs verify com.example.tally-1.0.0.agapp
 
 ```
 OK  com.example.tally 1.0.0 (code 1000000)
-    5 files, signed 2026-11-12T06:15:00.000Z
+    4 files, signed 2026-11-12T06:15:00.000Z
     developer Your Name  AB12:CD34:EF56:7890
 ```
 
@@ -93,7 +97,7 @@ The phone's key backup and `agapp.mjs` use the same `.agkey` file format, so one
 **Phone → PC:**
 
 1. On the phone: Mini Apps → key icon → **Back up now**. The file goes to `Download/AntiGem/antigem-key-<name>-<8 hex>.agkey` and the share sheet opens.
-2. Send it to the PC (USB, Drive, email to yourself).
+2. Transfer the encrypted backup privately to your own computer and keep it outside the source tree.
 3. `node agapp.mjs info antigem-key-….agkey` and compare the fingerprint.
 4. Sign with `--key antigem-key-….agkey` and the backup's password.
 
@@ -109,9 +113,9 @@ Keep `.agkey` files out of git (add `*.agkey` to `.gitignore`). In CI, pass `AGA
 
 An agent on the PC can't run mini apps, but it can drive the phone through the **Mini App Developer MCP**: its tools write files into the phone's `~/mini-apps`, open the app, reload it, read the console, run JavaScript in the page, take screenshots, validate, sign and install. The development loop is in [getting-started.md](./02-getting-started.md#the-dev-loop-with-the-mini-app-developer-mcp) and the tools in [developer-mcp.md](./09-developer-mcp.md).
 
-**With AntiGem's Remote / Server mode.** When the agents run on your server or PC (**Settings → Where agents run**, **Server** or **SSH tunnel**), their own file tools write on that machine, not on the phone. Over the SSH connection AntiGem forwards the server's `127.0.0.1:8767` back to the phone's tool server, so the phone's MCP presets work for agents on the server too. Add the **Mini App Developer** preset in that agent's MCP settings and ask for the app as usual; every file it writes through the MCP lands on the phone, and you see the app hot-reload there.
+For a paired PC, open **Settings → Connections → Connect to PC**. For a remote server, use **Settings → Connections → Where agents run**. Confirm that the intended connection lets this agent reach the phone's authorized tools. Then add **Mini App Developer** in the [agent’s MCP settings](./09-developer-mcp.md#adding-it). A command in a regular PC shell changes PC files. The Mini App Developer tools write and inspect the Android development copy.
 
-**With another client on the PC** (an agent AntiGem didn't start): connect the phone over USB, run `adb forward tcp:8767 tcp:8767` (`8768` for the debug build), and add an HTTP MCP server with the same URL and `X-Device-Id` header that the Mini App Developer preset fills in ([developer-mcp.md](./09-developer-mcp.md#adding-it); open the preset in any agent's MCP settings on the phone to see the exact values). AntiGem must be running on the phone.
+For an external client on a trusted development machine, use an authorized Android debugging connection and forward the phone tools port. The beta.11 release normally uses 8767. Check the current preset in case the port differs. For example, `adb forward tcp:8767 tcp:8767` forwards that port for the selected device. Use the exact endpoint and private header shown by the preset. Keep AntiGem open. Remove your test forward with `adb forward --remove tcp:8767` when finished.
 
 ## Getting files onto the phone
 
@@ -121,7 +125,7 @@ An agent on the PC can't run mini apps, but it can drive the phone through the *
 | A development folder made on the PC | `adb push my-app /sdcard/Download/my-app`, then in AntiGem's terminal `cp -r /sdcard/Download/my-app ~/mini-apps/` (AntiGem needs its storage permission). `adb` can't write into `~/mini-apps` directly: it is inside AntiGem's private home. |
 | A signed package | `adb push my-app-1.0.0.agapp /sdcard/Download/`, then tap it in a file manager, or Mini Apps → install icon → **Install from a file**. Or send it through any chat or email app, or host it and use **Install from a link**. |
 
-Remember the id rule: a package can't take the id of a development folder that exists on the phone ("A development app with the id … is in ~/mini-apps/…"). To test the installed copy on the phone you develop on, give the development folder another id or remove it first.
+A development copy with the same ID blocks an installed copy. Keep backups of source and private data before moving any development folder. A separate test installation avoids this conflict.
 
 ## A typical workflow
 
@@ -129,3 +133,14 @@ Remember the id rule: a package can't take the id of a development folder that e
 2. Develop and test on the phone through the MCP (or push the folder), with hot reload.
 3. Bump `version`, then `node agapp.mjs sign ./my-app --key dev.agkey` and `node agapp.mjs verify my-app-….agapp`.
 4. Publish the `.agapp` (for example as a GitHub release asset) and install or update it from a link ([signing-and-distribution.md](./06-signing-and-distribution.md#hosting-packages)).
+## Generate a catalog for a repository
+
+Use `agapp.mjs publish` only in a dedicated Mini App distribution directory. Put each app in its own folder under `apps/`, with a complete manifest and a unique ID. Preserve older releases elsewhere. The command rewrites `antigem-mini-apps.json` and removes obsolete `.agapp` files from `dist/`.
+
+```bash
+node agapp.mjs publish --repo ./my-catalog --apps apps --name "My catalog" --key ./private/dev.agkey
+```
+
+The tool signs changed apps and records their package paths, sizes, hashes, versions and signing key fingerprints. It can reuse unchanged packages. It flags duplicate IDs, a key change or a version that went backwards. Increase each changed app's version before generating a new catalog.
+
+This command prepares local files. It does not upload them or add your repository to AntiGem’s **Get apps** catalog. Inspect the generated index and packages before distribution. For ordinary private sharing, recipients can install the signed package directly by file or HTTPS link.

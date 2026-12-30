@@ -1,9 +1,13 @@
 ---
-title: "Permissions"
-description: "Mini apps work like small Android apps: an app can only use what its manifest declares, the user allows or denies each declared permission, and every native module checks the decision before it does anything."
-updated: 2.0.4-beta.2
+title: "Request and check Mini App permissions"
+sidebar: "Permissions"
+description: "Choose the narrowest grant, handle the four permission states and understand what changes on an update."
+updated: 3.0.0-beta.11
 ---
-Mini apps work like small Android apps: an app can only use what its manifest declares, the user allows or denies each declared permission, and every native module checks the decision before it does anything. This page explains every permission, when the user is asked, what changes a decision, required permissions, the typed confirmation for broad file access, the App info switches, and what a mini app can never reach whatever is granted.
+
+Declare capabilities in [manifest.json](./03-manifest.md), wait for a user decision and check the result in the page. Choose the smallest useful grant. An app that needs one picture can let the user pick a file instead of requesting an entire folder.
+
+Try a denied permission as well as a grant during development. Your app should explain when an optional feature is unavailable and let the user continue with the rest.
 
 ## The model
 
@@ -21,7 +25,7 @@ Each permission has one state:
 | `prompt` | Declared, but not decided yet (new, or its declaration was widened). |
 | `undeclared` | Not in the manifest. It can't be requested. |
 
-No permission is needed for the app's own things: its `data/` folder, `localStorage`, `sessionStorage`, `AntiGem.storage`, IndexedDB, its cookie jar, native dialogs and sheets, toasts, haptics, writing to the clipboard, sharing text with `AntiGem.device.share`, device info and status, and sending intents.
+No permission is needed for the app's own things: its `data/` folder, `localStorage`, `sessionStorage`, `AntiGem.storage`, IndexedDB, its cookie jar, native dialogs and sheets, toasts, haptics, sharing text with `AntiGem.device.share`, device info and status, and sending intents.
 
 ## Every permission
 
@@ -37,7 +41,9 @@ No permission is needed for the app's own things: its `data/` folder, `localStor
 | `clipboard` | `clipboard` | Read the clipboard (`AntiGem.device.paste()`) | **Clipboard** |
 | `camera` | `camera` | Camera through `getUserMedia`, and the camera app for `<input type="file" capture>` | **Camera** (warning) |
 | `microphone` | `microphone` | Microphone through `getUserMedia` | **Microphone** (warning) |
-| `mcp` | `mcp:<server>` (one per server) | `AntiGem.mcp.list` / `call` on that server | **AntiGem tools: <server>** |
+| `chat.draft` | `chat.draft` | Prepare text and files for a chat the user chooses | **Prepare chat drafts** |
+| `chat.ask` | `chat.ask` | Ask for a reviewed text reply in an eligible open chat | **Request an agent reply** |
+| `mcp` | `mcp:<server>` or `mcp:<server>/<tool>` | See the allowed tools and request calls | The requested server or named tool |
 
 ### network
 
@@ -50,7 +56,7 @@ No permission is needed for the app's own things: its `data/` folder, `localStor
 - Every redirect is checked again: a redirect to a host outside the list fails. A host outside the list is not even looked up (DNS).
 - The native network stack handles `http`, `https`, `ws` and `wss`. Addresses on your local network (`192.168.x.x`) are ordinary hosts: list them. The phone's own addresses are the exception: they also need `localhost` ([below](#localhost)).
 - The WebView itself may only talk to the app's own origin. All other traffic goes through native code, which is where the checks happen.
-- Opening a link outside the app (`AntiGem.device.openUrl`, or a tapped link that leaves the app) needs no permission when `network` is granted. Without it, AntiGem asks first: **Open link?** "<App> wants to open: <url>". Only `http(s)`, `mailto` and `tel` links open.
+- Opening a link outside the app (`AntiGem.device.openUrl`, or a tapped link that leaves the app) needs no permission when `network` is granted. Without it, AntiGem asks first: **Open link?** "`<App>` wants to open: `<url>`". Only `http(s)`, `mailto` and `tel` links open.
 
 ### localhost
 
@@ -62,7 +68,8 @@ No permission is needed for the app's own things: its `data/` folder, `localStor
 - The address is checked when the socket connects, for every connection: `fetch` and XHR, images and other subresources, WebSocket handshakes and every redirect.
 - The phone's own IP, or another name that points to the phone, is also a host for `network`: it must be in the `hosts` list too.
 - `ports` limits the ports; with no `ports` list, any port. An empty list allows no port (the manifest gets a warning).
-- **AntiGem's own ports are always refused**, even with this permission: the bridge, the hub and the phone-tools (MCP) server. In AntiGem (`ai.antigem`) these are 1236, 1237, 8767 and 8867 (the debug build uses 1238, 1239, 8768 and 8868; the old `com.termux` app used 1234, 1235, 8765 and 8865). The error is "port <n> belongs to AntiGem".
+- AntiGem blocks its internal ports, including the app bridge, agent hub, phone tools, plugin host, local chroot services and registered runtime ports. A localhost grant does not change that rule.
+- A declaration without a ports list requests broad access to local services and needs typed confirmation. List the one port your feature uses.
 
 ### storage
 
@@ -88,10 +95,10 @@ Files outside the app's own `data/` folder. Paths in the API are `data/…` (own
 - a manifest folder that is, or contains, the home folder or the root of shared storage (`~/`, `/sdcard`, `/storage`, `/`), or a folder that can't be resolved;
 - picking such a folder;
 - a manifest folder in a hidden home folder (`~/.gemini`, `~/.ssh`, …), unless the app is an official one (installed
-  from a package signed with the key of the [AntiGem mini apps](https://github.com/Santoshkurmi/antigem_mini_apps)
+  from a package signed with the key of the [AntiGem mini apps](https://github.com/antigem/antigem_mini_apps)
   repository): those get the normal switch.
 
-The dialog says **Give <App> access to <scope>?**, explains that the app could read, change or delete photos, documents and downloads and send them anywhere it can reach, and asks to `Type iknowiamstupid to confirm:` (case does not matter). The button is **Give access**. In the first-launch dialog these switches start off.
+Review the app name, folder and requested access before typing the confirmation phrase shown by AntiGem. Decline if the scope is broader than necessary. These switches start off. Unrestricted local servers and sensitive MCP tools also need additional review.
 
 **Symlinks.** Every path is resolved through symbolic links before it is checked. A link inside an allowed folder that points outside it is refused. Listings show such links as `{type: "link", blocked: true}`, and deleting a folder removes the links, not what they point to.
 
@@ -118,7 +125,11 @@ Needed to register and run background tasks. The manifest must also name a `back
 
 ### clipboard
 
-Reading only. Writing (`AntiGem.device.copy`) is always allowed.
+`AntiGem.device.paste()` needs `clipboard`. Private Space clips are withheld. `AntiGem.device.copy(text)` requires a recent tap or the clipboard grant. Keep copied text within 250,000 characters and handle `DataError` if Android cannot accept it.
+
+### Chat
+
+`chat.draft` and `chat.ask` are independent permissions. Both require a visible, focused page and a recent user tap. A draft is handed to AntiGem for the user to review. Asking needs an eligible conversation and an explicit decision before the request and again before the answer reaches JavaScript. See [the two chat methods](./20-chat.md).
 
 ### camera and microphone
 
@@ -126,21 +137,23 @@ Used by `navigator.mediaDevices.getUserMedia`. The first time the page asks for 
 
 There is no location permission: `navigator.geolocation` is always refused.
 
-### mcp:<server>
+### MCP server
 
-Each MCP server the app declares is its own permission. With it, `AntiGem.mcp.list(server)` and `AntiGem.mcp.call(server, tool, args)` reach that server's tools inside AntiGem. Servers whose name contains `terminal`, `android` or `browser` are shown with a warning ("Can control parts of your phone through <server>"), because they can run commands, tap the screen or drive the browser. See [mcp.md](./19-mcp.md).
+Declare only the tools you need. A single named tool creates its own permission such as `mcp:notes_mcp/notes_list`. An entire read-only or full server uses `mcp:<server>`. **Ask before each call** is an additional user choice. Sensitive services can require typed confirmation and an approval for each tool use. Background tasks cannot show this review.
+
+Calls are limited to the recognized built-in services and enabled plugin servers. Developer servers and Jarvis are excluded. See [the exact scopes and error cases](./19-mcp.md).
 
 ## When the user is asked
 
-**First launch.** When an app opens and some declared permissions are still undecided, a dialog titled **<App> wants to** lists them, each with a switch, and says "You can change these later in App info." Switches start on, except broad file access (typed confirmation). The buttons are **Continue** and **Deny all**; when the dialog lists required permissions the second button reads **Don't allow (app can't run)** and leads to the screen that explains the app can't run without them ([below](#required-permissions)). **Continue** stays disabled while a required switch is off.
+**First launch.** When an app opens and some declared permissions are still undecided, a dialog titled **`<App>` wants to** lists them, each with a switch, and says "You can change these later in App info." Switches requiring typed confirmation start off. Review every other switch before continuing. The buttons are **Continue** and **Deny all**; when the dialog lists required permissions the second button reads **Don't allow (app can't run)** and leads to the screen that explains the app can't run without them ([below](#required-permissions)). **Continue** stays disabled while a required switch is off.
 
-**When the app asks.** `AntiGem.permissions.request(name)` shows **Allow <App> to use this?** with **Allow** / **Don't allow**. It asks again even after a denial (there is no "don't ask again"). `request("storage")` asks for every storage folder not granted yet, each with its own switch. A granted or undeclared permission returns at once without a dialog.
+**When the app asks.** `AntiGem.permissions.request(name)` shows **Allow `<App>` to use this?** with **Allow** / **Don't allow**. It asks again even after a denial (there is no "don't ask again"). `request("storage")` asks for every storage folder not granted yet, each with its own switch. A granted or undeclared permission returns at once without a dialog.
 
 `"storage"` on its own is a summary of the storage permissions: `prompt` while any declared folder (or all files) is undecided, `granted` only when every one is granted (or, with no folders declared, when a folder was picked), otherwise `denied`, and `undeclared` when there is nothing. So with one folder allowed and one denied it is `denied`: check the folder you need with `query('storage:<path>')`. `query('storage')` works in pages and in workers.
 
 **Camera and microphone** are asked for when the page requests a stream. The camera is also asked for when the user taps a file input with `capture` ([ui.md](./14-ui.md#camera-and-microphone)).
 
-**Never asked:** background task pages and calls that simply fail. A call to an API whose permission is not granted rejects with `NotAllowedError` (`"notifications" permission is denied`, `… is prompt`, `… is undeclared`); it does not open a prompt. Call `request()` first, for example from a button the user tapped.
+**Background work** cannot display permission prompts. Some operations require you to request access explicitly before the call. A call to an API whose permission is not granted rejects with `NotAllowedError` (`"notifications" permission is denied`, `… is prompt`, `… is undeclared`); it does not open a prompt. Call `request()` first, for example from a button the user tapped.
 
 The page can follow decisions: `AntiGem.permissions.all()`, `query(name)` and the `permission` event ([api-reference.md](./10-api-reference.md)).
 
@@ -152,7 +165,7 @@ A decision is tied to the declaration it was given for. If the manifest later wi
 - `localhost`: a new port, or any port where there was a list;
 - a folder or all files: access the old one didn't include (`read` or `write` changed to `readwrite`, or `read` and `write` swapped).
 
-A change that only narrows or reorders keeps the decision: fewer hosts or ports, a host an old `*.` rule already covered, less access for the same folder, the same entries in another order. For the other permissions, a change that only reorders keys or list entries keeps it too; any other change asks again. Unchanged permissions keep their decision.
+Changing a whole MCP server from read-only to full access asks again. A narrower or reordered declaration can keep its decision, including fewer hosts or ports, a host an old `*.` rule already covered, less access for the same folder, the same entries in another order. For the other permissions, a change that only reorders keys or list entries keeps it too; any other change asks again. Unchanged permissions keep their decision.
 
 Because each storage folder is a separate permission, adding a folder only asks for the new folder. An update of an installed app works the same way: the install screen lists **New permissions it will ask for**, and the app asks for them when it opens.
 
@@ -161,13 +174,13 @@ Because each storage folder is a separate permission, adding a folder only asks 
 `required_permissions` in the manifest ([manifest.md](./03-manifest.md#required_permissions)) lists permissions the app can't work without.
 
 - In the permission dialogs a required permission says "Required: the app won't open without it".
-- If one is not granted when the app opens, the page is not loaded. A native screen says **<App> can't run without**, lists what is missing, and offers **Review permissions** and **Close**.
-- The check runs again whenever the app comes back to the screen. Turning a required permission off in App info first asks **<App> needs this** ("… is required: without it <App> won't open. Turn it off anyway?" **Turn off** / **Keep**); after that the app shows the blocked screen.
+- If one is not granted when the app opens, the page is not loaded. A native screen says **`<App>` can't run without**, lists what is missing, and offers **Review permissions** and **Close**.
+- The check runs again whenever the app comes back to the screen. Turning a required permission off in App info first asks **`<App>` needs this** ("… is required: without it `<App>` won't open. Turn it off anyway?" **Turn off** / **Keep**); after that the app shows the blocked screen.
 - Background tasks of an app with a missing required permission are skipped.
 
 ## App info
 
-Long-press an app in Mini Apps (or, for a development app, use the developer bubble → **App info & permissions**). The **Permissions** section has one switch per permission, with the same titles and details as the prompts; required ones are marked **Required**. An app without permissions shows "This app asks for no permissions. It can only use its own storage."
+Long-press an app in Mini Apps (or, for a development app, use the optional floating `</>` button → **App info & permissions**). The **Permissions** section has one switch per permission, with the same titles and details as the prompts; required ones are marked **Required**. An app without permissions shows "This app asks for no permissions. It can only use its own storage."
 
 - Turning on broad file access asks for the typed confirmation.
 - **Folders you picked** lists picked folders with **Remove**.
@@ -186,9 +199,9 @@ Whatever is granted, a mini app can never reach:
 - **Other mini apps' code:** everything in `~/mini-apps/`, and installed apps' files.
 - **Other mini apps' data:** everything in `~/.antigem/mini-apps/`, except its own `data/` and the `data/` folders of its [shared group](./05-shared-data.md).
 - **AntiGem's own folder:** everything in `~/.antigem/` (settings, the browser profile, uploads, every app's data).
-- **Other hidden folders in the home folder** (`~/.ssh`, `~/.codex`, `~/.claude`, every other folder starting with `.`),
+- **Hidden folders in the home folder** (`~/.ssh`, `~/.codex`, `~/.claude`, every other folder starting with `.`),
   unless the manifest declares that folder (or a folder inside it) in `storage.folders` and the user grants it. `storage:all`
-  and picked folders never open them. In the prompt such a folder is shown as **Hidden folder <path>** and always marked
+  and picked folders never open them. In the prompt such a folder is shown as **Hidden folder `<path>`** and always marked
   sensitive.
 - **Anything outside the home folder and shared storage:** AntiGem's private files, system folders, other storage volumes.
 - **AntiGem's own local ports** (bridge, hub, phone-tools server), even with `localhost`.

@@ -1,24 +1,28 @@
 ---
-title: "Mini App Developer MCP"
-description: "The Mini App Developer MCP lets an AI agent build, run, debug, sign and install mini apps on the phone, the way the Plugin Developer MCP does for AntiGem plugins."
-updated: 2.0.4-beta.2
+title: "Mini App Developer MCP reference"
+sidebar: "Developer MCP"
+description: "Connect the phone’s authoring tools to an agent and use them to create, inspect, validate, sign and install a Mini App."
+updated: 3.0.0-beta.11
 ---
-The Mini App Developer MCP lets an AI agent build, run, debug, sign and install mini apps on the phone, the way the Plugin Developer MCP does for AntiGem plugins. AntiGem serves it itself, so the agent can be AntiGem's Antigravity, Claude Code, Codex or OpenCode on the phone, or an agent on a PC that reaches the phone through Remote / Server mode. The guide you are reading is bundled with AntiGem and served by the MCP's `miniapp_guide` tool, so it always matches the AntiGem version on the phone.
+
+The **Mini App Developer** preset connects a coding agent to development tools on the phone. The agent can create files, open a development app, inspect its console, request screenshots and prepare a signed package. The owner still reviews Android permissions and installation.
 
 ## Adding it
 
-Open the agent's MCP settings and tap the **Mini App Developer** tile under Quick Presets:
+1. Open **Mini Apps → `</>`** and enable **Developer mode**. Enable **Floating developer menu** if you want to inspect the console yourself.
+2. Open **Settings → Agents** and select the agent you will use. Follow the matching path.
 
-| Agent | Where |
-|---|---|
-| Antigravity | Settings → Antigravity → MCP Servers |
-| Claude Code | Settings → Claude Code → MCP |
-| Codex | Codex settings → MCP |
-| OpenCode | OpenCode settings → MCP |
+| Agent | From its settings |
+| --- | --- |
+| Antigravity | **MCP Servers → Quick Presets & Templates → Mini App Developer → Save** |
+| Claude Code | **MCP servers → Quick presets → Mini App Developer**. Confirm the project scope, then **Add**. |
+| Codex | **MCP servers → Quick presets → Mini App Developer → Save** |
+| OpenCode | **MCP servers → Quick presets → Mini App Developer → Save** |
 
-The preset adds an HTTP server named `mini_app_developer_mcp` at `http://127.0.0.1:<port>/mini_app_developer` with the phone's `X-Device-Id` header (the same port and header as the other built-in servers). Then start a new chat, or reload the agent's tools.
+3. Check the saved entry and start a new chat. Ask for `miniapp_guide` with topic `README` to read the SDK bundled on that phone. For a complete example, follow [Make a Mini App](/docs/guides/make-a-mini-app/).
+4. Type `/mini_app` followed by a brief description to start authoring. The shortcut requires the MCP connection. If it cannot find the tools, check [the active agent and host](/docs/tools-and-extensions/mcp-explained/).
 
-The built-in slash command **`/mini_app <what it should do>`** tells the agent the whole procedure: check for the tools, read the guide, create, test, and sign.
+The preset supplies the server name `mini_app_developer_mcp`, endpoint and device header. Keep the generated values private. If the agent runs on another machine, verify that the connection can reach the phone's tools.
 
 ## What the agent can and can't do
 
@@ -52,13 +56,13 @@ miniapp_sign              → ~/mini-apps-dist/<id>-<version>.agapp
 miniapp_install           → the install screen on the phone (the user confirms)
 ```
 
-A package can't take the id of a development app that is still in `~/mini-apps` (the installed app would get the development app's data). To test the installed version on the same phone, sign a copy with another id, or delete the development folder first. Bump `version` (or `version_code`) for each release: an update must be a higher version, and must be signed with the same key.
+A package can't take the id of a development app that is still in `~/mini-apps` (the installed app would get the development app's data). To test the installed version on the same phone, use a separate test ID or device. Back up source and data before moving any development folder. Bump `version` (or `version_code`) for each release: an update must be a higher version, and must be signed with the same key.
 
 ## Tools
 
 ### miniapp_guide
 
-Reads this guide. Start here.
+Reads the documents bundled with the installed AntiGem version. Start with the README to get the current topic list. Website-only walkthroughs can have different filenames.
 
 | Argument | Type | Meaning |
 |---|---|---|

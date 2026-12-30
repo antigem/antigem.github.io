@@ -1,12 +1,13 @@
 ---
-title: "API reference"
-description: "Every page of a mini app gets the SDK before any of its own scripts run, so `window.AntiGem` always exists."
-updated: 2.0.4-beta.2
+title: "Mini App JavaScript API reference"
+sidebar: "API reference"
+description: "Look up SDK methods, events, permission names, worker support, native replacements for web APIs and error handling."
+updated: 3.0.0-beta.11
 ---
-Every page of a mini app gets the SDK before any of its own scripts run, so `window.AntiGem` always exists. This page
-lists every member of `AntiGem`, every event you can listen to, and the standard web APIs the SDK replaces with
-native ones. Each entry links to the page that explains it. Permission names refer to the manifest's `permissions`
-object (see [permissions](./04-permissions.md)).
+
+AntiGem injects `window.AntiGem` into your Mini App's pages before your scripts run. Call the SDK from a Mini App opened on the phone. An ordinary browser tab does not supply these APIs.
+
+Use [the counter tutorial](./02-getting-started.md) for a working first page. Before adding protected features, review [manifest declarations](./03-manifest.md) and [permissions](./04-permissions.md).
 
 ## Where the SDK runs
 
@@ -43,6 +44,7 @@ the console log.
 | `AntiGem.cookies` | namespace | The app's cookie jar | [storage](./11-storage.md#cookies) |
 | `AntiGem.background` | namespace | Background tasks | [background](./16-background.md) |
 | `AntiGem.intent` | namespace | Share / open with other apps | [intents](./17-intents.md) |
+| `AntiGem.chat` | namespace | Prepare a draft or request text from the open conversation after user review | [chat](./20-chat.md) |
 | `AntiGem.mcp` | namespace | Call AntiGem's MCP tool servers | [mcp](./19-mcp.md) |
 | `AntiGem.dev` | namespace | Developer tools | [troubleshooting](./08-troubleshooting.md) |
 | `AntiGem.thread` | namespace | Run functions on other CPU cores | [threads](./18-threads.md) |
@@ -112,8 +114,8 @@ See [permissions](./04-permissions.md).
 | `query(name)` | `'granted' \| 'denied' \| 'prompt' \| 'undeclared'` | One permission, synchronously |
 | `request(name)` | `Promise<'granted' \| 'denied' \| 'prompt' \| 'undeclared'>` | Shows the native prompt when the permission is declared and not granted. In the background page it only returns the current state |
 
-Permission names: `network`, `localhost`, `notifications`, `background`, `clipboard`, `camera`, `microphone`,
-`storage:<path>` (one per declared folder), `storage:all`, `mcp:<server>`. `request('storage')` asks for every
+Permission names include `chat.draft`, `chat.ask`, `network`, `localhost`, `notifications`, `background`, `clipboard`, `camera`, `microphone`,
+`storage:<path>` (one per declared folder), `storage:all`, `mcp:<server>` and `mcp:<server>/<tool>`. `request('storage')` asks for every
 declared folder that isn't granted yet. `query('storage')` (pages and workers) is `granted` only when every declared
 folder is granted, `prompt` while any is undecided, otherwise `denied`.
 
@@ -131,6 +133,7 @@ Not available in the background page (rejects with `NotSupportedError`, `toast` 
 | `sheet({title?, items: [{id, label, icon?, destructive?}]})` | `Promise<string \| null>` | The chosen item's `id` |
 | `pickDate({value?: 'YYYY-MM-DD', title?})` | `Promise<string \| null>` | `'YYYY-MM-DD'` |
 | `pickTime({value?: 'HH:MM'})` | `Promise<string \| null>` | `'HH:MM'` (24 h) |
+| `viewFile(src)` | `Promise<void>` | After a tap, open a readable local PDF or audio file in the native viewer. Resolves at launch. |
 | `viewMedia(items \| {items, index?})` | `Promise<{index}>` | Native photo/video viewer; resolves when closed with the last index shown |
 | `statusBar({color?})` | no Promise | Status bar color (a CSS color value, `var(--name)` too); no color, or a value that isn't a color = back to the default |
 
@@ -142,7 +145,7 @@ See [ui](./14-ui.md#device-helpers) and [intents](./17-intents.md#device-status)
 |---|---|---|---|
 | `haptic(kind?)` | no Promise | none | `'light'` (default), `'medium'`, `'heavy'`, `'selection'`, `'success'`, `'warning'`, `'error'` |
 | `share({title?, text?, url?})` | `Promise<void>` | none | Android share sheet with text |
-| `copy(text)` | `Promise<void>` | none | Writes the clipboard |
+| `copy(text)` | `Promise<void>` | Recent tap or `clipboard` | Write up to 250,000 characters to the clipboard |
 | `paste()` | `Promise<string>` | `clipboard` | Reads the clipboard (`''` when empty) |
 | `openUrl(url)` | `Promise<void>` | none (asks the user when `network` isn't granted) | Opens an `http(s)`, `mailto` or `tel` link outside AntiGem |
 | `info()` | `Promise<{manufacturer, model, android, sdk, dark, locale}>` | none | Device facts |
@@ -211,7 +214,7 @@ See [intents](./17-intents.md).
 
 ## AntiGem.mcp
 
-Needs `mcp:<server>` for each server. See [mcp](./19-mcp.md).
+Requires the corresponding server or individual tool grant. Discovery is filtered and actions can require further confirmation. See [mcp](./19-mcp.md).
 
 | Method | Returns |
 |---|---|
@@ -281,6 +284,18 @@ In workers, `Date` values are converted to epoch milliseconds as in pages: `noti
 | `TypeError` | Bad arguments: invalid path, URL, duration, channel or task name; network failure in `fetch` |
 | `InvalidStateError` | Writing to a folder path, deleting a non-empty folder without `recursive`, no `background` script in the manifest |
 | `QuotaExceededError` | Too many notifications, channels, reminders or tasks; `fs.read` of a file over 64 MB |
-| `AbortError` | A request or thread pool job was aborted |
+| `AbortError` | A request or thread pool job was aborted, a chat request was declined or the page changed |
+| `DataError` | Clipboard data could not be copied |
+| `TimeoutError` | A reviewed agent question exceeded two minutes |
+| `SecurityError` | A signed file failed an integrity check |
 | `OperationError` | An MCP server returned an error |
 | `DataCloneError` | A value can't be stored in IndexedDB or sent back from a thread |
+
+## Chat access from a visible Mini App
+
+| Method | Result | Permission |
+| --- | --- | --- |
+| `AntiGem.chat.draft({prompt, files})` | `Promise<true>` on successful handoff for user review. Accepts up to 12,000 characters and eight readable local files. | `chat.draft` |
+| `AntiGem.chat.ask(prompt)` | `Promise<string>` containing the reviewed answer after two separate user decisions. Accepts up to 12,000 characters of text. | `chat.ask` |
+
+Both require a recent tap in the focused foreground page. Keep one call outstanding at a time. Questions can consume credits and time out after two minutes. See [Chat access](./20-chat.md) for a working example, session requirements, limits and cancellation handling.

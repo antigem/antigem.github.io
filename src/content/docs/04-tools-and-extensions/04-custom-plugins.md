@@ -5,7 +5,7 @@ description: Review a plugin's access, install from a ZIP or GitHub repository, 
 updated: 3.0.0-beta.11
 ---
 
-An **app plugin** can add tools, instructions or behavior inside AntiGem's browser. It runs on this Android device. Use **Settings → Extensions → App plugins** to install it. Then connect its tools separately for each coding agent.
+An **app plugin** can add tools, instructions or behavior inside AntiGem's browser. In local mode its worker runs in AntiGem's Linux environment. In server mode the worker can run on the selected server while interacting with the phone's browser. Check the target before installing. Use **Settings → Extensions → App plugins** to install it. Then connect its tools separately for each coding agent.
 
 If the instructions refer to a Claude Code or Codex marketplace, use **Settings → Agents → that agent → Plugins**. For a package ending in `.agapp`, open [Mini Apps](/docs/power-features/mini-apps/) instead.
 

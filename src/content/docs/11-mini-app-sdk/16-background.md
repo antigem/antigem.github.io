@@ -1,8 +1,12 @@
 ---
-title: "Background tasks"
-description: "Like a native app, a mini app can do work while it is closed: check something online, sync, then post a notification."
-updated: 2.0.4-beta.2
+title: "Run a background task"
+sidebar: "Background tasks"
+description: "Register a handler, choose a schedule, handle notification actions and inspect run limits or skipped work."
+updated: 3.0.0-beta.11
 ---
+
+Declare the `background` script and permission. Get the grant from the visible page before registering work. Use a [reminder](./15-notifications.md#reminders) when all you need is a notification at a particular time.
+
 Like a native app, a mini app can do work while it is closed: check something online, sync, then post a
 notification. You write a background script, declare it in the manifest, and register named tasks with a schedule.
 When a task is due, AntiGem loads the script in an invisible page with the full SDK (no screen), calls your handler,
@@ -137,6 +141,8 @@ not lost either: the app gets it as a `notification` event with `queued: true` w
 [notifications](./15-notifications.md#events).
 
 ## What works in the background page
+
+Keep `AntiGem.chat.draft`, `AntiGem.chat.ask`, local PDF and audio previews and calls needing per-use approval in the visible page. A background job cannot supply the required tap or review dialog. Clipboard writes without a recent tap need the clipboard grant.
 
 The background page is a normal page of the app that is never shown. It has the same origin, the same storage and the
 same permissions as the app's pages.

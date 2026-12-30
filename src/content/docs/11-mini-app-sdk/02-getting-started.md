@@ -1,32 +1,35 @@
 ---
-title: "Getting started"
-description: "This page builds a first mini app step by step: a folder, a manifest, a page, a script, a stylesheet with the UI kit, and an icon."
-updated: 2.0.4-beta.2
+title: Build a tally counter from four files
+sidebar: Getting started
+description: Create a small offline Mini App in AntiGem, save its count between launches and add a native confirmation dialog.
+updated: 3.0.0-beta.11
 ---
-This page builds a first mini app step by step: a folder, a manifest, a page, a script, a stylesheet with the UI kit, and an icon. It then shows how to open the app, how hot reload works, where the console and developer tools are, how to reset the app's data, the rules every good app follows, and the development loop with the Mini App Developer MCP. No build step and no install are needed: AntiGem runs the folder as it is.
+
+You will create a counter with **Add one** and **Reset** buttons. It uses AntiGem's theme, storage and native dialogs. The first version needs no account, external website, package installation or permission.
 
 ## What you need
 
-- AntiGem with **Developer mode** on (Mini Apps → `</>`; on by default in the beta).
-- A way to write files into `~/mini-apps/`: an agent, AntiGem's IDE or terminal, or the [Mini App Developer MCP](./09-developer-mcp.md).
-
-`~` is AntiGem's home folder (`/data/data/ai.antigem/files/home`).
+1. Open the chat sidebar and tap **Mini Apps → `</>`**. Turn on **Developer mode** and **Floating developer menu**.
+2. Choose a way to edit files on this phone. You can use Files and the code editor, the local terminal or [Mini App Developer MCP](./09-developer-mcp.md).
+3. Use AntiGem's local home folder. In these examples `~` means that folder. If your agent runs elsewhere, ask it to use the phone's Mini App Developer tools.
 
 ## 1. Create the folder
 
-```
-~/mini-apps/
-  tally/              ← any folder name; folders starting with "." are ignored
-    manifest.json
-    index.html
-    app.js
-    style.css
-    icon.png
+In **Files**, open AntiGem's home, then **mini-apps**. Create a folder called **tally** inside it. If a folder with that name exists, use a different name and a unique manifest ID. The final layout will be:
+
+```text
+~/mini-apps/tally/
+  manifest.json
+  index.html
+  style.css
+  app.js
 ```
 
-Each folder with a `manifest.json` is one app. Write plain HTML, CSS and JavaScript. ES modules and relative imports work. Bundle small libraries into the folder instead of loading them from a CDN.
+Each app needs a readable `manifest.json` directly inside its folder. Folders beginning with a dot are ignored. You can keep the example open in the editor and switch back to the grid after saving each file.
 
 ## 2. manifest.json
+
+Create **manifest.json** with the following contents. Keep the app ID stable. Its data belongs to that ID.
 
 ```json
 {
@@ -36,22 +39,22 @@ Each folder with a `manifest.json` is one app. Write plain HTML, CSS and JavaScr
   "version": "1.0.0",
   "description": "Count anything with one tap",
   "entry": "index.html",
-  "icon": "icon.png",
   "theme_color": "#2E7D32"
 }
 ```
 
-- `id` is required and must never change: the app's data is stored under it. Letters, digits, `.`, `_`, `-`.
-- This app declares no permissions. It can use its own storage, the native UI and haptics without asking.
-- Every field is explained in [manifest.md](./03-manifest.md).
+This manifest deliberately uses the generated letter icon and declares no permissions. See the [manifest reference](./03-manifest.md) for optional fields.
 
 ## 3. index.html
+
+Create **index.html**. AntiGem injects the SDK into the page. The first stylesheet loads the bundled UI kit. All your own files use relative paths.
 
 ```html
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tally</title>
   <link rel="stylesheet" href="/_antigem/ui.css">
   <link rel="stylesheet" href="style.css">
@@ -62,172 +65,185 @@ Each folder with a `manifest.json` is one app. Write plain HTML, CSS and JavaScr
       <h1 class="ag-appbar-title">Tally</h1>
     </header>
     <main class="ag-content">
-      <div class="ag-card ag-card-filled counter">
-        <div class="ag-display" id="count">0</div>
-        <div class="ag-caption ag-muted">taps</div>
-      </div>
-      <div class="ag-row actions">
-        <button class="ag-btn ag-btn-tonal" id="reset">Reset</button>
-      </div>
+      <section class="ag-card ag-card-filled tally">
+        <p class="ag-caption">Total taps</p>
+        <output id="count" class="ag-display" aria-live="polite">0</output>
+      </section>
+      <button type="button" class="ag-btn ag-btn-block" id="add">Add one</button>
+      <button type="button" class="ag-btn ag-btn-tonal" id="reset">Reset</button>
     </main>
-    <button class="ag-fab" id="add" aria-label="Add one">＋</button>
   </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>
 ```
 
-- `/_antigem/ui.css` is AntiGem's UI kit: Material 3 components that follow the user's AntiGem theme, light and dark ([ui.md](./14-ui.md)).
-- Don't add the SDK yourself. AntiGem puts `<script src="/_antigem/sdk.js">` at the top of `<head>` of every HTML page, so `window.AntiGem` exists before your scripts run. A viewport tag is added too when the page has none.
-- The app is served at its own origin, `https://com-example-tally.antigem.invalid/`, with the app folder as the root: `/style.css` is `tally/style.css`.
-
 ## 4. style.css
 
-```css
-.counter { margin: 16px; padding: 32px 16px; text-align: center; }
-.counter .ag-display { color: var(--ag-primary); }
-.actions { justify-content: center; }
-```
+Create **style.css**. This keeps both actions easy to reach and the count legible even when the user switches themes.
 
-Use the theme variables (`--ag-primary`, `--ag-surface`, `--ag-on-surface`, …) for every color, never fixed white or black, so the app looks right in light and dark themes.
+```css
+.ag-content {
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.tally {
+  margin-block: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+#count {
+  display: block;
+  color: var(--ag-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+button.ag-btn { min-height: 48px; }
+```
 
 ## 5. app.js
 
+Create **app.js**. The `get` call supplies zero when nothing is saved yet. Pressing **Add one** writes the new count immediately. Resetting requires a separate decision.
+
 ```js
-const AG = window.AntiGem;
-const countEl = document.getElementById('count');
-
-// AntiGem.storage: native, synchronous, JSON values, survives restarts
-let count = AG.storage.get('count', 0);
-render();
-
-document.getElementById('add').addEventListener('click', () => {
-  count += 1;
-  AG.storage.set('count', count);
-  AG.device.haptic('light');
-  render();
-});
-
-document.getElementById('reset').addEventListener('click', async () => {
-  const ok = await AG.ui.confirm({
-    title: 'Reset the tally?', message: 'The count goes back to 0.', ok: 'Reset', destructive: true,
-  });
-  if (!ok) return;
-  count = 0;
-  AG.storage.set('count', count);
-  AG.ui.toast('Reset');
-  render();
-});
+const AG = window.AntiGem
+const display = document.querySelector('#count')
+const add = document.querySelector('#add')
+const reset = document.querySelector('#reset')
+let count = AG.storage.get('count', 0)
 
 function render() {
-  countEl.textContent = String(count);
+  display.textContent = String(count)
+  reset.disabled = count === 0
 }
+
+function save(next) {
+  AG.storage.set('count', next)
+  count = next
+  render()
+}
+
+add.addEventListener('click', () => {
+  save(count + 1)
+  AG.device.haptic('light')
+})
+
+reset.addEventListener('click', async () => {
+  try {
+    const confirmed = await AG.ui.confirm({
+      title: 'Reset the tally?',
+      message: 'The count goes back to zero.',
+      ok: 'Reset',
+      cancel: 'Cancel',
+      destructive: true
+    })
+    if (confirmed) {
+      save(0)
+      AG.ui.toast('Tally reset')
+    }
+  } catch (error) {
+    console.error(error)
+    AG.ui.toast('Could not reset the tally')
+  }
+})
+
+render()
 ```
 
-The full API is in [api-reference.md](./10-api-reference.md); storage options in [storage.md](./11-storage.md).
+## 6. Add an optional icon
 
-## 6. icon.png
-
-A square PNG, 192 × 192 or larger. Without an icon (or with one Android can't decode, such as SVG), AntiGem draws a rounded tile in `theme_color` with the first letter of the name.
+You can skip this step. For your own icon, put a square PNG named **icon.png** inside **tally**. Use a size of at least 192 × 192 pixels. Insert `"icon": "icon.png",` on a new line before the `theme_color` field. If Android cannot decode an image, AntiGem can draw a letter tile.
 
 ## 7. Open it
 
-1. In AntiGem, open the chat drawer and tap the **Mini Apps** icon (the apps grid icon, next to the Themes palette).
-2. **Tally** is in the grid with the label `DEV · 1.0.0`. The grid rescans every time the screen comes back; the refresh icon rescans by hand. If the manifest has an error, the folder is listed in red with the reason instead (`~/mini-apps/tally isn't an app: …`).
-3. Tap it. The app opens full screen with a splash in its color (marked `DEV`), and gets its own card in Android's Recents.
+1. Save all four files. Return to **Mini Apps** and tap **Refresh**. Look for **Tally** with **DEV** and version **1.0.0**. A red message beside the folder explains a bad manifest or duplicate ID.
+2. Tap **Tally**. The first screen should show zero and a disabled **Reset** button.
+3. Tap **Add one** three times. Expect 3. Tap **Reset → Cancel**. Expect 3 again.
+4. Open the floating **`</>`** button and choose **Reload**. The saved count should remain 3. Tap **Reset**, approve the confirmation and check that the count returns to zero.
+5. Return through Android's Recents. Long-press Tally in the Mini Apps grid to inspect **App info**, permissions and storage.
 
-Back on the first page sends the app to the background, like a real app, so it reopens instantly. Long-press the app in the grid for **App info** (permissions, data, home-screen shortcut, export).
-
-The first time an app with permissions opens, a native dialog asks for them ([permissions.md](./04-permissions.md)).
+If a normal browser shows an error about `window.AntiGem`, reopen the app from the Mini Apps grid. The SDK is provided inside AntiGem's own runtime.
 
 ## 8. Hot reload
 
-Edit any file and save. Every open page of the app reloads a moment later. Writes are grouped, so writing five files gives one reload. When only `.css` files changed, the stylesheets are swapped without a reload and the page keeps its state. Storage survives reloads.
+Change the button text in **index.html** or the padding in **style.css**, then save. Open development pages reload after grouped file writes. A stylesheet-only change can swap stylesheets without rebuilding the current page. Saved data survives a reload.
 
-- Saving `manifest.json` re-reads it: name, color and permissions apply at once. Entries it ignores, or that look like a mistake, show as warnings in the console ([manifest.md](./03-manifest.md#manifest-warnings)).
-- Files and folders starting with `.`, `node_modules`, and `*~`, `*.swp`, `*.tmp` files are ignored.
-- Hot reload is for development apps only. Installed apps change only through a signed update.
+Editing **manifest.json** reapplies the name, theme and permissions. Close and reopen the app if you change its ID. Hidden files, `node_modules` and editor temporary files are ignored. A signed installed app changes through a signed update.
 
 ## 9. Console and developer tools
 
-A development app shows a small round **developer bubble** (`⋯`) that you can drag anywhere. Tap it for:
+In a development app, drag the floating **`</>`** button if it covers a control. Tap it to open the developer menu.
 
-| Item | Does |
-|---|---|
-| **Reload** | Reloads the page |
-| **Console** | Native console: every `console.*` message, uncaught error and unhandled rejection, with a **Run JavaScript…** box, **DevTools** and a clear button |
-| **DevTools (elements, network, storage)** | Opens Eruda in the page. It loads from a CDN, so the phone must be online (the app needs no network permission for it) |
-| **App info & permissions** | The App info sheet |
-| **Add to home screen** | A launcher shortcut |
-| **Close app** | Closes the app and its Recents card |
+| Action | What to inspect |
+| --- | --- |
+| Reload | Reload the current page after an edit |
+| Console | Read logs, errors and unhandled rejections. **Run JavaScript…** evaluates code in this app. |
+| DevTools (elements, network, storage) | Inspect the page with bundled Eruda |
+| App info & permissions | Check the app ID, access and local data |
+| Add to home screen | Ask Android to pin a shortcut |
+| Close app | Close the development app and its Recents card |
 
-The same console is written to a file, for agents and for `tail -f`:
-
-```bash
-tail -f ~/.antigem/mini-apps/com.example.tally/console.log
-```
-
-Lines look like `14:03:22.418 ERROR Uncaught TypeError: … (/app.js:12)`. Blocked requests, 404s and permission errors are logged there too. From code: `AntiGem.dev.console()` opens the console, `AntiGem.dev.devtools()` opens Eruda.
+For this demo, enter `AntiGem.storage.get('count', 0)` in **Console** to inspect the saved value. For an error, start with the first filename and line number. The equivalent local log is `~/.antigem/mini-apps/com.example.tally/console.log`.
 
 ## 10. Reset the app's data
 
-App info → **Clear data** → "Its storage, databases, files and logs are deleted. The app itself stays." This also cancels its reminders, background tasks, notifications and cookies. Permissions are kept; **Reset permissions** forgets those.
+Use **Reset** in Tally when you want only the counter cleared. For a fresh-data test, long-press Tally in **Mini Apps**, choose **App info → Clear data** and read the confirmation. This removes the app's saved data and logs, including any databases or files you added. **Reset permissions** is a separate action. See [storage](./11-storage.md).
 
-The data lives in `~/.antigem/mini-apps/<id>/`, outside the app folder, so editing the app never touches it:
+## 11. Add an optional reminder
 
-| File | Holds |
-|---|---|
-| `kv.db` | `localStorage` and `AntiGem.storage` |
-| `idb.db` | IndexedDB |
-| `cookies.db` | The app's cookie jar |
-| `files/` | The app's `data/` folder |
-| `console.log` | The console (rotated to `console.log.1` at 1 MB) |
-| `net-cache/`, `thumbs/` | Caches |
+Only add this if you want to try a real Android reminder. Insert `"permissions": { "notifications": true },` immediately before `"theme_color"` in **manifest.json**. Add these two buttons inside **main** in **index.html**.
 
-## 11. Add a permission
-
-To remind the user once a day, declare `notifications`:
-
-```json
-"permissions": { "notifications": true }
+```html
+<button type="button" class="ag-btn ag-btn-tonal" id="remind">Remind me daily at 20:00</button>
+<button type="button" class="ag-btn ag-btn-text" id="cancelReminder">Cancel reminder</button>
 ```
 
+Append this to **app.js**. The existing `AG` variable stays in scope. The reminder is scheduled only after a deliberate tap and a grant.
+
 ```js
-if (await AG.permissions.request('notifications') === 'granted') {
-  await AG.notify.schedule({ id: 'daily', title: 'Tally', body: 'Time to count', at: '20:00', repeat: 'daily' });
+document.querySelector('#remind').onclick = async () => {
+  try {
+    const state = await AG.permissions.request('notifications')
+    if (state !== 'granted') {
+      AG.ui.toast('Reminders are off. You can keep counting.')
+      return
+    }
+    await AG.notify.schedule({
+      id: 'daily',
+      title: 'Tally',
+      body: 'Time to count',
+      at: '20:00',
+      repeat: 'daily'
+    })
+    AG.ui.toast('Daily reminder scheduled')
+  } catch (error) {
+    AG.ui.toast(error.message)
+  }
+}
+
+document.querySelector('#cancelReminder').onclick = async () => {
+  try {
+    await AG.notify.cancel('daily')
+    AG.ui.toast('Reminder cancelled')
+  } catch (error) {
+    AG.ui.toast(error.message)
+  }
 }
 ```
 
-Saving the manifest reloads the app; `request()` shows the native prompt. See [notifications.md](./15-notifications.md).
+Check the next reminder in **App info → Background**, then use **Cancel reminder** to stop the repeat. Android's notification and alarm settings can affect delivery. See [Notifications](./15-notifications.md).
 
 ## Rules for good apps
 
-- [ ] **Offline first.** Don't load CDNs or web fonts unless the app truly needs the network and declares it. Bundle small libraries into the folder.
-- [ ] **Theme colors only.** Use the UI kit or the `--ag-*` variables for every color; test in light and dark. Never hard-code white or black backgrounds.
-- [ ] **Native UI.** Use `AntiGem.ui` for dialogs, sheets, pickers and toasts, and `AntiGem.device.haptic` on important taps.
-- [ ] **Handle back.** Register `AntiGem.onBack` to close in-page panels and go back to the first tab before the app closes.
-- [ ] **Fewest permissions.** Declare only what you use, the narrowest hosts and folders, and handle `NotAllowedError` with a friendly message.
-- [ ] **No errors.** Test with the console or `console.log`, and fix every error before calling the app done.
-- [ ] **Stable id, growing version.** Never change `id`; bump `version` with every change you ship.
-- [ ] **Don't include `/_antigem/sdk.js`** yourself, and use relative paths for your own files.
+- Save important state before relying on Android to keep the page alive.
+- Keep the essential UI usable offline and handle optional permission denials.
+- Use theme roles, readable text, labeled touch targets and sensible Back behavior.
+- Keep credentials out of source files, screenshots, test data and logs.
+- Keep the same app ID and signing key for updates. Raise the version for each release.
 
 ## The dev loop with the Mini App Developer MCP
 
-With the **Mini App Developer** preset added to an agent's MCP settings (or the `/mini_app` slash command), the agent builds and tests apps on the phone without you copying files:
+Connect **Mini App Developer** to the authoring agent. Ask the agent to start with `miniapp_guide`, create a draft with `miniapp_create` and write its files with `miniapp_write_files`. Have it inspect **miniapp_validate** results before opening the app. Use **miniapp_console**, **miniapp_screenshot** and **miniapp_eval** to inspect the running development copy. Review and fix the first error before repeating the task.
 
-1. Read the guide (`miniapp_guide` serves these pages).
-2. Create the app (`miniapp_create`) and write its files (`miniapp_write_files`).
-3. Open it on the phone (`miniapp_open`); hot reload picks up later writes, `miniapp_reload` forces one.
-4. Check it: read the console (`miniapp_console`), run JavaScript in the page (`miniapp_eval`), look at it (`miniapp_screenshot`).
-5. Fix and repeat until the console is clean.
-6. Check the manifest and files (`miniapp_validate`), then sign (`miniapp_sign`) and install (`miniapp_install`) a package to test it as users get it. Installing opens AntiGem's install screen on the phone, and you confirm it there.
-
-The tools and their parameters are in [developer-mcp.md](./09-developer-mcp.md). Signing uses the phone's developer key; the model never sees the key or its password ([signing-and-distribution.md](./06-signing-and-distribution.md#back-up-the-key)). A package can't take the id of a development app that is still in `~/mini-apps`, so to install a signed copy on the phone you develop on, use another id or remove the development folder first.
-
-## Next
-
-- [manifest.md](./03-manifest.md): every manifest field.
-- [permissions.md](./04-permissions.md): what each permission allows.
-- [api-reference.md](./10-api-reference.md): the whole `AntiGem` API.
-- [signing-and-distribution.md](./06-signing-and-distribution.md): ship the app to other phones.
-- The sample apps in `~/mini-apps` (Habits, Pocket Notes, Focus, Gallery, Sky, Explorer, Dev Toolbox, Showcase) show every feature in working code.
+See the [tool reference](./09-developer-mcp.md) for exact arguments and [Signing and distribution](./06-signing-and-distribution.md) when you are ready to export. A signed install needs a separate app ID or a device without the conflicting development folder.

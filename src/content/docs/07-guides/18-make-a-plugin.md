@@ -31,7 +31,7 @@ Ask the agent to explain any unfamiliar code. Instructions in a prompt do not en
 
 ## Install and check a real tool call
 
-If you trust the reviewed draft, ask the agent to install it on this device and show the resulting ID and tools. Review the approval in AntiGem before confirming. You can also request a ZIP and choose **Settings → Extensions → App plugins → Add ZIP**.
+If you trust the reviewed draft, check that the intended plugin host is active, then ask the agent to request installation and show the resulting ID and tools. Review the approval in AntiGem before confirming. You can also request a ZIP and choose **Settings → Extensions → App plugins → Add ZIP**.
 
 Ask the agent to call the installed tool through Plugin Developer with each of the following inputs. Check the actual tool result in the conversation.
 

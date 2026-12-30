@@ -1,9 +1,13 @@
 ---
-title: "Signing and distribution"
-description: "A finished mini app is shipped as a signed package, an `.agapp` file, and installed like an Android APK: the first install records the developer's key, updates must be signed with the same key, an older version needs…"
-updated: 2.0.4-beta.2
+title: "Sign, install and update a Mini App"
+sidebar: "Signing and distribution"
+description: "Back up the developer key, export a signed .agapp, understand version checks and distribute a verified update."
+updated: 3.0.0-beta.11
 ---
-A finished mini app is shipped as a signed package, an `.agapp` file, and installed like an Android APK: the first install records the developer's key, updates must be signed with the same key, an older version needs the user's OK, and every file is checked against the signature each time it is loaded. This page covers the developer key and its backup, the package format, exporting, the install and update rules, the ways to install and share packages, Developer mode and uninstalling.
+
+AntiGem installs a signed `.agapp` package through its own installer. Keep the original app ID and signing key to deliver updates. The public fingerprint identifies the signing key. A familiar display name alone cannot confirm the source.
+
+For a first export, follow [Build and share a Mini App](/docs/guides/make-a-mini-app/). This reference explains what goes into the package and how to recover after a failed update.
 
 ## Development apps and installed apps
 
@@ -13,7 +17,7 @@ A finished mini app is shipped as a signed package, an `.agapp` file, and instal
 | Code lives in | `~/mini-apps/<folder>/` (editable) | AntiGem's private storage (read-only, outside the home folder) |
 | Signed | No | Yes, by the developer's key |
 | Label in Mini Apps | `DEV · <version>` | `<version>` (or `modified`) |
-| Hot reload, developer bubble | Yes | No |
+| Hot reload, floating developer menu | Hot reload on, menu optional | No |
 | Runs | Only with Developer mode on | Always (unless modified) |
 | App info | **Export signed package** | **Uninstall**, **Share app** |
 | Removed by | Deleting its folder | **Uninstall** |
@@ -26,7 +30,7 @@ There is no way to turn a development app into an installed app without signing 
 
 Packages are signed with your developer key, an EC P-256 key pair. People who install your apps see your name and the key's fingerprint, and only packages signed with the same key can update those apps.
 
-**Create it on the phone:** Mini Apps → key icon (**Developer key**) → **Create**. Enter "Your name or team, shown to people who install your apps." (up to 80 characters) and tap **Create**. The key is stored in AntiGem's private storage, encrypted by a key kept in Android Keystore: it never sits readable on disk.
+Open **Mini Apps → Developer key** using the key icon. If there is no signing key, tap **Create**, enter the public developer or team name (up to 80 characters) and confirm **Create**. AntiGem uses Android Keystore to protect the key in its private storage.
 
 The dialog then shows the name and a short fingerprint like `AB12:CD34:EF56:7890` (the first 16 hex digits of the SHA-256 of the public key).
 
@@ -36,12 +40,12 @@ You can also create a key on a PC with `agapp.mjs keygen` and import it ([pc-dev
 
 AntiGem's private storage is wiped when AntiGem is uninstalled or its data is cleared, and a lost phone takes the key with it. **A key that is lost can't be recovered, and every app signed with it can never be updated again**, the same as a lost Android keystore. Users would have to uninstall your app (which deletes its data) and install a package signed with a new key.
 
-So back the key up:
+Create an off-device backup before sharing a release.
 
 1. Mini Apps → key icon → **Back up now** (or **Back up again**).
 2. Choose a password (at least 8 characters) and type it twice. It is typed only on the phone.
 3. Tap **Back up**. AntiGem saves a password-protected `.agkey` file to the phone's public **`Download/AntiGem/`** folder, named like `antigem-key-<name>-<8 hex>.agkey`. That folder stays when AntiGem is uninstalled.
-4. The share sheet opens: also keep a copy somewhere else (Drive, email to yourself, a USB stick). "Keep a second copy somewhere safe too."
+4. When the share sheet opens, choose secure off-device storage for the backup. Keep the password in a separate protected location. Never distribute this file with your app.
 
 Right after **Create**, AntiGem asks to back up the new key (**Back up your new key**). **Later** skips it, and until the key is backed up the Mini Apps screen shows a warning card, **Your developer key isn't backed up** ("If it's lost, the apps you signed can never be updated."), with a **Back up** button. The Developer key dialog shows "Backed up <date>" and the file's path once it is done.
 
@@ -59,7 +63,7 @@ On a new phone, after reinstalling AntiGem, or to use a key made on a PC: Mini A
 
 ## Exporting a signed package
 
-For a development app: long-press it in Mini Apps → App info → **Export signed package**.
+Long-press your development app in **Mini Apps** and choose **App info → Export signed package**.
 
 - Without a developer key: "Create a developer key first (Mini Apps → key icon)".
 - AntiGem signs the folder (**Signing…**), checks its own output like an installer would, saves it as `~/mini-apps-dist/<id>-<version>.agapp` ("Signed: ~/mini-apps-dist/…") and opens the share sheet.
@@ -129,21 +133,21 @@ When a package is opened, AntiGem verifies it and compares it with what is insta
 
 | Situation | Screen | Result |
 |---|---|---|
-| No app with this id | **Install <name>?** "A new app from this developer. Only packages signed with the same key can update it." It lists the permissions it will ask for. | Installed with a clean start: any data left by an earlier app with this id is deleted ("Data left by an earlier app with this id will be deleted."). |
-| Same key, higher `version_code` | **Update <name>?** "Same developer as the installed version. Its data and permissions are kept." | Updated. New permissions are listed and asked for when the app opens. |
-| Same key, same `version_code` | **Reinstall <name>?** with the same text as an update | Files replaced, data and permissions kept. |
-| Same key, lower `version_code` | **Go back to an older <name>?** "This is an older version than the one installed. Older versions can have bugs that were fixed. Its data is kept." The button **Downgrade** is red. | Downgraded after the user's OK. |
+| No app with this id | **Install `<name>`?** "A new app from this developer. Only packages signed with the same key can update it." It lists the permissions it will ask for. | Installed with a clean start: any data left by an earlier app with this id is deleted ("Data left by an earlier app with this id will be deleted."). |
+| Same key, higher `version_code` | **Update `<name>`?** "Same developer as the installed version. Its data and permissions are kept." | Updated. New permissions are listed and asked for when the app opens. |
+| Same key, same `version_code` | **Reinstall `<name>`?** with the same text as an update | Files replaced, data and permissions kept. |
+| Same key, lower `version_code` | **Go back to an older `<name>`?** "This is an older version than the one installed. Older versions can have bugs that were fixed. Its data is kept." The button **Downgrade** is red. | Downgraded after the user's OK. |
 | Different key | Refused | See below. |
 
-The screen always shows "Signed by <developer>", "Key <fingerprint>" and the version (`Version 1.0.0 → 1.1.0 · <id>` for updates). After installing: "App installed." or "App updated." with **Open** and **Done**.
+The screen always shows "Signed by `<developer>`", "Key <fingerprint>" and the version (`Version 1.0.0 → 1.1.0 · <id>` for updates). After installing: "App installed." or "App updated." with **Open** and **Done**.
 
 Installs are refused (the reason is shown in red and only **Close** remains) when:
 
 | Message | What to do |
 |---|---|
-| This package is signed by a different developer than the installed <name> (<developer>, key …). Uninstall the installed app first; its data will be deleted. | Only the original developer can update it. Uninstall first if you trust the new package. |
-| A development app with the id <id> is in ~/mini-apps/<folder>. A package can't take its id (it would get that app's data): give the development app another id, or delete it, then install. | A package can't take over a development app's id and data. |
-| It shares data with the apps of "<shared_id>", and <name> there is signed by <developer> (key …), not by this package's developer. Only apps signed with the same key can share data. | See [shared-data.md](./05-shared-data.md). |
+| This package is signed by a different developer than the installed `<name>` (`<developer>`, key …). Uninstall the installed app first; its data will be deleted. | Ask the original developer for a matching update. Uninstalling to replace it will delete the current data. |
+| A development folder already uses this ID. | Keep a safe backup of the source and its data. Use a different test device or move the development folder out of `~/mini-apps/` first. A fresh install clears leftover data for this ID. |
+| It shares data with the apps of "<shared_id>", and `<name>` there is signed by `<developer>` (key …), not by this package's developer. Only apps signed with the same key can share data. | See [shared-data.md](./05-shared-data.md). |
 | Its manifest.json is invalid: … | The packaged manifest is broken. |
 
 A package that fails verification never reaches the install screen: **Can't install** shows why ([troubleshooting.md](./08-troubleshooting.md#install-errors)).
@@ -154,20 +158,22 @@ The package is verified again at the moment of installing, and every file is has
 
 An installed app's files live in AntiGem's private storage, and each file is checked against the signed hash every time it is served (the result is cached per file size and modification time).
 
-- A changed or added file is refused (`403 Modified file`). The console shows "Refused /<file>: it isn't the file <developer> signed (modified after install)".
-- If `manifest.json` no longer matches, the app is marked **modified** (red label, dimmed icon) and doesn't open: "<App> was changed after it was installed: its files are no longer the ones <developer> signed. Uninstall it and install it again from its developer." with **Uninstall** and **Close**.
+- A changed or added file is refused (`403 Modified file`). The console shows "Refused /`<file>`: it isn't the file `<developer>` signed (modified after install)".
+- If `manifest.json` no longer matches, the app is marked **modified** (red label, dimmed icon) and doesn't open: "`<App>` was changed after it was installed: its files are no longer the ones `<developer>` signed. Uninstall it and install it again from its developer." with **Uninstall** and **Close**.
 - A modified app's background tasks are skipped, it is not offered as an intent target, and it is cut off from its shared-data group.
 
-## Installing like an APK
+## Install on another Android device
 
-Send the `.agapp` file any way you like. On the receiving phone, AntiGem's **Mini app installer** opens over the app the file came from:
+Send the `.agapp` file to the intended recipient. AntiGem’s **Mini app installer** reviews the package before installation.
 
 - **Tap the file** in WhatsApp, Telegram, Gmail, a file manager or a browser's downloads, and choose **Mini app installer** (Android may ask which app opens it). Opening it with **AntiGem** works too.
 - **AntiGem's file explorer:** tap the file → **Install mini app** ("Check the developer's signature, then install or update").
 - **Share** the file to **Mini app** (or to AntiGem). A package goes to the installer; anything else goes to a mini app that accepts it ([intents.md](./17-intents.md)).
 - **Mini Apps → install icon** (**Install or update an app (.agapp)**) → **Install from a file**, or **Install from a link**: "An https:// link to an .agapp file (a release page download, your server, a cloud drive's direct link)." Then **Download**.
 
-Updates arrive the same way: open the newer package and the installer shows **Update**.
+Open a newer package signed by the same key to see **Update**.
+
+The **Get apps** screen also checks the downloaded package against the catalog, including the advertised hash and signing key fingerprint. A conflict with local development files can offer **Replace → Delete and install**. Cancel until you have backed up both the source and any data. This action can delete the entire development folder before installation starts.
 
 Links must be `https://` ("Only https:// links: a package from an http:// link could be swapped on the way"). Files over 100 MB are refused.
 
@@ -183,17 +189,17 @@ App info of an installed app → **Share app** sends the exact package it was in
 
 ## Developer mode
 
-Mini Apps → `</>` (**Developer mode**). It is on by default in the beta.
+Mini Apps → `</>` → **Developer mode**. It is on by default in the beta. **Floating developer menu** is a separate switch, off by default.
 
 - **On:** "Developer mode on: development apps run, with developer tools".
-- **Off:** "Developer mode off: only installed (signed) apps run". Development apps are dimmed in the grid and open to a screen saying "<App> is a development app (unsigned, from ~/mini-apps). Development apps only run with Developer mode on (Mini Apps → </>)." Their background tasks are skipped and they are not offered as intent targets.
+- **Off:** "Developer mode off: only installed (signed) apps run". Development apps are dimmed in the grid and open to a screen saying "`<App>` is a development app (unsigned, from ~/mini-apps). Development apps only run with Developer mode on (Mini Apps → </>)." Their background tasks are skipped and they are not offered as intent targets.
 
 Developer mode is not a way to ship apps: a development app runs only on a phone where the user turned Developer mode on, only from a folder in `~/mini-apps`, and never under an installed app's id. To give an app to other people, sign it.
 
 ## Uninstalling
 
-- **Installed apps:** App info → **Uninstall** → "The app and all its data (storage, files, reminders, background tasks, notifications) are removed." Its permissions, its kept package and its home-screen shortcut go too (the shortcut is disabled: "<App> was uninstalled").
-- **Development apps:** delete the folder in `~/mini-apps`. Its data stays in `~/.antigem/mini-apps/<id>/` until you use **Clear data** first, or until a package with the same id is installed (which starts clean). A deleted sample app stays deleted.
+- **Installed apps:** App info → **Uninstall** → "The app and all its data (storage, files, reminders, background tasks, notifications) are removed." Its permissions, its kept package and its home-screen shortcut go too (the shortcut is disabled: "`<App>` was uninstalled").
+- **Development apps** disappear from the grid if you move their folder out of `~/mini-apps/`. Keep a source backup before deleting anything. Their data stays in `~/.antigem/mini-apps/<id>/` until you use **Clear data** first, or until a package with the same id is installed (which starts clean).
 
 ## Where things are stored
 

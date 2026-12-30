@@ -1,9 +1,13 @@
 ---
-title: "Troubleshooting"
-description: "Common problems with mini apps, what causes them and how to fix them: apps that don't appear or don't open, permission errors, blank pages, changes that don't show, late reminders, background tasks that don't run,…"
-updated: 2.0.4-beta.2
+title: "Diagnose a Mini App problem"
+sidebar: "Troubleshooting"
+description: "Fix missing development folders, blank screens, permissions, background jobs, reminders, signed packages and modified files."
+updated: 3.0.0-beta.11
 ---
-Common problems with mini apps, what causes them and how to fix them: apps that don't appear or don't open, permission errors, blank pages, changes that don't show, late reminders, background tasks that don't run, quiet notifications, refused installs and the "modified" label. The last section lists where every log is.
+
+Start in **Mini Apps**. Check whether the entry shows **DEV**, an installed version, a red folder error or **modified**. Long-press the icon for **App info**. Save important work and log details before clearing data or removing an app.
+
+If you are installing someone else's package, see [the install walkthrough](/docs/power-features/mini-apps/). For development, open the **`</>`** menu and enable **Developer mode** and **Floating developer menu** to reach the console.
 
 ## The app doesn't appear in Mini Apps
 
@@ -15,7 +19,7 @@ Mini Apps lists every folder `~/mini-apps/<folder>/` that has a `manifest.json` 
 | `id` is missing or breaks the rules (spaces, `/`, `:`, other characters, over 100 characters) | Letters, digits, `.`, `_`, `-`, starting with a letter or digit ([manifest.md](./03-manifest.md#id)). |
 | `shared_id` breaks the same rules | Same fix. |
 | Another development folder has the same `id` and comes first alphabetically | Give each app its own id. Only the first folder is used; the red line says `its id <id> is already used by ~/mini-apps/<folder>`. |
-| An installed app has the same `id` | Mini Apps shows `~/mini-apps/<folder> doesn't run: its id <id> belongs to an installed (signed) app`. Give the folder another id, or uninstall the installed app. |
+| An installed app has the same `id` | Mini Apps shows `~/mini-apps/<folder> doesn't run: its id <id> belongs to an installed (signed) app`. Use a unique development ID or test on a separate installation. Uninstalling an app removes its data. |
 
 These folders are skipped without a red line:
 
@@ -24,15 +28,15 @@ These folders are skipped without a red line:
 | The folder name starts with `.` | Rename it. |
 | The file is not exactly `manifest.json` at the top of the folder | Move or rename it. |
 
-Then tap the refresh icon in Mini Apps (it also rescans each time you come back to the screen). The Mini App Developer MCP's `miniapp_validate` reports the same problems. If you need more detail, the reason is also written to Android's log with the tag `MiniApps` ("Bad manifest in <folder>: …"): `logcat -s MiniApps` in AntiGem's terminal shows it. This is optional; the Mini Apps screen and the app's console come first.
+Then tap the refresh icon in Mini Apps (it also rescans each time you come back to the screen). The Mini App Developer MCP's `miniapp_validate` reports the same problems. If you need more detail, the reason is also written to Android's log with the tag `MiniApps` ("Bad manifest in `<folder>`: …"): `logcat -s MiniApps` in AntiGem's terminal shows it. This is optional; the Mini Apps screen and the app's console come first.
 
 ## A DEV app won't open
 
-"<App> is a development app (unsigned, from ~/mini-apps). Development apps only run with Developer mode on (Mini Apps → </>)."
+"`<App>` is a development app (unsigned, from ~/mini-apps). Development apps only run with Developer mode on (Mini Apps → </>)."
 
-Developer mode is off. Tap `</>` in the Mini Apps top bar. While it is off, development apps are dimmed, their background tasks are skipped and other apps can't send them intents.
+Check Developer mode. Tap `</>` in the Mini Apps top bar and turn on **Developer mode**. To see the developer button, also turn on **Floating developer menu**. When Developer mode is off, development apps are dimmed, their background tasks are skipped and other apps can't send them intents.
 
-## "<App> can't run without …"
+## "`<App>` can't run without …"
 
 A required permission is not granted. Tap **Review permissions** and allow it, or turn it on in App info. To make a permission optional, remove it from `required_permissions` ([permissions.md](./04-permissions.md#required-permissions)).
 
@@ -54,16 +58,27 @@ Every permission problem rejects with a `DOMException` named `NotAllowedError`. 
 | `Reading or writing <path> needs a "storage" folder in the manifest` | Declare the folder in `storage.folders`, or use `data/…`. |
 | `<path> is not in a folder you allowed this app` | The folder isn't declared, or the user denied it. |
 | `<path>: the app may only read there` (or `write`) | Change the folder's `access`. |
-| `<path> is protected` | Never reachable: hidden home folders, other apps' code and data, anything outside home and `/sdcard` ([permissions.md](./04-permissions.md#never-reachable)). |
+| `<path> is protected` | Inspect protected paths and explicit grants. Broad access excludes private app data and hidden home folders ([permissions.md](./04-permissions.md#never-reachable)). |
 | `The manifest doesn't allow picking folders (permissions.storage.pick)` | Add `"pick"` to `storage`. |
 | `Notifications are turned off for AntiGem in Android settings` | Turn on AntiGem's notifications in Android settings. |
 | `The user did not open the link` | The app has no `network` permission, so opening a link asked first, and the user cancelled. |
 
 Requests blocked inside the page (an `<img>` or `<script>` from a host the app may not reach) don't throw: the console shows `Blocked <url>: <reason>`. A `fetch` whose redirect goes to a host the app may not reach, or whose address turns out to be this phone without `localhost`, fails with `TypeError` ("Failed to fetch: Blocked: …").
 
+## Chat, clipboard or tool action fails
+
+| Symptom | Recovery |
+| --- | --- |
+| Tap the visible page to request chat access | Bind the action to a button on the focused page. If you just requested a permission, wait for a second tap. |
+| Agent question stalls | Open a supported conversation, close any active Codex side chat and keep the Mini App visible. Do not repeat an approved request automatically. See [chat limits](./20-chat.md). |
+| Draft files fail | Supply up to eight existing local files that the app can read. Use paths rather than remote URLs. Check for a pending Android share. |
+| Tool list is empty | Check the exact `mcp:<server>` or `mcp:<server>/<tool>` grant. Read-only filtering can remove other actions. See [MCP scopes](./19-mcp.md). |
+| Clipboard copy fails | Call from a recent tap or check the clipboard grant. A copy exceeding 250,000 characters fails. Offer to save a file instead. |
+| PDF or audio preview fails | Call `AntiGem.ui.viewFile` from a tap with an existing, readable local PDF or audio file. Use `viewMedia` for images and video. |
+
 ## Blank or broken page
 
-- **Read the console first** (developer bubble → **Console**, or `console.log` in the data folder). Most blank pages are a JavaScript error at load.
+- **Read the console first** (`</>` button → **Console**, or `console.log` in the data folder). Most blank pages are a JavaScript error at load.
 - A script, stylesheet or font from the web without `network` (and that host) is blocked. Bundle it into the app folder.
 - `Not found` with a path: the file doesn't exist. Paths are relative to the app folder; `/x.js` means `<folder>/x.js`. Paths without an extension fall back to the entry page.
 - ES modules: a wrong import path stops the whole module. Check the console for the failing URL.
@@ -81,7 +96,7 @@ Requests blocked inside the page (an `<img>` or `<script>` from a host the app m
 | The `id` changed while the app was open | Close the app and open the new one from Mini Apps. |
 | A service worker or your own cache | Mini apps don't need service workers; AntiGem serves files without caching. Remove your own caching. |
 
-Use developer bubble → **Reload** to force a reload.
+Use `</>` button → **Reload** to force a reload.
 
 ## Reminders come late
 
@@ -114,7 +129,7 @@ Other limits: `every` must be at least 15 minutes and Android runs these roughly
 ## Notifications are silent, hidden or bundled
 
 - **No sound or pop-up:** the notification is `ongoing` or `silent`, or uses a channel with low importance. A channel made with `importance: "low"` lands in the Silent section.
-- **Changing a channel doesn't help:** Android keeps a channel's importance and sound once it is created, and the user's choices win. Use a new channel id. Users can tune each app's channels in Android settings under "Mini app: <name>".
+- **Changing a channel doesn't help:** Android keeps a channel's importance and sound once it is created, and the user's choices win. Use a new channel id. Users can tune each app's channels in Android settings under "Mini app: `<name>`".
 - **Nothing shows:** AntiGem's notifications are off in Android settings, or the app already has 12 notifications showing (the limit; dismiss some first).
 - **Bundled together:** only notifications with the same `group` are bundled. Without `group` each notification stands alone and is never mixed with other apps'.
 
@@ -131,10 +146,10 @@ Problems found before the install screen show **Can't install** with one of thes
 | Not signed: the certificate is missing / the signature is missing | The package is incomplete. Sign it again. |
 | Unknown signature algorithm | Not made by AntiGem or `agapp.mjs`. |
 | The signature is not valid | Changed after signing, or a broken file. |
-| <file> was changed after signing | That file's content doesn't match the signed hash. |
-| <file> is not covered by the signature | A file was added after signing. |
-| <file> is missing from the package | A signed file was removed. |
-| Unsafe path in package: <name> | An absolute path, `..` or a backslash. |
+| `<file>` was changed after signing | That file's content doesn't match the signed hash. |
+| `<file>` is not covered by the signature | A file was added after signing. |
+| `<file>` is missing from the package | A signed file was removed. |
+| Unsafe path in package: `<name>` | An absolute path, `..` or a backslash. |
 | manifest.json is missing | No manifest at the root of the ZIP. |
 | The manifest id doesn't match the signed id / … version doesn't match the signed version / The signed versionCode doesn't match the manifest | The manifest was edited after signing. |
 | "version_code" must be a whole number (got …) | The manifest's `version_code` is a decimal, negative, text or `null`. Use a whole number or a string of digits, or leave it out ([manifest.md](./03-manifest.md#version-and-version_code)). |
@@ -146,14 +161,14 @@ Refusals shown on the install screen itself (different developer, development ap
 
 ## The "modified" label
 
-An installed app labeled **modified** (dimmed, in red) has files that no longer match its developer's signature: something changed them after installing. It doesn't open; its screen offers **Uninstall**. Uninstall it and install it again from a package its developer signed. Never edit files of installed apps: edit the development folder and sign a new version.
+An installed app labeled **modified** (dimmed, in red) has files that no longer match its developer's signature: something changed them after installing. It doesn't open; its screen offers **Uninstall**. Preserve any recoverable data first. Uninstalling deletes the app’s data. Obtain a trusted replacement from the original developer. Never edit files of installed apps: edit the development folder and sign a new version.
 
 ## Where the logs are
 
 | Log | Where |
 |---|---|
 | Console of an app (page, workers, background tasks, runtime messages) | `~/.antigem/mini-apps/<id>/console.log`, previous part in `console.log.1` (rotated at 1 MB) |
-| The same, live, last 1000 lines | Developer bubble → **Console**, or `AntiGem.dev.console()` |
+| The same, live, last 1000 lines | `</>` button → **Console**, or `AntiGem.dev.console()` |
 | Background runs and skips | App info → **Background**, and the console log |
 | Why a folder is not listed | The red lines on the Mini Apps screen. Optional, more detail: Android's log, tag `MiniApps` (`logcat -s MiniApps`) |
 | Ignored or suspicious manifest entries | The app's console (`manifest.json: …` warnings), and `miniapp_validate` |

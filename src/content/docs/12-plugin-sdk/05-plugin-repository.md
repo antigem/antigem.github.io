@@ -1,9 +1,13 @@
 ---
-title: "Host your own AntiGem plugin repository"
-description: "A plugin repository is a public GitHub repository with one folder per plugin."
-updated: 2.0.4-beta.2
+title: "Host an AntiGem plugin repository"
+sidebar: "Plugin repositories"
+description: "Organize a public GitHub catalog, add an index and icons, then offer compatible plugin updates."
+updated: 3.0.0-beta.11
 ---
-A plugin repository is a public GitHub repository with one folder per plugin. Anyone can add it in **Settings → Custom AntiGem Plugins → Repositories** to browse its plugins, install them and get updates. The app downloads only the folder of the plugin being installed, never the whole repository.
+
+A repository is a public GitHub project containing one folder per AntiGem plugin. Users add that source under **Settings → Extensions → App plugins → Repositories**.
+
+Use a versioned index to identify each plugin and its current release. The bridge normally retrieves the selected folder. If individual file downloads fail, it can stream a repository archive and keep the chosen folder. Keep the repository small and free of credentials.
 
 ## Repository layout
 
@@ -24,7 +28,7 @@ my-plugins/                    ← repository root
 
 Each plugin folder is exactly what you would otherwise ZIP: `manifest.json` at its top, plus a worker, `skills/`, or both. See [lifecycle.md](./03-lifecycle.md) and [skills.md](./04-skills.md).
 
-## The index: `antigem-plugins.json`
+## Create antigem-plugins.json
 
 ```json
 {
@@ -58,7 +62,7 @@ With `id` and `version` in the index, the app shows the whole list and update st
 
 ### Without an index
 
-If the repository has no `antigem-plugins.json`, every top-level folder that contains a `manifest.json` is listed as a plugin, and each manifest is read for its name, version and icon. This needs a GitHub API call that is limited to 60 per hour per network, so an index is more reliable.
+If the repository has no `antigem-plugins.json`, every top-level folder that contains a `manifest.json` is listed as a plugin, and each manifest is read for its name, version and icon. This requires additional GitHub API requests and can hit rate limits. Use an explicit index for predictable discovery.
 
 ## Icons
 
@@ -78,13 +82,19 @@ A square PNG of 128×128 px or larger works best; SVG, JPG and WebP also work. T
 
 ## Adding it in the app
 
-Enter any of:
+Open **Settings → Extensions → App plugins → Repositories**. Enter one of the supported source forms in **GitHub repository** and tap **Add repository**.
 
 - `owner/repo` (default branch)
 - `owner/repo@branch` or `owner/repo@v2.0` (a branch or tag)
 - `https://github.com/owner/repo` or `https://github.com/owner/repo/tree/branch`
 
 Installs remember which repository and folder they came from, so the plugin card shows when that repository has a newer version. Updating keeps the plugin's ID, stored data and MCP connection.
+
+### Community listings
+
+Some repositories also list reviewed third-party packages in `community-plugins.json`. These entries point to an author’s repository at a reviewed commit, with a package path and per-file sizes and hashes. Check **Made by**, **Listed by**, **Source** and the website permissions before installation. An invalid entry or a file that differs from the reviewed copy cannot be installed through that listing.
+
+For your own plugin, start with the ordinary `antigem-plugins.json` index. Use **View** to check the displayed version and access, then install on a development device. To change branches later, choose **Edit repository → Save source**. Removing the source stops checking it for updates and leaves installed plugins on the device.
 
 ## Limits
 
@@ -97,4 +107,5 @@ Installs remember which repository and folder they came from, so the plugin card
 1. Change the plugin's files.
 2. Raise `version` in its `manifest.json` (for example `1.2.0` → `1.3.0`).
 3. Raise the same `version` in `antigem-plugins.json`.
-4. Commit and push to the branch people added. Their app shows the update the next time it checks.
+4. Review the package, website origins and requested permissions. When ready to release, publish the matching folder and index on the branch people added.
+5. In AntiGem, refresh that repository. Verify that **Update** displays the expected version and explains any additional access.

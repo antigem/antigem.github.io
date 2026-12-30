@@ -1,49 +1,64 @@
 ---
-title: "Skills"
-description: "A plugin can ship skills: Markdown guides that tell the model how to use its tools for a task."
-updated: 2.0.4-beta.2
+title: Include skills in a plugin
+sidebar: Skill files
+description: Package Markdown instructions that an agent can discover in chat, retrieve by name and use with a plugin’s tools.
+updated: 3.0.0-beta.11
 ---
-A plugin can ship skills: Markdown guides that tell the model how to use its tools for a task. Skills need no code; a plugin may contain only skills.
+
+A plugin skill explains when to call a tool, which arguments to supply and how to recognize success. A package that only teaches a workflow can contain just a manifest and a skill. Connect the [finished plugin](/docs/tools-and-extensions/custom-plugins/) to the agent that will use it.
 
 ## Layout
 
-```
-my-plugin/
+Add a **skills** folder beside the plugin manifest. For the [Hello MCP example](./01-overview.md), use the following layout.
+
+```text
+hello-mcp/
   manifest.json
-  worker.js                ← optional when the plugin has no mcp_tools
+  worker.js
   skills/
-    youtube_upload.md      ← skill "youtube_upload"
-    youtube_search.md      ← skill "youtube_search"
-    youtube_upload/        ← detail files for youtube_upload (any depth)
-      thumbnails.md
-      metadata.md
+    greeting.md
+    greeting/
+      examples.md
 ```
 
-- Only `.md` files directly inside `skills/` are skills. The file name (without `.md`) is the skill name: letters, digits, `.`, `_` and `-`.
-- A folder with the same name holds that skill's detail files. Split a long skill into a short main file that refers to them, for example "for thumbnails, read `thumbnails.md`".
-- Title and description come from optional frontmatter, otherwise from the first `# heading` and the first paragraph:
+Only Markdown files directly inside `skills/` are independent skills. The filename without `.md` is the skill ID. Use letters, digits, dots, hyphens or underscores. An optional folder with that ID holds the skill's detail files. Nested files belong to the parent skill.
+
+In **skills/greeting.md**, give the agent a concise procedure.
 
 ```markdown
 ---
-name: Upload a video
-description: Upload a video to YouTube Studio with title, description and thumbnail.
+name: Greet one person
+description: Use the hello tool to greet a name and report the saved count.
 ---
+
+Ask for a name if it is missing.
+Call hello exactly once with a single name.
+Return the greeting and count from the actual tool result.
+If the input fails, explain the error before retrying.
+For example inputs, read examples.md.
 ```
+
+For **skills/greeting/examples.md**, include a sample like `{"name":"Ada"}` and the expected greeting. Keep large references in these optional files. If front matter is missing, the title and description can come from the first heading and paragraph.
 
 ## What the model gets
 
-Every plugin with skills gets three extra MCP tools on its server, with no worker code:
+A plugin with skills can offer the following additional tools through its own MCP connection.
 
-| Tool | Returns |
+| Tool | Result |
 | --- | --- |
-| `get_skills` | Each skill's `name`, `title`, `description`, `path` and number of detail files. Its tool description also lists the skill names. |
-| `get_skill {name}` | The main file's `content`, its `path`, `detail_dir` and `detail_files` (`file` relative to the skill folder, absolute `path`). |
-| `get_skill_file {name, file}` | One detail file's `content`. `file` must be relative to the skill folder. |
+| `get_skills` | Names, titles, descriptions, paths and detail-file counts |
+| `get_skill` with `{"name":"greeting"}` | The main file's content, path and detail-file list |
+| `get_skill_file` with `{"name":"greeting","file":"examples.md"}` | One supporting file relative to the skill's detail folder |
 
-The server's MCP `initialize` result also carries `instructions` listing the skills, for clients that show server instructions. A tool the plugin declares in `mcp_tools` with one of these names replaces the built-in one. Files are read on each call, so edits apply without a reload. Text over 512 KiB is truncated.
+The server can also include skill instructions in its MCP initialization reply. A declared plugin tool with the same name replaces the corresponding built-in skill helper. Avoid those names for unrelated tools.
 
-In chat, the user can type `/plu:` to pick a plugin and one of its skills. The model is then told the skill file's path and the plugin's MCP server name.
+Files are read when requested. Content over 512 KiB is truncated. An edit to a separate development draft still needs an update to reach the installed package.
 
 ## Install
 
-A ZIP needs `manifest.json` (with `manifest_version` and `name`; `version` is optional but recommended, and should go up when skills change) and at least one of: nonempty `mcp_tools` with a background worker, or `skills/*.md`.
+1. Include `manifest.json` with `manifest_version`, a name, stable ID and version. Include a background worker when declaring custom `mcp_tools`. A skills-only package can omit both worker and `mcp_tools`.
+2. For the existing Hello MCP example, increase the version and use **Settings → Extensions → App plugins → Update ZIP** on that installation. For a new plugin, use **Add ZIP**.
+3. Check the installed skill count and connect the plugin under the intended agent's **MCP servers → Custom Plugin MCP**.
+4. Open a new coding chat and type `/plu:`. Choose the plugin and then **greeting**. Enter a name and inspect whether the agent called the expected tool.
+
+If the guide appears but the action fails, check the agent's server connection. If the guide itself is missing, check that the plugin is enabled, the file is directly under `skills/` and you updated the correct copy. An agent's separate GitHub skill importer expects folders containing `SKILL.md`. See [agent skills](/docs/tools-and-extensions/skills/).

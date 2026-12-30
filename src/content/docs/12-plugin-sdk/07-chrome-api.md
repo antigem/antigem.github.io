@@ -1,13 +1,28 @@
 ---
-title: "Chrome API reference"
-description: "This reference includes every implemented public facade method and event, with stubs/rejections identified."
-updated: 2.0.4-beta.2
+title: "Chrome extension APIs in AntiGem"
+sidebar: "Chrome API"
+description: "Look up worker and content-script methods, events, permissions, callbacks and compatibility limits."
+updated: 3.0.0-beta.11
 ---
-This reference includes every implemented public facade method and event, with stubs/rejections identified. AntiGem supplies these APIs to your worker and isolated content scripts; do not copy or import the app runtime to use them. Other `chrome.*` namespaces are absent.
 
-Unless stated synchronous, a method returns a Promise and also accepts a final callback. A callback form returns no Promise. On failure, Promises reject; callbacks receive `undefined` with `chrome.runtime.lastError.message` set **only during the callback**. API values and messages are JSON-serialized: do not pass functions, DOM objects, cycles or BigInts. `scripting.executeScript.func` is the explicit function-serialization exception. `chrome.antigem` methods use Promises only.
+AntiGem supplies the `chrome` API in a plugin worker and supported isolated content scripts. An ordinary website or Mini App uses a different environment. Check each method before porting an extension. Some compatibility events accept listeners without ever firing.
 
-All events expose synchronous `addListener(fn)`, `removeListener(fn)`, `hasListener(fn) → boolean`, `hasListeners() → boolean`. No event filters/extra registration arguments are implemented. A compatibility event listed as inert can accept listeners but does not currently fire.
+## Calling conventions
+
+Methods generally return a Promise or accept a final callback unless marked synchronous. With callbacks, read `chrome.runtime.lastError.message` during the callback itself. A failing Promise rejects. A failing callback receives `undefined`. The separate [native API](./08-antigem-api.md) uses Promises only.
+
+Use JSON-compatible values for messages. Functions, DOM nodes, cycles and BigInts cannot be sent as ordinary arguments. The `func` field of `scripting.executeScript` is a specific exception.
+
+Events expose synchronous `addListener(fn)`, `removeListener(fn)`, `hasListener(fn)` and `hasListeners()`. Extra registration arguments and event filters are unavailable. A row marked **inert** means the listener can be registered but the event is not emitted.
+
+For example, a plugin with the `storage` permission can read a saved value without any web page open.
+
+```js
+const { count = 0 } = await chrome.storage.local.get('count')
+console.log('Saved count', count)
+```
+
+Use that snippet inside an async function or a module. See [the starter worker](./01-overview.md) for a complete listener.
 
 ## runtime and extension
 
@@ -35,7 +50,7 @@ Events:
 | --- | --- |
 | `runtime.onMessage` | `(message, sender, sendResponse)`. Return `true` to reply later, or return a Promise of a response. First response wins. No listeners → connection error; all unhandled listeners → undefined response. Message timeout 180 seconds. |
 | `runtime.onConnect` | `(port)` for same-extension connection. |
-| `runtime.onInstalled` | `({reason:"install"|"update",previousVersion?})` when stored version is new/different. |
+| `runtime.onInstalled` | `({reason:"install"\|"update",previousVersion?})` when stored version is new/different. |
 | `runtime.onStartup` | `()` on every successful worker load, including reload. |
 | `runtime.onMessageExternal` | Inert; external messaging unsupported. |
 | `runtime.onSuspend` | Inert; host closes workers directly. |
@@ -63,7 +78,7 @@ Tab IDs are host-assigned integers and change when the host restarts. Do not per
 
 | Method | Arguments → result / limitations |
 | --- | --- |
-| `tabs.query(queryInfo)` | `{active?,windowId?,url?:pattern|patterns[],status?,title?:glob}` → Tab[]. Other filters ignored. |
+| `tabs.query(queryInfo)` | `{active?,windowId?,url?:pattern\|patterns[],status?,title?:glob}` → Tab[]. Other filters ignored. |
 | `tabs.get(tabId)` | → Tab. |
 | `tabs.create(properties)` | `{url?,active?}` → Tab. Creates a desktop-layout WebView tab. Other properties ignored. |
 | `tabs.update(tabId?, properties)` | `{url?,active?,...}` → updated Tab; omitted ID means active tab. URL/activation supported; desktop fields are not a full Chrome Tab API. |
@@ -75,7 +90,7 @@ Tab IDs are host-assigned integers and change when the host restarts. Do not per
 | `tabs.setZoom(tabId?, zoomFactor)` | Sets native tab scale → void. Automation locks may prevent changes. |
 | `tabs.getZoomSettings(tabId?)` | Fixed `{mode:"automatic",scope:"per-tab",defaultZoomFactor:1}`. |
 | `tabs.setZoomSettings(tabId?, settings)` | Accepts mode automatic; other modes reject. Other settings aren't implemented. |
-| `tabs.captureVisibleTab(windowId?, options?)` | `{format:"png"|"jpeg",quality?}` → data URL from active WebView screenshot. Only window1/current. |
+| `tabs.captureVisibleTab(windowId?, options?)` | `{format:"png"\|"jpeg",quality?}` → data URL from active WebView screenshot. Only window 1 or the current window. |
 | `tabs.sendMessage(tabId, message, options?)` | `{frameId?}` → response from isolated content context. Initializes its API world if needed; does not invent an onMessage listener. Requires page access. |
 | `tabs.connect(tabId, connectInfo?)` | `{name?}` → Port to already-existing content contexts. Does not automatically inject a listener/context. |
 | `tabs.executeScript(tabId?, details)` | Legacy `{code? or file?}` → result[] in isolated top-frame world. Other legacy options ignored; use scripting.executeScript. |
@@ -106,7 +121,7 @@ Match patterns support `<all_urls>`, http/https/file/ftp, wildcard http+https sc
 | --- | --- |
 | `debugger.attach(target, requiredVersion)` | `{tabId}` and compatibility version string → void. One extension may own a tab debugger. |
 | `debugger.detach(target)` | `{tabId}` → void. |
-| `debugger.sendCommand(target, method, commandParams?)` | Raw engine CDP result; requires attach. Includes Runtime.evaluate remote objects/promises, DOM.setFileInputFiles, Page and Input commands supported by installed WebView. Engine errors propagate. Deadline180 seconds. |
+| `debugger.sendCommand(target, method, commandParams?)` | Raw engine CDP result; requires attach. Includes Runtime.evaluate remote objects/promises, DOM.setFileInputFiles, Page and Input commands supported by installed WebView. Engine errors propagate. Deadline 180 seconds. |
 | `debugger.getTargets()` | → `{id,tabId,type:"page",title,url,attached}[]`. Targets are browser tabs only. |
 
 Events: `debugger.onEvent(source,method,params)`, `debugger.onDetach(source,reason)`. Native Android trusted touch is provided by `chrome.antigem.automation`, described separately; JS element.click does not have identical website trust behavior.
@@ -115,11 +130,11 @@ Events: `debugger.onEvent(source,method,params)`, `debugger.onDetach(source,reas
 
 | Method | Arguments → result |
 | --- | --- |
-| `windows.get(windowId,getInfo?)` | → single Window; only1/current. |
+| `windows.get(windowId,getInfo?)` | → single Window; only window 1 or the current window. |
 | `windows.getAll(getInfo?)` | → [Window]. |
 | `windows.getCurrent(getInfo?)`, `windows.getLastFocused(getInfo?)` | → Window. |
 | `windows.update(windowId,updateInfo)` | → Window; geometry/focus updates are compatibility no-ops. |
-| `windows.create(createData?)` | `{url?:string|string[]}` → Window populated with tabs; creates tabs in existing window, not a new Android window. |
+| `windows.create(createData?)` | `{url?:string\|string[]}` → Window populated with tabs; creates tabs in existing window, not a new Android window. |
 | `windows.remove(windowId)` | Rejects; use tabs.remove. |
 
 Window is `{id:1,focused:true,incognito:false,type:"normal",state:"normal",alwaysOnTop:false,tabs?}`. `{populate:true}` requests tabs. `windows.onCreated`, `windows.onRemoved`, `windows.onFocusChanged` are inert.
@@ -134,7 +149,7 @@ Window is `{id:1,focused:true,incognito:false,type:"normal",state:"normal",alway
 | `cookies.remove(details)` | `{url,name}` → `{url,name,storeId:"0"}`. |
 | `cookies.getAllCookieStores()` | → `[{id:"0",tabIds}]`. |
 
-A permitted open page/CDP connection is needed for read/write operations. Only WebView's shared store0 is used. `cookies.onChanged` is inert. Cookie results add hostOnly,session,expirationDate,storeId and a lowercased sameSite value to CDP fields; do not assume exact Chrome enum spelling.
+A permitted open page/CDP connection is needed for read/write operations. Only WebView's shared store 0 is used. `cookies.onChanged` is inert. Cookie results add hostOnly,session,expirationDate,storeId and a lowercased sameSite value to CDP fields; do not assume exact Chrome enum spelling.
 
 ## downloads — permission `downloads`
 
@@ -169,7 +184,7 @@ Events: `downloads.onCreated(item)`, `downloads.onChanged(delta)` (completion/in
 | --- | --- |
 | `permissions.getAll()` | → manifest `{permissions,origins:host_permissions}`. |
 | `permissions.contains(request)` | `{permissions?,origins?}` → boolean; exact string membership, not implied-pattern matching. |
-| `permissions.request(request)` | Same boolean check; no permission dialog or new grants. |
+| `permissions.request(request)` | Checks what is already declared. No dialog appears and no additional grants are created. |
 | `permissions.remove(request)` | Rejects; edit manifest and update/reload extension. |
 
 `permissions.onAdded`, `permissions.onRemoved` are inert. This is a declared-permission model, not Chrome's optional-permission UI.

@@ -1,8 +1,12 @@
 ---
-title: "Notifications"
-description: "`AntiGem.notify` posts real Android notifications, with what an installed app gets: the app's own channels in Android settings, accent colors, big text / picture / inbox / chat styles, progress bars, countdowns and…"
-updated: 2.0.4-beta.2
+title: "Send notifications and schedule reminders"
+sidebar: "Notifications and reminders"
+description: "Set up channels, action buttons, progress, inline replies and repeating reminders. Check Android delivery settings."
+updated: 3.0.0-beta.11
 ---
+
+Declare `notifications` in your manifest and check the user’s decision before showing a notification or scheduling a reminder. Android must also allow AntiGem to post notifications.
+
 `AntiGem.notify` posts real Android notifications, with what an installed app gets: the app's own channels in
 Android settings, accent colors, big text / picture / inbox / chat styles, progress bars, countdowns and stopwatches
 the system ticks by itself, ongoing notifications, up to three buttons and an inline reply box. Taps, buttons, replies
@@ -100,7 +104,7 @@ the reply is added to the conversation.
 Without `channel`, notifications use one of AntiGem's three shared channels: "Mini apps" (pops up, with sound),
 "Mini apps (running)" for `ongoing` (no sound or vibration, main part of the shade) and "Mini apps (silent)" for
 `silent` (the Silent section). For control per kind of notification, make your own channels. They appear in Android's
-notification settings under "Mini app: <name>", where the user can tune each one.
+notification settings under "Mini app: `<name>`", where the user can tune each one.
 
 ```js
 await AntiGem.notify.channel({ id: 'timer', name: 'Running timer', importance: 'default', sound: false, vibrate: false });

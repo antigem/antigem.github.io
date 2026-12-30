@@ -1,8 +1,12 @@
 ---
-title: "Intents, links and device events"
-description: "Mini apps exchange content the way Android apps do."
-updated: 2.0.4-beta.2
+title: "Share content and receive app links"
+sidebar: "Intents and device events"
+description: "Declare accepted content, handle files and deep links, send intents and observe device and lifecycle events."
+updated: 3.0.0-beta.11
 ---
+
+Use `AntiGem.intent.send` to share content with a chosen target. Declare incoming actions and MIME types in the receiving app’s [manifest](./03-manifest.md#intents).
+
 Mini apps exchange content the way Android apps do. An app declares in its manifest what it accepts ("share text and
 images"); another app calls `AntiGem.intent.send()`, the user picks the target in a native sheet, and the target opens
 and receives an `intent` event. Android's own share sheet has a "Mini app" entry that delivers the same way, and
@@ -105,7 +109,7 @@ if (AntiGem.intent.current?.action === 'view') openPath(AntiGem.intent.current.p
 - `AntiGem.intent.current` holds the last intent the page received (or `null`).
 - The event is the only thing that happens: the app decides what to show (for example `AntiGem.nav.push`).
 
-## Android's share sheet: "Mini app"
+## Choose Mini app in the Android share sheet
 
 When the user shares from any Android app and picks **Mini app**, AntiGem lists the mini apps whose manifest accepts
 `share` with that MIME type. The chosen app opens and gets an `intent` event:
@@ -120,7 +124,7 @@ When the user shares from any Android app and picks **Mini app**, AntiGem lists 
 - A shared `.agapp` package opens AntiGem's installer instead. See
   [signing and distribution](./06-signing-and-distribution.md).
 
-## Links: antigem-miniapp://
+## Open antigem-miniapp links
 
 `antigem-miniapp://app/<app id>/<path>?<query>` opens a mini app from a browser, a chat, a QR code or another Android
 app.

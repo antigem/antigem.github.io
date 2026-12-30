@@ -1,9 +1,13 @@
 ---
-title: "manifest.json"
-description: "Every mini app has a `manifest.json` at the root of its folder."
-updated: 2.0.4-beta.2
+title: "Declare a Mini App in manifest.json"
+sidebar: "Manifest"
+description: "Define entry files, identity, versions, icon, permissions, intents and background work. Diagnose ignored fields and duplicate IDs."
+updated: 3.0.0-beta.11
 ---
-Every mini app has a `manifest.json` at the root of its folder. It gives the app its id, name, version, icon and color, and declares what the app may use: permissions, a background script, the intents it accepts and the data group it shares with. This page lists every field exactly as AntiGem reads it: types, defaults, validation and what happens with wrong values. Unknown fields are ignored.
+
+Every Mini App needs `manifest.json` at the root of its folder. The stable `id` determines where AntiGem keeps data. The entry file, version, permissions, optional background script and supported intents describe how the app runs.
+
+Start with the four-file [counter](./02-getting-started.md). Add fields only for features you use. The larger example below demonstrates the available declarations, including permissions most apps can omit. Open the developer console after editing to see ignored or suspicious entries.
 
 ## A complete example
 
@@ -31,7 +35,7 @@ Every mini app has a `manifest.json` at the root of its folder. It gives the app
     "notifications": true,
     "background": true,
     "clipboard": true,
-    "mcp": ["notes_mcp"]
+    "mcp": { "notes_mcp": ["notes_list"] }
   },
   "required_permissions": ["notifications"],
   "background": "background.js",
@@ -40,7 +44,7 @@ Every mini app has a `manifest.json` at the root of its folder. It gives the app
 }
 ```
 
-Most apps need far less. A typical offline app:
+A basic offline app can start with these fields.
 
 ```json
 {
@@ -186,8 +190,11 @@ or an object, which also takes options:
 | `clipboard` | `true` | `clipboard` |
 | `camera` | `true` | `camera` |
 | `microphone` | `true` | `microphone` |
-| `mcp` | `["server", ...]` or `"server"` | `mcp:<server>` per server |
-| `mcp:<server>` | any value except `false` / `null` | `mcp:<server>` |
+| `chat.draft` | `true` | `chat.draft` for a reviewed handoff |
+| `chat.ask` | `true` | `chat.ask` for a separately approved answer |
+| `mcp` | A server name, an array of names or an object with server and tool scopes | `mcp:<server>` or `mcp:<server>/<tool>` |
+| `mcp:<server>` | `true`, `"read"` or an array of named tools | A server grant or individual grants |
+| `mcp:<server>/<tool>` | `true` | The named tool only |
 
 Parsing rules:
 
@@ -195,8 +202,8 @@ Parsing rules:
 - `false` or `null` means not declared.
 - For the simple names, an object is kept as the options; any other value (`true`, a string, a number) declares the permission without options.
 - In the list form every entry is declared as if its value were `true`, except `"storage"`: **`"storage"` in the list form is ignored**, with a warning. Folders must be named: use the object form with `folders` (or `"storage": true` in the object form for all files).
-- `mcp` must be a list or a string. `"mcp": true` (or `"mcp"` in the list form) declares nothing and gives a warning: name the servers. In the list form write `"mcp:notes_mcp"`.
-- An `mcp:<server>` key is declared with any value except `false` or `null`.
+- Use the object form for named MCP tools. A bare `"mcp": true` names no server and produces a warning.
+- Give each user-facing chat action its own capability. A [chat draft](./20-chat.md) is independent of requesting a reply. Both require a recent tap in a visible page.
 
 ### Manifest warnings
 
@@ -262,13 +269,18 @@ Folder entries:
 
 Folders that are (or contain) the home folder or the root of shared storage, and `storage:all`, need the user to type a confirmation phrase. Ask for the narrowest folder. Full rules: [permissions.md](./04-permissions.md#storage).
 
-### mcp options
+### MCP options
+
+Use a named tool when the app needs a single operation. This example allows the app to request the list of notes and the read-only portion of the theme server.
 
 ```json
-"mcp": ["notes_mcp", "theme_mcp"]
+"mcp": {
+  "notes_mcp": { "tools": ["notes_list"], "ask": true },
+  "theme_mcp": "read"
+}
 ```
 
-Each server name becomes its own permission `mcp:<server>`, granted or denied on its own. The names are the MCP server names AntiGem knows (for example `notes_mcp`, `theme_mcp`, `browser_mcp`). Details in [mcp.md](./19-mcp.md) and [permissions.md](./04-permissions.md#mcpserver).
+The two normalized permissions are `mcp:notes_mcp/notes_list` and `mcp:theme_mcp`. A server set to `true` includes every available tool on that server. For a service with named operations, the app can set `ask` to `true` or to a list of tool names to request per-call approval. The user retains control of these decisions. See [MCP scopes and calls](./19-mcp.md).
 
 ## required_permissions
 
@@ -282,7 +294,7 @@ Permissions the app can't work without. If one isn't granted, the app doesn't lo
 |---|---|
 | a declared name, e.g. `"notifications"`, `"mcp:notes_mcp"`, `"storage:/sdcard/DCIM"`, `"storage:all"` | that permission |
 | `"storage"` | every declared storage permission (all folders, and all files if declared) |
-| `"mcp"` | every declared `mcp:<server>` |
+| `"mcp"` | all declared MCP permissions, including individual tools |
 
 Names that are not declared in `permissions` are ignored.
 
