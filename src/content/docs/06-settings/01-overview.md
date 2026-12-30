@@ -5,7 +5,13 @@ description: Start from the chat sidebar, search by a label or task and find out
 updated: 3.0.0-beta.11
 ---
 
-Open the **chat sidebar** and tap the **gear**. The cards on the first screen group related pages. Tap a name with a chevron to go deeper. Back returns to the page you came from.
+Open the **chat sidebar** and tap the **gear**. The **Theme** card is a shortcut to the color choices. Below it, the cards group related pages. Tap a name with a chevron to go deeper. Back returns to the page you came from.
+
+:::gallery
+![Appearance and chat controls are near the top. Look for search at the upper right.](/screens/b11-settings-home.webp "frame")
+
+![Scroll down for Connections, Device tools, Extensions and Data & recovery.](/screens/b11-settings-next.webp "frame")
+:::
 
 ## Jump to a control
 

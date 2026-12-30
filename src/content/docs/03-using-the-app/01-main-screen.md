@@ -21,6 +21,8 @@ If you see **Not installed**, **Sign in required** or **Offline**, tap the actio
 
 Open **Settings → Chat & navigation → Header shortcuts**. Under **Chat header icons**, enable and reorder **New Chat**, **IDE**, **Terminal**, **Web Browser**, **Files**, **Run** or **Notes & To-dos**. The first available shortcut sits beside **⋮** when space allows. Look in **⋮** for the others. A ring around the Run shortcut means a command is running.
 
+![The sidebar has the new chat button at the top, with search, options and the Settings gear at the bottom.](/screens/b11-sidebar.webp "frame")
+
 ## Switch pages
 
 Tap the floating handle to open the row of icons or the **Pages** overview, depending on your setup. Tap the page you want. If you use a bottom bar, tap an icon there. To see more icons, swipe sideways. You can also hold a tab, slide over the row and release on your destination.

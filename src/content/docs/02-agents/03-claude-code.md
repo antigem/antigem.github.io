@@ -9,6 +9,8 @@ Claude Code is Anthropic's coding agent. Each chat starts a Claude process on th
 
 ## Install and choose how to connect
 
+![Set up Claude Code opens that agent's account and installation settings.](/screens/b11-claude-start.webp "phone")
+
 1. Open **Settings → Agents → Claude Code → Account & CLI**. Missing Claude Code? [Enable it in Manage agents](/docs/agents/overview/).
 2. Check the machine shown. If the program is missing, tap **Install Claude Code**. Watch the output and wait for the installed version.
 3. Choose how this chat will be billed.

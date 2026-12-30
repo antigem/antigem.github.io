@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → About & help → Troubleshoot**. Checks start when this page opens. Keep the page in the foreground. Tap **Cancel** to stop checking or **Run again** after fixing the cause.
 
+![Run again repeats the checks. Review the report privately before sharing.](/screens/b11-troubleshoot.webp "frame")
+
 1. Read the first warning. Expand a section to compare the expected host and the actual result.
 2. For local setup errors, confirm the Linux environment is installed. For a PC or server, confirm that machine is awake and reachable.
 3. If a bridge restart is offered, first save open files and wait for jobs to finish. A restart can interrupt work. Check again after it comes back.

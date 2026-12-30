@@ -7,15 +7,7 @@ updated: 3.0.0-beta.11
 
 Declare the `background` script and permission. Get the grant from the visible page before registering work. Use a [reminder](./15-notifications.md#reminders) when all you need is a notification at a particular time.
 
-Like a native app, a mini app can do work while it is closed: check something online, sync, then post a
-notification. You write a background script, declare it in the manifest, and register named tasks with a schedule.
-When a task is due, AntiGem loads the script in an invisible page with the full SDK (no screen), calls your handler,
-and closes the page when the handler's promise settles. Runs are limited to keep the phone's battery safe: at most 48
-per app per day, 60 seconds each, one at a time across all apps. Background tasks need the manifest's `background`
-script and the `background` permission.
-
-For a notification at a fixed time with no code to run, use a reminder instead
-([`AntiGem.notify.schedule`](./15-notifications.md#reminders)): it needs no background permission and has no daily limit.
+When a named task is due, AntiGem loads your script in a page without a visible screen, calls the registered handler and closes the page when the handler's Promise settles. Complete network and storage work before that Promise resolves. Each run has 60 seconds. AntiGem permits up to 48 runs per app in 24 hours and runs one Mini App task at a time across apps.
 
 ## Setup
 
@@ -151,7 +143,7 @@ same permissions as the app's pages.
 |---|---|
 | `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` | Dialogs: `AntiGem.ui.alert/confirm/prompt/sheet/pickDate/pickTime/viewMedia` reject with `NotSupportedError` |
 | `localStorage`, `sessionStorage`, `AntiGem.storage`, IndexedDB | `AntiGem.fs.pick`, `AntiGem.fs.pickFolder` (`NotSupportedError`) |
-| `AntiGem.fs` (read and write), `AntiGem.cookies` | `AntiGem.nav.push`, `AntiGem.device.share`, `AntiGem.device.openUrl`, `AntiGem.intent.send` (`NotSupportedError`) |
+| `AntiGem.fs` (read and write), `AntiGem.cookies` | `AntiGem.device.share`, `AntiGem.device.openUrl`, `AntiGem.intent.send` (`NotSupportedError`) |
 | `AntiGem.notify` (show, schedule, …) | `AntiGem.permissions.request` shows no prompt; it returns the current state |
 | `AntiGem.mcp`, `AntiGem.thread`, Web Workers | `AntiGem.ui.toast` and `AntiGem.ui.statusBar` do nothing |
 | `AntiGem.background.register/list/cancel/run` | `alert()` returns at once, `confirm()` returns `false` and `prompt()` returns `null`, with a warning in the console |

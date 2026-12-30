@@ -35,6 +35,8 @@ With **Never**, you manage deletion yourself. A date beside **Expires** tells yo
 
 Ubuntu, each connected PC and each server have their own bins. Items there remain until restored or permanently removed. Reconnect to the same environment to see them.
 
+![The selected retention policy applies even when the bin is empty.](/screens/b11-recycle.webp "phone")
+
 ## Free space from the Recycle bin
 
 Moving a file into the bin keeps its data on the original drive. To release that space, select only the items you've checked, choose **Delete permanently** and confirm the count. Then refresh Storage Analyzer.

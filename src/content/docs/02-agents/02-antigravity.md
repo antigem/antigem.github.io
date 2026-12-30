@@ -9,6 +9,8 @@ Antigravity is Google's coding agent. AntiGem runs a program called **agy** on t
 
 ## Install agy and sign in
 
+![A new Antigravity chat offers Install and Server logs when the CLI is missing.](/screens/b11-agy-start.webp "phone")
+
 1. Open **Settings → Agents → Antigravity → CLI & updates**. If the agent is missing, [enable it](/docs/agents/overview/).
 2. Check the installation location. Tap **Install agy** if offered. Wait for the log to finish. Look for the version under **Antigravity CLI (agy)**. On a local x86_64 installation, AntiGem runs the Linux x64 version through its own libraries.
 3. Go back to **Antigravity → Google account**. Wait for the hub to start. Tap **Sign in with Google** and finish in your browser.

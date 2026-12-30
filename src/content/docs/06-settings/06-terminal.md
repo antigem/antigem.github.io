@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → Terminal**. The terminal runs commands on a particular machine. Check **Terminal connection** before installing anything. A new tab uses the current destination. Changing the default shell affects new tabs.
 
+![Check where a new tab will open. Local and remote shell choices are separate.](/screens/b11-terminal-settings.webp "frame")
+
 ## Common changes
 
 1. For a local tab while SSH is selected, open the sessions drawer and hold **+**. Choose the local Termux session where available.

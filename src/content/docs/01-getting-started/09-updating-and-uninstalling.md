@@ -13,6 +13,8 @@ description: Check the app version, understand beta updates and keep important d
 
 If the updater cannot reach GitHub, download the [same APK variant](./04-downloads.md) manually. Use the official release and choose **Update** over the current copy. Android refusing an update is a reason to [check the file and signature](./05-installation.md#android-says-app-not-installed) before removing anything.
 
+![Check for Updates appears above the two beta preferences.](/screens/b11-updates.webp "frame")
+
 ## Beta updates
 
 **Get beta updates** opts into previews for this release cycle. **Always get beta updates** keeps offering them across stable releases. Confirm with **Turn on**. Turning off the persistent option can leave the temporary one active.

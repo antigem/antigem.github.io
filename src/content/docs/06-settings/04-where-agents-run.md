@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → Connections**. **Running on** identifies the machine you are using. The host provides the agent, project files and usually the terminal. Changing it can make the chat list look empty. Switch back to find work left on a different host.
 
+![Running on shows the actual destination. This example has a working bridge even though the Antigravity hub is offline.](/screens/b11-connections.webp "frame")
+
 ## Choose a destination
 
 | Goal | Route |

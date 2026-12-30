@@ -14,6 +14,8 @@ Open **Settings → Home screen**. A widget displays live information or a set o
 
 **Shortcut security → New key** can invalidate existing shortcuts. Recreate affected links from the app after replacing the key. Removing a shortcut from Android does not delete the underlying chat. [Explore widget and script examples](../05-power-features/21-home-screen.md).
 
+![Widget look, shortcuts, scripts and the terminal launcher have separate pages.](/screens/b11-home-settings.webp "phone")
+
 <!-- release reference -->
 
 ## App icon menu

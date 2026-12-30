@@ -29,6 +29,8 @@ Suppose the title is “Fix startup” and you remember the phrase “port alrea
 
 A scan can skip chats it cannot load. Reconnect, clear unnecessary filters and scan again. A different phrase or filter starts a new search. For a [Teams](/docs/power-features/teams/) conversation, try its title or a member's name in the main sidebar search.
 
+![Options opens Advanced Search. Current Chat returns to the selected conversation.](/screens/b11-drawer-options.webp "phone")
+
 ## Separate the project, folder and grouping
 
 | Control | What changes |

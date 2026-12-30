@@ -13,3 +13,9 @@ Open **Settings → About & help → Updates**.
 - **Check agents now** checks installed agent versions on the selected host. Select what to update, finish active turns and choose **Update selected**. PC users update on the computer.
 
 Open **About & help → What's new** to read changes by version. If installation fails, check the existing package and free storage before considering removal.
+
+:::gallery
+![App update checks and agent update checks have separate controls.](/screens/b11-updates.webp "frame")
+
+![Open What's new to read the release notes for the installed version.](/screens/b11-whats-new.webp "frame")
+:::

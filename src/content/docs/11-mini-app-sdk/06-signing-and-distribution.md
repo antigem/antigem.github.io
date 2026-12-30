@@ -24,7 +24,7 @@ For a first export, follow [Build and share a Mini App](/docs/guides/make-a-mini
 
 Data is stored the same way for both, in `~/.antigem/mini-apps/<id>/`.
 
-There is no way to turn a development app into an installed app without signing it: the installer only accepts signed packages.
+To distribute a development app, sign it and give recipients the resulting package.
 
 ## The developer key
 
@@ -139,20 +139,16 @@ When a package is opened, AntiGem verifies it and compares it with what is insta
 | Same key, lower `version_code` | **Go back to an older `<name>`?** "This is an older version than the one installed. Older versions can have bugs that were fixed. Its data is kept." The button **Downgrade** is red. | Downgraded after the user's OK. |
 | Different key | Refused | See below. |
 
-The screen always shows "Signed by `<developer>`", "Key <fingerprint>" and the version (`Version 1.0.0 → 1.1.0 · <id>` for updates). After installing: "App installed." or "App updated." with **Open** and **Done**.
+The install review shows the developer, key fingerprint and version. After confirmation, choose **Open** or **Done**. The installer checks the package again while unpacking. It swaps the new version into place and reloads open pages.
 
-Installs are refused (the reason is shown in red and only **Close** remains) when:
+| Reason the installer stops | What to do |
+| --- | --- |
+| Different signing key | Check the original developer fingerprint. Request a compatible update. Replacing the installed app after uninstalling would erase its data. |
+| A development folder already uses this ID | Preserve source and data first. Use a separate test device or move the development folder out of `~/mini-apps/`. A fresh installation clears leftover data for this ID. |
+| Another member of the same data group has a different signing key | Check [shared-data requirements](./05-shared-data.md). All installed group members must share a key. |
+| Invalid manifest | Correct the source manifest, check the resulting package and sign again. |
 
-| Message | What to do |
-|---|---|
-| This package is signed by a different developer than the installed `<name>` (`<developer>`, key …). Uninstall the installed app first; its data will be deleted. | Ask the original developer for a matching update. Uninstalling to replace it will delete the current data. |
-| A development folder already uses this ID. | Keep a safe backup of the source and its data. Use a different test device or move the development folder out of `~/mini-apps/` first. A fresh install clears leftover data for this ID. |
-| It shares data with the apps of "<shared_id>", and `<name>` there is signed by `<developer>` (key …), not by this package's developer. Only apps signed with the same key can share data. | See [shared-data.md](./05-shared-data.md). |
-| Its manifest.json is invalid: … | The packaged manifest is broken. |
-
-A package that fails verification never reaches the install screen: **Can't install** shows why ([troubleshooting.md](./08-troubleshooting.md#install-errors)).
-
-The package is verified again at the moment of installing, and every file is hashed again while it is unpacked. The new version replaces the old one in one step, and open pages of the app reload with it.
+For a package that fails before the review screen opens, see [install errors](./08-troubleshooting.md#install-errors).
 
 ## Integrity
 
@@ -173,13 +169,13 @@ Send the `.agapp` file to the intended recipient. AntiGem’s **Mini app install
 
 Open a newer package signed by the same key to see **Update**.
 
-The **Get apps** screen also checks the downloaded package against the catalog, including the advertised hash and signing key fingerprint. A conflict with local development files can offer **Replace → Delete and install**. Cancel until you have backed up both the source and any data. This action can delete the entire development folder before installation starts.
+The **Get apps** screen also checks downloaded packages against the catalog, including the advertised hash and signing key fingerprint. A conflict with local development files can offer **Replace → Delete and install**. Cancel until you have backed up both the source and any data. This action can delete the development folder before installation starts.
 
-Links must be `https://` ("Only https:// links: a package from an http:// link could be swapped on the way"). Files over 100 MB are refused.
+Use a direct HTTPS link. Files over 100 MB are refused.
 
 ## Sharing an installed app
 
-App info of an installed app → **Share app** sends the exact package it was installed from, still with the developer's signature, named `<Name>-<version>.agapp`. Apps installed before AntiGem kept packages show "The package isn't kept for apps installed before sharing existed: install it again to share it".
+Long-press a signed app and choose **App info → Share app**. This sends the retained package with its developer signature. It excludes user data created after installation. If an old installation has no saved package, obtain a matching copy from the original developer.
 
 ## Hosting packages
 

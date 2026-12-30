@@ -7,15 +7,11 @@ updated: 3.0.0-beta.11
 
 List only the hosts and ports your feature needs in [manifest.json](./03-manifest.md). Handle a refused grant before making a request. Check both the initial address and any redirects.
 
-A mini app page can only connect to its own origin by itself (a strict Content Security Policy). Everything else goes
-through AntiGem's native network stack: the SDK replaces `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` and
-`navigator.sendBeacon`, and `https` images, styles, fonts and scripts are fetched natively too. You write ordinary web
-code. There are no CORS limits and any header can be set, but every connection is checked against the app's `network`
-and `localhost` permissions. The app's cookie jar is applied automatically.
+The page itself can contact its own origin directly. AntiGem routes supported external network methods and HTTPS subresources through Android. The ordinary browser CORS check does not replace the Mini App's manifest and user permissions. Requests use a cookie jar scoped to this Mini App unless credentials are omitted.
 
 ## Permissions
 
-Without a permission, the only network an app has is its own files.
+For an offline app, keep scripts and styles inside the app folder. Add a network declaration only for features that need it.
 
 | Permission | Manifest | Allows |
 |---|---|---|

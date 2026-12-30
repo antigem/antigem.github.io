@@ -15,6 +15,8 @@ This agent has no shell, MCP tools, live account access or project explorer. Giv
 - Internet for downloads, enough free storage for the files and enough RAM to run the model. RAM is working memory. Free disk space alone cannot make a large model fit.
 - **On-device** enabled under **Settings → Agents → Manage agents**. Finish other work before applying a restart.
 
+![Open On-device settings when the runtime is missing.](/screens/b11-local-start.webp "phone")
+
 ## Download the engine and one model
 
 1. Open **Settings → Agents → On-device → Runtime**. The runtime is the small program that reads a model file and generates answers.

@@ -20,6 +20,8 @@ The program offering the tools is an **MCP server**. It can be part of AntiGem, 
 
 Now try [the Browser walkthrough](/docs/guides/test-your-site-in-the-browser/) or choose another [built-in tool](/docs/tools-and-extensions/built-in-mcp-servers/).
 
+![Codex lists its built-in tools under Quick presets. The account and project appear above them.](/screens/b11-rea-up.webp "frame")
+
 ## Which part do I need?
 
 | Goal | Choose |
@@ -56,6 +58,8 @@ Antigravity, Claude Code, OpenCode and Codex keep separate tool lists. Adding a 
 | Device ID changed | Tap **Edit**, review the phone and **Save**. This refreshes the saved identity for that entry. Repeat for affected entries in other agents. |
 
 If the model can answer text but ignores a tool, check that the model supports tool calls, the current chat can use that server's scope and [permission rules](/docs/agents/permissions/) allow the request. Open a fresh chat after changes. If **all** servers and agents are offline, open **Settings → About & help → Troubleshoot** before changing individual entries.
+
+![The selected server shows Connected and a tool count. Use Details to check it or Edit to change its settings.](/screens/b11-browser-connected.webp "phone")
 
 ## Refresh one agent's tools
 

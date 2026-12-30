@@ -13,11 +13,15 @@ Open **Settings → Data & recovery → Protection**. The two options protect ag
 
 To remove it, choose **Deactivate Uninstall Protection**. If the system screen doesn't open, use **Open System Device Admin Apps List** and check the entry for AntiGem. On a managed phone ask the administrator about any remaining restriction. Do a [backup](./12-backups.md) before uninstalling.
 
+![Activate only if you need the extra Android device administrator protection.](/screens/b11-protection.webp "frame")
+
 ## Clear data opens a different screen
 
 With **App Info Clear Data Shield** on, the storage action in Android's App Info can open AntiGem's own storage manager. Tap **Open storage manager** to inspect it or **Open App Info** to see Android's view.
 
 If you want to make space, start with [Storage Analyzer](../03-using-the-app/31-storage-analyzer.md) or review temporary cache. Clearing a cache and erasing app data have very different consequences. Moving files to the Recycle bin leaves them on disk.
+
+![Temporary cache and a factory reset have different consequences. The red button erases local app data.](/screens/b11-storage-manager.webp "frame")
 
 ## I need to start over
 

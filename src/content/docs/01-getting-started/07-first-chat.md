@@ -6,6 +6,8 @@ description: Connect one agent, pick a model, get a reply and check which machin
 
 A **chat** is one conversation. Its **agent** is the program that handles the conversation. The **model** generates replies. Start with a short question that needs no access to files or tools.
 
+![Open the top-left menu for agents, past conversations and Settings. The first chat can offer an Install button.](/screens/b11-first-entry.webp "frame")
+
 ## 1. Connect one agent
 
 1. Open the sidebar from chat and tap the gear. Under **Settings → Connections**, confirm you are using the intended device. If you skipped Linux, [finish setup](./06-first-launch.md) or connect the selected computer.
@@ -23,7 +25,11 @@ A **chat** is one conversation. Its **agent** is the program that handles the co
 
 If sign-in opens a browser, complete the provider's own flow and return to AntiGem. Look at the account status. You don't need an AntiGem subscription to open a chat. The selected provider may charge for requests.
 
+![Tap the agent name above the composer. Each row shows the status of that agent.](/screens/b11-agent-menu.webp "phone")
+
 ## 2. Start a conversation
+
+![The status has changed from Install to Sign in. You can open the account flow from the chat.](/screens/b11-codex-fresh.webp "frame")
 
 1. Return to chat. Tap **+** in the sidebar for a new conversation. The **+** by the message box adds things to a draft.
 2. Choose the agent before sending. If you see a row of icons, swipe sideways for more. In an existing conversation the agent stays fixed.

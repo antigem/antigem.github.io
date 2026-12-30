@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → Agents**. Start with **Manage agents**. Select at least one, let running replies finish and apply the restart. Only enabled agents appear. Disabling one hides its entries and conversations. Re-enable it on the same host to find them again.
 
+![Open a specific agent to configure it. Shared instructions, environment variables and memory sit below the list.](/screens/b11-agents-page.webp "frame")
+
 ## Choose your setup
 
 - [Antigravity](../02-agents/02-antigravity.md) uses **Google account**. Use **CLI & updates** for the program and **Saved accounts** for switching.

@@ -13,6 +13,8 @@ Use the [Teams page](../05-power-features/17-teams.md) to create and message mem
 4. In **Carry over**, decide how much recent text, summary, notes or unfinished work should follow a member. More context can mean more tokens. A summary can lose detail.
 5. Under **Notifications**, review quiet hours and Do Not Disturb. If a task seems stalled, open the team and check **Needs you** for a question or approval.
 
+![Open Teams takes you to members and conversations. The rows below change team behavior.](/screens/b11-teams-settings.webp "phone")
+
 <!-- release reference -->
 
 ## Budget & permissions

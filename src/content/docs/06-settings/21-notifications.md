@@ -14,6 +14,8 @@ Open **Settings → Notifications & alerts**.
 
 Teams quiet hours, Jarvis announcements and the ongoing background-service notification have separate controls. See [background work and notifications](../03-using-the-app/11-background-and-notifications.md).
 
+![Compare the two types of chat alerts in the banner preview.](/screens/b11-alerts.webp "frame")
+
 <!-- release reference -->
 
 ## On the main page

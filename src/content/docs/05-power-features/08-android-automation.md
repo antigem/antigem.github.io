@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 For one screenshot, use Android's normal screenshot and Share actions. **Android Automation** is for ongoing interaction. It can expose visible messages, screen content and actions to the selected agent and its provider. Close private apps and notifications first. Use a dedicated test screen.
 
+![Read the service warning. Use Open Accessibility to check Android's permission.](/screens/b11-automation.webp "frame")
+
 ## Set it up
 
 1. Open **Settings → Device tools → Android Automation**. Read the capabilities and tap **Open Accessibility** if you need them.
@@ -34,6 +36,8 @@ A virtual screen opens supported apps on another display on this phone. It needs
 3. Try a non-sensitive app. Check which display actually has focus before typing. Some apps return to the phone display.
 4. If the display pauses when the phone sleeps, wake the phone and try again. Android may have refused a separate display group. Keyboard focus may move too.
 5. Save work. Use **Stop** in the notification when done. Stopping the virtual screen can close apps running on it.
+
+![An optional virtual screen needs shell access. Connect an agent appears farther down the page.](/screens/b11-virtual.webp "frame")
 
 ## Turn access off
 

@@ -33,6 +33,8 @@ Choose **Back up environment**. Review the destination. Leave **Include SSH keys
 
 Restore during [Linux setup](../01-getting-started/06-first-launch.md#other-ways-to-install). Choose **Other ways to install → From a ZIP file → Choose a ZIP file**, select the intact archive and tap **Install from ZIP**. Use compatible architectures. On a different architecture install a fresh environment, then move portable project files and reinstall their dependencies. Avoid resetting a working phone just to try a backup.
 
+![Stop the server before copying local data. Check where the archive will be saved.](/screens/b11-backups.webp "phone")
+
 ## Chats and credentials
 
 1. Select **Back up chats**. Choose the agents that have data on this phone. An empty entry means the current environment has no data for that agent yet.

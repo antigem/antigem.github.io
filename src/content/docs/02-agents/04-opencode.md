@@ -9,6 +9,8 @@ OpenCode is a coding agent that can work with different model providers. Choose 
 
 ## Install and start OpenCode
 
+![Install the program before looking for models.](/screens/b11-opencode-start.webp "phone")
+
 1. Open **Settings → Agents → OpenCode → OpenCode CLI**. If OpenCode is missing, [enable it first](/docs/agents/overview/).
 2. Check which machine is shown. Tap **Install OpenCode** if offered. Leave space for the download and unpacked program. Let the install finish and check the log for errors.
 3. Tap **Start OpenCode** if offered. A version and **server running** indicate that the program started.

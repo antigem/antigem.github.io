@@ -15,6 +15,8 @@ Network Interceptor helps diagnose requests from software you own or have permis
 4. Tap **Start capture** if appropriate and review Android's prompt. Open your own test app and perform one harmless action, such as refreshing a sample list. Return and tap **Stop capture**.
 5. Open **Traffic**. Look for the sample request by time and app. Check destination, status and timing. If HTTPS is shown as **not decrypted**, the timing and host may still be useful. Use your own app's debug logs for content it protects.
 
+![The switch reveals the engine download. Capture has not started.](/screens/b11-network-engine.webp "phone")
+
 ## Understand the workspace
 
 | Area | What to look for |

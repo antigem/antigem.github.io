@@ -7,11 +7,7 @@ updated: 3.0.0-beta.11
 
 Use a worker for CPU-heavy calculations. Keep the controls and permission requests in the visible page. Transfer only the data the worker needs.
 
-Heavy work (parsing, image processing, search, math) can run on other CPU cores so the page never stutters. Standard
-Web Workers work, and the SDK is loaded inside every worker of the app, so `fetch`, `XMLHttpRequest`, `WebSocket`,
-`EventSource`, `indexedDB` and most of `AntiGem` behave there exactly as in the page, with the same permissions. On top
-of that, `AntiGem.thread` runs a plain function on a pool of worker threads without writing a worker file. Threads
-share data by copying messages: `SharedArrayBuffer` is not available.
+`AntiGem.thread` runs a self-contained function in a worker pool. Standard Web Workers are useful for longer conversations with a worker. Each worker gets a smaller SDK with the page's permission boundaries. The main thread handles user input while other threads calculate. Exchange messages or transfer buffers when the work finishes.
 
 ## AntiGem.thread
 
@@ -63,22 +59,28 @@ For a long-running thread with its own message protocol, use a normal `new Worke
 
 ## Web Workers
 
-```js
-// page
-const worker = new Worker('worker.js');                    // classic
-const mod = new Worker('worker.mjs', { type: 'module' });  // module
-worker.onmessage = (e) => render(e.data);
-worker.postMessage({ query: 'rust' });
-```
+For a first example, use a worker to count a list without a network connection. In the visible page, start the worker and send a structured value.
 
 ```js
-// worker.js: the SDK is already loaded here
-self.onmessage = async (e) => {
-  const res = await fetch(`https://api.example.com/search?q=${encodeURIComponent(e.data.query)}`);
-  const db = await openDb();                  // the same IndexedDB databases as the page
-  self.postMessage(await res.json());
-};
+const worker = new Worker('worker.js')
+worker.onmessage = event => {
+  AntiGem.ui.toast('Item count ' + event.data)
+  worker.terminate()
+}
+worker.onerror = error => console.error(error.message)
+worker.postMessage(['Socks', 'Charger', 'Pen'])
 ```
+
+Save this code as **worker.js** in the same folder.
+
+```js
+self.onmessage = event => {
+  const items = Array.isArray(event.data) ? event.data : []
+  self.postMessage(items.length)
+}
+```
+
+The page should receive 3. For an ES module use `new Worker('worker.js', { type: 'module' })`.
 
 - **Files of the app** (`new Worker('worker.js')`, classic or `{type: 'module'}`) get the SDK added at the start of
   the file by the runtime, on the same line so error line numbers stay right (after a `'use strict'` directive if
@@ -102,7 +104,7 @@ self.onmessage = async (e) => {
 | `AntiGem.permissions.all`, `query` | `AntiGem.permissions.request` |
 | `AntiGem.ui.toast`, `AntiGem.device.haptic`, `copy`, `info` | `AntiGem.device.share`, `paste`, `openUrl`, `status` |
 | `AntiGem.thread` | `AntiGem.dev`, `AntiGem.theme`, `AntiGem.page` |
-| `AntiGem.app`, `AntiGem.sdk`, `AntiGem.worker` (`true`) | |
+| `AntiGem.app`, `AntiGem.sdk`, `AntiGem.worker` (`true`) | `AntiGem.chat`, `AntiGem.ui.viewFile` |
 
 Inside workers, `Date` values are converted to epoch milliseconds as in pages: in `notify.show` and `notify.schedule`
 (`at`, `until`, `repeat.until`, `countdown`, `chronometer`, message times) and in cookie `expires`.

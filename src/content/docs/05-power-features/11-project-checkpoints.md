@@ -19,6 +19,8 @@ Checkpoints are off by default. Enable them **before** the work you want to prot
 
 **Not for this project** records a decision to skip it. Change it later with the project's switch. To include eligible Git projects by default, select **All git projects** and turn off individual exceptions. **Off** stops new checkpoints.
 
+![The first control sets the scope. The retention limits below determine which snapshots remain available.](/screens/b11-checkpoints.webp "frame")
+
 ## Preview a restore from chat
 
 > [!WARNING]

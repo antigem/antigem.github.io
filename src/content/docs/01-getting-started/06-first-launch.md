@@ -62,7 +62,25 @@ Tap **Upgrade and install**. AntiGem updates existing packages, installs selecte
 ![Individual mirrors can fail while the installer finds one that works.](/screens/b11-packages-terminal.webp "frame")
 :::
 
+![The yellow line shows two percentages. The total was at 8% while the current package was at 86%.](/screens/b11-package-status.webp "phone")
+
 Wait for **Linux environment installed**, then tap **Next: choose your agents**.
+
+![All four checks have passed. Continue with Next, choose your agents.](/screens/b11-linux-ready.webp "frame")
+
+### Recover after a slow or interrupted download
+
+If you return to **Choose your tools**, you can resume from here. Look at the mirror selection and selected packages before starting again.
+
+1. Tap **Change** next to **Package mirror**. Leave **All regions** selected to compare multiple sources or choose a region.
+2. Tap **Test speed** and wait for the results. The list shows availability and sample speed. Choose a reachable server. The fastest sample can vary between networks.
+3. Tap **Use for setup**. Check the chosen name and review the tool selection. The change applies when installation starts. AntiGem may reuse completed downloads.
+
+:::gallery
+![The mirror list ranks reachable servers after Test speed. Your results will vary.](/screens/b11-mirror-result.webp "frame")
+
+![Confirm the selected server name on the tools screen before starting again.](/screens/b11-mirror-fast.webp "phone")
+:::
 
 ### Other ways to install
 
@@ -77,13 +95,27 @@ Select at least one agent. If you're trying AntiGem for the first time, start wi
 
 Enabling an agent makes its controls available. It may still need a download, sign-in or model. You can change the selection later under **Settings → Agents → Manage agents**. Finish active work before applying a restart.
 
+:::gallery
+![The coding agents each have their own checkbox.](/screens/b11-pick-coders.webp "phone")
+
+![On-device is for local chat. The button reflects how many agents you selected.](/screens/b11-pick-local.webp "phone")
+:::
+
 ## 4. Make it yours
 
-Tap a theme to preview it. Review the optional companion and terminal icon choices. The extra terminal icon opens a different view of the same installation. Tap **Continue**. Change colors later under **Settings → Appearance → Theme & colors**.
+Tap a theme to preview it. Review **Show Gemmy** for a floating companion and **Terminal shortcut** for the extra launcher icon. The extra terminal icon opens a different view of the same installation. Tap **Continue**. Change colors later under **Settings → Appearance → Theme & colors**.
 
-## 5. Stay safe and finish
+![Choose a theme, a companion and a separate terminal launcher.](/screens/b11-make-yours.webp "frame")
 
-Read the security review. A coding agent can run commands and change files on its host. Start with a practice folder and review requests before allowing changes. Complete the review and check the summary. For local use tap **Start using AntiGem**. A remote selection takes you to connection setup.
+## 5. Protect your work
+
+On **Protect your work**, tap **Start safety check**. Read each of the seven questions, choose an answer and use **Next question**. At the end choose **See results** and review anything you missed. A coding agent can run commands and change files on its host. Start with a practice folder and review requests before allowing changes. Tap **Continue** and check the summary on **You’re all set**. For local use tap **Start using AntiGem**. A remote selection takes you to connection setup.
+
+:::gallery
+![Start the safety check to review commands, private data and tools.](/screens/b11-safety.webp "frame")
+
+![Review the local setup summary, then tap Start using AntiGem.](/screens/b11-setup-done.webp "frame")
+:::
 
 [Connect an agent and send your first message →](./07-first-chat.md)
 

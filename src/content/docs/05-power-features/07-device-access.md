@@ -9,6 +9,8 @@ Open **Settings → Device tools → Device access**. The normal terminal runs i
 
 Under **How should AntiGem reach this phone?** pick only the method you need. ADB is Android's debugging bridge. Shizuku is an optional app that brokers access to a system service. Root grants much broader access on devices that already support it. Only pair a device you control and use a network you trust.
 
+![Choose the access method before installing anything. Start with Check ADB tools.](/screens/b11-device-access.webp "frame")
+
 ## ADB
 
 ### Install ADB
@@ -31,6 +33,12 @@ On Android 11 or later connect to trusted Wi-Fi. Open **Turn on Wireless debuggi
 Return to AntiGem and tap **Connect**. On this phone start with automatic port discovery. If needed, use the current **IP address & Port** from the main Wireless debugging screen. The temporary **pairing port** is for the code exchange only.
 
 Open **Devices** and check for the intended device in state **device**. A remembered pairing can exist while the current connection is offline.
+
+:::gallery
+![Keep Android's pairing dialog open while entering its temporary code in the notification.](/screens/b11-adb-wireless.webp "frame")
+
+![Use the connection port here. Automatic reconnect and automatically turning debugging on are separate switches.](/screens/b11-adb-tail.webp "frame")
+:::
 
 ### Reconnect automatically
 

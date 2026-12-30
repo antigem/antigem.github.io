@@ -14,12 +14,10 @@ Use [the counter tutorial](./02-getting-started.md) for a working first page. Be
 | Context | What it has |
 |---|---|
 | A page (`index.html`, pushed pages) | The full `AntiGem` object below |
-| The background page (the manifest's `background` script) | The full object, but anything that needs the screen rejects with `NotSupportedError`. See [background](./16-background.md) |
+| The background page (the manifest's `background` script) | The SDK is present. Interactive dialogs and pickers cannot open. Chat requests and file previews require the foreground. See [background](./16-background.md) |
 | A Web Worker or an `AntiGem.thread` thread | A smaller `AntiGem` (see [In workers](#in-workers)). See [threads](./18-threads.md) |
 
-All methods that return a Promise reject with a `DOMException` whose `name` tells what went wrong (see
-[Error names](#error-names)). Methods marked "no Promise" return nothing and never throw; their errors only appear in
-the console log.
+For a rejected Promise, inspect `error.name` and `error.message`. Some failures use a native `DOMException`, others a JavaScript error such as `TypeError`. Methods marked **no Promise** return immediately. Check the console for errors. See [error names](#error-names).
 
 ## Top-level members
 
@@ -84,7 +82,7 @@ Synchronous. Values are stored as JSON. No permission needed. See [storage](./11
 
 ## AntiGem.fs
 
-Paths: `data/…` (own folder), `app:<id>/…` (shared group), `~/…`, or an absolute path. See [files](./12-files.md).
+Use `data/…` for private files and `app:<id>/…` for a shared group. Home paths and absolute paths require access. See [files](./12-files.md).
 
 | Method | Returns | Permission |
 |---|---|---|
@@ -121,8 +119,7 @@ folder is granted, `prompt` while any is undecided, otherwise `denied`.
 
 ## AntiGem.ui
 
-Not available in the background page (rejects with `NotSupportedError`, `toast` and `statusBar` do nothing). See
-[ui](./14-ui.md).
+Use UI methods on a visible page. In the background, dialogs and pickers cannot open, file preview needs a foreground tap and `toast` and `statusBar` do nothing. See [UI](./14-ui.md).
 
 | Method | Returns | Meaning |
 |---|---|---|

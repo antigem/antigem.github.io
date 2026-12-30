@@ -7,11 +7,7 @@ updated: 3.0.0-beta.11
 
 Use `AntiGem.intent.send` to share content with a chosen target. Declare incoming actions and MIME types in the receiving app’s [manifest](./03-manifest.md#intents).
 
-Mini apps exchange content the way Android apps do. An app declares in its manifest what it accepts ("share text and
-images"); another app calls `AntiGem.intent.send()`, the user picks the target in a native sheet, and the target opens
-and receives an `intent` event. Android's own share sheet has a "Mini app" entry that delivers the same way, and
-`antigem-miniapp://` links open an app at a path. This page also covers the events about the outside world: the
-page's lifecycle (`resume`, `pause`) and the device's network and battery status.
+The sender opens a native chooser. An eligible recipient receives an `intent` event. Android's **Mini app** share target can also deliver supported content. Use `antigem-miniapp://` for links that open a Mini App at a particular path. For a reviewed draft in a coding conversation, use the [Chat API](./20-chat.md).
 
 ## Declaring what the app accepts
 
@@ -34,9 +30,9 @@ No permission is needed to send or receive.
 ## Sending
 
 ```js
-// a file: the user picks Pocket Notes, another mini app, or "Other apps…" (Android's share sheet)
+// The user chooses an eligible Mini App or the Android share sheet.
 const r = await AntiGem.intent.send({ action: 'share', path: '/sdcard/DCIM/Camera/IMG_1.jpg', title: 'Sunset' });
-// r = {to: 'com.antigem.notes'} | {to: 'android'} | null (cancelled)
+// r = {to: 'com.example.receiver'} | {to: 'android'} | null (cancelled)
 
 // text and a link
 await AntiGem.intent.send({ action: 'share', text: 'Look at this', url: 'https://example.com' });

@@ -13,6 +13,8 @@ Open **Settings → Extensions**. Start with what you want to change.
 
 Installing an extension does not grant every agent access. Check the selected agent's MCP connection and refresh it if its tools changed.
 
+![Choose Custom commands for shortcuts, App plugins for extensions or Agent tools for a particular agent.](/screens/b11-extensions.webp "phone")
+
 <!-- release reference -->
 
 ## Agent tools

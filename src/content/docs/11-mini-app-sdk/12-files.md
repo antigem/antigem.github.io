@@ -7,11 +7,7 @@ updated: 3.0.0-beta.11
 
 Start with the private `data/` directory. For one file chosen by the user, use `AntiGem.fs.pick()`. Ask for a folder only when later access to the originals is necessary.
 
-`AntiGem.fs` reads and writes real files natively. Every app has a private `data/` folder it may always use. Folders
-outside it (shared storage like `/sdcard/Download`, the AntiGem home `~/`) are reachable only when the manifest
-declares them and the user grants them, or when the user picks a folder at runtime. Every path is checked natively,
-after symlinks are resolved, before anything is read or written. Files are served to `<img>`, `<video>` and `fetch`
-through `AntiGem.fs.url()`, with byte ranges and native thumbnails.
+The native file layer checks every path after resolving links. Use `AntiGem.fs.url()` to display a permitted item in an image or video element, request a thumbnail or fetch a file with byte-range support.
 
 ## Paths
 

@@ -5,7 +5,9 @@ description: "Install a translation, edit a personal copy and choose the languag
 updated: 3.0.0-beta.11
 ---
 
-Open **Settings → Languages**. There are three separate choices. The interface language changes buttons and search. **AI replies** adds a language instruction to chat. Voice recognition uses the speech service and its own language list.
+Open **Settings → Languages**. The page title is **Language**. There are three separate choices. The interface language changes buttons and search. **AI replies** adds a language instruction to chat. Voice recognition uses the speech service and its own language list.
+
+![Change the interface at the top. Use AI replies to choose the language of messages separately.](/screens/b11-languages.webp "phone")
 
 ## Use a community translation
 

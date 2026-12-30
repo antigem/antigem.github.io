@@ -16,6 +16,8 @@ Open **Settings → Device tools**. These controls affect the Android device. A 
 
 Close sensitive apps before granting screen access. Stop temporary sessions and revoke permission when finished. If an agent cannot find a device tool, check the Android permission, the tool's status and the agent's own MCP list in that order.
 
+![Device access and Android Automation have different controls.](/screens/b11-device-tools.webp "phone")
+
 <!-- release reference -->
 
 ## Android Automation

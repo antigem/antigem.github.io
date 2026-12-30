@@ -7,12 +7,9 @@ updated: 3.0.0-beta.11
 
 Declare `notifications` in your manifest and check the user’s decision before showing a notification or scheduling a reminder. Android must also allow AntiGem to post notifications.
 
-`AntiGem.notify` posts real Android notifications, with what an installed app gets: the app's own channels in
-Android settings, accent colors, big text / picture / inbox / chat styles, progress bars, countdowns and stopwatches
-the system ticks by itself, ongoing notifications, up to three buttons and an inline reply box. Taps, buttons, replies
-and swipe-aways come back to the app as `notification` events. Reminders (`AntiGem.notify.schedule`) are kept
-natively: they fire with the app closed and survive restarts and reboots. Showing, scheduling and creating channels
-need the `notifications` permission.
+Use `AntiGem.notify.show` for an immediate notification and `AntiGem.notify.schedule` for a reminder that can fire after your page closes. Android handles the display. Buttons, dismissals and replies return as events. Choose a channel and a meaningful title. For repeat reminders provide a cancellation control.
+
+Include this field inside `manifest.json`.
 
 ```json
 "permissions": { "notifications": true }

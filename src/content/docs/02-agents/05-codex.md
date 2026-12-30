@@ -14,7 +14,15 @@ Codex is OpenAI's coding agent. It can inspect a project, plan a change, edit fi
 3. Wait for the installation output to finish. Look for a version under **Codex CLI**. **Starts when needed** means the program is installed and can start on demand.
 4. Choose **one** setup below. A ChatGPT account uses your plan. A custom API uses the credentials and limits of the provider you select.
 
+:::gallery
+![Codex offers to install OpenSSL with the agent.](/screens/b11-codex-start.webp "frame")
+
+![Watch the current stage under Install. Let it finish before acting on an earlier status line.](/screens/b11-codex-installing.webp "frame")
+:::
+
 ## Sign in with ChatGPT
+
+![The installed version appears above the account card. Choose Sign in with ChatGPT or Use a code.](/screens/b11-codex-signin.webp "frame")
 
 1. In **Account & CLI**, tap **Sign in with ChatGPT**. **Switch to ChatGPT** can appear when the CLI is already using an OpenAI API key.
 2. Open the sign-in page and select the intended account in the browser. Complete the prompts there. Return to AntiGem.

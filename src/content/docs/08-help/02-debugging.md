@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Start with one small example you can explain. Note the time, selected host, agent and model, and exactly what you expected to happen. Change one thing at a time.
 
+![The summary shows separate problems and warnings for agents that are enabled but missing. Use Run again after setup.](/screens/b11-troubleshoot.webp "frame")
+
 ## 1. Did the request leave the phone?
 
 Check the composer. **Offline messages**, an upload chip, a paused queue, an approval and a running turn require different actions. Expand the queue and look for an unconfirmed send. Before retrying, open the original chat on its original host.

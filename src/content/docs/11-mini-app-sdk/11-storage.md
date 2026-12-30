@@ -7,11 +7,7 @@ updated: 3.0.0-beta.11
 
 Use `AntiGem.storage` for a small JSON preference. For larger structured collections, use IndexedDB. Use [files](./12-files.md) for images, documents and other binary data.
 
-A mini app keeps its data natively, outside the WebView: `localStorage`, `sessionStorage` and `AntiGem.storage` live
-in a native key-value store, IndexedDB is stored in SQLite, cookies are in the app's own persistent jar, and files go
-in the app's private `data/` folder (see [files](./12-files.md)). None of this needs a permission. Each app's data is
-separate from every other app's, survives app updates and AntiGem restarts, and is removed by "Clear data" or
-uninstall.
+Key-value data, IndexedDB, local files and cookies live outside the development source directory. A source update leaves persistent data in place. A page's `sessionStorage` ends when that page closes. Cookies for network services are subject to host access. **Clear data** or uninstalling the Mini App can erase its saved information.
 
 ## Where data lives
 

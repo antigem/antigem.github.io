@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Complete [REA setup](../05-power-features/06-reverse-engineering.md) first. Leave attachments empty for this check.
 
+![If the dialog reports that REA is missing, choose Open REA setup. A saved entry alone cannot start the tools.](/screens/b11-codex-mcp.webp "phone")
+
 1. Go to **Settings → Agents**. Open the agent you configured, choose **MCP servers** and look at the REA entry. A listed entry can be saved but disconnected. Check for a successful status or available tools.
 2. Return to chat. Start a new conversation with that agent on the same host.
 3. Send the question below. If a request appears for file, shell or device access, decline it. Listing the connection is enough.

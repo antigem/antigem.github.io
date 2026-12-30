@@ -16,6 +16,12 @@ For ordinary chat, file editing and browser previews you can leave REA off. This
 3. Open **Parts and dependencies**. Check the Ubuntu environment status and the required REA and MCP launcher components. Use **Review installation** to inspect downloads and storage needs before you confirm. Start with the required parts.
 4. Keep the installer open. Read the output if a package needs attention. Under **Check it works**, choose **Run health check**. Review missing dependencies separately from optional tools.
 
+:::gallery
+![Get setup files prepares the installer. Review the host and components before proceeding.](/screens/b11-rea.webp "frame")
+
+![Choose the same agent you intend to use in chat.](/screens/b11-rea-group.webp "phone")
+:::
+
 ## Connect the agent
 
 Choose **Connect REA to your agent**. Open the intended agent's **MCP servers**, select **REA** and review the suggested setup. If available choose **On demand** and keep only the groups you need. Apply the configuration, wait for the server to respond and open a fresh chat for that same agent.

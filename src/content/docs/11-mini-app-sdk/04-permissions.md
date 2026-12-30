@@ -9,23 +9,20 @@ Declare capabilities in [manifest.json](./03-manifest.md), wait for a user decis
 
 Try a denied permission as well as a grant during development. Your app should explain when an optional feature is unavailable and let the user continue with the rest.
 
-## The model
+## Check a grant
 
-1. The app declares permissions in `manifest.json` ([manifest.md](./03-manifest.md#permissions)).
-2. AntiGem turns each declaration into one or more named permissions: `network`, `storage:/sdcard/Download`, `mcp:notes_mcp`, … Entries it ignores, or that look like a mistake, are printed as warnings in the app's console ([manifest.md](./03-manifest.md#manifest-warnings)).
-3. The user grants or denies each one: on the first launch, when the app asks, or in App info.
-4. A call that needs a permission that isn't granted rejects with a `DOMException` named `NotAllowedError`.
-
-Each permission has one state:
+1. Declare the capability in [manifest.json](./03-manifest.md#permissions). A declaration can create several permissions, such as individual folders and MCP tools. Inspect [manifest warnings](./03-manifest.md#manifest-warnings) before debugging a request.
+2. On a visible page, check `AntiGem.permissions.query(name)`. Handle an unavailable state and give the user a reason before prompting.
+3. If the user wants the feature, call `AntiGem.permissions.request(name)` from its button. Check the result before using the protected API. Handle later refusal even if the user granted access previously.
 
 | State | Meaning |
-|---|---|
-| `granted` | The user allowed it. |
-| `denied` | The user said no. The app can ask again with `AntiGem.permissions.request()`. |
-| `prompt` | Declared, but not decided yet (new, or its declaration was widened). |
-| `undeclared` | Not in the manifest. It can't be requested. |
+| --- | --- |
+| `granted` | The user allowed this declaration. |
+| `denied` | The user declined. Keep unrelated functionality available. |
+| `prompt` | The user has not decided on this version of the declaration. |
+| `undeclared` | The manifest does not include a valid declaration for this name. |
 
-No permission is needed for the app's own things: its `data/` folder, `localStorage`, `sessionStorage`, `AntiGem.storage`, IndexedDB, its cookie jar, native dialogs and sheets, toasts, haptics, sharing text with `AntiGem.device.share`, device info and status, and sending intents.
+An app can use its own `data/` folder, key-value storage and IndexedDB without a storage grant. Native dialogs, sheets, toasts, haptics, device status and sending intents have no separate manifest permission. File access and network requests can still require their own grants.
 
 ## Every permission
 
@@ -33,8 +30,8 @@ No permission is needed for the app's own things: its `data/` folder, `localStor
 |---|---|---|---|
 | `network` | `network` | Requests to the listed hosts (any host when there is no `hosts` list) | **Internet**: "Only: host, host" or "Connect to any website or server" (with a warning) |
 | `localhost` | `localhost` | Servers on this phone: `127.0.0.1`, `localhost` and the phone's own addresses (listed ports, or any) | **Local servers** |
-| `storage.folders[]` | `storage:<path>` (one per folder) | That folder, with the declared access | **Folder <path>**: "Read only", "Write (not read)" or "Read and change" |
-| `storage: true` / `full` | `storage:all` | Everything in shared storage and the home folder | **All files** (warning; typed confirmation) |
+| `storage.folders[]` | `storage:<path>` (one per folder) | That folder, with the declared access | **Folder** with the path and "Read only", "Write (not read)" or "Read and change" |
+| `storage: true` / `full` | `storage:all` | Shared storage and home within the declared access, excluding protected paths | **All files** (warning; typed confirmation) |
 | `storage.pick` | none (picking is the grant) | `AntiGem.fs.pickFolder()` | the folder picker |
 | `notifications` | `notifications` | Show notifications, create channels, schedule reminders | **Notifications** |
 | `background` | `background` | Background tasks while the app is closed | **Run in the background**: "Do tasks while closed, up to 48 times a day" |
@@ -145,29 +142,21 @@ Calls are limited to the recognized built-in services and enabled plugin servers
 
 ## When the user is asked
 
-**First launch.** When an app opens and some declared permissions are still undecided, a dialog titled **`<App>` wants to** lists them, each with a switch, and says "You can change these later in App info." Switches requiring typed confirmation start off. Review every other switch before continuing. The buttons are **Continue** and **Deny all**; when the dialog lists required permissions the second button reads **Don't allow (app can't run)** and leads to the screen that explains the app can't run without them ([below](#required-permissions)). **Continue** stays disabled while a required switch is off.
+**First launch.** Each undecided item has a switch. Sensitive grants requiring typed confirmation start off. Check every item before choosing **Continue**. If an app has required permissions, Continue remains disabled until those switches are on. Decline with **Deny all** or **Don't allow (app can't run)** as offered.
 
-**When the app asks.** `AntiGem.permissions.request(name)` shows **Allow `<App>` to use this?** with **Allow** / **Don't allow**. It asks again even after a denial (there is no "don't ask again"). `request("storage")` asks for every storage folder not granted yet, each with its own switch. A granted or undeclared permission returns at once without a dialog.
+**Later requests.** The smaller prompt offers **Allow** and **Don't allow**. A granted or undeclared permission returns immediately. A previously denied permission can prompt again on an explicit request. Respect a refusal and avoid loops.
 
-`"storage"` on its own is a summary of the storage permissions: `prompt` while any declared folder (or all files) is undecided, `granted` only when every one is granted (or, with no folders declared, when a folder was picked), otherwise `denied`, and `undeclared` when there is nothing. So with one folder allowed and one denied it is `denied`: check the folder you need with `query('storage:<path>')`. `query('storage')` works in pages and in workers.
+**Storage.** `request('storage')` can ask for every declared folder that lacks a grant. The summary from `query('storage')` is `prompt` while a folder is undecided, `granted` if all are granted and `denied` if any are refused. With no declared storage entries, a picked folder produces `granted` and no folder produces `undeclared`. For a specific path, use `query('storage:<path>')`.
 
-**Camera and microphone** are asked for when the page requests a stream. The camera is also asked for when the user taps a file input with `capture` ([ui.md](./14-ui.md#camera-and-microphone)).
+**Camera and microphone.** A media stream request can prompt for both levels of permission. A file input with `capture` can request camera access. See [device helpers](./14-ui.md#camera-and-microphone).
 
-**Background work** cannot display permission prompts. Some operations require you to request access explicitly before the call. A call to an API whose permission is not granted rejects with `NotAllowedError` (`"notifications" permission is denied`, `… is prompt`, `… is undeclared`); it does not open a prompt. Call `request()` first, for example from a button the user tapped.
-
-The page can follow decisions: `AntiGem.permissions.all()`, `query(name)` and the `permission` event ([api-reference.md](./10-api-reference.md)).
+**Background work.** Background tasks cannot display a permission prompt. A foreground app needs to obtain the relevant grants first. Observe decisions with `AntiGem.permissions.all()`, `query(name)` or the [permission event](./10-api-reference.md#events).
 
 ## When a declaration changes
 
-A decision is tied to the declaration it was given for. If the manifest later widens a permission, that permission goes back to `prompt`, and the user is asked again on the next launch or the next `request()`. Widening means:
+AntiGem associates each decision with its scope. A broader declaration returns to `prompt`. Examples include a new network host, an additional local port, adding write access to a read-only folder and extending a read-only MCP grant to a whole server.
 
-- `network`: a host the old list didn't cover, or any host (`true`, no `hosts` list, `"*"`) where there was a list;
-- `localhost`: a new port, or any port where there was a list;
-- a folder or all files: access the old one didn't include (`read` or `write` changed to `readwrite`, or `read` and `write` swapped).
-
-Changing a whole MCP server from read-only to full access asks again. A narrower or reordered declaration can keep its decision, including fewer hosts or ports, a host an old `*.` rule already covered, less access for the same folder, the same entries in another order. For the other permissions, a change that only reorders keys or list entries keeps it too; any other change asks again. Unchanged permissions keep their decision.
-
-Because each storage folder is a separate permission, adding a folder only asks for the new folder. An update of an installed app works the same way: the install screen lists **New permissions it will ask for**, and the app asks for them when it opens.
+Narrowing the scope or changing the order of an equivalent list can keep the current decision. Each folder has its own grant, so adding a new folder can leave the others intact. When updating, read **New permissions it will ask for** and review them again on first open.
 
 ## Required permissions
 

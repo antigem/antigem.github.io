@@ -23,6 +23,8 @@ Use **Browser** MCP to let an agent read or interact with websites inside AntiGe
 
 The browser runs on the phone. Connecting an agent on another machine requires that host's route back to AntiGem's phone tools. The agent's own **Browser** chat link, the **Android** automation preset and **Automation endpoint** are separate features.
 
+![On this installation the Browser preset connected with 18 tools. Your tool count may differ.](/screens/b11-browser-connected.webp "phone")
+
 ## Check a page without changing anything
 
 In the new chat send a request like this.

@@ -40,6 +40,8 @@ Check **Settings → Connections** for the current destination. Choosing a diffe
 
 Turning off an agent hides its settings and chats. Its chats stay on the host. To see them again, reconnect to that host, enable the agent and return to the original account.
 
+![Choose an agent before the first send. The checkmark shows the active choice.](/screens/b11-agent-menu.webp "phone")
+
 ## Send a first message
 
 1. In the sidebar start a **new chat**. Tap the agent selector or an agent icon before sending anything. If you see a row of icons, swipe it sideways. The layout is under **Settings → Chat & navigation → Agent picker**.

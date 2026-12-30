@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → Jarvis**. Enable Jarvis and choose **Agent & model**. **Setup for this agent** checks the selected agent's tools. Repeat the check if you switch agents. Start with the [Jarvis setup guide](../05-power-features/01-jarvis.md).
 
+![Turn on Jarvis here. Open Agent & model to check the selection.](/screens/b11-jarvis-settings.webp "frame")
+
 ## I want voice controls
 
 Turn on **Floating button & voice** for the voice pages. Grant microphone access when using speech. Start with a button, then add a wake phrase or headset control only if you need hands-free use. Use **Listening & sending** to change recognition, pauses and interruption behavior. **Voice output → Test voice** checks playback separately.

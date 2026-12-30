@@ -23,21 +23,11 @@ Keep the signing key outside the source folder. Review [signing and backups](./0
 
 ## agapp.mjs
 
-The signing tool uses Node 18 or later and has no package dependencies. Choose a source matching the app version.
+The signing tool uses Node 18 or later and has no package dependencies. Copy `~/mini-apps/tools/agapp.mjs` from the phone, or open [the beta.11 source file](https://github.com/antigem/antigem/blob/v3.0.0-beta.11/app/src/main/assets/mini-apps/tools/agapp.mjs). Use the version matching the installed app.
 
-- the phone: `~/mini-apps/tools/agapp.mjs` (AntiGem puts it there and updates it with every AntiGem version, so copy it again after an update);
-- [the beta.11 source file](https://github.com/antigem/antigem/blob/v3.0.0-beta.11/app/src/main/assets/mini-apps/tools/agapp.mjs) under `app/src/main/assets/mini-apps/tools/`.
+On the computer, open a terminal in the folder containing the tool. The examples use an adjacent `tally/` source folder and a private key file named `dev.agkey` outside that app folder. Replace these names as needed. Choose the relevant operation. Skip **keygen** if you already have a signing key.
 
-Copy it anywhere on the PC.
-
-```bash
-node agapp.mjs keygen --developer "Your Name" --out dev.agkey [--force]
-node agapp.mjs sign <app-folder> --key dev.agkey [--out file.agapp]
-node agapp.mjs verify <file.agapp>
-node agapp.mjs info <file.agkey>
-```
-
-**Password.** Every command that opens a key reads the password from the `AGAPP_PASSWORD` environment variable, or asks on the terminal. `keygen` asks twice and needs at least 8 characters. Without a terminal and without the variable it stops with "No terminal to ask for the password: set AGAPP_PASSWORD".
+Each operation that opens a key can prompt for the password in the terminal. In a controlled environment the program can also read `AGAPP_PASSWORD`. Keep this value out of shell history, log files and shared screenshots. **keygen** requires at least eight characters and asks twice when using the terminal.
 
 ### keygen
 
@@ -94,14 +84,14 @@ Prints the developer name, the short fingerprint and the full SHA-256 of the pub
 
 The phone's key backup and `agapp.mjs` use the same `.agkey` file format, so one key can sign on both. Packages signed on either update apps installed from the other.
 
-**Phone → PC:**
+### Move a phone key to a PC
 
-1. On the phone: Mini Apps → key icon → **Back up now**. The file goes to `Download/AntiGem/antigem-key-<name>-<8 hex>.agkey` and the share sheet opens.
+1. Open **Mini Apps → Developer key → Back up now**. The file goes to `Download/AntiGem/antigem-key-<name>-<8 hex>.agkey` and the share sheet opens.
 2. Transfer the encrypted backup privately to your own computer and keep it outside the source tree.
 3. `node agapp.mjs info antigem-key-….agkey` and compare the fingerprint.
 4. Sign with `--key antigem-key-….agkey` and the backup's password.
 
-**PC → phone:**
+### Import a PC key on the phone
 
 1. `node agapp.mjs keygen --developer "Your Name" --out dev.agkey`.
 2. Copy `dev.agkey` to the phone.
@@ -111,7 +101,7 @@ Keep `.agkey` files out of git (add `*.agkey` to `.gitignore`). In CI, pass `AGA
 
 ## Building on the phone from a PC agent
 
-An agent on the PC can't run mini apps, but it can drive the phone through the **Mini App Developer MCP**: its tools write files into the phone's `~/mini-apps`, open the app, reload it, read the console, run JavaScript in the page, take screenshots, validate, sign and install. The development loop is in [getting-started.md](./02-getting-started.md#the-dev-loop-with-the-mini-app-developer-mcp) and the tools in [developer-mcp.md](./09-developer-mcp.md).
+The [Mini App Developer MCP](./09-developer-mcp.md) can write development files on the phone, open the Android app, inspect its console and request packaging. You review permissions and installation on the device.
 
 For a paired PC, open **Settings → Connections → Connect to PC**. For a remote server, use **Settings → Connections → Where agents run**. Confirm that the intended connection lets this agent reach the phone's authorized tools. Then add **Mini App Developer** in the [agent’s MCP settings](./09-developer-mcp.md#adding-it). A command in a regular PC shell changes PC files. The Mini App Developer tools write and inspect the Android development copy.
 

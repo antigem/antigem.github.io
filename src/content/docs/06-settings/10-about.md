@@ -14,6 +14,12 @@ Open **Settings → About & help**.
 
 **Support AntiGem**, when available, includes help and community links. You can use the app without making a donation.
 
+:::gallery
+![Check the app version and choose a help page.](/screens/b11-about-help.webp "frame")
+
+![Compare the app build with the bridge, Android version and native architecture.](/screens/b11-app-info.webp "frame")
+:::
+
 <!-- release reference -->
 
 ## App information

@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Open **Settings → Privacy & analytics** on the Android installation you want to manage. At first launch, **I agree** and **No thanks** both give access to the app. Declining attempts a single empty request for the public monthly decline count.
 
+![The sharing switch and the separate deletion action are on this page.](/screens/b11-privacy-settings.webp "frame")
+
 ## Control future sharing
 
 1. Open **What we collect** to review the fields and retention notice. Check the last successful check-in if present.

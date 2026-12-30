@@ -31,6 +31,12 @@ Open **Files → Places → Storage Analyzer** or **Settings → Data & recovery
 
 On a remote connection, use the **host** tab to start a host scan. The phone and host each have their own available space. Freeing space on a PC will not fix a full phone.
 
+:::gallery
+![Select the drive first. Space on disk can differ from the logical size of its files.](/screens/b11-analyzer.webp "frame")
+
+![Largest files shows the path and size. A lock indicates protected items.](/screens/b11-analysis-largest.webp "frame")
+:::
+
 ## Read the results
 
 - **Overview** shows the space used, the number of entries, the logical size and space available on the drive. Below the breakdown, **Folder contents** lists large items directly in this folder.
@@ -39,6 +45,12 @@ On a remote connection, use the **host** tab to start a host scan. The phone and
 - **Storage map** draws larger blocks for larger items. Tap a block to explore. The ranked lists and map show a selection of top items. Use Files to find a small item that doesn't appear.
 
 **Space on disk** counts allocated storage. **File size** describes the data a file represents. They can differ because a drive stores data in blocks, and several names can refer to the same stored file. The analyzer counts linked copies once for disk usage. **Available on drive** reflects the entire drive, including data outside the scanned folder.
+
+:::gallery
+![Tap a block to explore that part of the scan.](/screens/b11-analysis-map.webp "frame")
+
+![What grew needs a previous scan of the same location.](/screens/b11-growth.webp "phone")
+:::
 
 ## See what grew since last time
 
@@ -70,6 +82,8 @@ Moving items to the bin keeps them on the same drive. Available space increases 
 
 > [!WARNING]
 > Both package actions bypass the Recycle bin. A protected package is view-only. AntiGem also blocks removal if it could affect other packages or cannot confirm a separate removal.
+
+![Search for a package to review its size and dependencies. Clearing downloads is a separate action.](/screens/b11-installed-packages.webp "frame")
 
 ## When the scan or cleanup fails
 
