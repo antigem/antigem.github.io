@@ -30,6 +30,8 @@ If a short command produced an unexpected answer, check the expansion and projec
 
 ![Drag the selection handles to choose the words you want to copy or hear.](/screens/b11-folder-menu.webp "phone")
 
+![Select a previous prompt to jump back to it.](/screens/b11-prompt-list.webp "phone")
+
 ## Ask a side question
 
 In a supported conversation that already has a message, remove attachments and send a text question such as this one.
@@ -75,6 +77,8 @@ Open **Settings → Data & recovery → Project checkpoints** before starting wo
 Undo after restoring can recover files, but it cannot bring back rewound chat messages. Ignored files, oversized files, installations and remote actions may be outside the checkpoint. See [Project checkpoints](/docs/power-features/project-checkpoints/) for recovery choices.
 
 ![Regenerate resends your message and replaces the existing reply.](/screens/b11-retry-dialog.webp "phone")
+
+![The reply details show input and output separately. These sample numbers came from a simulator and do not represent a charge.](/screens/b11-claude-stats.webp "phone")
 
 ## Understand context, cost and cache
 

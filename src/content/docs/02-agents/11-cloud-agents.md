@@ -16,6 +16,8 @@ Beta.11 lists a personal Google account with Google AI Pro or Ultra and agy 1.5 
 3. Open **Connections (GitHub, Drive…)** and find GitHub. Tap **Connect**. In the browser, check that the Google account matches your Antigravity account and choose only the GitHub repositories you intend to share.
 4. Return to the app and check for **Connected**. This grant is separate from signing in under **Settings → Connections → GitHub** for regular Git work.
 
+![Check account eligibility before turning on Cloud agents.](/screens/b11-agy-cloud.webp "phone")
+
 ## Start with one repository
 
 1. Open **Cloud projects & repos → Projects → New cloud project**. Enter a **Project name**.

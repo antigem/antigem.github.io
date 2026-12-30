@@ -69,6 +69,14 @@ A suggested **Always…** choice can grant a specific tool, a directory or a mod
 
 **Allow for this turn** applies while the current reply is working. **Allow for this session** lasts until a restart. **Always allow** saves the suggested command rule and can affect later commands matching that prefix. A restart clears a session grant but can leave saved rules in effect. Review the host's Codex rules before relying on a fresh start. See [Codex approval modes](/docs/agents/codex/).
 
+:::gallery
+![Run Once covers one call. Check the scope before keeping a grant.](/screens/b11-agy-approval.webp "frame")
+
+![Check whether a project inherits the global settings.](/screens/b11-agy-projects.webp "frame")
+
+![Add Rule creates a more specific decision. Review matching rules before expanding a permission.](/screens/b11-agy-rules.webp "frame")
+:::
+
 ## Stop work or recover after an unexpected action
 
 - For a running command, tap the counter above the composer. It appears after a command has run for at least five seconds. Choose **Stop** for that command when available. **Stop turn** interrupts the assistant and may affect other commands. Check background work separately.

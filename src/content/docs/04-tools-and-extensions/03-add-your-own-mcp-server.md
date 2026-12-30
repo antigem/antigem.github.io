@@ -52,6 +52,8 @@ For a URL, use the server's complete address, such as `https://example.com/mcp` 
 4. Wait for the status or start a new OpenCode chat if prompted. Refresh the list. Check that your model has tool support enabled.
 5. Entries saved through AntiGem offer **Edit** and removal. If an entry says it came from the OpenCode configuration, review that original configuration on the host when editing is unavailable here.
 
+![Choose a preset or Custom server for OpenCode. Read the current project first.](/screens/b11-open-mcp.webp "frame")
+
 ## Claude Code
 
 1. Open the intended project first if the server is for just one workspace. Go to **Settings → Agents → Claude Code → MCP servers → Quick presets → Custom server**.
@@ -61,6 +63,8 @@ For a URL, use the server's complete address, such as `https://example.com/mcp` 
 5. Tap **Add**. Claude starts the server and checks its tools. Expand the result to inspect the list or the error. Start a fresh chat under the same project.
 
 If a saved entry has no general editor, keep a private copy of its intended setup before changing it at its original source or removing and re-adding it. The **Edit** action on a device identity warning can be limited to refreshing that identity.
+
+![Claude Code has a distinct MCP list. The project and account status appear above it.](/screens/b11-claude-mcp.webp "frame")
 
 ## Antigravity
 

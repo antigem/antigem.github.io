@@ -28,6 +28,8 @@ To put frequently used controls above the message box, open **Settings → Chat 
 
 ![The sliders open this agent's controls. Here a model without reasoning options is selected.](/screens/b11-chat-sliders.webp "phone")
 
+![A Codex model with reasoning controls shows the current effort beside Reasoning.](/screens/b11-live-control.webp "phone")
+
 ## Choose what the agent may do
 
 The choices below can affect future messages and other chats. Check the current host, project and saved rules before granting wider access. To ask for a plan, combine your instruction with an appropriate permission mode.

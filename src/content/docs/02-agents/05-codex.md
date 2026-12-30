@@ -114,6 +114,14 @@ Open **Settings → Agents → Codex → Usage limits** and refresh to see the r
 
 **Context** shows how much conversation fits in the model's working memory. When the chat is idle, `/compact` summarizes earlier messages. Keep a copy of essential details first. The usage meter can wait until the next request to update.
 
+:::gallery
+![Open Reasoning in the Codex controls when supported by the model.](/screens/b11-live-control.webp "phone")
+
+![Choose a supported effort level. This list varies by model.](/screens/b11-codex-reasoning.webp "phone")
+
+![With Plan mode on, this draft has Low reasoning and Read only approvals.](/screens/b11-codex-plan.webp "phone")
+:::
+
 ## Follow work while Codex runs
 
 - **Steer the current turn** sends a correction into the running task. **Queue for the next turn** holds a follow-up. Tap **↑** beside a queued regular message if it should go sooner. Review the warning if **Stop and send** appears.

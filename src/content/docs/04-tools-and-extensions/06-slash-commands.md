@@ -7,6 +7,8 @@ updated: 3.0.0-beta.11
 
 Type `/` at the start of a message. AntiGem shows shortcuts, commands and skills for the selected chat. Type more letters to search. Check the label on the row before tapping.
 
+![Type a slash in chat to see available commands. Review Open and Run actions before tapping.](/screens/b11-slash.webp "phone")
+
 - **Open** opens an app control such as the model picker or an agent's settings.
 - **Run** can execute a command immediately in an idle chat. Save important details before running a command such as compact.
 - Other entries insert text. Complete the arguments, check the draft and send it. For a command with a task, you can also type the entire line manually.

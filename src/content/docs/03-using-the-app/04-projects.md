@@ -25,6 +25,8 @@ Read only. Leave the files unchanged.
 
 Compare the response with **IDE → ☰ → Explorer**. If you recognize the names, you're ready to work. If the location is wrong, stop any ongoing operations and open a fresh chat with the correct project.
 
+![Choose a recent project, Clone repo or Open folder. No workspace clears the folder selection.](/screens/b11-project-picker.webp "phone")
+
 ## Make a new project
 
 1. From the new chat, open **Select Project → Open folder**. Open the **parent** folder where you want to keep the project. **Places → Projects** is a good starting point when available.

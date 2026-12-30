@@ -48,6 +48,8 @@ The following are illustrative addresses. Replace `example.com` with the service
 
 The last two rows lead to the same URL. **Claude Code adds `/v1/messages`**. OpenCode adds `/messages`. A repeated `/v1/v1` is a common reason an otherwise valid key returns HTTP 404.
 
+![The advanced settings here belong to Claude Code. Change a thinking budget only if the provider accepts it.](/screens/b11-claude-advanced.webp "frame")
+
 ## Enter one model and test it
 
 ### OpenCode

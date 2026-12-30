@@ -86,6 +86,16 @@ For a network error with no HTTP status, check the address, port, network, DNS, 
 
 4. Once connected, ask **“Review what has already changed and tell me what remains. Don't make any new changes.”** Compare the reply with the editor or Git diff. Resume only the missing work.
 
+### OpenCode reports invalid_limit
+
+This is a limit on one request, distinct from a rate limit. In the local example, the test model allowed fewer output tokens than the client requested. Checking the model's published output limit and matching the provider configuration fixed the error. If you don't control the endpoint, try a model with an appropriate limit or ask the provider which output limit it accepts. Do not invent a larger number in the model picker.
+
+:::gallery
+![This sample API rejected the generation limit.](/screens/b11-open-response.webp "phone")
+
+![After matching the limit, the same request received a simulated response.](/screens/b11-open-success.webp "phone")
+:::
+
 ## Slow model or stalled stream?
 
 A **response timeout** limits waiting. It does not restore an expired login or grant access to a model.

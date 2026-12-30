@@ -31,6 +31,12 @@ Start with the model's default. For a quick rewrite, try a lower setting. For a 
 
 A model may supply a thinking summary, an activity indicator or no visible details. To copy a completed thinking section that appears in chat, expand its heading and long-press the text. **Select all** stays inside that section.
 
+:::gallery
+![The default Claude controls include Effort and Thinking when available.](/screens/b11-claude-chat-controls.webp "frame")
+
+![This custom model offers Thinking without an effort menu.](/screens/b11-claude-features.webp "frame")
+:::
+
 ## Which limit am I looking at?
 
 - **Quota** is the allowance the provider reports for an account or group during a time window. When exhausted, check the reset time or account access.

@@ -18,6 +18,12 @@ OpenCode is a coding agent that can work with different model providers. Choose 
 
 A working server can still have no usable models. The provider and model determine which requests succeed and which account is charged.
 
+:::gallery
+![Use Install OpenCode on the intended host.](/screens/b11-open-cli.webp "frame")
+
+![Look for Ready and server running at the top. The program version can differ on your device.](/screens/b11-open-installed.webp "frame")
+:::
+
 ## Connect a listed provider
 
 Open **Settings → Agents → OpenCode → Providers → Connect**. Choose a tile or open the full provider list and search by name. Available methods depend on the provider and the installed OpenCode version.
@@ -44,6 +50,8 @@ Once connected, check **Your providers**. Start a new chat and choose a model fr
 ### Show only the models you use
 
 In **Providers → Models**, turn on a provider and tap it to see its models. Search and enable the individual models you want. **All on** and **All off** apply to the provider's list. Hiding a model clears clutter from the picker while keeping the connection.
+
+![The Connect list shows supported account choices. Scroll down to Manual for your own endpoint.](/screens/b11-open-manual.webp "frame")
 
 ## Add a custom API or local server
 
@@ -76,6 +84,12 @@ Fetching can fill in these capabilities from the endpoint or a model catalog. Ve
 
 To change a manual entry, tap its pencil. If the key field says a blank keeps the saved value, enter a new key only to replace it. Review the destination before fetching again. The bin removes that manual provider.
 
+:::gallery
+![Pick the correct API type first. The required base address depends on that choice.](/screens/b11-opencode-manual.webp "frame")
+
+![This local demonstration returned two models. Only one is selected. Match the capability switches to your actual model.](/screens/b11-open-choice-off.webp "phone")
+:::
+
 ## Plan a change, then make it
 
 1. Start a new chat with a practice project. Open the sliders beside the model and select **Mode → Plan**. This mode can inspect and plan without changing files.
@@ -87,11 +101,23 @@ To change a manual entry, tap its pencil. If the key field says a blank keeps th
 
 **Permissions** in chat controls what OpenCode asks to do. **Ask first** allows reading the project and prompts for commands, file changes and web access. **Allow all** lets them run without a prompt. **OpenCode rules** follows its configuration and may allow many operations automatically. Changes also affect new chats.
 
+![Choose an approval policy and set the mode for new chats separately.](/screens/b11-open-rules.webp "frame")
+
+:::gallery
+![Mode, Permissions and Thinking are separate controls.](/screens/b11-open-chat-controls.webp "frame")
+
+![Choose Build or Plan for this draft.](/screens/b11-open-modes.webp "phone")
+
+![Ask first gives you a chance to review an action.](/screens/b11-open-approvals.webp "phone")
+:::
+
 ## Adjust effort and connect tools
 
 Open the sliders and look for **Effort** or **Thinking**. Try the default first. If tapping **Thinking** says the model always thinks, choose a different model to turn that behavior off. A missing level can also mean the custom model's capabilities need updating.
 
 For a tool such as AntiGem's browser, open **Settings → Agents → OpenCode → MCP servers → Quick presets → Browser**. Save it, open a new chat and check the server's connection. Use **Skills** for instructions that help OpenCode perform a particular job. Skills cannot grant tool access.
+
+![The example model always thinks. A visible indicator does not guarantee there is an off switch.](/screens/b11-open-think.webp "phone")
 
 ## Open the same chat in a browser
 

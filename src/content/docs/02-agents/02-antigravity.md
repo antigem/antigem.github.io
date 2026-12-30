@@ -19,6 +19,12 @@ Antigravity is Google's coding agent. AntiGem runs a program called **agy** on t
 
 This setup uses a Google account. If you have a third-party API key instead, [choose an agent for its API format](/docs/agents/bring-your-own-models/).
 
+:::gallery
+![The installer checks the selected machine. On this emulator it offers the Linux x64 build.](/screens/b11-agy-cli.webp "frame")
+
+![After installation, open Google account and use Sign in with Google.](/screens/b11-agy-login.webp "phone")
+:::
+
 ## Keep two Google accounts and switch between them
 
 1. Open **Settings → Agents → Antigravity → Saved accounts**. Look for **Signed in now** beside the current account.
@@ -28,6 +34,8 @@ This setup uses a Google account. If you have a third-party API key instead, [ch
 5. To remove a saved copy, tap its bin and review **Delete saved copy**. Removing the active copy leaves the current account signed in. Use **Google account → Sign out** to end that sign-in.
 
 On some connected computers, agy keeps the login in the system keychain. The page explains when it cannot switch accounts there.
+
+![Saved accounts starts empty. Add account starts a separate sign-in.](/screens/b11-agy-accounts.webp "phone")
 
 ## Choose a model and change thinking
 
@@ -68,6 +76,12 @@ From **Commands & Permissions**, review these controls.
 
 When leaving Turbo, check **Permission rules → Filter rules → MCP Tool**. AntiGem can remove the rule it created when the grants are unchanged. Edited or pre-existing rules can remain active. If prompted while Turbo is already enabled, **Keep current rules** declines a new grant.
 
+:::gallery
+![Commands & Permissions separates approval duration, project overrides and artifact review.](/screens/b11-agy-review.webp "frame")
+
+![Security Presets controls access on the selected host. File review has its own switch.](/screens/b11-agy-security.webp "frame")
+:::
+
 ## Connect tools and add instructions
 
 1. Open **Antigravity → MCP Servers → Quick Presets & Templates**. Choose a tool such as **Browser** and complete its setup.
@@ -77,6 +91,14 @@ When leaving Turbo, check **Permission rules → Filter rules → MCP Tool**. An
 
 If a disabled server keeps opening a login page, check for a second copy in a project or plugin. Update the host's bridge if needed. After current work finishes, restart the bridge if a previous connection is still running.
 
+:::gallery
+![Antigravity calls its preset group Quick Presets & Templates.](/screens/b11-agy-mcp.webp "frame")
+
+![Check whether a skill belongs to the project or the global list.](/screens/b11-agy-skills.webp "frame")
+
+![Installed and Store are separate tabs for this agent.](/screens/b11-agy-plugins.webp "frame")
+:::
+
 ## Open this chat in a browser
 
 In a non-cloud chat, tap the sliders, then **Browser → Turn on** if asked. Choose **In the app's browser**, **In your browser** or **Copy the link**. An existing chat opens its conversation. A fresh draft can open the web home page. If agy runs on another machine, open the copied link on that machine.
@@ -85,11 +107,15 @@ The sign-in link works once for two minutes. A signed-in browser can retain acce
 
 To ask an agent to interact with a website, configure the **Browser** MCP tool separately. Opening your chat in a browser does not grant the agent control of websites.
 
+![Review the connection and privacy options before opening Browser access.](/screens/b11-agy-privacy.webp "frame")
+
 ## Make and end a voice call
 
 In a ready, non-cloud Antigravity chat, choose **Start voice call**. Check the overflow menu on narrow screens. Allow microphone access when prompted. Use mute or captions as needed and tap **End call** when finished. Minimizing a call keeps it active.
 
 In **Antigravity → Voice calls**, **Call from anywhere** enables the Quick Settings tile and launcher shortcut. A tap during a call ends it. **Floating call window** can show the active call over another app when Android permits overlays.
+
+![Use the tile or home shortcut to start a call. A floating call window is optional.](/screens/b11-agy-voice.webp "frame")
 
 ## Fix a connection or sign-in problem
 

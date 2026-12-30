@@ -15,6 +15,8 @@ Check the composer. **Offline messages**, an upload chip, a paused queue, an app
 
 For a text-only comparison, start a **new** chat using the same agent and model. Ask “Reply with one short sentence. Do not use tools.” A real provider may count the request. If it works, compare attachments, permissions and context against the failing chat. Keep the original session intact.
 
+![The status dot opens a list of agents. Check which are ready and which still need sign-in.](/screens/b11-status-all.webp "frame")
+
 ## 2. Can the app reach its host?
 
 Open **Settings → About & help → Troubleshoot**. Let the checks finish. Expand the first warning or failure. **Run again** repeats the checks. **Cancel** stops them.

@@ -17,6 +17,8 @@ Start with a text question in a new chat. Free model availability changes and pr
 
 If nothing is marked free, look in **OpenCode → Providers → Models** for a disabled provider or hidden models. A request for a paid key can mean you selected a model from another group. Return to the picker and verify the provider before proceeding.
 
+![OpenCode's Models group lets you hide or show individual models. Availability can change.](/screens/b11-open-free.webp "phone")
+
 ## Use a free tier that requires a key
 
 Some services list both paid and free models. Check the chosen model's current price, tool support, account terms and limits with the service first. A provider sign-in or an API key by itself doesn't make a model free.

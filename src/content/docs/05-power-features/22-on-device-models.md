@@ -28,6 +28,12 @@ This agent has no shell, MCP tools, live account access or project explorer. Giv
 
 When the answer arrives, try another short prompt in the same chat. Only one on-device chat can generate at a time. The loaded model releases its memory after ten idle minutes, so a later message may need to load it again.
 
+:::gallery
+![Get the runtime first. Choose CPU if GPU loading fails.](/screens/b11-local-runtime.webp "frame")
+
+![Check the listed storage and RAM requirement separately.](/screens/b11-local-models.webp "frame")
+:::
+
 ## Pick a model that fits
 
 These are approximate file sizes and RAM recommendations in the beta.11 catalog. Check the actual row before downloading. Other apps and a large context window can increase memory pressure.
@@ -42,6 +48,12 @@ These are approximate file sizes and RAM recommendations in the beta.11 catalog.
 
 Audio attachments are unsupported here. Dictation can turn speech into a text draft. Your Android speech service may have its own network requirements.
 
+:::gallery
+![The Installed marker confirms the runtime is ready. You still need a model.](/screens/b11-local-active.webp "frame")
+
+![Compare the download size with the listed RAM before using Get.](/screens/b11-local-catalog.webp "frame")
+:::
+
 ### A model says token needed
 
 1. Open the model's page on Hugging Face. Use your account to request access and accept its license if required.
@@ -53,6 +65,8 @@ Audio attachments are unsupported here. Dictation can turn speech into a text dr
 ### Add a model by link
 
 Under **Models → Add a model by link**, paste a trusted HTTPS link pointing to a `.litertlm` file, enter an optional name and tap **Add**. Find its new row and tap **Get**. Adding a link only adds the entry. A repository home page or a different model format will not work.
+
+![Enter a token only when a gated model requires one. The model link form is separate.](/screens/b11-local-links.webp "phone")
 
 ## Change reply style and memory usage
 
@@ -70,6 +84,10 @@ Open the sliders in chat and choose **Chat settings**, or use **Settings → Age
 For word choice in chat, expand **Advanced**. A sampling change makes the model read the conversation again on the next message. **Reset all to the model's defaults** restores the sampling choices.
 
 To free context, tap **Context → Compact now**, review the warning and confirm **Compact**. Earlier messages remain on screen, but future answers use their summary. Preserve any important wording first. You cannot undo this summary.
+
+![On-device chat has its own instructions, answer length and compact settings.](/screens/b11-local-defaults.webp "frame")
+
+![Adjust one sampling control at a time. Reset to the model's defaults if needed.](/screens/b11-local-tuning.webp "frame")
 
 ## Troubleshooting and freeing space
 
