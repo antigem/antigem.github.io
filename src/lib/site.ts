@@ -28,3 +28,13 @@ export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 /** The router's location.pathname includes the base; this gives the path inside the site, like `/docs`. */
 export const stripBase = (path: string) => (BASE && path.startsWith(BASE) ? path.slice(BASE.length) || '/' : path)
+
+/** Retain the narrow article view while following help links in an app WebView. */
+export function isReader(pathname: string, search: string) {
+  return /^\/docs(\/|$)/.test(stripBase(pathname)) && new URLSearchParams(search).get('embed') === '1'
+}
+
+export function readerLink(href: string) {
+  const [path, hash] = href.split('#')
+  return path + (path.includes('?') ? '&' : '?') + 'embed=1' + (hash ? '#' + hash : '')
+}

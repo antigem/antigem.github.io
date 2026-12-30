@@ -5,7 +5,7 @@ import ArrowLeft from 'lucide-solid/icons/arrow-left'
 import ArrowRight from 'lucide-solid/icons/arrow-right'
 import Pencil from 'lucide-solid/icons/pencil'
 import { pages, sections } from 'virtual:docs'
-import { site } from '~/lib/site'
+import { site, isReader, readerLink, stripBase } from '~/lib/site'
 import { openViewer } from '~/lib/ui'
 
 interface TocItem {
@@ -20,6 +20,7 @@ const PlaceholderToggle = import.meta.env.DEV ? lazy(() => import('./Placeholder
 export default function DocPage() {
   const params = useParams()
   const location = useLocation()
+  const reading = () => isReader(location.pathname, location.search)
   const page = createMemo(() => pages.find((p) => p.slug === (params.slug ?? '').replace(/\/$/, '')))
   const index = () => pages.findIndex((p) => p === page())
   const prev = () => pages[index() - 1]
@@ -38,15 +39,28 @@ export default function DocPage() {
 
   // Once the page is on screen: build the outline from its headings, and jump to #hash if there is one.
   createEffect(
-    on(mod, (m) => {
+    on([mod, () => location.hash, reading], ([m, hashValue, embedded]) => {
       if (!m || !article) return
       requestAnimationFrame(() => {
         if (!article) return
         const hs = [...article.querySelectorAll<HTMLElement>('h2[id], h3[id]')]
         setToc(hs.map((h) => ({ id: h.id, text: (h.textContent ?? '').replace(/^#/, '').trim(), depth: h.tagName === 'H2' ? 2 : 3 })))
         if (import.meta.env.DEV) setPhCount(article.querySelectorAll('.shot-ph, .shot-ph-inline').length)
-        const hash = decodeURIComponent(location.hash.slice(1))
-        if (hash) document.getElementById(hash)?.scrollIntoView()
+        if (embedded) {
+          for (const a of article.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+            if (a.origin === window.location.origin && stripBase(a.pathname).startsWith('/docs/') && !new URLSearchParams(a.search).has('embed')) {
+              a.href = readerLink(a.href)
+            }
+          }
+        }
+        let hash = hashValue.slice(1)
+        try { hash = decodeURIComponent(hash) } catch { /* malformed external fragment */ }
+        if (hash) {
+          const target = document.getElementById(hash)
+          const details = target?.closest('details')
+          if (details) details.open = true
+          target?.scrollIntoView()
+        }
         spy()
       })
     }),
@@ -104,6 +118,13 @@ export default function DocPage() {
     }
   }
 
+  const onKey = (e: KeyboardEvent) => {
+    if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement).matches('figure[data-zoom]')) {
+      e.preventDefault()
+      ;(e.target as HTMLElement).click()
+    }
+  }
+
   return (
     <Show
       when={page()}
@@ -145,15 +166,16 @@ export default function DocPage() {
             <Show when={mod()} fallback={<div class="doc-loading" aria-busy="true" />}>
               {(m) =>
                 typeof m().default === 'string' ? (
-                  <article class="prose" ref={article} innerHTML={m().default as string} onClick={onClick} />
+                  <article class="prose" ref={article} innerHTML={m().default as string} onClick={onClick} onKeyDown={onKey} />
                 ) : (
-                  <article class="prose" ref={article} onClick={onClick}>
+                  <article class="prose" ref={article} onClick={onClick} onKeyDown={onKey}>
                     <Dynamic component={m().default as Component} />
                   </article>
                 )
               }
             </Show>
 
+            <Show when={!reading()}>
             <footer class="doc-foot">
               <a class="edit-link" href={site.editDocs + p().path} target="_blank" rel="noopener">
                 <Pencil /> Edit this page on GitHub
@@ -181,14 +203,17 @@ export default function DocPage() {
                 </Show>
               </nav>
             </footer>
+            </Show>
           </div>
 
+          <Show when={!reading()}>
           <aside class="docs-toc" aria-label="On this page">
             <Show when={toc().length > 1}>
               <div class="docs-toc-title">On this page</div>
               <Toc items={toc()} active={activeId()} />
             </Show>
           </aside>
+          </Show>
 
           {import.meta.env.DEV && PlaceholderToggle && <PlaceholderToggle count={phCount()} />}
         </div>

@@ -162,7 +162,7 @@ export async function renderMarkdown(src: string, ctx: RenderContext): Promise<{
       'loading="lazy" decoding="async"',
     ].filter(Boolean)
     const cap = img.text ? `<figcaption>${esc(img.text)}</figcaption>` : ''
-    return `<figure class="fig ${kind}" data-zoom><img ${attrs.join(' ')}>${cap}</figure>`
+    return `<figure class="fig ${kind}" data-zoom role="button" tabindex="0" aria-label="Enlarge ${esc(img.text || 'screenshot')}"><img ${attrs.join(' ')}>${cap}</figure>`
   }
 
   // The :::container tokenizer is in lex(); this draws each kind.

@@ -32,6 +32,7 @@ interface Section {
   title: string
 }
 
+const BODY = 'virtual:help-text'
 const VIRTUAL = 'virtual:docs'
 const RESOLVED = '\0' + VIRTUAL
 const stripOrder = (s: string) => s.replace(/^\d+[-_. ]+/, '')
@@ -51,6 +52,8 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
   let root = ''
   let pages: Page[] = []
   let sections: Section[] = []
+  // Loaded only by the search dialog. URLs and source paths are not part of the text.
+  let helpText: Record<string, Record<string, string>> = {}
   /** Links to docs pages that don't exist, found while building: the build fails with the list. */
   const brokenLinks = new Set<string>()
 
@@ -67,6 +70,7 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
     if (existsSync(root)) walk(root)
     files.sort((a, b) => relative(root, a).localeCompare(relative(root, b), undefined, { numeric: true }))
 
+    helpText = {}
     const seen = new Map<string, Section>()
     pages = files.map((file) => {
       const rel = relative(root, file).split(sep).join('/')
@@ -89,7 +93,22 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
         if (kind === 'md') {
           const fm = matter(src)
           data = fm.data
-          headings = lex(fm.content).headings
+          const parsed = lex(fm.content)
+          headings = parsed.headings
+          const blocks = new Map<string, string[]>()
+          let id = ''
+          parsed.md.walkTokens(parsed.tokens, (t) => {
+            if (t.type === 'heading' && (t.depth === 2 || t.depth === 3)) {
+              id = (t as typeof t & { id: string }).id
+            } else if ((t.type === 'text' && !t.tokens?.length) || t.type === 'codespan' || t.type === 'image') {
+              if (!blocks.has(id)) blocks.set(id, [])
+              blocks.get(id)!.push(t.text)
+            } else if (t.type === 'container' && t.kind === 'details') {
+              if (!blocks.has(id)) blocks.set(id, [])
+              blocks.get(id)!.push(t.info)
+            }
+          })
+          helpText[slug] = Object.fromEntries([...blocks].map(([key, lines]) => [key, lines.join(' ').replace(/\s+/g, ' ').trim()]))
           if (!data.title) data.title = /^#\s+(.+)$/m.exec(fm.content)?.[1]
         } else {
           data = tsxFrontMatter(src)
@@ -131,9 +150,11 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
       scan()
     },
     resolveId(id) {
+      if (id === BODY) return '\0' + BODY
       if (id === VIRTUAL) return RESOLVED
     },
     load(id) {
+      if (id === '\0' + BODY) return 'export default ' + JSON.stringify(helpText)
       if (id !== RESOLVED) return
       const list = pages.map((p) => {
         const { file, rel, headings, ...meta } = p
@@ -177,6 +198,8 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
       const refresh = (file: string) => {
         if (!file.startsWith(root)) return
         scan()
+        const body = server.moduleGraph.getModuleById('\0' + BODY)
+        if (body) server.moduleGraph.invalidateModule(body)
         const mod = server.moduleGraph.getModuleById(RESOLVED)
         if (mod) server.moduleGraph.invalidateModule(mod)
         server.ws.send({ type: 'full-reload' })
@@ -234,6 +257,15 @@ export default function docs(opts: { dir: string; routes?: { path: string; title
           }
           this.emitFile({ type: 'asset', fileName: `${r.path}/index.html`, source: out })
         }
+        // Manifest consumers resolve paths against the deployment root. Keep raw Markdown
+        // beside its siblings, so source-relative references still identify the same file.
+        const articles = pages.filter(p => p.kind === 'md').map(p => {
+          const fileName = 'docs/content/' + p.rel
+          this.emitFile({ type: 'asset', fileName, source: readFileSync(p.file, 'utf8') })
+          return { slug: p.slug, section: p.section, title: p.title, description: p.description,
+            path: fileName, url: 'docs/' + p.slug + '/', headings: p.headings }
+        })
+        this.emitFile({ type: 'asset', fileName: 'docs/manifest.json', source: JSON.stringify({ schema: 1, sections, articles }) })
         // GitHub Pages serves 404.html for unknown paths: the app shows its own "not found" page.
         this.emitFile({ type: 'asset', fileName: '404.html', source: html })
       },

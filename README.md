@@ -110,3 +110,11 @@ The site is published at **https://antigem.github.io/**, the GitHub Pages of thi
 **Another address:** to serve the site somewhere else (a custom domain, or under a sub-path), build with `SITE_BASE=/` (or `/<path>/`) and set `VITE_SITE_URL` in `.env` to the new address.
 
 `public/google64cb7fc0d9f55b2e.html` is the Google Search Console verification file from the old site, kept so the verification still works.
+
+## Reading guides inside another client
+
+Every Android help article is authored in Markdown. To show one article without the site header, footer or sidebars, append `?embed=1` before the fragment. For example, [open the Linux setup step](https://antigem.github.io/docs/getting-started/first-launch/?embed=1#choose-your-tools). Internal help links retain this view. The host supplies its Back action. Ordinary links still open the complete site.
+
+For a custom reader, the production build publishes [docs/manifest.json](https://antigem.github.io/docs/manifest.json). Each article has a stable slug, section, title, heading IDs, page URL and Markdown path. Resolve the URL and path against the deployment root. Relative Markdown links use the source file's directory. For a screenshot like `/screens/example.webp`, use `screens/480/example.webp` or `screens/960/example.webp` relative to the deployment root. The source supports front matter and the containers in the Markdown guide. Use the article view if you need the same rendering and interactive image controls as the website.
+
+Search loads article text only when opened. Include visible labels and likely symptom wording in the relevant section so a search can link directly to it.

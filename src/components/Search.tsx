@@ -1,36 +1,14 @@
-import { createMemo, createSignal, For, onMount, Show } from 'solid-js'
+import { createMemo, createSignal, For, onMount, onCleanup, Show } from 'solid-js'
 import { Portal } from 'solid-js/web'
-import { useNavigate } from '@solidjs/router'
+import { useLocation, useNavigate } from '@solidjs/router'
 import SearchIcon from 'lucide-solid/icons/search'
 import FileText from 'lucide-solid/icons/file-text'
 import Hash from 'lucide-solid/icons/hash'
-import { pages, sections } from 'virtual:docs'
+import { findHelp } from '~/lib/helpSearch'
+import { isReader, readerLink } from '~/lib/site'
 import { setSearchOpen } from '~/lib/ui'
 
-interface Hit {
-  href: string
-  title: string
-  detail: string
-  section: string
-  kind: 'page' | 'heading'
-  score: number
-}
-
-// Every page title, description and heading, searched in the browser. No server, no big index.
-const entries = pages.flatMap((p) => {
-  const section = sections.find((s) => s.slug === p.section)?.title ?? ''
-  return [
-    { href: `/docs/${p.slug}`, title: p.title, detail: p.description, section, kind: 'page' as const, hay: `${p.title} ${p.description}`.toLowerCase() },
-    ...p.headings.map((h) => ({
-      href: `/docs/${p.slug}#${h.id}`,
-      title: h.text,
-      detail: p.title,
-      section,
-      kind: 'heading' as const,
-      hay: h.text.toLowerCase(),
-    })),
-  ]
-})
+type Hit = ReturnType<typeof findHelp>[number]
 
 function mark(text: string, q: string) {
   const i = q ? text.toLowerCase().indexOf(q) : -1
@@ -51,28 +29,25 @@ export default function Search() {
   let input!: HTMLInputElement
   let list!: HTMLDivElement
 
-  onMount(() => input.focus())
-
-  const results = createMemo<Hit[]>(() => {
-    const query = q().trim().toLowerCase()
-    if (!query) return entries.filter((e) => e.kind === 'page').slice(0, 8).map((e) => ({ ...e, score: 0 }))
-    const words = query.split(/\s+/)
-    const hits: Hit[] = []
-    for (const e of entries) {
-      if (!words.every((w) => e.hay.includes(w))) continue
-      const t = e.title.toLowerCase()
-      let score = t === query ? 100 : t.startsWith(query) ? 60 : t.includes(query) ? 40 : 10
-      if (e.kind === 'page') score += 15
-      hits.push({ ...e, score })
-    }
-    return hits.sort((a, b) => b.score - a.score).slice(0, 24)
+  const location = useLocation()
+  const dest = (href: string) => isReader(location.pathname, location.search) ? readerLink(href) : href
+  onMount(() => {
+    const last = document.activeElement
+    const overflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    input.focus()
+    onCleanup(() => {
+      document.documentElement.style.overflow = overflow
+      if (last instanceof HTMLElement) last.focus({ preventScroll: true })
+    })
   })
-
+  const results = createMemo(() => findHelp(q()))
+  
   const close = () => setSearchOpen(false)
   const open = (hit: Hit | undefined) => {
     if (!hit) return
     close()
-    navigate(hit.href)
+    navigate(dest(hit.href))
   }
   const move = (d: number) => {
     const n = results().length
@@ -81,6 +56,7 @@ export default function Search() {
     list.querySelector<HTMLElement>(`[data-i="${active()}"]`)?.scrollIntoView({ block: 'nearest' })
   }
   const onKey = (e: KeyboardEvent) => {
+    if (e.isComposing) return
     if (e.key === 'ArrowDown') (e.preventDefault(), move(1))
     else if (e.key === 'ArrowUp') (e.preventDefault(), move(-1))
     else if (e.key === 'Enter') (e.preventDefault(), open(results()[active()]))
@@ -96,17 +72,17 @@ export default function Search() {
             <input
               ref={input}
               value={q()}
-              placeholder="Search the docs"
+              placeholder="Search steps, settings and errors"
               aria-label="Search the docs"
               autocomplete="off"
               spellcheck={false}
-              onInput={(e) => (setQ(e.currentTarget.value), setActive(0))}
+              onInput={(e) => (setQ(e.currentTarget.value), setActive(0), list.scrollTop = 0)}
               onKeyDown={onKey}
             />
-            <kbd onClick={close} style={{ cursor: 'pointer' }}>Esc</kbd>
+            <button class="icon-btn" aria-label="Close search" onClick={close}>✕</button>
           </div>
           <div class="search-results" ref={list}>
-            <Show when={results().length} fallback={<div class="search-empty">Nothing found for “{q()}”.</div>}>
+            <Show when={results().length} fallback={<div class="search-empty">No results for “{q()}”. Try a button name, an error code or fewer words.</div>}>
               <Show when={!q().trim()}>
                 <div class="search-group">Pages</div>
               </Show>
@@ -116,14 +92,14 @@ export default function Search() {
                     class="search-item"
                     classList={{ active: active() === i() }}
                     data-i={i()}
-                    href={import.meta.env.BASE_URL + hit.href.slice(1)}
+                    href={import.meta.env.BASE_URL + dest(hit.href).slice(1)}
                     onMouseMove={() => setActive(i())}
                     onClick={(e) => (e.preventDefault(), open(hit))}
                   >
                     {hit.kind === 'page' ? <FileText /> : <Hash />}
                     <div>
                       <div class="t">{mark(hit.title, q().trim().toLowerCase())}</div>
-                      <div class="d">{hit.kind === 'page' ? hit.detail || hit.section : `${hit.section} › ${hit.detail}`}</div>
+                      <div class="d">{mark(hit.detail, q().trim().toLowerCase())}</div>
                     </div>
                   </a>
                 )}

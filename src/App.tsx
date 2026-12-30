@@ -1,4 +1,6 @@
 import { lazy, onCleanup, onMount, Show, Suspense, type ParentProps } from 'solid-js'
+import { useLocation } from '@solidjs/router'
+import { isReader } from './lib/site'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Viewer from './components/Viewer'
@@ -8,6 +10,8 @@ import { searchOpen, setSearchOpen } from './lib/ui'
 const Search = lazy(() => import('./components/Search'))
 
 export default function App(props: ParentProps) {
+  const location = useLocation()
+  const reading = () => isReader(location.pathname, location.search)
   onMount(() => {
     const key = (e: KeyboardEvent) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName) || (e.target as HTMLElement).isContentEditable
@@ -24,13 +28,13 @@ export default function App(props: ParentProps) {
   })
 
   return (
-    <div class="app">
+    <div class="app" classList={{ reading: reading() }}>
       <a class="skip" href="#main">Skip to content</a>
-      <Header />
+      <Show when={!reading()}><Header /></Show>
       <main id="main">
         <Suspense fallback={<div class="route-loading" />}>{props.children}</Suspense>
       </main>
-      <Footer />
+      <Show when={!reading()}><Footer /></Show>
       <Viewer />
       <Show when={searchOpen()}>
         <Suspense>

@@ -5,7 +5,7 @@ import X from 'lucide-solid/icons/x'
 import ChevronRight from 'lucide-solid/icons/chevron-right'
 import Search from 'lucide-solid/icons/search'
 import { pages, sections } from 'virtual:docs'
-import { stripBase } from '~/lib/site'
+import { isReader, stripBase } from '~/lib/site'
 import { setSearchOpen } from '~/lib/ui'
 import '@fontsource-variable/jetbrains-mono'
 import '~/styles/docs.css'
@@ -14,6 +14,7 @@ export const currentSlug = (pathname: string) => stripBase(pathname).replace(/^\
 
 export default function DocsLayout(props: ParentProps) {
   const location = useLocation()
+  const reading = () => isReader(location.pathname, location.search)
   const [drawer, setDrawer] = createSignal(false)
   const slug = () => currentSlug(location.pathname)
   const page = createMemo(() => pages.find((p) => p.slug === slug()))
@@ -37,6 +38,7 @@ export default function DocsLayout(props: ParentProps) {
 
   return (
     <div class="docs container">
+      <Show when={!reading()}>
       <div class="docs-bar">
         <button class="docs-bar-btn" onClick={() => setDrawer(true)} aria-label="Open the docs menu">
           <PanelLeft />
@@ -59,22 +61,20 @@ export default function DocsLayout(props: ParentProps) {
             <X />
           </button>
         </div>
-        <button class="docs-search" onClick={() => setSearchOpen(true)}>
+        <button class="docs-search" onClick={() => { setDrawer(false); setSearchOpen(true) }}>
           <Search /> Search
           <kbd>/</kbd>
         </button>
         <nav>
           <For each={sections}>
             {(s) => (
-              <div class="docs-group">
-                <Show when={s.title}>
-                  <div class="docs-group-title">{s.title}</div>
-                </Show>
+              <details class="docs-group" open={s.slug === section()?.slug}>
+                <summary class="docs-group-title"><ChevronRight />{s.title}</summary>
                 <ul>
                   <For each={pages.filter((p) => p.section === s.slug)}>
                     {(p) => (
                       <li>
-                        <A href={`/docs/${p.slug}`} end onPointerEnter={() => p.load()} onTouchStart={() => p.load()}>
+                        <A href={`/docs/${p.slug}`} end onClick={() => setDrawer(false)}>
                           {p.label}
                           <Show when={p.draft}>
                             <span class="draft-dot" title="Draft" />
@@ -84,12 +84,13 @@ export default function DocsLayout(props: ParentProps) {
                     )}
                   </For>
                 </ul>
-              </div>
+              </details>
             )}
           </For>
         </nav>
       </aside>
 
+      </Show>
       <div class="docs-main">{props.children}</div>
     </div>
   )

@@ -959,3 +959,38 @@ html.shot-ph-hidden .prose .step.ph-only .step-shots {
 .prose .details-body {
   padding: 0 18px 2px;
 }
+
+/* Keep long sections navigable with one thumb. */
+.docs-group + .docs-group { margin-top: 3px }
+.docs-group-title {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 6px;
+  min-height: 44px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 14px;
+  list-style: none;
+}
+.docs-group-title::-webkit-details-marker { display: none }
+.docs-group-title svg { width: 16px; height: 16px; flex: none; color: var(--text-3) }
+.docs-group[open] > summary svg { transform: rotate(90deg) }
+.docs-group[open] > summary { color: var(--accent) }
+.docs-search { position: sticky; top: 0; z-index: 1; background: var(--surface) }
+.docs-bar-find { margin-left: auto; flex: none }
+.prose .fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+.prose .fig.wide img { width: min(100%, 540px) }
+.prose .gallery { align-items: start }
+.prose :is(li, p, td, th, h2, h3), .doc-head, .pager-link { overflow-wrap: anywhere }
+.doc .toc-mobile summary, .docs-bar-btn { min-height: 40px }
+@media (max-width: 999px) {
+  .docs-side li a { min-height: 42px; align-items: center }
+  .docs-group-title { font-size: 15px }
+}
+.reading { --header-h: 0px }
+.reading .docs, .reading .doc-wrap { display: block; max-width: 760px; margin-inline: auto }
+.reading .doc { padding-block: 20px 40px }
+.reading .toc-mobile { display: block }
+.reading .prose :is(h2,h3,h4) { scroll-margin-top: 16px }
