@@ -1,53 +1,40 @@
 ---
-title: Getting help and reporting bugs
-sidebar: Getting help
-description: Where to ask, how to report a bug so it gets fixed fast, and how to suggest a feature.
-updated: 2.0.4-beta.2
+title: "Ask for help or report a bug"
+sidebar: "Get help"
+description: "Give someone enough information to reproduce the problem while keeping your account and project private."
+updated: 3.0.0-beta.11
 ---
 
-Most answers are in these docs: try the search (press <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd>) and [Troubleshooting](./01-troubleshooting.md) first. If you're still stuck, ask.
-
-## Where to ask
-
-| Where | Best for |
-| :--- | :--- |
-| [Discord](https://discord.gg/pJvvTDTc6G) | Questions, help with setup, sharing what you built. Usually the fastest answer. |
-| [WhatsApp group](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) | Questions and news, if you prefer WhatsApp. |
-| [GitHub issues](https://github.com/santoshkurmi/antigem/issues) | Bugs and feature requests, so they're tracked until fixed. |
+For a usage question, ask in the [AntiGem community](https://discord.gg/pJvvTDTc6G). For a reproducible defect, search [GitHub issues](https://github.com/antigem/antigem/issues) for the exact error first. A public issue and its attachments can be read by other people.
 
 ## Report a bug
 
-A good report gets fixed much faster. Open a [new issue](https://github.com/santoshkurmi/antigem/issues/new) and include:
+1. Open **Settings → About & help → App information**. Copy the version, channel, architecture and Android version. If the issue is remote, include the bridge version and kind of host.
+2. Record the screen, action and result. If a safe sample reproduces the issue, use it. Avoid repeating a paid request, upload or destructive operation solely for a report.
+3. Run **Settings → About & help → Troubleshoot** and open the first warning. Note the time of the failure. If the problem affects only one agent or provider, say which one. Omit the account identity.
+4. Choose **Share** only after deciding what you intend to send. Inspect the report privately. Mask local addresses, private URLs, filenames, email, messages, keys and login or pairing codes. Remove irrelevant sections. Never attach the original backup or authentication files.
+5. Paste the short version below into your report. For an app crash, review **Crash report → Show details** before using any copy or GitHub option.
 
-:::steps
-### The versions
+```text
+Short title
+AntiGem version and channel
+Android version and architecture
+Agent and model, if relevant
+Host (phone / Ubuntu / PC / server)
+Screen and exact steps
+Expected result
+What happened instead
+First error and approximate time
+What still works
+What I tried and what changed
+```
 
-The app version from **☰ → Settings → About & Info** (for example `2.0.4-beta.2`), your phone model and your Android version.
+## Example
 
-### Where it happened
+> On Android 15, beta.11 x86_64, I can open Files on this phone and send a text-only prompt in Codex. In a new chat I choose the same model and add one sample image. The upload finishes, then the provider returns HTTP 400. Removing the image lets the message send. The model picker lists image input.
 
-Which agent (Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness), which model, and where the agents run (**Settings → Where agents run**: AntiGem, Ubuntu chroot or a server).
-
-### What you did
-
-The steps to make it happen again, what you expected, and what happened instead. A screenshot or screen recording helps a lot.
-
-### The logs
-
-One or more of these (see [Debugging tools](./02-debugging.md)):
-
-- **Server logs**: tap the coloured dot next to **Select Project** → **Server logs** → **Copy log**.
-- The last **tool card** of the agent, if the problem is in a chat.
-- The **crash report**, if the app crashed (**Report on GitHub** fills the issue for you).
-:::
-
-> [!WARNING]
-> Logs and reports can contain file names, folder names or project details. Read them before you post, and remove anything private. Never post API keys, tokens or backup files with sign-ins.
+If you've already published a secret, remove it from the report and revoke or rotate it at the issuing service. Editing a public message alone cannot ensure nobody copied it.
 
 ## Suggest a feature
 
-Open an issue on GitHub that says what you want to do and why (the problem, not only the solution), or talk about it in the Discord first.
-
-## Contribute
-
-AntiGem is open source. Pull requests to the [app](https://github.com/santoshkurmi/antigem) and to [these docs](https://github.com/santoshkurmi/antigem_website) are welcome: every docs page has an **Edit this page on GitHub** link at the bottom. See [Build AntiGem from source](../10-developers/03-build-from-source.md).
+Describe the task, where you expected to find it, the device or connection you use and the outcome you want. A short example often helps more than a long log. To correct a guide, use **Edit this page on GitHub** on the full website and include the version you checked.

@@ -1,41 +1,29 @@
 ---
-title: Known limitations
-description: What AntiGem can't do yet, on which phones, and what to use instead.
-updated: 2.0.4-beta.2
+title: "Why an option may be unavailable"
+sidebar: "Availability and limits"
+description: "Check the device, active host, agent, model and account before assuming a feature is broken."
+updated: 3.0.0-beta.11
 ---
 
-AntiGem does a lot on a phone, but some things depend on your phone or aren't possible yet. Here they are, with what to use instead.
+This guide follows the **Android x86_64 build of 3.0.0-beta.11**. The controls shown in a different release, device or account can vary.
 
-## Phones and processors
+## Device and operating system
 
-- **The built-in Linux environment needs a 64-bit processor.** On 32-bit phones the app installs, but agents can only run on a computer: use [server mode](../05-power-features/02-server-mode.md).
-- **Intel/AMD devices** (emulators, some Chromebooks) need the `-x86_64.apk`. Its Linux environment downloads from GitHub only (not Hugging Face).
-- **Android 7.0 or newer** is needed.
+- Check [APK selection](../01-getting-started/04-downloads.md) before installing. Local Linux needs a compatible 64-bit Android environment.
+- PDF text search needs Android 15 or later. Protected or unsupported documents and PDFs over 256 MB need an external reader.
+- **Screenshot & ask** needs Android 11 or later, an unlocked phone and the Android Automation accessibility service. Protected windows can return a blank image. The ordinary Android Share action is an alternative for content you may share.
+- Android can restrict background work, accessibility or installation. A managed device can have rules you cannot change. An emulator may have limited audio input, graphics, memory, biometrics or Google services.
 
-## The Linux environment
+## Host and workspace
 
-- **It isn't a full standard Linux.** It's built from Termux packages, which cover most tools (Python, Node.js, Go, Rust, Git, compilers…). Programs that only exist as normal Linux (glibc) builds don't run directly. On a rooted phone, use the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md); otherwise run them on a server.
-- **Android limits background processes.** Android 12+ kills extra processes past a limit, and some phone makers stop apps in the background. See [Running in the background](../03-using-the-app/11-background-and-notifications.md) and [Troubleshooting](./01-troubleshooting.md#background-and-battery).
-- **Being tested in the new app:** a few packages, the [Linux desktop (X11)](../05-power-features/14-x11-desktop.md) and some `termux-*` commands. Please report what breaks.
+The local Termux environment, rooted Ubuntu chroot, PC and remote server have different files, credentials and packages. **Backups** concerns local data. Use Ubuntu's own backup page for its environment and back up remote hosts there. Project checkpoints require supported Git workspaces. A terminal connected over SSH can use a different destination from the current chat.
 
-## Ubuntu chroot
+## Agent, account and model
 
-- Needs a **rooted** phone (Magisk, KernelSU or APatch). Root inside the chroot is root of the whole phone.
-- Some pages only work with AntiGem's built-in environment and show **Termux only** while the chroot runs the phone: **Termux Support** (and **Termux:API**), **Backups & Restore** and **GitHub**. The X11 desktop, REA and Android development work in the chroot too.
+- Enable the agent, install it on the intended host and complete its account or provider setup. A sign-in alone doesn't guarantee access to a particular model.
+- A model may support text but lack images, audio, reasoning choices, tool calls or a context length you need. A manual capability switch cannot add support to a provider.
+- A preset or slash command can prepare instructions. Actual tools need a working connection and suitable permission.
+- On-device chat runs a compatible downloaded model. It cannot edit a project or execute shell commands.
+- [Cloud projects](../02-agents/11-cloud-agents.md) depend on account eligibility and repository access. The remote workspace is separate from a local folder.
 
-## Building apps on the phone
-
-- [Android development](../05-power-features/05-android-development.md) builds apps for **arm64** phones. For other processors, build on a computer.
-
-## Server mode
-
-- In server mode, chats, files and the agents' sign-ins live on the server. They're separate from the chats you have on the phone.
-- **Backups & Restore** is for the phone's own Linux environment, so it isn't shown in server mode. Back up the server yourself.
-
-## Cloud agents (Antigravity)
-
-- Running Antigravity chats on a Google cloud machine needs **Google AI Pro or Ultra** on a personal Google account. See [Antigravity](../02-agents/02-antigravity.md).
-
-## Help us fix it
-
-If something here blocks you, or you found a limit that isn't listed, tell us in the [Discord](https://discord.gg/pJvvTDTc6G) or on [GitHub](https://github.com/santoshkurmi/antigem/issues).
+[Search for a missing setting](../06-settings/01-overview.md#why-is-the-setting-missing) or [troubleshoot a concrete error](./01-troubleshooting.md).
