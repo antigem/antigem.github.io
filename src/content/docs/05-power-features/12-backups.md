@@ -1,76 +1,65 @@
 ---
-title: Backups and restore
-description: Back up the Linux environment, Antigravity chats and projects to your phone's storage, and restore them on this or another phone.
-updated: 2.0.4-beta.2
+title: "Back up and restore the right data"
+sidebar: "Backups and restore"
+description: "Pick the archive for an environment, chats or selected projects. Learn what each copy contains before restoring it."
+updated: 3.0.0-beta.11
 ---
 
-Back up everything you'd hate to lose: the Linux environment with all your packages and settings, your Antigravity chats and sign-in, and your projects. Backups are ZIP files in your phone's `Download/Antigem/backups` folder, so they survive an uninstall, and you can copy them to a computer or a new phone.
+Open **Settings → Data & recovery → Backups** with the local Termux environment installed. Check **Settings → Connections** first. In Ubuntu use **Where agents run → Ubuntu chroot → Ubuntu backup & restore**. A PC or server needs its own backup on that host.
 
-**Where:** ☰ → **Settings** → **Backups & Restore**. Shown when the phone's own Linux environment is installed and you're not in server mode.
+## What goes in each copy?
 
-> [!IMPORTANT]
-> **Stop the server first.** If the page says **Server is running**, tap **Stop server** before backing up or restoring, so no database is written to while it's being archived. The app also asks before each backup.
+| What you need | Choose | Important boundary |
+| --- | --- | --- |
+| Installed packages, binaries and the home directory | **Back up environment** | Sign-ins and SSH keys are optional. Home can contain private project files even with that option off. |
+| One or more agents' history and setup | **Back up chats** | Includes settings, skills and sign-ins. Leaves out the installed program, caches and logs. |
+| Selected project folders | **Manage projects** | Clean and full archives include different files. Check nested projects. |
+| Folder names, icons and chat assignments | **Chat & navigation → Sidebar → Back up chat folders** | Doesn't copy message history. |
+| Notes or to-do lists | [Notes → Export notes](../03-using-the-app/33-notes-and-to-dos.md) | Treat the exported JSON as private text. |
+| Passwords and secure notes | [Private Space](./20-private-space.md) backup | Requires that backup's master password or recovery key. |
 
-## Backup
+Shared storage outside the environment, including your own downloads, needs its own copy. Keep important material in a protected location outside the phone. Don't assume a ZIP of Linux also saves Android preferences, paired computers, widgets or a remote project.
 
-### Linux environment
+## Before you start
 
-**Installed packages, binaries and your home folder.** A full, portable copy of the Linux system (`/usr`) and your home folder (`$HOME`, which includes the agents' settings and your projects stored there). Sockets and caches are left out.
+1. Save editors and stop active jobs. Check **Offline messages** for unsent attachments and keep their source files.
+2. If the page shows **Server is running**, tap **Stop server**. Wait until the page allows the operation. This prevents an agent from writing to its files mid-copy.
+3. Check available internal storage and space at the destination. Read **Saves to** or the folder shown on the page. If permission is requested, review the scope, return and repeat the action.
+4. Keep the old installation and a copy of current files until you have inspected the result. Restore only archives you trust. They can contain executable startup files and usable sign-ins.
 
-Tap **Back up environment**. In the dialog:
+## Linux environment
 
-- **Include SSH keys and sign-ins**: SSH keys, agent and GitHub logins, shell history. **Default:** off. Turn it on when you move to a new phone or app, so you don't have to sign in to everything again.
+Choose **Back up environment**. Review the destination. Leave **Include SSH keys and sign-ins** off unless you have a specific reason and a secure way to store the archive. Choose **Start backup**. Wait for success and check the finished ZIP. Don't share it as a troubleshooting attachment.
 
-Tap **Start backup**. It saves `Download/Antigem/backups/bootrapz_<time>.zip`. The file appears only once the backup is complete and checked.
+Restore during [Linux setup](../01-getting-started/06-first-launch.md#other-ways-to-install). Choose **Other ways to install → From a ZIP file → Choose a ZIP file**, select the intact archive and tap **Install from ZIP**. Use compatible architectures. On a different architecture install a fresh environment, then move portable project files and reinstall their dependencies. Avoid resetting a working phone just to try a backup.
 
-> [!CAUTION]
-> A backup with sign-ins lets anyone who has it sign in to your accounts and servers. Never share it, and delete it once you have restored it.
+## Chats and credentials
 
-**To restore it**, use the setup screen's **From a ZIP file** option: on a new phone (or after **Delete all app data**), choose it and pick this file. See [First launch](../01-getting-started/06-first-launch.md#set-up-your-linux-environment).
+1. Select **Back up chats**. Choose the agents that have data on this phone. An empty entry means the current environment has no data for that agent yet.
+2. Use a password if offered. An unprotected archive can expose account access. Even with a password, filenames may remain visible. Store the password separately.
+3. Tap **Start backup** and wait for the saved file. Transfer it privately. Do not attach it to a chat or public issue.
+4. On the destination, stop the server, select **Restore chats** and choose the chats ZIP. Review **In this backup**. Select only the agents you intend to restore.
+5. Supply the archive password when requested. Tap **Start restore**. Replaced folders are kept with a `.bak.<time>` suffix. This takes additional space. Secure those copies too.
+6. Restart the environment as prompted. Install missing agent programs, check account status and open one known conversation per restored agent. Sign in again if credentials are no longer valid.
 
-### Chats & credentials
+Older Antigravity-only chat backups are supported. A transcript exported as Markdown or HTML is for reading. It cannot replace a chat backup. See [sharing and conversation archives](../07-guides/20-share-or-export-a-chat.md).
 
-**Conversations, transcripts, skills and login.** Archives your `~/.gemini` folder: Antigravity's chat history, transcripts, summaries, custom skills and its sign-in token. Tap **Back up chats**, optionally enter an **Encryption Password (Optional)** (empty = a normal unencrypted ZIP), and **Start backup**. It saves `Download/Antigem/backups/agy_chats_backup_<time>.zip`.
+## Manage projects
 
-> [!WARNING]
-> It includes your login token. Don't share this file: anyone who has it can sign in as you. Use a password.
+1. Open **Manage projects**. Pick each project and inspect any nested repository. Check the actual paths before continuing.
+2. Choose **Git-Aware (Clean)** when you can reinstall generated dependencies. Inspect ignored local files separately. Choose **Full Raw Archive** when you need the complete folder, including generated files and possible secrets.
+3. Choose a destination and start the backup. Keep a note of the project names and whether external resources or dependencies were excluded.
+4. For recovery, choose **Restore Projects** and select the projects ZIP. Review the detected projects and **Review destinations**. A plain ZIP may need a parent folder instead of automatic mapping.
+5. Prefer moving a conflicting destination to a timestamped backup. Overwriting can destroy local changes. Check each project in Files and the editor before removing old copies.
 
-## Restore
+## I restored a backup and something is missing
 
-### Restore chats
+| Symptom | Next check |
+| --- | --- |
+| No supported projects or no chats found | Check the archive type. Choose the ZIP from the matching backup action. Confirm the file finished copying. |
+| Password rejected | Check which archive was selected and use the password valid when it was created. Keep the original unchanged. |
+| Files visible but no chat | Select the original agent, host and account, clear sidebar filters and check archived chats. Restoring projects alone doesn't recreate conversations. |
+| Chat present but commands fail | Install the CLI and missing tools, recheck project location and review any sign-in prompt. A clean project archive may omit dependencies. |
+| Folder layout missing | Restore chat folders separately after chats are available. Review the warning because it replaces this phone's organization for all hosts. |
 
-**From a chats backup zip.** Restores Antigravity's chats, the conversation index and your login. Your current `~/.gemini` is kept as `~/.gemini.bak` first, so nothing is lost. Tap **Restore chats**, **Choose File**, enter the **Archive Password (if encrypted)**, and **Start restore**.
-
-## Projects
-
-### Manage projects
-
-**Back up or restore selected projects.** Pick projects from the IDE and chat workspaces. Choose a **clean git-aware archive** (skips `node_modules` and build output) or a **full copy**. Restores put each project back in its right folder, with a safety backup first.
-
-## What's in which backup?
-
-| You want to keep | Use |
-| :--- | :--- |
-| Everything (packages, settings, home folder, optionally sign-ins) | **Back up environment** |
-| Antigravity chats and sign-in only | **Back up chats** |
-| One or more projects | **Manage projects** |
-| Claude Code, OpenCode or Codex chats | **Back up environment** (they're in your home folder: `~/.claude`, `~/.local/share/opencode`, `~/.codex`) |
-
-See [Move to a new phone](../07-guides/11-move-to-a-new-phone.md) for the whole move, step by step.
-
-> [!NOTE]
-> With the [Ubuntu chroot](./04-ubuntu-chroot.md) running the phone, this page shows **Termux only**. The chroot has its own backup and restore on its page. In [server mode](./02-server-mode.md), back up the server yourself.
-
-## Troubleshooting
-
-:::details "Stop the server first"
-Tap **Stop server** when asked, wait a moment, then run the backup or restore again. The agents start again by themselves afterwards.
-:::
-
-:::details The backup file isn't in Downloads
-It appears only once the backup is complete and checked. A big environment takes a few minutes. Make sure AntiGem has the **Files** permission and there's enough free space (about as much as the environment uses).
-:::
-
-:::details Restoring the environment ZIP fails on the new phone
-Use the same kind of app (the normal APK for arm64 phones). Make sure the file was copied completely (same size as the original). An environment backup from the old `com.termux` app works too: its paths are rewritten while it restores. See [Moving from the old app](../01-getting-started/08-moving-from-the-old-app.md).
-:::
+[Move to a new phone](../07-guides/11-move-to-a-new-phone.md) · [Protect against accidental removal](./13-data-protection.md)

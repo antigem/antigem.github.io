@@ -1,49 +1,26 @@
 ---
-title: Data loss protection
-description: Guard your Linux environment, projects and chats against an accidental uninstall or "Clear data" in Android's App info.
-updated: 2.0.4-beta.2
+title: "Prevent accidental removal"
+sidebar: "Data protection"
+description: "Understand why Android might block an uninstall or open a storage manager instead of clearing data."
+updated: 3.0.0-beta.11
 ---
 
-Your Linux environment, packages, projects and chats live inside the app. One wrong tap on **Uninstall** or **Clear data** in Android's settings deletes all of it. Data loss protection adds two guards.
+Open **Settings → Data & recovery → Protection**. The two options protect against different actions. Neither creates a backup.
 
-**Where:** ☰ → **Settings** → **Data Loss Protection** (the page is called **Data Loss Prevention**)
+## Android won't uninstall AntiGem
 
-> [!TIP]
-> Protection stops accidents, not every loss. Keep a backup too: [Backups and restore](./12-backups.md).
+**Accidental Uninstall Protection** uses Android device administrator access. To enable it, tap **Activate Uninstall Protection**, read the system request and confirm only if you want that protection.
 
-## Accidental Uninstall Protection
+To remove it, choose **Deactivate Uninstall Protection**. If the system screen doesn't open, use **Open System Device Admin Apps List** and check the entry for AntiGem. On a managed phone ask the administrator about any remaining restriction. Do a [backup](./12-backups.md) before uninstalling.
 
-**Default:** off (**Status: Inactive (Optional)**).
+## Clear data opens a different screen
 
-Tap **Activate Uninstall Protection** and allow AntiGem as a **device admin app** in the Android dialog. The status changes to **Status: Protected (Device Admin Active)**. While it's on, Android won't let AntiGem be uninstalled.
+With **App Info Clear Data Shield** on, the storage action in Android's App Info can open AntiGem's own storage manager. Tap **Open storage manager** to inspect it or **Open App Info** to see Android's view.
 
-To uninstall later (or to turn it off), tap **Deactivate Uninstall Protection** first. If the prompt doesn't open, **Open System Device Admin Apps List** opens Android's list of device admin apps, where you can turn AntiGem on or off by hand.
+If you want to make space, start with [Storage Analyzer](../03-using-the-app/31-storage-analyzer.md) or review temporary cache. Clearing a cache and erasing app data have very different consequences. Moving files to the Recycle bin leaves them on disk.
 
-> [!NOTE]
-> Device admin here is used only to block uninstalling. AntiGem doesn't use it to control or lock your phone.
+## I need to start over
 
-## App Info Clear Data Shield
+**Settings → Data & recovery → Reset app data** can remove private projects, local packages, chats and account state. Don't use it for connection failures. Review and verify each backup first, including separate copies of notes, Private Space and any items needed from the bin.
 
-**Default:** on (**Enabled (Replaces Clear Data with Space Manager)**).
-
-In Android's **App info → Storage** for AntiGem, the **Clear data** button normally wipes everything at once. With the shield on, that button opens AntiGem's **Space Manager** instead (on most phones it's then called **Manage space**). Off: **Disabled (Standard OS Clear Data)**.
-
-**Open Space Manager Preview** shows it; **Open App Info** opens Android's page for AntiGem.
-
-### The Space Manager
-
-- **Total App Footprint**: how much space AntiGem uses (Linux packages, AI settings and local data).
-- **Temporary Cache**: its size, and **Clear Temporary Cache**. Safe to clear: removes temporary logs and cached files without touching your code or chats. Use this when you only want space back.
-- **Danger Zone: Factory Reset**: **Wipe All App Data** deletes everything (Linux packages, projects in the app, accounts and chats). It asks twice; to confirm, type `iknowwhatiamdoing` and tap **Delete Everything**.
-
-The same full reset is in **Settings → Terminal → Delete all app data**. See [Terminal settings](../06-settings/06-terminal.md#delete-all-app-data).
-
-## Troubleshooting
-
-:::details I can't uninstall AntiGem
-**Accidental Uninstall Protection** is on. Turn it off on this page (**Deactivate Uninstall Protection**), or in Android's device admin apps list (search your phone's settings for "device admin"), then uninstall. Back up first.
-:::
-
-:::details "Clear data" in App info doesn't clear anything
-That's the shield: it opens the Space Manager instead. Use **Clear Temporary Cache** there, or turn the shield off on this page if you really want Android's normal **Clear data**.
-:::
+A reset doesn't cancel a provider subscription or remove a project already saved on another machine. Revoke access on that service if it should no longer be used.
