@@ -3,7 +3,7 @@ title: Markdown guide
 description: How to add a docs page, and every Markdown feature these docs support, with examples.
 ---
 
-Docs pages live in `src/content/docs`. Each `.md` file is a page. Folders become sidebar sections. Use the optional groups in `_meta.json` to arrange articles into topics without changing their addresses. The plan for every page (what it covers and which app code it comes from) is in `DOCS-PLAN.md` at the root of the website repo.
+Docs pages live in `src/content/docs`. Each `.md` file is a page. Folders become sidebar sections. Use the optional groups in `_meta.json` to arrange articles into topics without changing their addresses. The scope and release checklist are in `DOCS-PLAN.md` at the root of the website repo.
 
 ## Add a page
 
@@ -47,7 +47,7 @@ With `pnpm dev` running, the page shows up at once. A new folder becomes a new s
 - **The app's code is the truth.** Copy labels exactly as the app shows them, and take defaults and conditions ("only on rooted phones") from the code. If you aren't sure, check on a phone. Never guess.
 - **Simple English.** Short sentences, plain words, "you". Many readers don't speak English as their first language. Link technical words to [Key concepts](../01-getting-started/02-key-concepts.md) the first time.
 - **Start with a Where line**, so readers can find the screen: `**Where:** ☰ (top left) → **Settings** → **Appearance**`. Buttons and rows in **bold**, paths joined with **→**.
-- **Give every option its own `###` heading.** Headings appear in search and get a link (`/docs/settings/appearance#chat-text-size`), so anyone can send a link to one option. Under it: what it does, the default, when to change it.
+- **Give every option its own `###` heading.** Headings appear in search and get a link (`/docs/settings/appearance/#text-size`), so anyone can send a link to one option. Under it: what it does, the default, when to change it.
 - **Explain once, link everywhere else.** Each thing has one home page.
 - **Problems go in fold-outs**: `:::details` with what the user sees as the title, then the cause and the fix.
 - **Set `updated:`** to the app version you checked the page against.
@@ -70,7 +70,7 @@ Use `##` for sections and `###` for sub-sections. They appear in **On this page*
 Put the image on its own line. The text in `[ ]` becomes the caption. The word in quotes sets the style:
 
 ````md
-![A screenshot that already has a phone frame](/screens/b11-allow.webp "phone")
+![A cropped detail](/screens/b11-allow.webp "phone")
 ![A plain screenshot, framed by the site](/screens/raw-capture.png "frame")
 ![A wide image](/images/diagram.png)
 ````
@@ -80,23 +80,20 @@ Put the image on its own line. The text in `[ ]` becomes the caption. The word i
 > [!TIP]
 > Put new screenshots in `media/screens/` and run `pnpm images`. It makes small and large copies in `public/screens/`, and the docs pick the right size for each screen. Then write `/screens/<name>.webp`.
 
-### Screenshots that don't exist yet
+### Drafting around a missing screenshot
 
-Most pages need no pictures: the text says where everything is. Where a picture would really help, add it **before it exists**, with the same syntax. The caption says what to capture:
+Write the instructions so they work without a picture. During drafting, use a descriptive caption to mark an image you still need to capture.
 
 ````md
 ![Settings → Appearance, top of the page](/screens/settings_appearance.webp "phone")
 ````
 
 - **On the site** (`pnpm build`), a missing screenshot is left out completely: no box, no broken image, no gap. A step without its picture looks like a normal text step, and a gallery with no pictures isn't shown.
-- **In `pnpm dev`**, it shows as a dashed **Screenshot needed** box with its file name, like the one below. The pill in the bottom-left corner shows how many a page has and hides them, so you can see the page exactly as readers will.
+- **In `pnpm dev`**, it shows as a dashed **Screenshot needed** box with its file name, until a matching image is available. The pill in the bottom-left corner shows how many a page has and hides them, so you can see the page exactly as readers will.
 - **To add it**, save the picture as `media/screens/settings_appearance.png` and run `pnpm images`. The page picks it up by itself.
 - **`pnpm shots`** lists every missing screenshot (page, file name, caption). `pnpm shots --md` prints it as a checklist.
 
-
-
 **Screenshot rules** — Choose a full screen when the reader needs to find a control. For a specific option, crop just the relevant area. Use a sample project. Leave out account data, addresses, authentication codes, notifications and private chats. Keep protected screens private. Review the result at mobile width before publishing.
-
 
 ## Callouts
 
@@ -133,7 +130,7 @@ Wrap the steps in `:::steps` and `:::`. Each `###` heading starts a step. A `"ph
 
 Tap the menu, then **Settings**.
 
-![Choose what to allow](/screens/b11-allow.webp "phone")
+![Open the gear in the sidebar to find Settings.](/screens/b11-sidebar.webp "frame")
 
 ### Pick a theme
 
@@ -146,7 +143,7 @@ Choose one you like.
 
 Tap the menu, then **Settings**.
 
-![Choose what to allow](/screens/b11-allow.webp "phone")
+![Open the gear in the sidebar to find Settings.](/screens/b11-sidebar.webp "frame")
 
 ### Pick a theme
 
@@ -169,7 +166,6 @@ A row of screenshots people can swipe through.
 ![Welcome](/screens/b11-welcome.webp)
 ![Privacy](/screens/b11-privacy.webp)
 ![Permissions](/screens/b11-allow.webp)
-![MCP servers](/screens/mcp_presets.webp)
 :::
 
 ## Cards

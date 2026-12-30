@@ -1,12 +1,12 @@
 # AntiGem website
-[Android documentation plan and release coverage](DOCS-PLAN.md)
 
+[Android documentation plan and release coverage](DOCS-PLAN.md)
 
 The website of [AntiGem](https://github.com/antigem/antigem): home page, showcase, how it works, and the docs. Built with [SolidJS](https://solidjs.com) and Vite.
 
 ## Help improve the docs
 
-The docs are new and still need work: some pages are thin, some screenshots are missing, and the app keeps changing. If you use AntiGem and want to help, contributions are very welcome:
+The Android help center covers beta.11 on x86_64. When reporting a difference, include the app version, architecture, host and the exact button or message you see.
 
 - **Add a guide** for something you figured out (a setup, a workflow, a fix for a problem), so the next person doesn't have to ask.
 - **Fix or update a page** that's wrong, unclear or out of date with the app.

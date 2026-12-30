@@ -27,6 +27,8 @@ A working server can still have no usable models. The provider and model determi
 
 ## Connect a listed provider
 
+For a worked example, see [set up OpenRouter](./08-bring-your-own-models.md#openrouter-with-opencode).
+
 Open **Settings → Agents → OpenCode → Providers → Connect**. Choose a tile or open the full provider list and search by name. Available methods depend on the provider and the installed OpenCode version.
 
 | The form offers | How to finish |

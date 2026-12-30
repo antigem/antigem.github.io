@@ -38,6 +38,8 @@ The account may need device code sign-in enabled under its security settings. If
 
 ## Connect a Responses API
 
+For a worked example, see [set up OpenAI](./08-bring-your-own-models.md#openai-api-with-codex).
+
 The pictures below use a local simulated provider named **Sample**. Its address and model names belong to this demonstration. Enter the values issued by your provider.
 
 Use this route for an API key, a company gateway or a local model server. The endpoint must support **OpenAI Responses** with the model you select. If it supports only Chat Completions, use [OpenCode](/docs/agents/opencode/) instead.

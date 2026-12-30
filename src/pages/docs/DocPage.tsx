@@ -180,7 +180,7 @@ export default function DocPage() {
                 </button>
               </Show>
               <Show when={p().updated}>
-                <p class="doc-updated">Checked with AntiGem {p().updated}</p>
+                <p class="doc-updated">AntiGem {p().updated} · Android x86_64</p>
               </Show>
             </header>
 

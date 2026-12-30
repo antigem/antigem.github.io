@@ -41,6 +41,8 @@ If the sign-in expired, select **Cancel sign-in** and start again. **Sign in** a
 
 ## Connect an Anthropic Messages API
 
+For a worked example, see [set up Anthropic](./08-bring-your-own-models.md#anthropic-api-with-claude-code).
+
 Claude Code sends requests to `<base URL>/v1/messages`. For example, if the full request URL is `https://example.com/anthropic/v1/messages`, enter `https://example.com/anthropic`. Replace this example with your provider's actual address. Use [OpenCode](/docs/agents/opencode/) for a service that supports only OpenAI formats.
 
 ![Choose how to send the provider key. The hint beneath Base URL shows the appended path.](/screens/b11-claude-custom.webp "frame")

@@ -36,6 +36,28 @@ For [Antigravity](/docs/agents/antigravity/), use **Google account → Sign in w
 > [!WARNING]
 > Enter the key only in the provider's credential field on a host you trust. A provider can receive your instructions, conversation history, file contents and tool results. Review the destination before tapping Fetch or Test. Keep keys out of URLs, chat messages, sample projects, shared configuration and screenshots.
 
+## Examples for common providers
+
+Choose just one route for your first test. **Use the key only with the service that issued it.** The examples below use the providers' own public endpoints. If your organization supplies a gateway, use its instructions instead. Services can change their model names and access requirements.
+
+### OpenAI API with Codex
+
+1. Check [OpenAI's key instructions](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key). Sign in at the [API keys page](https://platform.openai.com/api-keys), select the intended project and create a separate key. Save the full value privately when it is shown.
+2. In **Settings → Agents → Codex → Providers**, choose **+ Custom**. Use a recognizable name such as **OpenAI API**. Enter `https://api.openai.com/v1` in **Base URL** and the key alone in **API key**. The [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart/) shows the full Responses address.
+3. In **Models**, fetch the list and add a model that your project can use with Responses and tools. Test that entry, save it, then choose it in a new chat. If you intended to use your ChatGPT sign-in instead, follow [Account & CLI](./05-codex.md#sign-in-with-chatgpt).
+
+### Anthropic API with Claude Code
+
+1. Follow [Anthropic's developer key guide](https://platform.claude.com/docs/en/manage-claude/api-keys). Use the intended workspace and check its access. An administrator may need to permit key creation.
+2. In **Settings → Agents → Claude Code → Providers**, choose **+ Custom** and name it **Anthropic API**. Set **Base URL** to `https://api.anthropic.com`. Choose **x-api-key header** for the developer key. The agent appends the path shown in [Anthropic's Messages example](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+3. Under **Models**, enter a supported model ID from your account and tap **+**. Choose **Test** and check the response before saving. If you prefer browser authorization for a subscription or Console account, use [Claude sign-in](./03-claude-code.md#complete-browser-sign-in).
+
+### OpenRouter with OpenCode
+
+1. Open the [OpenRouter quickstart](https://openrouter.ai/docs/quickstart). Create a separate API key in the correct account. Review available credit controls in [OpenRouter's authentication guide](https://openrouter.ai/docs/api/reference/authentication).
+2. Open **Settings → Agents → OpenCode → Providers**. Under **Connect**, choose **OpenRouter** if listed, then the API key method. Enter the key and connect. Check which account is active.
+3. For a manual Chat Completions connection, select **OpenAI-compatible** and use `https://openrouter.ai/api/v1`. Find a model available to your account. Check pricing and tool support before sending a test. Use either the listed connection or the manual one to avoid duplicate model groups.
+
 ## Work out the base URL
 
 The following are illustrative addresses. Replace `example.com` with the service's actual endpoint. Keep any provider-specific path before the operation.
