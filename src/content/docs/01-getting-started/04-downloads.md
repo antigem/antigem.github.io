@@ -26,6 +26,8 @@ Android 7.0 or newer is required. The x86_64 build already includes chroot suppo
 
 **Unsure of the processor?** Look up the device model or check the emulator's system image. With an already connected Android development device, `adb shell getprop ro.product.cpu.abi` reports its Android architecture. `arm64-v8a` means the regular APK and `x86_64` means the x86_64 one. The processor of a computer hosting an emulator alone doesn't decide this.
 
+![In Android Downloads the file type is Android application. The x86_64 suffix identifies this variant.](/screens/b11-fresh-downloads.webp "phone")
+
 ## Files to skip
 
 - **mapping.zip** is for decoding developer crash reports. It cannot install the app.

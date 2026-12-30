@@ -29,6 +29,14 @@ When you turn the queue off, agents use their own follow-up behavior. A separate
 
 In **Settings → Chat & navigation → Message queue**, **Delay before sending** gives you time to pause or edit the next item. The initial delay is one second. Keep **Pause after an error** and **Pause when I stop a reply** on to inspect the result before continuing. **Keep queued messages after restart** saves them on this device. Restored queues start paused for review.
 
+:::gallery
+![The queue button appears beside Stop while the agent works.](/screens/b11-queue-send.webp "phone")
+
+![A paused queue keeps its message after the reply ends. Edit it with the pencil or remove it with the cross.](/screens/b11-queue-idle.webp "phone")
+
+![Check the revised message before saving it back into the queue.](/screens/b11-queue-return.webp "phone")
+:::
+
 ## Send a correction early
 
 Tap **↑** beside the correction only when you're ready for it to go out. The result depends on the active turn.
@@ -63,6 +71,12 @@ If you are sure the message never went out and the draft chat is gone, move it t
 If delivery is unconfirmed, resolve that first in the original chat. Moving a possibly delivered task can repeat it.
 
 ![Offline messages lists saved items. This is what the empty list looks like.](/screens/b11-offline-menu.webp "phone")
+
+:::gallery
+![Choose the delivery behavior before tapping Save to queue.](/screens/b11-offline-choice.webp "frame")
+
+![Open the original conversation or remove a message that is no longer needed.](/screens/b11-offline-list.webp "frame")
+:::
 
 ## Find out why a message is waiting
 

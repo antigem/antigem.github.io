@@ -39,6 +39,8 @@ A question card asks for your input. **Choose one** and **Choose any** indicate 
 
 Pending approvals take precedence over questions. If the chat seems paused, return to the original conversation and look above the message box. A pending item may be waiting behind an earlier one.
 
+![In this practice chat the action is marked Rejected. The follow-up gives the agent an alternative instruction.](/screens/b11-deny-result.webp "phone")
+
 ## How long does approval last?
 
 Tap **Always…** only when you want to see broader choices. The menu varies with the request. Review the exact command, rule or directory in the option.

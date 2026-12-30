@@ -43,6 +43,8 @@ A block is a section of the reply labeled with a format name. For example, this 
 
 Switch between **Diagram** and **Code** to inspect what the agent supplied. Use **Copy** to keep the source and **Fullscreen** for a larger view. Drag a movable point in an interactive geometry drawing. For a physics simulation, tap **Restart** to return to its initial state. A Mermaid diagram also offers zoom and **Reset Zoom**.
 
+![Compare Diagram and Code to check which files a Mermaid flowchart connects.](/screens/b11-diagram-result.webp "phone")
+
 ## Tell agents which formats are available
 
 Open **Math & diagrams → Agent instructions**. Turn on **Tell agents about these blocks**. With at least one format active, tap **Show exactly what is sent** to inspect the short format and version list. Supported chats receive it with their initial context. Start a new conversation after setup or name the format directly in an existing request. Jarvis doesn't receive this extra list.

@@ -51,11 +51,25 @@ Ask the agent to “Show the command that prints the current folder as a Bash co
 
 This is a terminal session you launch. It is separate from an agent's [request to run a command](/docs/using-the-app/chat-controls/).
 
+:::gallery
+![The play button belongs to the command in this block.](/screens/b11-shell-code.webp "phone")
+
+![Read the entire command before tapping Run. This example only prints the current directory.](/screens/b11-code-confirm.webp "phone")
+
+![Check the actual working directory. The chat terminal can start in Home even when a project is selected.](/screens/b11-code-run.webp "phone")
+:::
+
 ## Read a wide table on a phone
 
 Tables start in **Grid**. Swipe sideways to move all columns together. On a wide table with at least three columns, tap the stacked cards icon to switch to **Cards**. Each card contains one row.
 
 Tap the chevron beside the number of extra fields to inspect that row. The double arrow can **Expand all rows and fields** or **Collapse all cards**. Tables initially show up to five rows. For seven rows, choose **Show all 7 rows**, then **Show fewer rows** when done. The grid icon returns to columns.
+
+:::gallery
+![With a wide table, the right-hand icon selects Grid.](/screens/b11-table-wide.webp "phone")
+
+![The other icon displays cards, one per row. The values stay the same.](/screens/b11-table-cards.webp "phone")
+:::
 
 ## Zoom in on an image or play a video
 
@@ -71,11 +85,25 @@ Use a playground for a small, interactive result. For example, send this request
 
 Wait for **Building the app…** to finish. Tap **App** to try the checklist. Tap **Code** to inspect it. Use **Open Fullscreen** to see a larger view. Save any work you need before **Restart App** or going full-screen, since the page may start fresh. If the agent stopped mid-reply, **Run now** can attempt to display the incomplete result. Ask for the complete page if controls are missing.
 
+:::gallery
+![The App tab runs the generated example inside the conversation.](/screens/b11-play-ready.webp "frame")
+
+![Switch to Code to read the source behind the same checklist.](/screens/b11-play-code.webp "frame")
+:::
+
 ### Request a particular format
 
 - For one page, ask the agent for a complete HTML document inside an `html_app` code block with CSS and JavaScript included.
 - For several files in one reply, ask for named blocks such as `html_app:index.html`, `css:style.css` and `js:js/app.js`. Reference the names exactly in the HTML. In **Code**, swipe through filenames and tap one to inspect it.
 - For an existing site on the agent's machine, ask for an `html_app` block containing only the absolute path to its HTML file. Keep its assets in that folder or subfolders. Use an isolated project folder without private files. Shared assets outside it and hidden paths cannot load through that preview.
+
+### The preview looks tiny
+
+A desktop-width preview can shrink buttons on a phone. Ask the agent to include the following in the HTML head and use a responsive layout. Keep the existing page and test the same control again.
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
 
 ### The interactive area is blank
 

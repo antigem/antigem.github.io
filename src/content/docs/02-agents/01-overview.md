@@ -19,6 +19,8 @@ If you already have an account, start with the agent that can use it. If you wan
 
 The first four are coding agents. They can read files, suggest edits and use tools if the model supports the task and the agent has permission. Start with a practice folder and read any request before allowing changes.
 
+![In the sidebar, Accounts shows the status for each agent. Expand a row to reach its settings.](/screens/b11-sidebar-accounts.webp "phone")
+
 ## Agent, model, provider and host
 
 Suppose you chose OpenCode and then selected a model served by your computer.

@@ -10,7 +10,7 @@ An APK is an Android installer. Start with [one APK for your device](./04-downlo
 
 1. Open your browser's **Downloads** or your phone's **Files → Downloads**. Tap the completed AntiGem APK. If Android shows **Open with**, choose **Package installer → Just once**. Selecting AntiGem itself opens its file handler.
 2. If Android says this source cannot install apps, tap **Settings** on the prompt. On Android 8 and later, enable **Allow from this source** for the browser or file manager you just used. This permission belongs to the app opening the file. A different file manager has its own switch.
-3. Return with **Back**. Reopen the APK if necessary. Check the app name and choose **Install**. **Update** means Android found a copy with the same package name. If replacing an older copy, [check your backups](../05-power-features/12-backups.md) first.
+3. Android may show the installer straight away. Otherwise return with **Back** and reopen the APK if necessary. Check the app name and choose **Install**. **Update** means Android found a copy with the same package name. If replacing an older copy, [check your backups](../05-power-features/12-backups.md) first.
 4. Tap **Open**. Look for **Welcome to AntiGem** or your existing workspace after an update. If the installer closed, find **AntiGem Beta** in the app drawer.
 5. Return to Android Settings and search **Install unknown apps**. Select the source and turn its permission off again. On older Android versions the permission may be a single **Unknown sources** switch. [Android's installation help](https://support.google.com/android/answer/9457058?hl=en) covers device differences.
 
@@ -20,6 +20,12 @@ An APK is an Android installer. Start with [one APK for your device](./04-downlo
 ![Android identifies the source that needs permission. This example uses Download Manager.](/screens/b11-apk-update.webp "phone")
 
 ![Check the app name above Allow from this source. You can turn it back off after installing.](/screens/b11-apk-allow.webp "phone")
+:::
+
+:::gallery
+![Android asks for a final confirmation. Check the name AntiGem Beta and tap Install.](/screens/b11-install-fresh.webp "phone")
+
+![App installed confirms success. Tap Open to begin setup.](/screens/b11-install-done.webp "phone")
 :::
 
 ![A fresh installation opens with a language selector and Get started.](/screens/b11-welcome.webp "frame")

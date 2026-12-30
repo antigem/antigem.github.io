@@ -13,6 +13,12 @@ A **bridge** connects the Android app to the computer or phone running the agent
 2. Save edits. If a message is queued, pause automatic sending where available. Check the original transcript and Files before resending a request that may have started.
 3. Open **Settings → About & help → Troubleshoot**. Use the first failure below. Keep the page visible while it checks.
 
+:::gallery
+![A stopped local server takes multiple agents offline. The status menu offers Start.](/screens/b11-offline-status.webp "frame")
+
+![After reconnecting, a manual queue still waits for you to choose an item.](/screens/b11-after-restart.webp "frame")
+:::
+
 ## This phone
 
 | Finding | Recovery |
@@ -26,6 +32,8 @@ A **bridge** connects the Android app to the computer or phone running the agent
 | **The bridge answers, but the chat shows it offline** | Return to chat and tap **Retry**. Check the live connection result. If needed restart the local server once and run the checks again. |
 
 ![On this local installation both services answer. The addresses and ports shown belong to this build.](/screens/b11-server-address.webp "frame")
+
+If you intentionally stopped the local server for a backup, wait for the backup to finish. Tap the status dot by the project in chat. **Start** beside the affected agent can start the local server again. Check the result before resuming a queued message.
 
 ## Connected PC
 

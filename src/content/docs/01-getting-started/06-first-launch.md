@@ -10,6 +10,8 @@ On the welcome screen, use the language button in the top right if needed. Tap *
 
 ![The privacy choice comes before the five numbered setup steps.](/screens/b11-privacy.webp "frame")
 
+![The language selector lists the built-in language and community downloads.](/screens/b11-choose-language.webp "phone")
+
 ## 1. Choose what to allow
 
 Tap **Allow notifications**. If Android opens a Settings screen, switch on **All AntiGem Beta notifications**, then go back. The button at the bottom of setup changes to **Continue** once the notification permission is available.
@@ -88,6 +90,12 @@ If you return to **Choose your tools**, you can resume from here. Look at the mi
 - **Ubuntu chroot** requires a rooted device and a compatible build. Review the [separate Ubuntu guide](../05-power-features/04-ubuntu-chroot.md) before giving root access.
 - **Use a server or PC** skips this local download. Select [Server mode](../05-power-features/02-server-mode.md) or [Connect to PC](../05-power-features/03-connect-to-pc.md). After setup, complete the connection on the page that opens. Projects and credentials on that machine can differ from the phone.
 - **Skip for now** leaves local tools unavailable. Type the displayed confirmation exactly if asked. Resume from Terminal or **Settings → Connections → Where agents run**. Selecting an agent alone won't install Linux.
+
+:::gallery
+![Expand Other ways to install for Ubuntu or an environment ZIP.](/screens/b11-linux-variants.webp "frame")
+
+![Choose Use a server or PC when another machine will run the agents.](/screens/b11-use-remote.webp "frame")
+:::
 
 ## 3. Choose your agents
 

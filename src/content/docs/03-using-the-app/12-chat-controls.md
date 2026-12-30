@@ -78,6 +78,14 @@ An approval is a decision about an operation. A tool is a capability the agent c
 
 Tap **Always…** to inspect the available scopes. In Antigravity, **For this conversation**, **In this workspace** and **Everywhere** have progressively wider reach. In Claude Code, look for a personal or shared project rule. OpenCode can remember a grant in the project. In Codex, **Allow for this session** ends after a restart, while an **Always allow** command rule is saved. A command prefix can match other future commands. If you're unsure, go back and choose a single request.
 
+:::gallery
+![Check the command, directory and explanation before deciding.](/screens/b11-practice-confirm.webp "phone")
+
+![The menu distinguishes this session from a saved rule.](/screens/b11-approval-choices.webp "phone")
+
+![To decline, add a correction if helpful and confirm Deny.](/screens/b11-deny-note.webp "phone")
+:::
+
 ## Answer a question
 
 Tap the question above the message box to expand it. **Choose one** accepts a single option. **Choose any** allows several. If offered, **Other…** opens a text field. Use **Next** and **Back** to review a series, then **Submit**. **Skip question** leaves one unanswered, and **Skip all** skips the set. If a question card in history says to answer above the message box, use that live panel.

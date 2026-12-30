@@ -35,6 +35,8 @@ Restore during [Linux setup](../01-getting-started/06-first-launch.md#other-ways
 
 ![Stop the server before copying local data. Check where the archive will be saved.](/screens/b11-backups.webp "phone")
 
+![Note the excluded data. The separate option to include SSH keys and sign-ins starts unchecked.](/screens/b11-backup-linux.webp "phone")
+
 ## Chats and credentials
 
 1. Select **Back up chats**. Choose the agents that have data on this phone. An empty entry means the current environment has no data for that agent yet.
@@ -46,6 +48,12 @@ Restore during [Linux setup](../01-getting-started/06-first-launch.md#other-ways
 
 Older Antigravity-only chat backups are supported. A transcript exported as Markdown or HTML is for reading. It cannot replace a chat backup. See [sharing and conversation archives](../07-guides/20-share-or-export-a-chat.md).
 
+:::gallery
+![Select just the agents you need. The archive contains sign-ins.](/screens/b11-backup-chats.webp "phone")
+
+![Choose the chats ZIP. The note explains how replaced folders are saved.](/screens/b11-restore-chats.webp "phone")
+:::
+
 ## Manage projects
 
 1. Open **Manage projects**. Pick each project and inspect any nested repository. Check the actual paths before continuing.
@@ -53,6 +61,12 @@ Older Antigravity-only chat backups are supported. A transcript exported as Mark
 3. Choose a destination and start the backup. Keep a note of the project names and whether external resources or dependencies were excluded.
 4. For recovery, choose **Restore Projects** and select the projects ZIP. Review the detected projects and **Review destinations**. A plain ZIP may need a parent folder instead of automatic mapping.
 5. Prefer moving a conflicting destination to a timestamped backup. Overwriting can destroy local changes. Check each project in Files and the editor before removing old copies.
+
+:::gallery
+![Compare Git-Aware and Full Raw Archive, then inspect the selected project paths.](/screens/b11-backup-options.webp "frame")
+
+![Restore Projects expects a projects archive.](/screens/b11-project-restore.webp "phone")
+:::
 
 ## I restored a backup and something is missing
 

@@ -18,6 +18,8 @@ Leave the files unchanged.
 
 Wait for the reply. Remember the conversation title and one filename.
 
+![During first launch, the PC option leads to connection setup after the wizard. You can also connect later in Settings.](/screens/b11-remote-selection.webp "frame")
+
 ## 2. Switch the phone to that PC
 
 If this is the first connection, [pair the computer](/docs/power-features/connect-to-pc/#pair-for-the-first-time). The PC needs **Connect phone** open for the code step.

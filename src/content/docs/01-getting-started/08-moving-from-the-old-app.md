@@ -11,6 +11,8 @@ From **v2.0.0**, AntiGem has its own package name, `ai.antigem`. The old app was
 
 Both apps can be installed at the same time, and nothing in the old one is touched. Move over whenever you're ready.
 
+![The From a ZIP file option is inside Other ways to install.](/screens/b11-linux-variants.webp "frame")
+
 ## Move your setup
 
 :::steps
@@ -37,4 +39,3 @@ Open a project, check chats and run a familiar command before removing the old a
 ## Companion apps
 
 If you used **Termux:API** or **Termux:X11** with the old app, download them again for the new one: the old copies only work with `com.termux`. See [Termux:API and Termux:X11 for AntiGem](../09-other-apps/03-termux-companions.md).
-
