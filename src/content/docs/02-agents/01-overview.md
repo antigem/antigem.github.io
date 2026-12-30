@@ -1,133 +1,86 @@
 ---
-title: Choosing an agent
-description: "Antigravity, Claude Code, OpenCode, Codex and DeepSeek Harness: what each needs and is good at, how to turn them on and off, and how to pick one for a chat."
-updated: 2.0.4-beta.2
+title: Choose and set up an agent
+sidebar: Choose an agent
+description: Match an account, API key or offline model to an agent. Enable it, send a first message and find out why an agent or chat is missing.
+updated: 3.0.0-beta.11
 ---
 
-AntiGem runs five coding [agents](../01-getting-started/02-key-concepts.md#agent). Each one is the real CLI of its maker, so it works like on a computer. You can turn on one, several or all five, and pick the agent for each chat.
+If you already have an account, start with the agent that can use it. If you want to try a chat before signing in, check [OpenCode's free models](/docs/guides/use-free-models/). For offline questions, try [On-device](/docs/power-features/on-device-models/).
 
-**Where:** ☰ (top left) → **Settings** → **Agents**
+## Which agent should I choose?
 
-## The five agents
+| Start here | What you need | A good first task |
+| --- | --- | --- |
+| [Antigravity](/docs/agents/antigravity/) | A Google account with access to Antigravity | Review a project, inspect a proposed edit or work from a cloud repository |
+| [Claude Code](/docs/agents/claude-code/) | A Claude subscription, Anthropic Console sign-in or an API that speaks Anthropic Messages | Plan a change, set rules for individual tools and give Claude project instructions |
+| [OpenCode](/docs/agents/opencode/) | An available free model, a supported provider login or an API endpoint | Compare providers or use a model on your own computer |
+| [Codex](/docs/agents/codex/) | ChatGPT sign-in or an API that supports OpenAI Responses | Inspect a folder in Read only, then implement a reviewed plan |
+| [On-device](/docs/power-features/on-device-models/) | AntiGem's own local Termux environment, a runtime and a downloaded model | Summarize a paragraph offline. This agent has no shell or project tools. |
 
-| | Antigravity | Claude Code | OpenCode | Codex | DeepSeek Harness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Made by** | Google (`agy` CLI) | Anthropic (`claude` CLI) | Open source (`opencode`) | OpenAI (`codex` CLI) | DeepSeek (`dsh`) |
-| **Account** | Google account | Claude subscription (Pro / Max) or Anthropic Console account | None for the free models; your own keys or subscriptions for the rest | ChatGPT account (Free, Plus, Pro, Business…) | None: your own API keys |
-| **Models** | Gemini and Claude models of your Google plan | Claude models, plus Anthropic-compatible providers (OpenRouter, Kimi, DeepSeek, Z.ai…) | 200+ providers, any OpenAI- or Anthropic-compatible API, local models, free models | The models your ChatGPT account can use | DeepSeek, OpenRouter, OpenAI, Anthropic, Google and more (24 built in), plus your own OpenAI-, Anthropic- or Gemini-compatible endpoints |
-| **Limits** | Your Google plan's quota, per group of models | 5-hour and weekly limits of your Claude plan (none with the Console) | Your provider's | Your ChatGPT plan's limits (for example 5-hour and weekly) | Your provider's |
-| **Special** | Cloud agents, live voice calls, Google plugins | Plan mode, permission rules, command sandbox, prompt-cache timer, `CLAUDE.md` | Build and Plan agents, many providers at once, effort per model | Plan mode, `/review`, queued messages | Plan mode, subagents, dsh plugins, browser access |
+The first four are coding agents. They can read files, suggest edits and use tools if the model supports the task and the agent has permission. Start with a practice folder and read any request before allowing changes.
 
-Every agent gets the same app: chat, approvals, [MCP servers](../01-getting-started/02-key-concepts.md#mcp), [skills](../01-getting-started/02-key-concepts.md#skill), the terminal, the editor and the browser.
+## Agent, model, provider and host
 
-## Which one should I use?
+Suppose you chose OpenCode and then selected a model served by your computer.
 
-- **You pay for a Google AI plan**, or want to start with your Google account: **Antigravity**.
-- **You pay for Claude Pro or Max**, or have an Anthropic Console account: **Claude Code**.
-- **You pay for ChatGPT**: **Codex**.
-- **You want DeepSeek's models**, or one agent for many providers with your own keys: **DeepSeek Harness**.
-- **You want free models, your own API keys, or local models** (Ollama, LM Studio…): **OpenCode**.
-- **Not sure?** Turn on several. They share the chat list, and you pick the agent for each new chat.
+- **OpenCode** is the agent. It manages the chat and decides when to call tools. Its **CLI** is the program AntiGem starts for you.
+- The **model** writes the response. Some models can also understand images or request tools.
+- The **provider** runs the model. In this example, the provider is your model server on the computer. A commercial provider may bill a subscription or API account.
+- The **host** runs the agent and stores its working files. OpenCode can still run on your phone while your computer generates the response. The agent's **project** is a folder on its host.
+- The **bridge** connects AntiGem to programs on that host. An online bridge tells you AntiGem can reach the machine. You still need a working agent and model.
 
-Each agent needs its own sign-in. Only the agents you turn on run, so turn off the ones you don't use.
+Check **Settings → Connections** for the current destination. Choosing a different terminal connection alone does not move your agent. See [Where agents run](/docs/settings/where-agents-run/) before changing hosts.
 
-## Where they run
+## Turn an agent on or off
 
-All five run in the app's [Linux environment](../01-getting-started/02-key-concepts.md#linux-environment), started and watched by the local server (the [bridge](../01-getting-started/02-key-concepts.md#the-bridge)):
+1. Let active replies finish. Open the chat sidebar, tap the gear and choose **Agents → Manage agents**.
+2. Select the agents you want. At least one must remain selected. A disabled entry with a device notice cannot run in your current setup.
+3. Tap **Apply and restart app**, then **Restart app**. This stops the local server and interrupts running replies. **No changes** means your choices are already saved.
+4. Reopen **Settings → Agents**. Each enabled agent has a setup page. Install its CLI or download its runtime there. Enabling an agent by itself does not complete installation or sign-in.
 
-```text title="How the agents run"
-AntiGem app
-  └─ local server (agy_ide_bridge)
-       ├─ Antigravity hub (agy)      all Antigravity chats
-       ├─ Claude Code (claude)       one process per chat
-       ├─ OpenCode (opencode serve)  one server for all chats
-       ├─ Codex (codex app-server)   one server for all chats
-       └─ DeepSeek Harness (dsh)     one process for all chats
-```
+Turning off an agent hides its settings and chats. Its chats stay on the host. To see them again, reconnect to that host, enable the agent and return to the original account.
 
-The same agents can run on your own server instead ([server mode](../05-power-features/02-server-mode.md)), in the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md) on rooted phones, or on your PC ([Connect to PC](../05-power-features/03-connect-to-pc.md)). See [Where agents run](../06-settings/04-where-agents-run.md). DeepSeek Harness doesn't run in the Ubuntu chroot or on the PC yet.
+## Send a first message
 
-## Turn agents on and off
+1. In the sidebar start a **new chat**. Tap the agent selector or an agent icon before sending anything. If you see a row of icons, swipe it sideways. The layout is under **Settings → Chat & navigation → Agent picker**.
+2. If a setup card appears, use its action. Follow the agent guide above for **Install**, **Sign in** or **Providers**. For a first text reply you can leave the project unselected.
+3. Tap the model name near the message box. Choose a model from the intended provider. Check its cost or plan limits before sending.
+4. Tap the sliders beside the model. Choose a cautious [permission mode](/docs/agents/permissions/) if the agent offers one. Tap **Settings** at the bottom of this menu to open that agent's full setup.
+5. Send **“Explain what a README is in one sentence. Don't use any tools.”** A text answer checks that this model can reply. It uses the selected account or API.
+6. To practice with files, start a new coding chat, choose a folder containing a sample README and ask **“Read README.md and list the headings. Don't change any files.”** Expand the steps to see which file the agent read. Decline any unrelated action.
 
-You chose your agents on first launch (**Choose your agents**). You can change that any time.
+A conversation keeps its agent. Start another chat to try a different one. [Changing the model](/docs/agents/models-and-usage/) inside one agent is a separate action.
 
-:::steps
-### Open Settings → Agents
+## The dot says Offline or an agent is missing
 
-Tap **☰** (top left), then **Settings**, then **Agents**. The row shows which agents are on, for example **Claude Code**, **AGY + Claude** or **All agents**.
+Tap the status dot in chat and read the line for the affected agent. Use the action beside that line first.
 
-### Tick the agents you want
+| What you see | Next step |
+| --- | --- |
+| Starting or checking | Wait for the check to finish. If it repeats, read **Server logs** and the installer output on the agent's CLI page. |
+| Not installed | Check the target machine, then install the agent there. An installation on another machine won't satisfy this check. |
+| Sign in required | Use the agent's account page. For a custom API, check that you saved at least one model and selected that provider in the draft. |
+| Ready, but the request fails | Test a short text question in a new chat on the same model. Then follow [API errors and reconnection](/docs/agents/provider-errors/). |
+| Several agents offline | Check **Settings → About & help → Troubleshoot**. For phone setup, complete the Linux installation if skipped. For PC or server, reconnect to that host. Save active work before restarting the server. |
+| The agent appears in Settings but I cannot switch to it | Start a blank draft. Check **Manage agents**, finish any pending restart and clear filters. |
+| A conversation vanished | Return to its host and account. Choose **All chats**, **All projects** and **All folders** in the sidebar. Look under **Archived** too. |
 
-Tap an agent to turn it on or off. At least one stays on.
+## Update an agent without reinstalling AntiGem
 
-### Apply
+Open **Settings → Agents → Agent updates** or **Settings → About & help → Updates**. Tap **Check agents now**, review the machine and versions, select the updates and tap **Update selected**. Finish active work first. Updating Antigravity restarts the server.
 
-Tap **Apply and restart app** (it says **No changes** until you change something). Confirm with **Restart app** in **Restart to apply?**.
+**Automatically check for agent updates** checks versions while the app is open, connected and idle. Set **Check every (days)** from 1 to 365. **Later** defers the offer. **Skip these versions** hides those automatic reminders. A manual check still lists them.
 
-The local server stops and the app restarts with the new agents, so nothing of a turned-off agent keeps running. Replies in progress stop.
-:::
+The phone environment and remote servers keep separate settings. Manage agents on a connected PC from that computer. If AntiGem asks for a newer IDE bridge, update the bridge on the machine where the agent runs first.
 
-An agent you turn off doesn't run at all. Its settings row and its chats are hidden. The chats stay on the phone: turn the agent back on and they are there again.
+## Remove a coding agent and keep its chats
 
-The same page also has **Global context**, **Agent memory & history**, **EGM · Elephant-Goldfish** and **Vibrate when a chat finishes**. See [Settings → Agents](../06-settings/05-agents.md).
+If all you want is a shorter agent picker, turn the agent off in **Manage agents**. To recover storage from the installed program, use its own uninstall option.
 
-## Install and sign in
+1. Back up anything you may need from the affected host. On a local Termux installation see [Backups](/docs/power-features/backups/). Keep chat archives private because they can include sign-ins and settings.
+2. Finish running work. Open the agent's settings. Choose **CLI & updates** for Antigravity, **Account & CLI** for Claude Code or Codex, or **OpenCode CLI** for OpenCode.
+3. Tap the agent's uninstall button. Read the detected machine, paths and file sizes. Leave **Also delete chats, settings, and login data** unchecked to preserve those files. If you cannot verify the target, cancel.
+4. Tap **Continue**, read the final confirmation, then type the exact phrase shown and tap **Uninstall** only when the outcome is correct.
+5. To use the agent again, reinstall it on the same host. Check the account and saved conversations before starting new work.
 
-Each agent is installed and signed in from its own settings page, or from the card a new chat shows when it isn't ready:
-
-| Agent | Install | Sign in |
-| :--- | :--- | :--- |
-| Antigravity | **Settings → Antigravity → Account & CLI → Install agy** | **Sign in with Google** |
-| Claude Code | **Settings → Claude Code → Account & CLI → Install Claude Code** | **Sign in** (subscription or Console) |
-| OpenCode | **Settings → OpenCode → OpenCode CLI → Install OpenCode** | Not needed for free models; providers in **Custom providers** |
-| Codex | **Settings → Codex → Account & CLI → Install Codex** | **Sign in with ChatGPT** |
-| DeepSeek Harness | **Settings → DeepSeek Harness → Install & server → Install** | Not needed: add a key in **Providers & models** |
-
-The steps are on each agent's page: [Antigravity](./02-antigravity.md), [Claude Code](./03-claude-code.md), [OpenCode](./04-opencode.md), [Codex](./05-codex.md), [DeepSeek Harness](./06-deepseek-harness.md).
-
-## Pick the agent for a chat
-
-With two or more agents on, a new chat shows the agent tabs at the top (for example **Antigravity · Claude Code · OpenCode · Codex · DeepSeek Harness**). Tap one before you send the first message. Each tab has a dot with the agent's state. With only one agent on, there are no tabs.
-
-![A new chat: the agent tabs at the top and the Sign in card](/screens/main_empty_chat.webp "frame")
-
-A chat stays with its agent. To ask another agent, start a new chat and pick it. You can run chats of different agents at the same time.
-
-If the agent isn't ready, the new chat shows why, with a button to fix it: **Install**, **Sign in**, **Set up Claude Code**, **Restart server** and so on.
-
-## Check the agents' state
-
-Next to the chat title is a small dot: one slice per agent that is on. Green means ready. Tap it to see **AGENTS**: each agent's state (for example **Ready**, **Sign in required**, **Not installed**, **Offline**) with a button to fix it. At the bottom are **Server logs** and **Restart server**.
-
-The account button at the bottom of the drawer (☰) shows one picture per agent. Tap it to see every agent's account, with **Sign out** and **Settings**.
-
-## Troubleshooting
-
-:::details An agent is missing from the agent tabs
-It is turned off. Turn it on in **Settings → Agents** and tap **Apply and restart app**. With only one agent on, the tabs don't show at all.
-:::
-
-:::details An agent's row is missing in Settings
-The **Antigravity**, **Claude Code**, **OpenCode**, **Codex** and **DeepSeek Harness** rows only show for agents that are on. Turn it on in **Settings → Agents**.
-:::
-
-:::details My chats of an agent are gone
-You turned the agent off. Its chats are hidden, not deleted. Turn the agent back on.
-:::
-
-:::details The agent says "Not installed"
-Tap **Install** on the new chat's card, or install it from the agent's settings page (see the table above).
-:::
-
-:::details The agents show "Offline" or "Server offline"
-The local server that runs the agents isn't running. Tap the dot next to the chat title, then **Start** or **Restart server**. **Server logs** shows what went wrong. More in [Troubleshooting](../08-help/01-troubleshooting.md).
-:::
-
-:::cards
-- [Antigravity](./02-antigravity.md) — Google's agent, with cloud agents and voice calls.
-- [Claude Code](./03-claude-code.md) — Anthropic's agent.
-- [OpenCode](./04-opencode.md) — Open source, 200+ providers and free models.
-- [Codex](./05-codex.md) — OpenAI's agent, with your ChatGPT account.
-- [Models, thinking and usage limits](./07-models-and-usage.md) — Pick a model and watch your limits.
-- [Bring your own models](./08-bring-your-own-models.md) — Your own keys and local models.
-:::
+On-device has separate model and runtime removal controls. See [Freeing space for on-device models](/docs/power-features/on-device-models/).

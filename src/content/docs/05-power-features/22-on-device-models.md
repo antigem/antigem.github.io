@@ -1,35 +1,81 @@
 ---
-title: On-device models
-description: "Chat offline with an AI model that runs on your phone's GPU, with no account and no internet."
-updated: 2.0.6
+title: Chat offline with an on-device model
+sidebar: On-device models
+description: Download the runtime and a model, choose CPU or GPU, control memory usage and fix failed downloads or slow replies.
+updated: 3.0.0-beta.11
 ---
 
-On-device models run on your phone itself, on its GPU. No account, no API key and no internet once the model is downloaded, and nothing you write leaves the phone. Good for quick questions offline or for private text. They are smaller than the coding agents' models.
+**On-device** generates answers on your phone. After the initial downloads you can ask questions offline. Try rewriting a paragraph, summarizing a note or describing an image on a model that supports pictures.
 
-**Where:** ☰ → **Settings** → **On-device**
+This agent has no shell, MCP tools, live account access or project explorer. Give it the text you want it to use. For a coding agent connected to a model on another computer, see [Use local models on a PC](/docs/guides/local-models-on-your-pc/).
 
-:::steps
-### Turn it on
+## What you need
 
-In **Settings → Agents**, tick **On-device** and apply.
+- The server running in **AntiGem's own Termux environment on this phone**. Check **Settings → Connections → Where agents run**. A connected PC, a remote server and Ubuntu chroot are separate execution environments.
+- Internet for downloads, enough free storage for the files and enough RAM to run the model. RAM is working memory. Free disk space alone cannot make a large model fit.
+- **On-device** enabled under **Settings → Agents → Manage agents**. Finish other work before applying a restart.
 
-### Download the runtime and a model
+## Download the engine and one model
 
-Open **Settings → On-device**, download the runtime, then a model. Check that your phone has the RAM the model lists.
+1. Open **Settings → Agents → On-device → Runtime**. The runtime is the small program that reads a model file and generates answers.
+2. Tap **Download runtime** and wait for **Installed** with a file size. If there is a processor warning, check that the active runtime is local Termux before trying another download.
+3. Under **Engine**, start with **GPU** if available. The app can fall back to **CPU**. If graphics support is unreliable, select **CPU** yourself.
+4. Open **On-device → Models**. Read the download size, RAM guidance, input types and any **token needed** label. Start with one model that fits.
+5. Tap **Get** and let the download finish. The model then offers **Load model**. Tap it to load ahead of time or wait for the first chat message.
+6. Start a new **On-device** chat. Tap the model name and choose a downloaded model. Ask **“Shorten this sentence to five words. The community picnic will take place tomorrow afternoon.”** The first load can take up to a minute. **Stop** cancels loading.
 
-### Start a chat
+When the answer arrives, try another short prompt in the same chat. Only one on-device chat can generate at a time. The loaded model releases its memory after ten idle minutes, so a later message may need to load it again.
 
-Start a new chat and pick **On-device** in the agent tabs. Your downloaded models are in its model picker.
-:::
+## Pick a model that fits
 
-## Good to know
+These are approximate file sizes and RAM recommendations in the beta.11 catalog. Check the actual row before downloading. Other apps and a large context window can increase memory pressure.
 
-- On-device models need the agents' server on this phone in **Termux mode** (not the Ubuntu chroot or a server).
-- They read text and images (models that can see read attached pictures), not audio. Use dictation to talk to them.
-- They are a plain chat: no tools, MCP servers or app context. What the model reads before every chat is only what you set.
-- When the chat fills the model's memory, older messages are summarized (auto-compact), so it can go on.
+| Model | Download | Listed RAM | Inputs and options |
+| --- | --- | --- | --- |
+| Qwen2.5 1.5B Instruct | 1.6 GB | 6 GB | Text, 4K context |
+| Gemma 4 E2B | 2.6 GB | 8 GB | Text, images and optional thinking |
+| Gemma 4 E4B | 3.7 GB | 12 GB | Text, images and optional thinking |
+| Gemma 3n E2B | 3.7 GB | 8 GB | Text and images, gated download |
+| Gemma 3n E4B | 4.9 GB | 12 GB | Text and images, gated download |
 
-:::cards
-- [Choosing an agent](../02-agents/01-overview.md) — The coding agents.
-- [Bring your own models](../02-agents/08-bring-your-own-models.md) — Local models on your PC with OpenCode.
-:::
+Audio attachments are unsupported here. Dictation can turn speech into a text draft. Your Android speech service may have its own network requirements.
+
+### A model says token needed
+
+1. Open the model's page on Hugging Face. Use your account to request access and accept its license if required.
+2. Once that account has access, create a read token for the download.
+3. In **On-device → Models → Hugging Face token**, paste the token and tap **Save**. Check for **Set**.
+4. Return to the model and tap **Get** again. If access is denied, check that the token belongs to the account that accepted the license. Keep the token out of chat and screenshots.
+5. To remove the stored token, use **Remove** in its section and confirm. To revoke it at the source, use your Hugging Face account.
+
+### Add a model by link
+
+Under **Models → Add a model by link**, paste a trusted HTTPS link pointing to a `.litertlm` file, enter an optional name and tap **Add**. Find its new row and tap **Get**. Adding a link only adds the entry. A repository home page or a different model format will not work.
+
+## Change reply style and memory usage
+
+Open the sliders in chat and choose **Chat settings**, or use **Settings → Agents → On-device → Chat defaults**. For a model's context size, tap the token count beside **Context** in the model list. A larger context remembers more but takes more memory.
+
+| Setting | When to change it |
+| --- | --- |
+| System prompt | Give a standing instruction such as “Use three short bullet points.” Tap **Save**. Use **Reset to default** to restore the original. |
+| Reply length | Choose a shorter maximum for slower hardware or concise answers. |
+| Thinking | Try it for a harder question on a supported model. It takes time and uses context. |
+| Auto-compact | Let the model summarize earlier messages when the chat reaches **Compact at**. If off, compact manually before the context fills. |
+| Temperature | Lower it for less variation between replies. Higher values can produce more varied wording and more mistakes. |
+| Top-K and Top-P | Limit the set of words the model considers next. Start with the defaults, change one control at a time and compare the same prompt. |
+
+For word choice in chat, expand **Advanced**. A sampling change makes the model read the conversation again on the next message. **Reset all to the model's defaults** restores the sampling choices.
+
+To free context, tap **Context → Compact now**, review the warning and confirm **Compact**. Earlier messages remain on screen, but future answers use their summary. Preserve any important wording first. You cannot undo this summary.
+
+## Troubleshooting and freeing space
+
+- **Runtime not downloaded or Get is unavailable** — install the runtime first. Return to **Models** after it reports its installed size.
+- **Download stops** — read the error below the model, check free space and network access and retry **Get**. For a gated file also verify access.
+- **Last load failed** — read the error under **Runtime → Engine**. Unload any active model, lower the context size, close memory-heavy apps and retry on CPU. If necessary, choose a smaller model.
+- **Another on-device chat is still answering** — let that conversation finish or stop it in the original chat.
+- **The chat no longer fits** — save key details and compact if possible. Otherwise start a new chat with the essential text.
+- **The model can't see my image** — look for **Reads text and images** in the picker. Switch to a supported model or remove the picture.
+
+**Unload** frees working memory and keeps the download. The bin beside a downloaded model deletes that model from storage. **Runtime → Remove** removes the engine and unloads the active model. You will need the runtime again for offline chat.

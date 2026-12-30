@@ -1,48 +1,55 @@
 ---
-title: Use Ollama or LM Studio on your PC
-description: Run models on your own computer and use them from AntiGem over your Wi-Fi, with OpenCode.
-updated: 2.0.4-beta.2
+title: Connect to a model running on your PC
+sidebar: Local PC models
+description: Add an Ollama, LM Studio or compatible model server to OpenCode, select a model and diagnose which machine cannot reach it.
+updated: 3.0.0-beta.11
 ---
 
-At the end, OpenCode on your phone uses a model running on your computer: free, private, and no internet needed once the model is downloaded.
+This guide keeps OpenCode and your project on their current host. Your PC runs the model and receives requests from OpenCode. If you want the agent and project files to live on the PC too, see [Connect to PC](/docs/power-features/connect-to-pc/).
 
-**Before you start:** a computer on the same Wi-Fi as your phone, with [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai). A model that can call tools (coding agents need this).
+## Prepare a model on the computer
 
-:::steps
-### Let the model server accept connections from your Wi-Fi
+1. Open your chosen model server, such as Ollama or LM Studio. Download a model that fits the computer's memory. If you want the agent to read files or edit code, choose one with tool calling.
+2. Ask a small question in the PC application first. Confirm the model returns a reply on that machine.
+3. Start its local API service. Find the **API format**, **base URL**, **port** and **model ID** in the server's own connection information. Use the API port, which may differ from the web interface port.
+4. In AntiGem, open **Settings → Connections**. Check where OpenCode runs before choosing an address.
 
-By default both only answer on the computer itself.
+## Choose an address OpenCode can reach
 
-- **Ollama:** start it with `OLLAMA_HOST=0.0.0.0 ollama serve` (or set `OLLAMA_HOST=0.0.0.0` in its settings). It listens on port **11434**.
-- **LM Studio:** start its local server and turn on serving on the local network. It listens on port **1234**.
+| Where OpenCode runs | Which address to use |
+| --- | --- |
+| On the same computer as the model | The loopback address shown on the computer, such as `http://127.0.0.1:11434/v1` |
+| On the phone | A private network address of the computer that the phone can reach |
+| On a remote server | An address reachable from that server through an authorized private connection |
 
-Allow the port in your computer's firewall.
+`localhost` and `127.0.0.1` always point back to the machine using the address. If OpenCode runs on the phone, either address points to the phone.
 
-### Find your computer's address
+For two different machines, keep both on a trusted network. Enable access on the PC's private network interface for the model service if needed. Limit incoming access to the device that will use it and enable authentication where offered. Keep the service off the public internet. Never forward the port through your router just to connect from the same Wi-Fi.
 
-Your computer's local IP address, like `192.168.1.20` (in its network settings, or `ip addr` / `ipconfig`). Check from the phone: open `http://192.168.1.20:11434` in AntiGem's browser; Ollama answers "Ollama is running".
+For example, suppose the PC's private address is `192.168.1.20`. If the server reports port 11434 and an OpenAI-compatible API under `/v1`, use `http://192.168.1.20:11434/v1`. A server reporting port 1234 would use `http://192.168.1.20:1234/v1`. These examples illustrate the address format. Use your actual server address and secure transport for private information or credentials.
 
-### Add it to OpenCode
+## Add the model in AntiGem
 
-**Settings → OpenCode → Custom providers**: add an OpenAI-compatible provider with the base URL `http://192.168.1.20:11434/v1` (Ollama) or `http://192.168.1.20:1234/v1` (LM Studio), no key needed. Use **Fetch from endpoint** to list the models, and keep **Tools** on for the models you'll code with. See [Bring your own models](../02-agents/08-bring-your-own-models.md).
+1. Install and start [OpenCode](/docs/agents/opencode/) if necessary. Open **Settings → Agents → OpenCode → Providers → Manual → Add manually**.
+2. Enter a name such as **Desk PC**. For an API serving `/v1/chat/completions`, pick **OpenAI-compatible**. For `/v1/responses`, pick **OpenAI Responses**.
+3. Enter the base address through `/v1`. Leave **API key** blank only if the server accepts unauthenticated requests in your setup.
+4. Tap **Fetch from endpoint**. Keep one model selected. If the server has no catalog, type its exact ID and tap **+**.
+5. Check **Tools**, **Images** and **Reasoning** against the selected model. Leave unsupported capabilities off. Tap **Save**.
+6. Start a new **OpenCode** chat. Tap the model name and choose the model under **Desk PC**. Ask **“Reply with one short sentence about rain. Don't use tools.”** Check the server's activity on the PC to confirm it received the request.
+7. For a tool-capable model, start another chat with a practice project. Choose **Mode → Plan**, **Permissions → Ask first** and request a summary of one small file. Check the reading step and the answer.
 
-### Pick the model and chat
+For a Responses model you can also use **Settings → Agents → Codex → Providers → Add a provider**. Choose **+ Ollama**, **+ LM Studio** or **+ Custom**. Replace the preset's loopback address when the server is on another machine. Follow [Codex's API steps](/docs/agents/codex/) to test and save the model.
 
-Pick it in the model chip of an OpenCode chat.
-:::
+## Fix connection and performance issues
 
-## Good to know
+| What happens | Next check |
+| --- | --- |
+| No request appears on the PC | Confirm OpenCode's host, PC address, port, network and whether the PC is asleep. Some guest networks isolate devices. |
+| Connection refused | Confirm the service is running on the selected port and accepts connections from the intended interface. Check the firewall rule for this device. |
+| HTTP 404 | Compare the full endpoint with the [API format table](/docs/agents/bring-your-own-models/). Remove any repeated path. |
+| No models returned | Make sure a model has finished downloading on the computer. Verify the model-list route or add the exact ID manually. |
+| First reply takes a long time | Watch whether the PC is still loading the model. Try a smaller model. If loading is the only delay, adjust the provider's request timeout. |
+| Text works but edits fail | Verify the model implements tools and that OpenCode's **Tools** capability is enabled. Switch from Plan to Build for an intentional edit. |
+| It worked yesterday | Check whether the PC received a new network address. Edit the saved provider with its pencil, save and try a new chat. |
 
-- The phone and the computer must be on the same network, and the computer awake.
-- Small local models often struggle with long coding tasks. Bigger ones need a strong computer.
-- You can also run small models on the phone itself, but they're slow; a computer is much better.
-
-## If something goes wrong
-
-:::details OpenCode can't reach the model server
-Open the address in AntiGem's browser first. No answer: the server only listens on the computer itself (see step 1), the firewall blocks the port, or the IP address is wrong. Guest Wi-Fi networks often block devices from seeing each other.
-:::
-
-:::details The model answers but never edits files
-It doesn't support tool calling, or **Tools** is off for it in the provider editor. Pick a model that supports tools.
-:::
+When finished, let the last request complete. Stop the PC model service or restore its local-only access if you no longer need remote connections. Closing the Android chat alone leaves the PC service running.

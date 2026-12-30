@@ -1,157 +1,98 @@
 ---
-title: "Models, thinking and usage limits"
-description: "Picking a model for each agent, quota meters and the 5-hour and weekly limits, thinking and effort levels, the context window and token details."
-updated: 2.0.4-beta.2
+title: Choose a model, adjust thinking and check usage
+sidebar: Models, thinking and usage
+description: Find the right model and reasoning controls, read quotas and reply costs, inspect prompt caching and make room in a long conversation.
+updated: 3.0.0-beta.11
 ---
 
-This page explains how to pick a [model](../01-getting-started/02-key-concepts.md#model), how much it should think, how to watch your plan's [usage limits](../01-getting-started/02-key-concepts.md#usage-limits), and what the numbers under each reply mean.
+Tap the **model name** beside the message box to change models. Tap the **sliders** beside it to change how the selected agent works. The options depend on the model, account and agent.
 
-**Where:** the model name in the message bar, between **+** and the buttons on the right
+## Find a model
 
-## The model in the message bar
+1. Start a new chat and choose an agent. A conversation keeps the agent it started with.
+2. Tap the model name. If the picker offers provider filters, choose **All** first. Enter part of a model name or its exact ID in search.
+3. Check the group above the result. The same model name may be available through more than one provider with different billing and tool support.
+4. Tap the model. Check its name in the composer before sending. If the control is unavailable while a reply runs, wait for completion. Stop a reply only when you intend to interrupt it.
+5. For faster access, open **Settings → Chat & navigation → Agent picker** and turn on **Show control chips above the message box**. Swipe the chips sideways for more. The sliders still open the full menu.
 
-The message bar shows the model of the chat and, next to it, a number like **85%**. The number is how much of the model's limit is **left**. Its color:
+If Claude Code or Codex asks **Switch provider in this chat?**, consider **Start a new chat with it**. Continuing the old conversation can send earlier messages and file contents to the new provider and consume a large amount of its allowance.
 
-| Color | Left |
-| :--- | :--- |
-| Green | more than 50% |
-| Amber | more than 20% |
-| Red | 20% or less |
+## Change thinking or reasoning
 
-The number is the 5-hour limit, or the weekly one when you chose **7d** (it then shows as **7d 40%**). Models with no 5-hour limit always show the weekly one. Models without limits (most OpenCode providers) show no number.
+Start with the model's default. For a quick rewrite, try a lower setting. For a difficult code review, try a higher one and compare the result, time and usage. Higher effort can spend more tokens without guaranteeing a correct answer.
 
-Tap the name to open **Select model**. The top of the sheet shows the agent, how many models there are, and a refresh icon that loads the models and the limits again.
+| Agent | Open the sliders and choose | If the control is missing |
+| --- | --- | --- |
+| [Antigravity](/docs/agents/antigravity/) | **Thinking** and one of the available levels | Only models with multiple variants show levels. Let an active reply finish. |
+| [Claude Code](/docs/agents/claude-code/) | **Thinking** for reasoning, **Effort** for depth | Effort depends on the model. For a custom API check the provider's thinking budget and model override. |
+| [OpenCode](/docs/agents/opencode/) | **Effort** or **Thinking** | Some models always think. For a manual model, check its Reasoning capability and selected effort levels. |
+| [Codex](/docs/agents/codex/) | **Reasoning** and a supported effort | Check the model's **Reasoning efforts** in the provider editor. With no levels selected it sends no reasoning setting. |
+| [On-device](/docs/power-features/on-device-models/) | **Thinking** on a supporting model | Check which model is loaded. A text-only model may have no thinking switch. |
 
-## The model picker of each agent
+A model may supply a thinking summary, an activity indicator or no visible details. To copy a completed thinking section that appears in chat, expand its heading and long-press the text. **Select all** stays inside that section.
 
-The picker looks alike for every agent, but each agent fills it differently:
+## Which limit am I looking at?
 
-| Agent | How models are grouped | What else is in the picker |
-| :--- | :--- | :--- |
-| [Antigravity](./02-antigravity.md) | By quota group: models that share the same limits. Each group shows its 5-hour and 7-day share left. | A **Low** / **Medium** / **High** selector per model |
-| [Claude Code](./03-claude-code.md) | **All models** (your 5-hour and weekly limits), plus a group for a model with its own weekly share. Your custom providers each get a section. | **Effort**, **Thinking**, **Fast mode** |
-| [OpenCode](./04-opencode.md) | By provider, with a search box. Free models say **free**. | – (effort and thinking are chips above the message box) |
-| [Codex](./05-codex.md) | One group, **All models**: every Codex model shares your plan's limits. | – (reasoning is a chip above the message box) |
+- **Quota** is the allowance the provider reports for an account or group during a time window. When exhausted, check the reset time or account access.
+- **Context** is how much material the model can use in a request. A long chat can fill this even with plenty of quota remaining.
+- **Output limit** caps how much the model can generate in one response. If an answer ends early, check the stop reason before asking it to continue.
+- **Cost** is a reported amount or estimate, when available. Use the account that served the model to check actual billing.
 
-The model you pick applies to the chat.
+A **token** is a chunk of text the model processes. A message can use many more input tokens than you typed because the agent can include earlier messages, instructions and results from tools.
 
-![The model picker (here Claude Code): the 5-hour and weekly usage meters, and the models to pick from](/screens/model_picker_usage.webp "phone")
+## Read quota groups and reset times
 
-### Shown in chat
+Open the model picker to inspect any usage bars. Read the words **left** and **used** beside a percentage. A model picker showing 65% left and a settings page showing 35% used can describe the same limit.
 
-In the Antigravity and Claude Code pickers: which limit the message bar shows, **5h** or **7d**. "Models with no 5h limit show 7d."
+| Account | Where to look |
+| --- | --- |
+| Antigravity | Model groups in the picker. Models in the same group can share the same allowance. |
+| Claude Code | **Settings → Agents → Claude Code → Account & CLI → Plan usage**. Refresh there for reported session and weekly windows. |
+| Codex | **Settings → Agents → Codex → Usage limits**. Refresh the page for the account's current windows and resets. |
+| OpenCode and custom APIs | The provider account that actually handled the request |
+| On-device | Check the model's context and available device memory. There is no online plan meter for local generation. |
 
-**Default:** **5h**
+For Antigravity or Claude Code, open the sliders. **Shown in chat** chooses the **5h** or **7d** share beside the model when those windows are available. With multiple groups, expand **Edit quota groups** to find this choice. A model with no five-hour window can show its weekly share.
 
-### Edit quota groups
+To correct an assignment, choose **Edit quota groups**, tap the group beside the model and select the corresponding limit. Choose **Automatic** to undo the override. This changes the display on this device. The provider still controls which requests count against each limit.
 
-In the Antigravity and Claude Code pickers, when there is more than one group: the pencil at the top turns on group editing. Each model then gets a button to move it to another group, or back to **Automatic**. A moved model says **moved**. Tap **Done** when you finish.
+## Read the numbers under a reply
 
-Use it when the app put a model in the wrong group, for example after Google renamed a model. Your choice is saved on this phone only.
+Open **Settings → Chat & navigation → Message details** and turn on **Show Message Stats**. Turn on **Show cost** to include a reported cost under the answer. Return to chat and tap the metrics underneath a completed reply to open **Reply details**.
 
-## Usage limits
+| Field | What it tells you |
+| --- | --- |
+| Model and provider | Which model produced the reply. Use the copy icon for its full name. |
+| Input tokens | What the agent sent, including context and other material |
+| Cache read or Cache write | Input the service reused or stored for possible reuse |
+| Output tokens | What the model produced, including any reported thinking portion |
+| Total and Time | Usage across the reply and how long it took |
+| Cost | The amount the agent reported when available. A subscription view can show an API-price estimate. |
+| Stop reason and Permission mode | How generation ended and which mode the agent reported |
+| API requests | The requests the agent made to complete the answer. Several calls can contribute to a single reply. |
 
-Subscription plans limit how much you can use in a time window. AntiGem shows two windows where the plan has them:
+If a task reads a file, runs a command and explains the result, the model may receive a separate request after each step. The footer total covers the reply. **Context** reflects the latest request. Avoid adding the **Thinking (part of output)** line to output tokens again.
 
-- **5h**: a 5-hour window (Claude Code calls it the current session).
-- **7d**: the weekly window.
+Some models provide estimates or omit totals. A missing price or usage report is not a promise of free service. Keep request identifiers and project details private when sharing a screenshot.
 
-Each meter shows the share **left** and when it resets, for example **5h ▬▬▬▭ 85% · 2h 4m**. When a window is used up, pick a model from another group (Antigravity) or wait for the reset.
+## Check prompt caching
 
-Where to see your limits:
+Open **Prompt cache** from the sliders when offered. A cache read means some earlier input was reused. A write means input was stored for possible reuse. A provider can use different pricing for each.
 
-| Agent | Where |
-| :--- | :--- |
-| Antigravity | The model picker: one set of meters per quota group |
-| Claude Code | The model picker; the **5h** chip above the message box (shows how much is **used**); **Settings → Claude Code → Account & CLI → Plan usage**; `/usage` in a chat |
-| Codex | The model picker; **Settings → Codex → Usage limits** (shows how much is **used**) |
-| OpenCode | Your provider's own website. OpenCode providers usually bill per use. |
+- **Expiry unknown** means the app lacks enough timing information to estimate when reuse ends.
+- A countdown is an estimate from the last request. Reopening the conversation doesn't reset it.
+- **Likely expired** means a future request may need to process the same material again.
+- **Unavailable** can mean the model has provided no cache report for this chat.
 
-> [!NOTE]
-> An Anthropic Console account (API billing) has no 5-hour or weekly limits, and neither do API keys: you pay for the tokens instead.
+## Make space in a long chat
 
-## Thinking and effort
+1. Tap **Context** in the sliders or the chip above the message box. Check used tokens and the model's window. If the reading says **Waiting**, send a short message first or wait for usage after compaction.
+2. Preserve any exact instructions, paths and unfinished steps separately. A summary can lose details.
+3. Wait for the current response to finish. If available, choose **Compact now** or **Compact** and review the prompt. In Codex or Claude Code, look for `/compact` in the slash menu.
+4. Wait for the summary to finish. The meter can update only after the next request. Ask **“What is our remaining task? Don't change files.”** Correct any missing details before continuing.
 
-A model that "thinks" reasons step by step before it answers (see [Thinking and effort](../01-getting-started/02-key-concepts.md#thinking-and-effort)). More thinking gives better answers on hard problems, but the reply takes longer and uses more tokens, so more of your limits or money.
+If the model no longer accepts the conversation, start a new chat with a concise summary and only the files you need. Compaction helps with context size. It cannot restore an exhausted account allowance.
 
-- **Raise it** for hard bugs, big changes across many files, and planning.
-- **Lower it** for quick questions, small edits and simple tasks.
+## Why is a model missing?
 
-Each agent sets it differently:
-
-| Agent | Control | Levels |
-| :--- | :--- | :--- |
-| Antigravity | The selector on each model in the picker | **Low**, **Medium**, **High** (what the model offers) |
-| Claude Code | The **Effort · …** and **Thinking** chips, or the picker | Effort: **Default**, **Minimal**, **Low**, **Medium**, **High**, **Extra high**, **Max** (what the model offers). Thinking: on or off. |
-| OpenCode | The **Effort · …** and **Thinking** chips | What the model offers. Only shows for models that can think. |
-| Codex | The **Reasoning: …** chip | **Default** and what the model offers, for example **Low**, **Medium**, **High**, **Extra high** |
-
-**Default** always means the model's own default. Claude's effort levels in short: **Minimal** barely reasons and is fastest, **Medium** is balanced, **High** is thorough, **Max** is the most thorough and uses plan limits fastest.
-
-Codex uses your choice for new chats too, OpenCode remembers it for each model, and new Claude chats start with **Settings → Claude Code → Chat defaults**. Claude Code also has **Fast mode** for models that support it: send `/fast` in the chat.
-
-## The context window
-
-The [context window](../01-getting-started/02-key-concepts.md#context-window) is how much text the model can keep in mind at once: your messages, its replies, files it read and tool results. When it is full, older parts must be summarized.
-
-- **Claude Code**: the **Context N%** chip shows how full it is. Tap it to see what uses the space. Send `/compact` to summarize the chat so far.
-- **Codex**: send `/compact` to summarize the chat so far.
-- **OpenCode**: while it compacts the chat, the line above the chips says "Compacting the conversation…".
-
-A summary keeps the important parts, but details of old messages can be lost. For a new task, a new chat is often better than a long old one.
-
-When older turns of a chat were compressed into a summary, a **Context Memory** card (**Active Summary**) shows in the chat. Tap it to read the summary. The pencil edits it ("The AI will use this as its permanent context"), the bin deletes it.
-
-## Token details under each reply
-
-Under each reply, a small line shows what it used: tokens, the share read from the cache, and the time. "(est.)" means the numbers are estimates.
-
-Tap it to open **Reply details**:
-
-| Row | What it means |
-| :--- | :--- |
-| **Model** | The full model name (copy button), and the **Provider** |
-| **Input tokens** | What was sent to the model |
-| **Output tokens** | What the model wrote |
-| **Cache read** | Input tokens read from the prompt cache, and their share of the input. Cached tokens cost less. |
-| **Cache write** | Tokens stored in the cache for the next message |
-| **Total** | All tokens of the reply |
-| **Time** | How long the reply took |
-| **Cost** | What the reply cost, when the agent reports it |
-
-Rows an agent doesn't report are left out. **View raw payload** shows the raw data.
-
-### Show Message Stats
-
-**Where:** **Settings → Appearance → Show Message Stats**
-
-Shows or hides the token line under each reply. **Default:** on. See [Appearance](../06-settings/03-appearance.md).
-
-## Troubleshooting
-
-:::details The picker says "No models loaded"
-The agent hasn't listed its models yet, or you aren't signed in. Sign in to the agent, then tap the refresh icon at the top of the picker. For Antigravity: "Connect your Google account in Settings or tap refresh to load your models."
-:::
-
-:::details The meters or the number next to the model are missing
-The agent hasn't reported limits yet, or the account has none (API billing, most OpenCode providers). Tap refresh in the picker.
-:::
-
-:::details The numbers look old
-Tap the refresh icon in the picker. Claude Code's **Plan usage** and Codex's **Usage limits** pages have their own refresh icon.
-:::
-
-:::details A model is in the wrong quota group
-Tap the pencil in the picker and move the model to the right group (see Edit quota groups above).
-:::
-
-:::details The token numbers say "(est.)"
-The agent didn't report exact numbers for this reply, so the app estimated them.
-:::
-
-:::cards
-- [Choosing an agent](./01-overview.md) — Which agent has which models.
-- [Bring your own models](./08-bring-your-own-models.md) — Add providers, local and free models.
-- [Claude Code](./03-claude-code.md) — Plan usage, prompt cache and context.
-- [Key concepts](../01-getting-started/02-key-concepts.md) — What the words mean.
-:::
+Clear search and provider filters, then check the active agent, host and account. For OpenCode, inspect **Providers → Models**. For Claude Code and Codex, verify the provider entry contains a saved model ID. For On-device, finish the download and choose a supported engine. If the model is present but fails when selected, use [API errors and reconnection](/docs/agents/provider-errors/).

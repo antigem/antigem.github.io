@@ -1,233 +1,87 @@
 ---
-title: Bring your own models
-description: "Use OpenRouter, Kimi, DeepSeek, Z.ai, Ollama, LM Studio or any OpenAI-, Anthropic- or Gemini-compatible API, with your own keys, free models and local models."
-updated: 2.0.4-beta.2
+title: Connect an API key or a model server
+sidebar: API setup
+description: Choose the right API format, enter the correct base URL, add a model and check the first response in Claude Code, Codex or OpenCode.
+updated: 3.0.0-beta.11
 ---
 
-You aren't tied to one company's models. Three agents can use other [providers](../01-getting-started/02-key-concepts.md#provider) with your own keys, and their models show in the same model picker as the rest. Antigravity always uses your Google account, and Codex your ChatGPT account.
+A provider runs a model for you. An **API key** lets your agent use that provider's account. A **base URL** tells the agent where to send requests. A **model ID** tells the service which model to run. You need all three for most hosted APIs.
 
-**Where:** ☰ (top left) → **Settings** → **OpenCode** → **Custom providers**, **Settings** → **Claude Code** → **Custom providers**, or **Settings** → **DeepSeek Harness** → **Providers & models**
+If you already have a supported subscription, check the [sign-in options](/docs/agents/overview/) first. A plan login and a separately billed API account can have different limits, even when the same company offers both.
 
-## Which agent to use
+## Pick the right agent for the API
 
-| | [OpenCode](./04-opencode.md) | [Claude Code](./03-claude-code.md) | [DeepSeek Harness](./06-deepseek-harness.md) |
-| :--- | :--- | :--- | :--- |
-| **Works with** | 200+ built-in providers, any OpenAI-compatible API, any Anthropic-compatible API | Anthropic-compatible APIs only | 24 built-in providers, any OpenAI-compatible (chat completions or Responses), Anthropic-compatible or Gemini-compatible API |
-| **Examples** | OpenRouter, Groq, Ollama, LM Studio, vLLM, LiteLLM, a company gateway, OpenCode's free models | OpenRouter, Kimi (Moonshot), DeepSeek, Z.ai (GLM) | DeepSeek, OpenRouter, OpenAI, Anthropic, Google, Ollama, LM Studio, vLLM, a gateway |
-| **Sign-in** | API key, browser or code sign-in, or a subscription (ChatGPT, GitHub Copilot, SuperGrok…) | API key | API key (a local server needs none) |
+Look in the provider's setup instructions for the **request format** or the end of the example address. A claim of “OpenAI compatibility” alone won't tell you whether the service accepts Responses or Chat Completions.
 
-The app's own advice: **third-party models work better in OpenCode.** Claude Code only speaks Anthropic's API, so the provider must offer an Anthropic-compatible endpoint, and tools or thinking can break on the way. OpenCode talks to each provider in its own format. Use Claude Code's providers when you want Claude Code itself with another model.
+| The provider accepts | Choose this route |
+| --- | --- |
+| Chat Completions, ending in `/chat/completions` | [OpenCode](/docs/agents/opencode/) → **Providers → Manual → Add manually → OpenAI-compatible** |
+| Responses, ending in `/responses` | [Codex](/docs/agents/codex/) → **Providers → Add a provider**, or OpenCode's **OpenAI Responses** |
+| Anthropic Messages, ending in `/messages` | [Claude Code](/docs/agents/claude-code/) → **Providers → Add a provider**, or OpenCode's **Anthropic** |
+| A service with its own sign-in methods | **OpenCode → Providers → Connect**, then search for the service |
+| Your own PC serves a compatible model | [Connect a PC model server](/docs/guides/local-models-on-your-pc/) |
+| A downloaded `.litertlm` model file | [On-device → Models](/docs/power-features/on-device-models/) |
 
-## OpenCode: built-in providers
+For [Antigravity](/docs/agents/antigravity/), use **Google account → Sign in with Google**. Its model list comes from that account.
 
-Most providers are already built into OpenCode: open **Settings → OpenCode → Custom providers**, tap a tile under **Connect** or **All providers**, and sign in or paste a key. The steps are on the [OpenCode](./04-opencode.md) page.
+## Get the connection details
 
-## OpenCode: add any API by its address
+1. Open your provider's official dashboard. Choose the intended account or project and check its billing and spending limits. For a company service, ask the administrator which gateway and models you may use.
+2. Find its API key or access token page. Create a key for this use with the least access the provider offers. Save it privately. An access code for signing into a website is a different credential.
+3. Copy the provider's example request address and model ID. Keep any required organization or API version settings handy. If there is a separate model-list address, copy that too.
+4. Check **Settings → Connections** in AntiGem. The **agent host** must be able to reach the API. On a remote host, `localhost` points to that remote host. Entering your phone's local address there can direct the request to the wrong machine.
+5. In **Settings → Agents**, open the agent you chose. Install its CLI first. If its page is missing, return to **Manage agents**, enable it and apply the restart after other work finishes.
 
-For an API that isn't built in, or a model server of your own, use **Manual** at the bottom of the same page.
+> [!WARNING]
+> Enter the key only in the provider's credential field on a host you trust. A provider can receive your instructions, conversation history, file contents and tool results. Review the destination before tapping Fetch or Test. Keep keys out of URLs, chat messages, sample projects, shared configuration and screenshots.
 
-:::steps
-### Open the editor
+## Work out the base URL
 
-Open **Settings → OpenCode → Custom providers** and tap **Add manually** (under **Manual**). **Add a custom provider** opens full screen.
+The following are illustrative addresses. Replace `example.com` with the service's actual endpoint. Keep any provider-specific path before the operation.
 
-### Fill in the connection
+| Full request address | Agent and format | Enter in Base URL |
+| --- | --- | --- |
+| `https://example.com/v1/chat/completions` | OpenCode, OpenAI-compatible | `https://example.com/v1` |
+| `https://example.com/team/v1/responses` | Codex or OpenCode, Responses | `https://example.com/team/v1` |
+| `https://example.com/api/v1/messages` | Claude Code | `https://example.com/api` |
+| `https://example.com/api/v1/messages` | OpenCode, Anthropic | `https://example.com/api/v1` |
 
-- **Name**: any name, for example `Ollama on my PC`.
-- **OpenAI-compatible** or **Anthropic**: the kind of API.
-- **Base URL**: the API's address, usually ending in `/v1`, for example `http://localhost:11434/v1`.
-- **API key**: the provider's key. It is optional for local servers.
+The last two rows lead to the same URL. **Claude Code adds `/v1/messages`**. OpenCode adds `/messages`. A repeated `/v1/v1` is a common reason an otherwise valid key returns HTTP 404.
 
-### Fetch the models
+## Enter one model and test it
 
-Tap **Fetch from endpoint**. The app asks the API for its models. For a new provider, every model it lists is ticked: untick the ones you don't want.
+### OpenCode
 
-If the API can't list its models, type a model id under **Add a model id by hand** (for example `llama3.1`) and tap **+**.
+1. Use **Providers → Connect** if the service appears there. Pick its API key method, paste the key, tap **Connect** and check **Your providers**.
+2. For a custom address, choose **Providers → Manual → Add manually**. Enter a name, select the matching format, then enter the base URL and optional key.
+3. Tap **Fetch from endpoint**. Keep one supported model selected, or enter an exact ID and tap **+**. Check **Images**, **Reasoning** and **Tools** according to the model's actual capabilities. Tap **Save**.
+4. In a new OpenCode chat choose the model and try a short prompt. See [OpenCode setup](/docs/agents/opencode/) for browser login, switching accounts and hidden models.
 
-### Check what each model can do
+### Codex
 
-Each ticked model has three switches:
+1. Under **Providers → Add a provider**, pick a preset or **+ Custom**. Enter a name, the Responses base URL and key in **Connection**.
+2. In **Models**, use **Fetch from the endpoint**, pick a model and tap **Add** with the count. If listing is unsupported, type the model ID and tap **+**.
+3. Edit that model to check context size, image support and supported reasoning efforts. Tap **Test** beside it and read the result. The request can use paid tokens.
+4. Tap **Save**. In a new Codex chat choose the model under its provider name. [Codex setup](/docs/agents/codex/) also covers server environment keys, model overrides and restarting existing sessions.
 
-- **Images**: you can attach pictures.
-- **Reasoning**: the chat shows its thinking.
-- **Tools**: it can edit files and run commands. Turn it off only for models that fail with tools.
+### Claude Code
 
-**Fetch from endpoint** fills these in where it can find out, and shows where from (for example **auto: ollama**). **Images** and **Reasoning** stay off when it can't find out: turn them on yourself if you know the model can do them.
+1. Under **Providers → Add a provider**, choose a preset or **+ Custom**. Enter the **Connection** fields. Match **How the key is sent** to the service's required **Bearer token** or **x-api-key header**.
+2. In **Models**, enter the complete **Models URL** if available and tap **Fetch the provider's list**. Select and add the model, or enter the ID by hand and tap **+**.
+3. Use **Test** for the specific model. This can use paid tokens. Save the provider and start a new Claude Code chat on its model.
+4. See [Claude Code setup](/docs/agents/claude-code/) for field mapping, pagination, thinking budgets and restarting idle chats.
 
-### Save
+## Verify text, tools and images separately
 
-Tap **Save**. The provider shows under **Manual** with its kind, its number of models and its address. Its models are now in the model picker of OpenCode chats.
-:::
+1. **Text.** Ask **“Reply with only the word ready. Don't use tools.”** If you get an error, record the model ID, format and error code. Leave out keys and headers.
+2. **File reading.** Create a small text file in a practice project with a unique sentence. Open a new chat in that project. Choose a mode that allows reading and ask for the sentence without mentioning its contents. Expand the steps to confirm the agent actually read it.
+3. **Images.** If the model accepts pictures, attach a harmless screenshot with no personal data and ask which button appears. A model can pass a text check and still reject an image.
+4. **Edits.** If you intend to edit with this model, use a disposable project. Request a one-line change and inspect the diff and any approval prompt. Check the file afterward.
 
-![The OpenCode custom provider editor: connection, Fetch from endpoint and the model list with Images, Reasoning and Tools](/screens/opencode_custom_provider.webp "frame")
+Model discovery, a short test request and a full tool-using chat exercise different parts of the connection. If one stage fails, use [API errors and reconnection](/docs/agents/provider-errors/) to isolate it.
 
-### Long model lists
+## Change a key or remove a provider
 
-Some APIs list hundreds of models (OpenRouter has over 400). The editor helps:
+Finish active work, open the saved provider and replace the key. Check the base address again. Save the change and test a new chat before reopening an existing one. For Claude Code, restart the affected chat if it still uses old settings. For Codex, restarting the server interrupts all active Codex replies. In OpenCode, confirm which account is **in use**.
 
-- **Search N models** finds a model by name or id.
-- The filters **All**, **Added**, **Images** and **Reasoning** show how many models each has.
-- **Select all** / **Select none** ticks or unticks every model that is shown.
-
-### Where the app finds out what a model can do
-
-When you tap **Fetch from endpoint**, the app checks, in this order:
-
-1. The API's own model list (OpenRouter, Mistral, Fireworks, LM Studio, vLLM and others say what their models can do).
-2. Ollama, which reports each model's abilities.
-3. The models.dev catalog, by model id (for gateways such as LiteLLM that serve well-known models).
-
-### Edit or remove
-
-Tap the pencil next to a provider to change it. Leave **API key** empty to keep the saved key. The bin removes the provider.
-
-## Claude Code: custom providers
-
-:::steps
-### Open the page
-
-Open **Settings → Claude Code → Custom providers**. It is titled **Other Anthropic-compatible APIs**.
-
-### Pick a preset
-
-Under **Add a provider**, tap **+ OpenRouter**, **+ Kimi**, **+ DeepSeek**, **+ Z.ai** or **+ Custom**. The presets fill in the address (Kimi, DeepSeek and Z.ai also a first model and the models address). Everything stays editable.
-
-### Fill in the connection
-
-- **Name**.
-- **Base URL**: Claude Code calls `<base URL>/v1/messages`.
-- **API key**.
-- **How the key is sent**: **Bearer token** (used by most providers) or **x-api-key header** (for providers that copy Anthropic's own scheme). **Default:** **Bearer token**.
-
-Tap **Test connection**: it sends one short message to the first model with these exact settings.
-
-### Add the models
-
-Tap **Fetch the provider's list** to load its models (enter the API key first), then tick the ones you want and tap **Add** *N*. For OpenRouter, **Only free models that can call tools** keeps the list to free models that work with Claude Code's tools (**Default:** on). Without a **Models URL**, type model ids yourself (for example `kimi-k2-0905-preview`) and tap **+**.
-
-### Save
-
-Tap **Save**. The provider's models now show in the Claude Code model picker, in their own section marked **custom provider**.
-:::
-
-### Models
-
-The models you added, each with **Test**, edit and remove buttons. Tap a model to set:
-
-- **Display name (optional)**.
-- **Context window (tokens)**: used by the **Context** chip and for auto-compact. Blank means the provider's default. A model without a size shows "context unknown (tap to set)" in amber: set it, so the chat compacts at the right time.
-- **Max output (tokens, optional)**.
-- **Thinking**: **Inherit** (the provider's setting), **Never send** or **Custom budget** (at least 1024 tokens; sent when Thinking is on in the chat).
-
-**Field mapping & pagination…** tells the app how to read an unusual model list. The code icon next to **Fetch the provider's list** shows the raw answer, so you can tell a server problem from an app problem.
-
-### Behavior
-
-- **Background model (optional)**: the model for titles and summaries. **Default:** the chat's model. Requests for Sonnet, Opus and subagents always go to the chat's own model, so the provider never gets a Claude model name.
-- **Send a thinking budget**: off means Thinking in the chat never sends a token budget (safest; many providers reject it). On sends the **Thinking budget (tokens)** below. **Default:** off.
-- **Default context window** and **Default max output**: for models without their own size, for example `128k`.
-- **Request timeout, seconds (optional)**. **Default:** Claude Code's own.
-- **Retries when a request fails (0-10)**: rate limits, rejected keys and network errors are retried with growing waits; 0 fails at once. **Default:** 3.
-- **Disable experimental betas**: turn on if the provider answers 400 about unknown fields or beta headers. **Default:** off.
-
-### Advanced
-
-**Headers (one per line)** and **Environment (NAME=value, one per line)** for this provider's chats. They win over everything above, so they can fix a provider's quirks.
-
-### When changes apply
-
-Changes apply the next time a chat's Claude process starts. When you save changes to a provider you added before, **Saved *name*** asks: **Restart idle chats now** restarts the chats on this provider that aren't replying (the conversation is kept), **Later** leaves them. New chats and chats you reopen use the new settings right away.
-
-### Using a provider in a chat
-
-Pick the provider's model in the model picker. Start a **new** chat for it: moving a running chat to another provider sends the whole conversation again without cache, which costs much more. The app warns you with **Switch provider in this chat?**.
-
-Your Claude login and other chats are not changed. Plan usage and cost only show for Claude's own models: check the provider's dashboard for a provider chat.
-
-> [!NOTE]
-> If your `settings.json` already sends every chat to another endpoint, the page shows "settings.json sends every chat to …". Tap **Move into a provider** so only the chats you choose use it.
-
-## DeepSeek Harness: built-in providers and your own endpoints
-
-**Where:** **Settings** → **DeepSeek Harness** → **Providers & models**
-
-- **Built-in providers**: DeepSeek, OpenRouter, OpenAI, Anthropic, Google and more, 24 in all. Add your key and their models appear in the model picker.
-- **Your own endpoint**: a base URL and a key (none for a local server), its **API type** (**OpenAI chat completions**, **OpenAI Responses**, **Anthropic Messages** or **Gemini**) and extra headers if it needs them. Fetch its models, test the connection with one short message, and set the reasoning levels per model.
-- Pick the **default model** for new DeepSeek Harness chats on the same page.
-
-Details and tips: [DeepSeek Harness](./06-deepseek-harness.md#your-own-endpoints).
-
-## Free models
-
-- **OpenCode** has its own free models. They work with no account: pick a model marked **free** in the model picker.
-- **OpenRouter** has free models too. Add your OpenRouter key in OpenCode (the **OpenRouter** tile), or in Claude Code with **+ OpenRouter** and **Only free models that can call tools** on.
-
-Step by step: [Use free models](../07-guides/03-use-free-models.md).
-
-## Local models
-
-A local model runs on a machine you own, with a server such as Ollama or LM Studio. Add it in OpenCode with **Add manually**, as an **OpenAI-compatible** provider. The API key can stay empty.
-
-The address must be reachable from where your agents run: this phone, or your server in [server mode](../05-power-features/02-server-mode.md).
-
-| The model server runs on | Base URL |
-| :--- | :--- |
-| This phone (started in the terminal) | `http://127.0.0.1:<port>/v1` |
-| A PC on the same Wi-Fi | `http://<the PC's address>:<port>/v1`, for example `http://192.168.1.20:11434/v1` |
-
-For a PC:
-
-- The model server must listen on all addresses (`0.0.0.0`), not only on `localhost`. By default Ollama and LM Studio only accept the PC itself. For Ollama, set `OLLAMA_HOST=0.0.0.0` before you start it; in LM Studio, turn on serving on the local network.
-- The PC's firewall must let the port in. Ollama uses port 11434 and LM Studio port 1234 unless you changed them.
-- Find the PC's address in its network settings. The phone and the PC must be on the same network.
-
-Step by step: [Use local models on your PC](../07-guides/04-local-models-on-your-pc.md).
-
-## Troubleshooting
-
-:::details OpenCode: "The endpoint listed no models."
-The API answered but listed nothing. Check the **Base URL** (most end in `/v1`) and the key. If the API can't list models, type the model id by hand.
-:::
-
-:::details Claude Code: "Could not fetch the models"
-Tap the code icon to see the raw answer. "No answer from the server (network or URL problem)." means the address is wrong or not reachable. "The server refused the request (HTTP …): not an app problem." means the key or the URL is wrong for that provider. If the list is unusual, set **Field mapping & pagination…**.
-:::
-
-:::details Claude Code: "Connection failed" after Test connection
-Read the error and hint under it. Check the **Base URL** (Claude Code adds `/v1/messages` itself), the key and **How the key is sent**.
-:::
-
-:::details A local model doesn't answer from the phone
-The phone can't reach it. Check that the model server listens on `0.0.0.0`, that the firewall lets the port in, and that you used the PC's address, not `localhost`. `localhost` on the phone means the phone itself.
-:::
-
-:::details The model doesn't edit files or run commands
-It can't use tools, or **Tools** is off for it. In OpenCode's provider editor, turn **Tools** on. If the model really can't use tools, pick another model.
-:::
-
-:::details The model doesn't see my images
-In OpenCode's provider editor, turn **Images** on for that model, if it can read images. The message bar warns you when you attach an image to a model that can't read images.
-:::
-
-:::details The provider answers 400 about unknown fields or beta headers (Claude Code)
-Turn on **Disable experimental betas** in the provider's **Behavior**.
-:::
-
-:::details Errors when Thinking is on (Claude Code)
-Many providers reject a thinking budget. Turn **Send a thinking budget** off, or set the model's **Thinking** to **Never send**.
-:::
-
-:::details The Context chip is wrong, or the chat never compacts (Claude Code)
-The model's context window is unknown. Set **Context window (tokens)** for the model, or **Default context window** for the provider.
-:::
-
-:::details I changed a provider, but a chat still uses the old settings (Claude Code)
-A running chat keeps its settings until its process restarts. Tap **Restart idle chats now** after saving, or use **Restart chat** in the chat's menu in the chat list.
-:::
-
-:::cards
-- [OpenCode](./04-opencode.md) — Built-in providers and sign-ins.
-- [Claude Code](./03-claude-code.md) — Everything else about Claude Code.
-- [Models, thinking and usage limits](./07-models-and-usage.md) — The model picker.
-- [Use local models on your PC](../07-guides/04-local-models-on-your-pc.md) — Ollama or LM Studio, step by step.
-:::
+Removing a saved entry can strand chats using its models. Save important results first. If a key was exposed, revoke it in the provider's dashboard and replace it everywhere you used it. Deleting its entry on one device cannot revoke copies elsewhere.

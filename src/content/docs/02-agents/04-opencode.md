@@ -1,226 +1,112 @@
 ---
-title: OpenCode
-description: "The open-source agent: install, free models, 200+ providers, Build and Plan agents, approvals, effort, MCP and skills."
-updated: 2.0.4-beta.2
+title: Set up and use OpenCode
+sidebar: OpenCode
+description: Try a free model, connect an account or add an API by hand. Switch Plan and Build, choose reasoning, pair a browser and fix missing models.
+updated: 3.0.0-beta.11
 ---
 
-OpenCode is an open-source coding agent. It works with 200+ providers using your own keys or subscriptions, with any OpenAI- or Anthropic-compatible API (local models too), and with OpenCode's own free models, which need no account at all.
+OpenCode is a coding agent that can work with different model providers. Choose it if you want to use a provider subscription, an API key or a model you run yourself. Its own server manages the chats. You can switch models without installing a separate agent for each one.
 
-**Where:** ☰ (top left) → **Settings** → **OpenCode**
+## Install and start OpenCode
 
-The **OpenCode** row only shows when OpenCode is turned on in **Settings → Agents** (see [Choosing an agent](./01-overview.md)). It shows OpenCode's state, for example **Ready** or **Not installed**.
+1. Open **Settings → Agents → OpenCode → OpenCode CLI**. If OpenCode is missing, [enable it first](/docs/agents/overview/).
+2. Check which machine is shown. Tap **Install OpenCode** if offered. Leave space for the download and unpacked program. Let the install finish and check the log for errors.
+3. Tap **Start OpenCode** if offered. A version and **server running** indicate that the program started.
+4. Start a new **OpenCode** chat. Tap the model name. If a model marked **free** is available, select it and ask **“Give me a one-sentence example of a good commit message. Don't use tools.”** Otherwise follow one of the connection routes below.
 
-The OpenCode settings have five pages:
+A working server can still have no usable models. The provider and model determine which requests succeed and which account is charged.
 
-| Page | What it is for |
-| :--- | :--- |
-| **OpenCode CLI** | Install, update and restart OpenCode |
-| **Permissions** | What OpenCode asks before acting, and the agent of new chats |
-| **Custom providers** | Sign in or add an API key, or add any OpenAI- or Anthropic-compatible API manually |
-| **MCP servers** | Tools OpenCode can call: presets and your own servers |
-| **Skills** | Add skills from GitHub, update or remove them |
+## Connect a listed provider
 
-## How it works
+Open **Settings → Agents → OpenCode → Providers → Connect**. Choose a tile or open the full provider list and search by name. Available methods depend on the provider and the installed OpenCode version.
 
-The app starts one OpenCode server (`opencode serve`) that all OpenCode chats share. OpenCode talks to each provider in that provider's own format, so tools and thinking work well with many kinds of models.
+| The form offers | How to finish |
+| --- | --- |
+| API key | Paste the key into **API key** and tap **Connect**. Check any replacement warning. Some providers keep one key on this server. |
+| Sign in in a browser | Choose the method, enter any requested details and tap **Start sign-in**. Open the page, approve the account and return to the app. |
+| AntiGem shows a code | Tap **Copy code & open sign-in page**. Enter the code on the provider's page and wait for AntiGem to finish. |
+| The provider gives you a code | Return to AntiGem, paste it into **Code from the provider** and tap **Submit code**. |
+| A browser address is requested | Complete sign-in. If the browser lands on a local page it can't open, copy the entire returned address into **After you sign in** and tap **Finish sign-in**. Only do this when the same sign-in sheet asks for it. |
+| Existing credentials on this machine | Choose **Use the server's login**. Verify the intended account is already configured on the machine running OpenCode. |
 
-OpenCode runs where your agents run: on this phone, or on your server in [server mode](../05-power-features/02-server-mode.md). Your provider keys are saved by OpenCode there. See [Where agents run](../01-getting-started/02-key-concepts.md#where-agents-run).
+Keep browser return addresses, codes and keys private. If a sign-in expires, start a new attempt. **Other ways** returns to the available methods when a provider has several.
 
-## Set it up
+Once connected, check **Your providers**. Start a new chat and choose a model from that provider to try a short request. Connecting an account doesn't automatically select its model.
 
-:::steps
-### Install OpenCode
+### Switch, rename or disconnect an account
 
-Open **Settings → OpenCode → OpenCode CLI** and tap **Install OpenCode**. The app downloads the official build (about 250 MB) into `~/.opencode/bin`. You can also open a new OpenCode chat: it shows **OpenCode is not installed** with an **Install** button.
+1. Under **Your providers**, open the provider. Tap **Add account** when available. Use **Account name** to distinguish personal and work accounts.
+2. Tap **Use this** beside the desired account. Check for **in use** before sending. Rename an entry if two look alike.
+3. To remove a saved connection, choose the disconnect action on the intended account and review its name. Disconnecting removes the saved account from OpenCode on this server. Manage any subscription or API key separately with the provider.
 
-The install log shows under the button. When it says **Install: done**, OpenCode starts.
+### Show only the models you use
 
-### Try it with a free model
+In **Providers → Models**, turn on a provider and tap it to see its models. Search and enable the individual models you want. **All on** and **All off** apply to the provider's list. Hiding a model clears clutter from the picker while keeping the connection.
 
-You don't need an account to start. Open a new chat, pick **OpenCode** in the agent tabs, tap the model name in the message bar and pick a model marked **free**.
+## Add a custom API or local server
 
-### Connect your own provider
+Use **Manual** for a gateway or server that has a specific address. Ask the operator for the API format, model ID and base URL. A model's display name on a website may differ from its API ID.
 
-Open **Settings → OpenCode → Custom providers**. Tap one of the tiles under **Connect** (for example **ChatGPT / OpenAI** or **OpenRouter**), or **All providers** to search every provider. Sign in or paste an API key. Its models then show in the model picker.
+1. Open **Settings → Agents → OpenCode → Providers → Manual → Add manually**.
+2. Give the connection a **Name** you will recognize in the picker. Choose the correct API format using the table below.
+3. Enter **Base URL** including `https://` and any required path. Use an address reachable from the machine running OpenCode. For the examples below, the sample base is `https://example.com/v1`. Replace it with your server's address.
+4. Enter the provider's key in **API key**. Leave it blank for a local server that requires no key. You can leave **Request timeout, seconds** blank initially.
+5. Tap **Fetch from endpoint**. If the list is unavailable, type the exact model ID under **Add a model id by hand** and tap **+**.
+6. Review the selected rows. A new empty list can select every fetched model. Clear the search, choose **All** and tap **Select none** if necessary. Then search for and tick just the model you need. **Added** shows what will be saved.
+7. Check the capabilities below, then tap **Save**. The button needs a name, base URL and at least one selected model.
+8. Start a new **OpenCode** chat. Tap the model name and choose your provider's model. Send a short text question first. Check the provider identity before attaching files or requesting edits.
 
-![Settings → OpenCode → Custom providers: the Connect tiles and All providers](/screens/opencode_providers.webp "frame")
-:::
+| Choose in OpenCode | For a server that accepts |
+| --- | --- |
+| OpenAI-compatible | `https://example.com/v1/chat/completions` |
+| OpenAI Responses | `https://example.com/v1/responses` |
+| Anthropic | `https://example.com/v1/messages` |
 
-## OpenCode CLI
+The editor appends the operation to your base. **Fetch from endpoint** requests `/models`. A successful fetch confirms model discovery only. See [API setup by format](/docs/agents/bring-your-own-models/) for the different base URL used by Claude Code.
 
-Shows OpenCode's state, version and whether the **server running**, plus where the `opencode` program is.
+### Why do Images, Reasoning and Tools matter?
 
-- **Check for updates** installs a newer OpenCode if there is one.
-- **Restart OpenCode** (or **Start OpenCode** when it isn't running) starts it again. Replies that are running stop.
+- **Images** lets the chat include pictures. Enable it only for a model that accepts them.
+- **Reasoning** describes thinking support. Choose only the effort levels your server accepts if the editor offers them. Some models always think.
+- **Tools** lets OpenCode ask the model to use actions such as reading or editing files. A plain text model can still answer questions with this off.
 
-> [!IMPORTANT]
-> Always install and update OpenCode with the app's **Install** / **Check for updates** buttons. The app's installer sets OpenCode up so it runs on the phone (it needs glibc and other setup that AntiGem does for it). OpenCode's official install command (the grey `curl …` line the page shows while OpenCode isn't installed) doesn't work in AntiGem's own terminal.
+Fetching can fill in these capabilities from the endpoint or a model catalog. Verify them with the provider. Turning on a switch cannot add a missing capability to a model.
 
-## Permissions
+To change a manual entry, tap its pencil. If the key field says a blank keeps the saved value, enter a new key only to replace it. Review the destination before fetching again. The bin removes that manual provider.
 
-### Approvals
+## Plan a change, then make it
 
-What OpenCode asks before doing things. It applies to new chats and to the chat on screen. Each chat can change it from the chip above the message box.
+1. Start a new chat with a practice project. Open the sliders beside the model and select **Mode → Plan**. This mode can inspect and plan without changing files.
+2. Select **Permissions → Ask first**. Send **“Read README.md and suggest a clearer opening paragraph. Wait for me to approve it.”**
+3. Review the suggested text. If you want it applied, set **Mode → Build** and ask **“Replace only the opening paragraph with the proposed text.”** Mode changes apply to the next message.
+4. Check the requested path and edit. **Allow** permits the request once. **Always allow** can remember the displayed action for this project. **Deny** lets you send a correction. Verify the finished change in the editor.
 
-**Default:** Ask first
+**Settings → Agents → OpenCode → Permissions → Agent for new chats** sets the starting mode. A configured OpenCode agent can appear alongside Build and Plan. These are roles inside OpenCode.
 
-- **Ask first**: asks before commands, file changes and web access. Reading the project is allowed.
-- **Allow all**: commands, edits and web access run without asking. The chip is highlighted so you notice.
-- **OpenCode rules**: OpenCode's own rules from its config. By default most tools run without asking.
+**Permissions** in chat controls what OpenCode asks to do. **Ask first** allows reading the project and prompts for commands, file changes and web access. **Allow all** lets them run without a prompt. **OpenCode rules** follows its configuration and may allow many operations automatically. Changes also affect new chats.
 
-Choose **Ask first** while you get to know a model. Choose **Allow all** for long jobs in a project you can restore (git or [project checkpoints](../05-power-features/11-project-checkpoints.md)).
+## Adjust effort and connect tools
 
-### Agent for new chats
+Open the sliders and look for **Effort** or **Thinking**. Try the default first. If tapping **Thinking** says the model always thinks, choose a different model to turn that behavior off. A missing level can also mean the custom model's capabilities need updating.
 
-Which OpenCode agent new chats start with.
+For a tool such as AntiGem's browser, open **Settings → Agents → OpenCode → MCP servers → Quick presets → Browser**. Save it, open a new chat and check the server's connection. Use **Skills** for instructions that help OpenCode perform a particular job. Skills cannot grant tool access.
 
-**Default:** Build
+## Open the same chat in a browser
 
-- **Build** makes changes: it edits files and runs commands to get the job done.
-- **Plan** only reads: it explores the code and plans the work, without changing files.
+Tap the sliders and choose **Browser**. **In the app's browser** opens the current chat. **In your browser** opens OpenCode's home page. If OpenCode runs on another machine, use **Copy the link** and open it on that machine.
 
-Agents you made yourself in OpenCode's config show here too. Switch any time from the chip above the message box.
-
-## Custom providers
-
-This page has four parts: **Your providers**, **Models**, **Connect** and **Manual**.
-
-### Your providers
-
-The providers you are connected to, each with its accounts (**API key** or **Signed in**). "Nothing connected yet: OpenCode's free models work without an account." shows until you connect one.
-
-- **Add account** adds another account to the same provider.
-- **Use this** switches to that account when a provider has several (the one in use says **in use**).
-- **Disconnect** removes the account.
-
-### Models
-
-Every provider that has models (your accounts, OpenCode's free models, your custom endpoints), each with a switch. Turn a provider or a single model off to keep it out of the model picker. Tap a provider to see its models, with **All on** and **All off**, and a search box for long lists.
-
-**Default:** everything on. The app keeps this choice; OpenCode itself still has the models.
-
-### Connect
-
-Quick tiles for the subscriptions people use most:
-
-| Tile | Hint |
-| :--- | :--- |
-| **ChatGPT / OpenAI** | ChatGPT Plus / Pro, or an API key |
-| **GitHub Copilot** | Your Copilot subscription |
-| **Claude subscription** | Uses Claude Code's login |
-| **SuperGrok / xAI** | Grok subscription or API key |
-| **OpenCode Zen** | OpenCode Console account |
-| **OpenCode Go** | OpenCode's plan · key |
-| **OpenRouter** | Hundreds of models · key |
-| **Anthropic API** | Claude models · key |
-
-A connected tile says **Connected · tap to add another**. **All providers** opens **Connect a provider**: search all of them and tap one.
-
-### Ways to sign in
-
-When you tap a provider, it shows **Connect your account** and the ways it offers:
-
-- **API key**: paste the provider's key and tap **Connect**. OpenCode saves it on the server. A provider keeps one key: a new key replaces the old one.
-- A browser sign-in: tap **Start sign-in**, then sign in on the provider's page.
-- A code sign-in: tap **Start sign-in** and the app shows a short code. Tap **Copy code & open sign-in page** and paste the code on the provider's site. This works from any device.
-- **Use the server's login**: uses credentials already set up on the server.
-
-The names of the ways come from the provider, so they can differ a little.
-
-While you sign in, the sheet says "Waiting for you to finish signing in" with the time left. If the provider shows a code to paste back, paste it into **Code from the provider** and tap **Submit code**. **Other ways** goes back to the list.
-
-> [!NOTE]
-> In [server mode](../05-power-features/02-server-mode.md), a browser sign-in ends on a page that can't load (an address starting with `http://127.0.0.1` or `http://localhost`). That's expected: copy the whole address from the browser's address bar, paste it under **After you sign in** and tap **Finish sign-in**.
-
-### Manual
-
-Add any OpenAI-compatible API (Ollama, LM Studio, vLLM, LiteLLM, a company gateway…) or an Anthropic-compatible one by its address, with **Add manually**. The full guide, with model switches and local models, is in [Bring your own models](./08-bring-your-own-models.md).
-
-## In the chat
-
-Above the message box, OpenCode chats have a row of chips:
-
-| Chip | What it does |
-| :--- | :--- |
-| **Build** / **Plan** | The agent of this chat. Switching applies to the next message. |
-| **Ask first** / **Allow all** / **OpenCode rules** | The approval mode. Applies to this chat right away and to new chats. |
-| **Effort · …** | How hard the model thinks on each reply. Only for models that have levels. |
-| **Thinking** / **No thinking** | Turns thinking on or off. Only for models that can think. |
-
-Some models always think: tapping **Thinking** then says "*Model* always thinks; it can't be turned off." The app remembers the effort and thinking you picked for each model. See [Models, thinking and usage limits](./07-models-and-usage.md).
-
-A line above the chips shows what OpenCode does in the background, for example "Compacting the conversation…" when the chat gets too long for the model.
-
-### Model
-
-Tap the model name in the message bar to open **Select model**. Models are grouped by provider, with a search box when there are many. Each model shows its provider, its context size (for example **128K context**) and **free** when it costs nothing. **Connect providers or add an OpenAI-compatible endpoint** at the bottom opens the OpenCode settings.
-
-If you attach an image to a model that can't read images, the message bar warns you: tap to switch the model, or send anyway.
-
-### Approvals
-
-When OpenCode needs your OK, a request shows above the message box, for example **Run a command?**, **Change a file?**, **Create a file?**, **Fetch a web page?**, **Search the web?** or **Work outside the project?**
-
-- **Allow** allows it once.
-- **Always allow** (for example `git *`): OpenCode remembers this for the project.
-- **Deny**, with an optional note ("Tell OpenCode what to do instead").
-
-See [Chat](../03-using-the-app/02-chat.md) for how the approval panel works.
-
-### Commands
-
-Type `/` to see OpenCode's own commands and your skills. See [Slash commands](../04-tools-and-extensions/06-slash-commands.md).
-
-## MCP servers
-
-MCP servers give OpenCode more tools (see [MCP](../01-getting-started/02-key-concepts.md#mcp)). Servers you add here work in every OpenCode chat and survive restarts. They connect when a chat starts.
-
-- **Quick presets** add the app's [built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md) in one tap: **Browser**, **Terminal**, **Android**, **Notes & To-dos**, **Jarvis**, **Theme**, **Plugin Developer**, **Mini App Developer**, **Custom Plugin MCP**, **Stitch**, **REA** and **Custom server**.
-- **Servers (N)** lists your servers. Tap **Edit** to change one, or the bin to remove it.
-
-**Custom server** opens a dialog: a **Name**, then **Remote (HTTP)** with a **URL** and **Headers**, or **Local (command)** with a **Command** and **Environment**. A local server runs in OpenCode's environment. Full guide: [Add your own MCP server](../04-tools-and-extensions/03-add-your-own-mcp-server.md).
-
-## Skills
-
-Add skills from a GitHub repository, update them or remove them. This works the same for every agent: see [Skills](../04-tools-and-extensions/05-skills.md). Start a new chat after you change skills.
+A link can sign someone in once within five minutes and gives access to OpenCode's chats and tools, including the terminal. Keep it private. To sign out all paired browsers, let active replies finish and use **OpenCode CLI → Restart OpenCode**. This interrupts running replies.
 
 ## Troubleshooting
 
-:::details "OpenCode is not installed"
-OpenCode isn't in the Linux environment yet. Tap **Install** on the chat card, or **Install OpenCode** in **Settings → OpenCode → OpenCode CLI**. The download is about 250 MB, so use a good connection. If the log says **failed**, try again.
-:::
+| Symptom | Try this |
+| --- | --- |
+| No models or all models turned off | Reopen **Providers → Models**. Enable the provider and individual models, then clear model picker filters. For a manual API, reopen the pencil and check **Added**. |
+| The endpoint listed no models | Check the base path and API format. If the server doesn't implement model listing, add one valid ID by hand. |
+| No answer from the model | Check for an approval or tool in progress. Try a short request in a fresh chat and compare another model. If the server genuinely needs more time, adjust **Providers → Response timeout**. |
+| A slow model times out during startup | Set **Request timeout, seconds** for just that manual provider. Use at least 10 seconds for a custom value. A blank field uses the default. |
+| The model replies but won't edit | Check **Build**, the project path, the model's **Tools** capability and outstanding permissions. Test with a harmless read request. |
+| Browser pairing fails | Get a fresh link. Check that OpenCode allows pairing and the IDE bridge is current. Try the app's browser if Android has no default browser. |
+| OpenCode stays offline | Reconnect the host, check **OpenCode CLI** for errors and tap **Start OpenCode** if offered. After saving work, try **Restart OpenCode**. For several offline agents, open **Settings → About & help → Troubleshoot**. |
 
-:::details "Starting OpenCode…" doesn't go away
-The server needs a few seconds after the app opens. If it stays, tap the status dot next to the chat title: **Server logs** shows what went wrong, and **Restart server** starts it again.
-:::
-
-:::details "OpenCode is unavailable" or "OpenCode is not available: … Check Settings → OpenCode."
-Open **Settings → OpenCode → OpenCode CLI** and read the error under the state. Tap **Restart OpenCode**. If the card shows **Server logs**, tap it to see more.
-:::
-
-:::details "Turned off on the server" or "Server update needed"
-"Turned off on the server" means the server was started with OpenCode off: tap **Restart**. "Server update needed" means the server has no OpenCode support yet: update it (see [Server mode](../05-power-features/02-server-mode.md)), then tap **Restart**.
-:::
-
-:::details A provider is connected, but its models are not in the picker
-Open **Settings → OpenCode → Custom providers** and check **Models**: the provider or the model may be switched off. Then tap the refresh icon in the model picker.
-:::
-
-:::details "The sign-in expired. Start it again."
-Sign-ins and codes only work for a few minutes. Close the sheet, tap the provider again and start over.
-:::
-
-:::details The browser shows a page that can't load after signing in
-You use [server mode](../05-power-features/02-server-mode.md). Copy the whole address from the browser's address bar and paste it under **After you sign in**, then tap **Finish sign-in**.
-:::
-
-:::details The model doesn't see my image
-The model can't read images. Pick a model that can (the message bar warns you). For a custom provider, turn on **Images** for that model (see [Bring your own models](./08-bring-your-own-models.md)).
-:::
-
-:::cards
-- [Bring your own models](./08-bring-your-own-models.md) — Custom endpoints and local models.
-- [Models, thinking and usage limits](./07-models-and-usage.md) — Effort, thinking and the model picker.
-- [Use free models](../07-guides/03-use-free-models.md) — Start without paying.
-- [MCP: how agents use tools](../04-tools-and-extensions/01-mcp-explained.md) — What MCP servers are.
-:::
+**Response timeout** tracks silence from the model. Active streaming, thinking, tools and approval waits don't count. **Off** uses OpenCode's own timeout. See [API errors and reconnection](/docs/agents/provider-errors/) for rejected credentials, wrong routes and interrupted replies.

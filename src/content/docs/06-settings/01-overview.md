@@ -1,92 +1,49 @@
 ---
-title: The settings screen
-sidebar: Overview
-description: Every row of AntiGem's settings, in the order the app shows them, with what it's for and where it's explained.
-updated: 2.0.4-beta.2
+title: Find any setting
+sidebar: Settings map
+description: Start from the chat sidebar, search by a label or task and find out why an option is missing.
+updated: 3.0.0-beta.11
 ---
 
-Everything in AntiGem is set up from one settings screen. This page lists every row in the same order as the app, so you can find what you're looking for and jump to its page.
+Open the **chat sidebar** and tap the **gear**. The cards on the first screen group related pages. Tap a name with a chevron to go deeper. Back returns to the page you came from.
 
-**Where:** ☰ (top left) → **Settings**. The screen is called **Settings & Preferences**. Tap a row to open it, **Back** (top left) to go up one level, and **Done** (top right) to close settings.
+## Jump to a control
 
-Many rows show a value on the right, like the current theme, an agent's state or **On** / **Off**, so you can check things at a glance.
+1. Open search inside Settings. Enter a label in your app language or a short keyword. Try **mirror**, **sidebar**, **permissions** or **backup**.
+2. Read the path under a match. Several agents have a page named **Providers**. Pick the one under your agent.
+3. Tap the result. The app can take you to a specific row or to an option you need to enable first. Check the target before changing a switch in search.
+4. Go back to return to results. Recent searches and recently opened items are separate lists stored on this device.
 
-![The settings screen](/screens/settings_main.webp "frame")
+## Settings directory
 
-## Look and connection
+Start each path below from **Settings**. The links open help for that section.
 
-| Row | What it's for | Value on the right | Page |
-| :--- | :--- | :--- | :--- |
-| **Themes** | Light and dark mode, and the theme gallery | The current theme | [Themes](./02-themes.md) |
-| **Appearance** | Chat text size, agent steps, message stats, header icons, the app switcher and Gemmy | | [Appearance](./03-appearance.md) |
-| **STEM & diagrams** | Chemistry, graphs, geometry, simulations, circuits and offline Mermaid in chats | | [STEM and diagrams](../05-power-features/16-stem-and-diagrams.md) |
-| **Where agents run** | This phone (AntiGem or Ubuntu chroot) or your server, and how the app reaches it | **AntiGem**, **Ubuntu chroot** or **Server**, plus a problem if there is one | [Where agents run](./04-where-agents-run.md) |
-| **Connect to PC** | Use the agents on your PC (AntiGem in VS Code) from this phone | | [Connect to PC](../05-power-features/03-connect-to-pc.md) |
+| Section | What you can change |
+| --- | --- |
+| [Appearance](./03-appearance.md) | Themes, wallpaper, fonts, text size, motion and pets |
+| [Chat & navigation](../03-using-the-app/01-main-screen.md) | Sidebar, agent picker, steps, links, queue, diagrams, read aloud, bottom bar and pills |
+| [Languages](./11-language.md) | App translation, language editor and AI replies |
+| [Home screen](../05-power-features/21-home-screen.md) | Widgets, script shortcuts, terminal launcher and privacy |
+| [Notifications & alerts](../03-using-the-app/11-background-and-notifications.md) | Requests, finished chats, banners, vibration and sound |
+| [Battery & background](../07-guides/12-keep-long-jobs-running.md) | Background work, screen and CPU timers, Android process limits |
+| [Agents](./05-agents.md) | Enabled agents, accounts, API providers, permissions, memory, context and reviews |
+| [Connections](./04-where-agents-run.md) | Host, server, SSH, PC, Ubuntu, GitHub and GitLab |
+| [Terminal](./06-terminal.md) | Shell, keyboard, gestures, startup, sessions and Linux integrations |
+| [Device tools](../05-power-features/07-device-access.md) | Device access, Android Automation, Network Interceptor and REA |
+| [Extensions](../04-tools-and-extensions/01-mcp-explained.md) | Agent tools, app plugins, repositories and custom commands |
+| [Jarvis](../05-power-features/01-jarvis.md) | Voice assistant, listening, approvals, memory, tasks and announcements |
+| [Teams](../05-power-features/17-teams.md) | Member access, budgets, fresh conversations, history and quiet hours |
+| [Data & recovery](../05-power-features/12-backups.md) | Backups, file picker, space, checkpoints, protection and reset |
+| **Privacy & analytics** | Inspect optional statistics, stop sharing or delete this installation's analytics record |
+| [About & help](./10-about.md) | Package information, updates, changes, support and troubleshooting |
 
-## Agents
+## Why is the setting missing?
 
-| Row | What it's for | Value on the right | Page |
-| :--- | :--- | :--- | :--- |
-| **Agents** | Run Antigravity, Claude Code, OpenCode, Codex, DeepSeek Harness or several; global context, memory, EGM | Which agents are on (**All agents**, **Claude + Codex**…) | [Agents settings](./05-agents.md) |
-| **Antigravity** | Account & CLI, MCP servers, skills & plugins, commands & permissions | Number of MCP servers | [Antigravity](../02-agents/02-antigravity.md) |
-| **Claude Code** | Account, models, permissions, MCP, plugins & memory | Your plan or **Signed out** | [Claude Code](../02-agents/03-claude-code.md) |
-| **OpenCode** | CLI, providers, custom OpenAI-compatible endpoints & approvals | Its state | [OpenCode](../02-agents/04-opencode.md) |
-| **Codex** | Account & CLI, usage limits, permissions, MCP | Its state | [Codex](../02-agents/05-codex.md) |
-| **DeepSeek Harness** | Install & server, providers and models, MCP, skills, plugins, browser access, permissions | Its state | [DeepSeek Harness](../02-agents/06-deepseek-harness.md) |
-| **Jarvis** | Hands-free voice control of the whole app | **On** / **Off** | [Jarvis](../05-power-features/01-jarvis.md) |
+- **Agent** — Enable it in **Agents → Manage agents** and apply the restart. A chat keeps its original agent. Model controls also depend on the model's capabilities.
+- **Host** — Confirm **Connections → Running on**. A connected PC manages some options on the computer. A remote project and a phone project can have identical names. Check the actual path.
+- **Environment** — Phone backups need a local installation. In Ubuntu, look for **Ubuntu backup & restore**. **X11 Desktop** sits directly under **Terminal → Linux integrations** while Ubuntu runs the phone.
+- **Parent switch** — Turn on Jarvis before setting up its agent. Its listening controls require the voice assistant. Pick a specific pet or translation to see its editor.
+- **Android permission** — Look in Android Settings for a denied notification, microphone or file permission. Grant only what the feature requires.
+- **Version** — Check **About & help → App information**. This guide covers beta.11 on x86_64. Labels can differ by build, language and host.
 
-An agent's row only shows when that agent is turned on in **Agents**.
-
-## Extending the agents
-
-| Row | What it's for | Page |
-| :--- | :--- | :--- |
-| **Custom AntiGem Plugins** | Install and manage plugins: MCP tools and skills | [Custom AntiGem plugins](../04-tools-and-extensions/04-custom-plugins.md) |
-| **Slash Commands** | Your own / commands and what they expand to | [Slash commands](../04-tools-and-extensions/06-slash-commands.md) |
-| **Project checkpoints** | Go back to before any chat message: files restored with a preview | [Project checkpoints](../05-power-features/11-project-checkpoints.md) |
-
-MCP servers are set up per agent, inside each agent's row. See [MCP: how agents use tools](../04-tools-and-extensions/01-mcp-explained.md).
-
-## Tools and the phone
-
-| Row | What it's for | Page |
-| :--- | :--- | :--- |
-| **Terminal** | Font, cursor and colors, and SSH for terminal tabs (value: **Local** or **SSH**) | [Terminal settings](./06-terminal.md) |
-| **GitHub** | Sign in with the GitHub CLI, your repositories and git credentials | [GitHub](../05-power-features/10-github.md) |
-| **ADB Connect** | Shell access to this phone through adb (Wireless debugging), Shizuku or root | [ADB Connect, Shizuku and root](../05-power-features/07-device-access.md) |
-| **Android Automation** | Let AI agents see and control this phone | [Android automation](../05-power-features/08-android-automation.md) |
-| **REA · Reverse Engineering** | Let agents analyze APKs, Flutter, React Native and native code | [Reverse engineering](../05-power-features/06-reverse-engineering.md) |
-| **Android Development** | Build Kotlin / Compose, Flutter and React Native apps on this phone | [Build Android apps on the phone](../05-power-features/05-android-development.md) |
-| **Termux Support** | Termux:API and the X11 desktop. With the Ubuntu chroot, this row is **X11 Desktop** instead. | [Termux Support](./07-termux-support.md) |
-| **Diagnostics & Performance** | Live network connections, active streams and the thread HUD (value: **HUD on** when the HUD is shown) | [Diagnostics & Performance](./08-diagnostics.md) |
-
-## Your data
-
-| Row | What it's for | Page |
-| :--- | :--- | :--- |
-| **Backups & Restore** | Back up the Linux environment and chat histories. Only shown when the phone's own Linux environment is installed and you're not in server mode. | [Backups and restore](../05-power-features/12-backups.md) |
-| **Data Loss Protection** | An uninstall shield and protection against **Clear data** in App info | [Data loss protection](../05-power-features/13-data-protection.md) |
-
-## The app
-
-| Row | What it's for | Page |
-| :--- | :--- | :--- |
-| **Updates** | Beta updates, and how often AntiGem checks for a new version | [Updates and What's new](./09-updates.md) |
-| **About & Info** | App version, package details and bridge export (value: the app version) | [About & Info](./10-about.md) |
-
-## Pages inside pages
-
-Some rows open a list of more pages:
-
-- **Antigravity** → **Account & CLI**, **Cloud agents**, **Voice calls**, **MCP Servers**, **Skills & Plugins**, **Commands & Permissions**.
-- **Claude Code**, **OpenCode** and **Codex** → their own pages (account, permissions, MCP servers, plugins, skills…). See each agent's page.
-- **Agents** → **Global context**, **Agent memory & history** (→ **Saved chats**) and **EGM · Elephant-Goldfish**.
-- **Jarvis** → ten pages, from **Jarvis · Agent** to **Jarvis · Jarvis chat**. See [Jarvis](../05-power-features/01-jarvis.md).
-- **Where agents run** → **Ubuntu chroot** (rooted phones).
-- **REA** → **REA Tool Groups**.
-- **Termux Support** → **Termux:API** and **X11 Desktop**.
-- **About & Info** → **What's new**.
-
-## With the Ubuntu chroot
-
-When the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md) runs the phone, pages that use AntiGem's built-in environment (**Termux Support** with **Termux:API**, **Backups & Restore** and **GitHub**) show a **Termux only** note instead (**Works with the Termux environment**). The X11 desktop, REA and Android development work in the chroot too.
+If search reports that it could not load, tap **Try again**. If the option is present but a change fails, reconnect to the **original** host and inspect its status before retrying. [Diagnose the connection](../08-help/01-troubleshooting.md).
