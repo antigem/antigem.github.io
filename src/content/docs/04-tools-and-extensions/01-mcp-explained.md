@@ -1,83 +1,71 @@
 ---
-title: "MCP: how agents use tools"
+title: Give an agent a tool with MCP
 sidebar: How MCP works
-description: What MCP is, what an MCP server is, and how AntiGem gives every agent tools for the browser, the terminal, your phone and more.
-updated: 2.0.4-beta.2
+description: Learn what a tool server does, connect one to your current agent, check the result and turn it off again.
+updated: 3.0.0-beta.11
 ---
 
-Out of the box, an agent can read and write files and run commands. **MCP** gives it more: control of the browser, your notes, your phone's screen, a design tool, a database, almost anything. This page explains the idea; the next pages show how to add servers.
+A model can explain how to open a page. To actually open it in AntiGem, the agent needs a browser tool. **MCP** stands for **Model Context Protocol**. It is a way for an agent to discover and call tools provided by another program.
 
-## The idea in one minute
+The program offering the tools is an **MCP server**. It can be part of AntiGem, a command running on the same machine as your agent, or a separate online service. You can use an AntiGem preset without setting up a public server.
 
-- A **tool** is one thing an agent can do, with a name and a description: "open this URL", "tap at this point", "add a to-do".
-- An **MCP server** is a program that offers a set of tools. The agent asks it "what tools do you have?", and then calls them when it needs to.
-- **MCP** (Model Context Protocol) is the common language between them. Because it's a standard, any MCP server works with any agent that speaks MCP. All five agents in AntiGem do.
+## Try one read-only task
 
-```text title="How a tool call travels"
- You: "Open my site and check the login button works"
-        │
-        ▼
- ┌──────────────┐  "browser_open_url  http://localhost:5173"   ┌──────────────────┐
- │    Agent     │ ───────────────────────────────────────────► │  Browser MCP     │
- │ (Claude Code,│                                              │  server (in the  │
- │  Codex, …)   │ ◄─────────────────────────────────────────── │  AntiGem app)    │
- └──────────────┘        "page loaded, title: My site"         └────────┬─────────┘
-                                                                        │ drives
-                                                                        ▼
-                                                              AntiGem's built-in browser
-```
+1. In a coding chat, tap the sliders beside the model and choose **Settings → MCP servers**. For Antigravity the page is **MCP Servers**. You can also start from **Settings → Extensions → Agent tools** and select the agent.
+2. Check the target machine and project. Open **Quick presets** or **Quick Presets & Templates** and choose **Browser**. A preset fills in the connection details. Keep its generated values private.
+3. In Claude Code, check **Available in** and tap **Add**. In Antigravity, Codex or OpenCode tap **Save**.
+4. Find the server in the list. Look for **Ready**, **Connected** or a tool count. If it connects when the next chat starts, open a new chat with this agent.
+5. Close private browser tabs. Ask **“Use the Browser tool to open https://example.org in a new tab and tell me the first heading. Don't follow links or submit anything.”**
+6. Review any approval. Expand the resulting tool step in chat and check the tab in **Web Browser**. An answer without a browser step may be a guess.
 
-Each call shows in the chat as a [tool card](../01-getting-started/02-key-concepts.md#tool-call). Depending on the agent's [permission mode](../01-getting-started/02-key-concepts.md#permission-mode), it may ask your [approval](../01-getting-started/02-key-concepts.md#approval) first.
+Now try [the Browser walkthrough](/docs/guides/test-your-site-in-the-browser/) or choose another [built-in tool](/docs/tools-and-extensions/built-in-mcp-servers/).
 
-## Two kinds of MCP servers
+## Which part do I need?
 
-| Kind | What it is | Example |
-| :--- | :--- | :--- |
-| **Local (command)** | A program the agent starts on the same machine, and talks to through its input and output (called *stdio*). You give the command to run. | `npx -y @modelcontextprotocol/server-filesystem ~/notes` |
-| **Remote (HTTP)** | A server at an address. You give the URL, and often a header with a key. Some older servers use *SSE*, a form of HTTP. | `https://stitch.googleapis.com/mcp` with an API key |
+| Goal | Choose |
+| --- | --- |
+| Connect a model using an API key | [Agent provider settings](/docs/agents/bring-your-own-models/) |
+| Give an agent an action, such as opening a browser tab | An MCP server or a tool the agent already has |
+| Teach the agent when and how to perform a task | A [skill](/docs/tools-and-extensions/skills/) |
+| Reuse a prompt by typing a short name | A [custom command](/docs/guides/make-a-slash-command/) |
+| Install a bundle of browser features, tools or instructions | An [app plugin](/docs/tools-and-extensions/custom-plugins/) |
+| Include instructions in regular chats | [Global context](/docs/tools-and-extensions/global-context/) |
 
-## How AntiGem does it
+Enabling one of these features doesn't automatically turn on the others. A shortcut can request a tool that the current agent cannot use yet.
 
-### The app is an MCP server too
+## Where the tool runs
 
-AntiGem itself offers MCP servers for its own parts: the **Browser**, the **Terminal**, your **Notes & To-dos**, **Android** (the phone's screen), **Theme**, **Jarvis**, and the developer tools for plugins and mini apps. They run inside the app, on the phone, at a local address that only apps on the phone can reach. A secret header (your device's ID) is added for you, so other apps can't use them.
+- **Built-in tools** such as Browser and Notes interact with this Android installation. A remote agent needs its permission and connection back to the phone.
+- A **local command** runs where the agent runs. If the agent is on a server, that machine must have the program, dependencies and files the command needs.
+- A **remote service** receives requests at the supplied URL. Check its operator, data handling and account requirements before sending content.
+- An agent can have **native tools** as well. Its own command runner and the MCP preset that controls visible Terminal tabs are separate.
 
-You don't need to know the addresses: each one is a **preset**. One tap adds it to an agent. See [Built-in MCP servers](./02-built-in-mcp-servers.md).
+Antigravity, Claude Code, OpenCode and Codex keep separate tool lists. Adding a server to one won't give it to another. The On-device agent has no MCP tool calls. For a second agent, see [Connect the same tool to several agents](/docs/guides/same-mcp-for-every-agent/).
 
-### Every agent has its own MCP list
+## Read connection status
 
-Each agent keeps its own list of servers, in its own settings file, so a server you add to Claude Code isn't automatically in Codex. Each agent's **MCP** page in **Settings** has the same presets, so adding the same server everywhere takes a few taps:
+| Status or symptom | What it means and what to do |
+| --- | --- |
+| Added | The configuration exists. Open its server row to check whether it connects. |
+| Connecting, Starting or Testing | Wait for startup. A local command may be starting for the first time. |
+| Connects with the next chat | Start a fresh chat on the same agent and host. Return to the server list to check the result. |
+| Ready or Connected | Check the number of tools and, when available, expand the list to verify the specific action. |
+| Needs sign-in | Complete that service's own authorization. An agent login alone may not give access. |
+| Disabled or Stopped | Check the switch, host and prerequisite feature. Enable only what you need. |
+| Failed | Read the error beside the server or in **Details**. Check the host, command, URL and required permissions before trying again. |
+| Device ID changed | Tap **Edit**, review the phone and **Save**. This refreshes the saved identity for that entry. Repeat for affected entries in other agents. |
 
-| Agent | Where | Saved in |
-| :--- | :--- | :--- |
-| Antigravity | **Settings → Antigravity → MCP Servers** | Its global config, `~/.gemini/config/mcp_config.json` |
-| Claude Code | **Settings → Claude Code → MCP servers** | For all projects, or for one project (you choose) |
-| OpenCode | **Settings → OpenCode → MCP servers** | OpenCode's config; works in every OpenCode chat |
-| Codex | **Settings → Codex → MCP servers** | Codex's own config; works in every Codex chat |
+If the model can answer text but ignores a tool, check that the model supports tool calls, the current chat can use that server's scope and [permission rules](/docs/agents/permissions/) allow the request. Open a fresh chat after changes. If **all** servers and agents are offline, open **Settings → About & help → Troubleshoot** before changing individual entries.
 
-See [Add your own MCP server](./03-add-your-own-mcp-server.md) and [Give every agent the same MCP server](../07-guides/05-same-mcp-for-every-agent.md).
+## Refresh one agent's tools
 
-### When servers connect
+- **Antigravity** uses its running hub. Under **MCP Servers**, use the refresh action on one server or **Test & Refresh** for the list.
+- **Claude Code** starts configured servers to discover their tools. Check the current project, the entry's scope and its error or tool list. Reopen an affected chat after changing the configuration.
+- **OpenCode** can also show entries from its own configuration. Use refresh, then start a new chat. If a row has no edit action, check the original source of that entry.
+- **Codex** can save a configuration even when the connection test fails. Open **Details** and use **Retry** for the server. Use **Retry MCP reload** when applying the saved configuration failed.
 
-Agents connect to their MCP servers **when a chat starts**. After you add or change a server, start a new chat to use it.
+## Stop or remove a server
 
-## Fewer tools work better
+End the current task first. In the same agent's MCP settings, turn off the server where a switch is available. This keeps the saved details for later. The bin removes an editable configuration after confirmation. Check a new conversation after the change. A separate entry from a plugin, another project or another agent can remain active.
 
-Every tool's name and description is sent to the model with each message, so it knows what it can use. That takes room in the [context window](../01-getting-started/02-key-concepts.md#context-window) and can confuse the model when there are hundreds of tools.
-
-- Add only the servers you use. You can turn them off without removing them.
-- Big servers often let you pick a smaller set. For example **REA** can show only some tool groups, or run **on demand**: the agent gets a few small tools and looks up the rest only when it needs them. See [Reverse engineering](../05-power-features/06-reverse-engineering.md).
-
-## Is it safe?
-
-An MCP server can do whatever its tools do, so treat adding one like installing an app:
-
-- AntiGem's built-in servers only work on your phone, and only for apps that know your device's ID header.
-- Add servers from sources you trust. A local server runs as a program with the same access as the agent.
-- Keep approvals on for tools that change things (tapping on your phone, deleting notes), at least until you trust how the agent uses them.
-
-:::cards
-- [Built-in MCP servers](./02-built-in-mcp-servers.md) — Every preset and what the agent can do with it.
-- [Add your own MCP server](./03-add-your-own-mcp-server.md) — Command and HTTP servers, for each agent.
-- [Custom AntiGem plugins](./04-custom-plugins.md) — Add-ons that bring their own tools.
-:::
+Before enabling a new server, consider what the tool can read, change or transmit. Server startup itself can run code. Keep the tool list small, use a practice project and approve one action at a time. If an outside service no longer needs access, revoke its credential with that service too.

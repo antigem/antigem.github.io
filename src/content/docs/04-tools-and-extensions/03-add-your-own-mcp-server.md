@@ -1,140 +1,98 @@
 ---
-title: Add your own MCP server
-description: Connect any MCP server, local (a command) or remote (an address), to Antigravity, Claude Code, OpenCode or Codex.
-updated: 2.0.4-beta.2
+title: Connect your own MCP server
+sidebar: Add an MCP server
+description: Enter a local command or remote endpoint, choose a project scope, set headers and environment values and troubleshoot startup.
+updated: 3.0.0-beta.11
 ---
 
-Thousands of MCP servers exist: for GitHub, databases, search, design tools, your own scripts. This page shows how to add one that isn't a preset. Not sure what MCP is? Read [MCP: how agents use tools](./01-mcp-explained.md).
+Use **Custom server** when a trusted tool author gives you a command or an MCP endpoint. To connect AntiGem's own browser, notes or terminal, use the matching [built-in preset](/docs/tools-and-extensions/built-in-mcp-servers/) instead.
 
-## What you need from the server's instructions
+## Gather the right details
 
-Every MCP server's README tells you one of these:
+| The author provides | What you need |
+| --- | --- |
+| A program to launch | The executable, arguments, required environment and any working folder on the agent host |
+| An HTTP or SSE service | The full MCP URL, transport, required headers and account access |
+| A JSON configuration example | The entry for one server, its name and the values that must be replaced |
 
-- **A command** to start it (a *local* or *stdio* server), like `npx -y @modelcontextprotocol/server-filesystem ~/notes`, maybe with environment variables such as `API_KEY=…`.
-- **An address** (a *remote* or *HTTP* server), like `https://example.com/mcp`, maybe with a header such as `Authorization: Bearer …`.
+**Stdio** means the agent starts a program and exchanges messages through that program's input and output. **HTTP** and **SSE** connect to an already running service over a URL. Select a transport the server actually supports. A model API URL, a documentation page or the service's home page generally won't accept MCP requests.
 
-Many READMEs show a JSON block for desktop apps, like this. The parts map to the fields below:
+Before starting, check **Settings → Connections**. The server program runs, or the network request starts, on the agent's machine. A command installed only on the phone won't be available to an agent on your PC. Keep code, file access and credentials limited to the task.
 
-```jsonc title="A typical README example"
-{
-  "mcpServers": {
-    "filesystem": {                                   // → Name
-      "command": "npx",                               // → Command
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/notes"],  // → arguments
-      "env": { "DEBUG": "true" }                      // → Environment
-    }
-  }
-}
-```
+## Turn an author's instructions into fields
 
-> [!TIP]
-> A local server runs in AntiGem's Linux environment, so its command must work there. Servers started with `npx` need Node.js, and ones started with `uvx` need `uv`. Install what's missing in the terminal first (`pkg install nodejs`, `pkg install uv`), and try the command by hand to see that it starts.
+Suppose you already have a trusted program called `notes-index` installed on the agent host. Its instructions tell you to start it with `notes-index --folder /work/demo-notes`. These are sample values. Substitute your actual executable, arguments and an existing folder you are willing to share.
+
+| Field | Example |
+| --- | --- |
+| Name | `demo-notes` |
+| Command and arguments together | `notes-index --folder /work/demo-notes` |
+| Command when the form splits it out | `notes-index` |
+| Arguments when entered separately | `--folder /work/demo-notes` |
+| Environment, if the tool needs a mode | `DEMO_MODE=preview` |
+
+A custom name such as `demo-notes` helps distinguish this server in tool lists. Use a short name beginning with a letter or digit. Codex and OpenCode allow up to 64 letters, digits, hyphens and underscores, with a letter or digit first.
+
+For a URL, use the server's complete address, such as `https://example.com/mcp` with the actual host and path substituted. Enter only required headers, one per line in `Name: value` form. Check the destination first. A locally saved header can be stored in plain text.
+
+## Codex
+
+1. Open **Settings → Agents → Codex → MCP servers → Quick presets → Custom server**.
+2. Enter a unique **Name**. Choose **Local (command)** for a program or **Remote (HTTP)** for a URL.
+3. For local, enter the launch command and its arguments together under **Command**. Enter any **Environment** values one per line as `KEY=value`. For remote, enter the full **URL** and any **Headers**.
+4. Leave **Startup timeout (seconds)** blank unless startup is slow. Enter a positive whole number, such as 60, to allow a longer start. This controls startup only.
+5. Tap **Save**. Check the resulting row for **Connected** and a tool count. Open **Details** if the check fails. **Retry** repeats the check. **Retry MCP reload** applies saved changes that Codex could not load.
+6. Start a fresh chat. Codex saves servers on the selected host, where its command-line client can also use them.
+
+## OpenCode
+
+1. Open **Settings → Agents → OpenCode → MCP servers → Quick presets → Custom server**.
+2. Give it a **Name** and select **Local (command)** or **Remote (HTTP)**.
+3. Enter **Command** with arguments and optional **Environment** lines, or enter **URL** and **Headers**. Tap **Save**.
+4. Wait for the status or start a new OpenCode chat if prompted. Refresh the list. Check that your model has tool support enabled.
+5. Entries saved through AntiGem offer **Edit** and removal. If an entry says it came from the OpenCode configuration, review that original configuration on the host when editing is unavailable here.
 
 ## Claude Code
 
-**Where:** ☰ → **Settings** → **Claude Code** → **MCP servers**
+1. Open the intended project first if the server is for just one workspace. Go to **Settings → Agents → Claude Code → MCP servers → Quick presets → Custom server**.
+2. Enter **Name** and choose **Transport**. Use **stdio** for a local program, **http** for an HTTP endpoint or **sse** when the author specifies SSE.
+3. Choose **Available in**. **All projects** follows your user setup. **This project (me)** limits the entry to your local project configuration. **This project (.mcp.json)** writes a project file that could be shared with other people. Keep private headers, keys and machine-specific paths out of shared files.
+4. For stdio, enter **Command and arguments** together and any **Environment** lines. Use a path without spaces because this editor separates arguments at whitespace. For a remote transport enter **URL** and **Headers**.
+5. Tap **Add**. Claude starts the server and checks its tools. Expand the result to inspect the list or the error. Start a fresh chat under the same project.
 
-:::steps
-### Tap Custom server
-
-Under **Quick presets**, tap **Custom server** (**Any stdio, HTTP or SSE server**).
-
-### Fill it in
-
-- **Name**: a short name without spaces, like `github`.
-- **Transport**: **stdio** for a command, **HTTP** or **SSE** for an address.
-- For stdio: **Command and arguments**, and **Environment (KEY=value per line)** if needed.
-- For HTTP/SSE: **URL**, and **Headers (Name: value per line)** if needed.
-- **Scope**: who gets the server:
-  - **All projects**: every Claude chat.
-  - **This project (me)**: only chats in the open project, only for you.
-  - **This project (.mcp.json)**: saved in the project's `.mcp.json` file, so anyone who opens the project (and commits the file) gets it.
-
-### Save and check
-
-Save. Claude Code starts each server to list its tools, which can take a few seconds (**Checking MCP servers…**). The server shows in **Configured servers** with its state.
-:::
-
-Open a project first to see its project servers too (**Includes servers of the open project**).
-
-## OpenCode and Codex
-
-**Where:** ☰ → **Settings** → **OpenCode** → **MCP servers**, or **Settings** → **Codex** → **MCP servers**
-
-:::steps
-### Tap Custom server
-
-Under **Quick presets**, tap **Custom server** (**Any remote (HTTP) or local (command) server**). The **Add an MCP server** dialog opens.
-
-### Choose the kind
-
-- **Remote (HTTP)**: **Name**, the address, and **Headers (one per line, Name: value)**.
-- **Local (command)**: **Name**, **Command**, and **Environment (one per line, KEY=value)**. It runs where the agent runs (on the phone, or on your server in server mode).
-
-### Save
-
-Servers added here work in every chat of that agent and survive restarts. They connect when a chat starts.
-:::
-
-The list (**Servers (N)**) shows each server's state:
-
-| State | Meaning |
-| :--- | :--- |
-| **Connected · N tools** | Working; the agent has N tools from it. |
-| **Connecting…** | Starting. |
-| **Connects with the next chat** | Saved; start a new chat to use it. |
-| **Needs sign-in** | The server wants you to sign in (some remote servers use a browser sign-in). |
-| **Failed** | It didn't start or didn't answer. Check the command or address. |
-| **Disabled** | Turned off. |
-
-Tap a server to **Edit** or **Remove** it.
+If a saved entry has no general editor, keep a private copy of its intended setup before changing it at its original source or removing and re-adding it. The **Edit** action on a device identity warning can be limited to refreshing that identity.
 
 ## Antigravity
 
-**Where:** ☰ → **Settings** → **Antigravity** → **MCP Servers**
+1. Go to **Settings → Agents → Antigravity → MCP Servers → Quick Presets & Templates → Custom server**. The **Cascade MCP Catalog → Add Server** shortcut also opens the editor.
+2. Supply **Server Name**. For **Stdio**, enter the executable under **Command** and put the remaining arguments in **Arguments**. Use **Working Directory** if the tool must start in a particular folder. Enter environment values one per line.
+3. For a URL-based configuration, choose **SSE** and enter **SSE endpoint URL** and the required **HTTP Headers**. Check compatibility with the server's instructions.
+4. To enter the server as JSON, choose **Raw**. Provide a single server object. Put the name in the separate name field. The object must have a `command` or `serverUrl`.
+5. Tap **Save**, then **Test & Refresh**. Expand **Details** to see the tools the hub discovered and any error.
 
-Antigravity's servers are saved in its global config (`~/.gemini/config/mcp_config.json`), so they work in every Antigravity chat.
+The sample command above would look like this in **Raw**.
 
-:::steps
-### Tap Add Server
-
-The **Add MCP Server** dialog opens.
-
-### Fill it in
-
-- **Server Name**: like `stitch`, `filesystem` or `github`.
-- **Stdio** (a command): **Command** (like `npx`, `python3`, `node`, `uvx`), **Arguments (space separated)**, an optional **Working Directory**, and **Environment Variables (KEY=VALUE per line)**.
-- **SSE** (an address): **SSE Endpoint URL** and **HTTP Headers (Header: Value per line)**.
-- Or paste the server's JSON into **Server Configuration JSON** (**Format** tidies it up).
-
-### Save and test
-
-Save, then **Test & Refresh**. Each server shows **Ready**, **RUNNING**, **Disabled** or **Error**.
-:::
-
-Antigravity also has a ready-made catalog: **Browse MCP Catalog / Marketplace (1-Click)**. See [Built-in MCP servers](./02-built-in-mcp-servers.md#antigravitys-mcp-catalog).
-
-## Example: a filesystem server for your notes folder
-
-This gives an agent tools to read and search one folder, with Node.js:
-
-```bash title="Terminal: check it starts (Ctrl+C to stop)"
-pkg install nodejs
-npx -y @modelcontextprotocol/server-filesystem ~/notes
+```json
+{
+  "command": "notes-index",
+  "args": ["--folder", "/work/demo-notes"],
+  "env": { "DEMO_MODE": "preview" }
+}
 ```
 
-Then add it as a local server: **Name** `notes-files`, **Command** `npx`, arguments `-y @modelcontextprotocol/server-filesystem /data/data/ai.antigem/files/home/notes` (use the full path; `~` may not be expanded). Start a new chat and ask: "List the files in my notes folder."
+For a service, use its actual `serverUrl` and a `headers` object if required. Avoid pasting entire multi-server configurations or account files.
 
-## Troubleshooting
+## Confirm the connection safely
 
-:::details The server shows "Failed" or "Error"
-Run the same command in the terminal and read the error. Common causes: the program isn't installed (`npx: command not found` → `pkg install nodejs`), a wrong path, a missing environment variable (API key), or no internet for the first `npx` download. For remote servers: a wrong address or a missing/expired key in the headers.
-:::
+Start a new chat with the same agent. Ask **“List the tools exposed by demo-notes. Don't read any documents or change files.”** Replace the sample name. Compare the reply with the tools reported by the server page. Then try a narrowly scoped read on a disposable file and inspect the actual tool step.
 
-:::details It's connected but the agent doesn't use the tools
-Start a new chat (tools load when a chat starts). Then ask for the tool by what it does ("use the GitHub tools to list my issues"). Too many servers at once can make the model miss tools: turn off the ones you don't need.
-:::
+If the tool fails, check the smallest relevant issue first.
 
-:::details A server works on my computer but not on the phone
-Some servers need programs that don't exist in AntiGem's Linux environment (they're built only for normal Linux). Try the remote (HTTP) version of the server if it has one, run it on a server, or use the [Ubuntu chroot](../05-power-features/04-ubuntu-chroot.md) on a rooted phone.
-:::
+- **Save disabled.** Supply the name and command or URL. Include the URL scheme and verify any timeout is valid.
+- **Program not found.** Check that the executable and dependencies are installed on the agent host. An interactive shell alias may be unavailable to a process started by the agent.
+- **Wrong folder.** Use the absolute path on that host and check working directory and scope.
+- **Unauthorized.** Verify the operator's header name, key and account access. For built-in phone tools with a device ID warning, edit and save the existing entry to refresh its identity.
+- **Starts but lists no tools.** Verify transport and server capabilities. A service can provide resources without exposing the action you wanted.
+- **Uses an old value.** Update any [saved variable copies](/docs/tools-and-extensions/environment-variables/) in the MCP form. Reload the server and start a fresh chat.
+
+Finish active work before disabling a connection. Turn off its switch or remove the saved entry. Revoke credentials separately if the outside service should no longer be accessible.

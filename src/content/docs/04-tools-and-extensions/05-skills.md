@@ -1,95 +1,62 @@
 ---
-title: Skills
-description: Instructions an agent loads only when it needs them. What skills are, where they come from, and how to add, update and remove them for each agent.
-updated: 2.0.4-beta.2
+title: Add and use an agent skill
+sidebar: Skills
+description: Import a skill from GitHub, read its instructions, use it in a new chat and update or remove it without overwriting local work.
+updated: 3.0.0-beta.11
 ---
 
-A **skill** is a short guide that teaches an agent how to do one kind of task: "how to write release notes for this team", "how to use this API", "how to make a PDF report". The agent sees only each skill's name and one-line description, and reads the full guide when a task needs it. So you can have many skills without filling up the chat.
+A **skill** teaches a coding agent how to do a particular task. It can describe a review checklist, formatting conventions or the order in which to use tools. A skill can refer to additional files and scripts. Review what it asks the agent to do before trusting it with a project.
 
-## What a skill looks like
-
-A skill is a folder with a `SKILL.md` file in it (and sometimes extra files the guide refers to):
-
-```markdown title="my-skills/release-notes/SKILL.md"
----
-name: release-notes
-description: Write release notes from the git log in our house style.
----
-
-1. Read the commits since the last tag with `git log`.
-2. Group them into Added, Changed and Fixed.
-3. Write short, plain sentences. No commit hashes.
-```
-
-Skills are shared on GitHub in repositories with one or more of these folders.
-
-## Where skills come from
-
-- **The agent itself:** some agents come with built-in skills.
-- **GitHub:** add any repository of skills (below).
-- **Plugins:** Claude Code, Codex and Antigravity plugins can bring skills, and so can [custom AntiGem plugins](./04-custom-plugins.md) (pick one in the chat by typing `/plu:`).
-- **A project:** Antigravity also reads skills inside the open project, in `.agents/skills/`.
+A skill supplies instructions. To give the agent an action it cannot already perform, connect an appropriate [MCP server](/docs/tools-and-extensions/mcp-explained/). For a short text expansion, try a [custom command](/docs/guides/make-a-slash-command/).
 
 ## Add skills from GitHub
 
-**Where:** ☰ → **Settings** → **Claude Code**, **OpenCode** or **Codex** → **Skills**
+1. Open **Settings → Agents → your coding agent → Skills**. Check that the intended agent and machine are selected. If the page is missing, [enable the agent](/docs/agents/overview/) and connect to its host.
+2. Find **Add skills from GitHub**. In Antigravity, tap it to open the import panel.
+3. Enter a trusted GitHub repository as `owner/repo` or paste a link to the specific folder. Tap **Find**. The app looks for folders containing `SKILL.md`.
+4. Read the names, source paths and any replacement notices. Choose only the skills you want. **Select all** and **Select none** change the selection in bulk.
+5. Tap **Add 1 skill** or the button with the selected count. If **Replace skills** appears, stop and check the conflicting folder. Replacement overwrites that folder and local edits. Make a copy first if needed.
+6. Look under **Your skills**. Choose **Details** to inspect the instructions where offered. Verify that the skill is enabled.
+7. Start a fresh chat with the same agent. Type `/` and search for the skill by name where supported. You can also ask the agent to use the named skill and explain its checklist before making any changes.
 
-:::steps
-### Tap Add skills from GitHub
+If the imported skill is for release notes, a useful first request is **“Use the release-notes skill to turn these three changes into a draft. Read only the text I paste here and don't publish anything.”** Compare the result with the documented format.
 
-### Enter the repository
+## Which skills are visible?
 
-A GitHub repository (`owner/repo`), or a link to a folder in one. Every folder with a `SKILL.md` in it is a skill.
+**Claude Code, OpenCode and Codex** have **Filter skills → All / On / Off**. A skill marked **Added by hand** has no saved GitHub source for automatic updates. A **Plugin** marker identifies instructions supplied with a plugin.
 
-### Pick the skills
+In **Antigravity → Skills**, use **Skill scope → Global (Default)**, **Project / Workspace** or **All**, then **Refresh**. A workspace skill appears only under its project. Check the active workspace and inspect the skill's Markdown. The **Add skills from GitHub** panel also manages imported skills.
 
-The app lists the skills it found (**Looking for skills in the repository…**). Tick the ones you want (**Select all** / **Select none**) and tap **Add N skills**. A skill you already have says **Already added: adding it again updates it**.
+An AntiGem **app plugin** can carry a different kind of guide under `skills/*.md`. Install and enable the [plugin](/docs/tools-and-extensions/custom-plugins/), connect **Custom Plugin MCP** for its tools and use `/plu:` in chat to pick the plugin and guide. An agent's GitHub importer expects `SKILL.md` folders.
 
-### Start a new chat
+## Turn off, update or remove
 
-The agent reads its skills when a chat starts: start a new chat after adding, updating or removing one.
-:::
+- **Keep but disable.** Clear the skill's checkbox or switch where available. Open a new chat. Turn it back on later under **Off** or **All**.
+- **Update.** For a skill added from GitHub, use **Update from GitHub** or import the same source again. Review source changes and back up local edits first.
+- **Remove.** Use the bin and read the path in the confirmation. The folder is deleted. A manually added skill may have no downloadable copy. For bundled or plugin-managed skills, manage the supplying plugin instead.
+- **Check a change.** Start a new chat. An existing session can continue with instructions loaded earlier.
 
-Your skills are listed under **Your skills**, with where each came from (a repository, or **Added by hand**). For each one:
+## What a skill contains
 
-### Update from GitHub
+A simple repository might contain `skills/release-notes/SKILL.md`. Its short name and description help the agent decide when the instructions apply.
 
-Downloads the newest version from the repository it came from.
+```markdown
+---
+name: release-notes
+description: Draft release notes from a supplied list of changes.
+---
 
-### Remove
+Group changes under Added, Fixed and Changed.
+Use one sentence per change.
+Ask for missing version information. Leave publishing to the user.
+```
 
-Deletes the skill's folder.
-
-> [!NOTE]
-> If the repository is a **plugin** or a **plugin marketplace** rather than plain skills, the app says so and points you to the agent's **Plugins** page instead.
-
-## Antigravity
-
-**Where:** ☰ → **Settings** → **Antigravity** → **Skills & Plugins**
-
-Antigravity's page lists **Antigravity skills** by where they come from:
-
-- **Global (Default)**: skills for every chat.
-- **Workspace**: skills inside the open project (`.agents/skills/`).
-- **Built-in**: skills that come with Antigravity.
-
-It also has **Install a plugin from GitHub**: an Antigravity or Claude Code plugin (or a Claude Code marketplace, which installs all its plugins), given as `owner/repo` or a `github.com` link. Antigravity's own installer adds it, the same as `agy plugin install`. Installed bundles and the skills inside them are listed under **Installed Bundles & Extensions**, stored in `~/.gemini/config/plugins/`. See [Antigravity](../02-agents/02-antigravity.md).
-
-## Skills vs. other ways to instruct an agent
-
-| | Use it for |
-| :--- | :--- |
-| **Skill** | A how-to for one kind of task, read only when needed. |
-| [Global context](./07-global-context.md) | Instructions every chat should always follow. |
-| [Slash command](./06-slash-commands.md) | A prompt you send often, by typing `/name`. |
-| Project instructions (`CLAUDE.md`, `AGENTS.md`) | Facts about one project. See your agent's page. |
+Keep credentials and personal data out of shared skills. If a skill includes commands or links, inspect the destination and permissions before allowing them.
 
 ## Troubleshooting
 
-:::details "No skills found"
-The repository (or folder) has no folder with a `SKILL.md` file. Check the link, or link straight to the folder that holds the skills.
-:::
-
-:::details The agent ignores my skill
-Start a new chat (skills load at the start). Make the skill's `description` say clearly when to use it, since that's all the agent sees until it opens the skill. You can also ask for it by name: "use the release-notes skill".
-:::
+- **No skills found.** Check the branch and folder and look for the exact filename `SKILL.md`. A repository may instead be a plugin marketplace. Claude Code and Codex accept those under **Plugins → Marketplaces**. Antigravity offers **Plugins → Install a plugin from GitHub**.
+- **A different skill has this name.** Compare source folders. Cancel the replacement if you intended to keep both.
+- **Set up with AI appears.** Review the suggested target under **Install it for** and **What to install**. **Copy prompt** prepares instructions to paste into an agent chat. Read them before sending. The button itself does not install anything.
+- **The agent knows the steps but cannot act.** Check required tools, Android permissions, agent mode and project scope. The skill cannot grant them.
+- **An old server cannot list skills.** Check the bridge version on the affected host. Restart after updating, reconnect and reopen the correct agent's **Skills** page.

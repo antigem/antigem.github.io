@@ -1,144 +1,88 @@
 ---
-title: Built-in MCP servers
-description: Every MCP preset in AntiGem, what the agent can do with it, what it needs first, and example prompts.
-updated: 2.0.4-beta.2
+title: Choose a built-in MCP preset
+sidebar: Built-in MCP servers
+description: Match each preset to a task, check what it can access and try a small prompt before giving it more work.
+updated: 3.0.0-beta.11
 ---
 
-AntiGem comes with MCP servers for its own parts, plus a few outside ones, as one-tap **presets**. Add a preset and the agent gets its tools in the next chat. New to MCP? Read [MCP: how agents use tools](./01-mcp-explained.md) first.
+A preset prepares the connection to a tool for one agent. Open **Settings → Agents → your agent → MCP servers → Quick presets**. For Antigravity, open **MCP Servers → Quick Presets & Templates**. You can also reach the enabled agents through **Settings → Extensions → Agent tools**.
 
-**Where:** ☰ → **Settings** → your agent → **MCP servers** (for Antigravity: **Settings → Antigravity → MCP Servers**), under **Quick presets**.
+Choose a preset, review the target and tap **Save** or **Add**. Start a fresh chat with a tool-capable model. Ask for one specific action and expand its tool card to inspect the result. If a preset is marked **Added**, find its existing row instead of creating another copy.
 
-## Adding a preset
+## Browser
 
-:::steps
-### Open the agent's MCP page
+Lets the agent work inside AntiGem's browser. It can inspect page text, follow links, interact with controls, fill forms, take screenshots and inspect page errors. It can reach tabs where you are signed in.
 
-**Settings → Claude Code → MCP servers**, **Settings → OpenCode → MCP servers**, **Settings → Codex → MCP servers** or **Settings → Antigravity → MCP Servers**.
+- Close unrelated private tabs and open a public example or your own test site.
+- Try **“Use Browser to open https://example.org and read the first heading. Stop there.”**
+- Look for the new tab. **Unlock** gives you control of a locked tab. Stop the agent's turn separately. See [Browser MCP walkthrough](/docs/guides/test-your-site-in-the-browser/).
 
-### Tap the preset
+## Terminal
 
-Tap its tile under **Quick presets**. AntiGem fills in the name, the address and the secret header for you. Check and save. The tile then says **Added**.
+Gives the agent access to visible Terminal sessions and their output. The agent can type commands, manage tabs or stop a process. Check the [terminal destination](/docs/using-the-app/terminal/) and avoid leaving sensitive output open.
 
-### Start a new chat
+Try **“Open a new terminal tab, print only the working directory and leave the tab open.”** Compare the path with the intended machine and project. If the assistant ran a command but no tab appeared, check whether it used the Terminal MCP tool or its ordinary shell.
 
-Agents connect to their MCP servers when a chat starts. In a new chat, ask the agent to use the tools ("open example.com in the browser").
-:::
+## Android
 
-Each agent has its own list, so add the preset to every agent you use. The presets are the same on every agent's page.
+Lets an agent interact with the phone's screen through Android Automation. This can include reading visible text, tapping and typing. Additional device access can extend what it can do.
 
-## The presets
+Open **Settings → Device tools → Android Automation**. Review the service permissions and enable **AntiGem Android Automation** in Android Accessibility only if you want this access. Return and check **Running**. Use a harmless screen and ask **“Which screen is visible? Don't touch anything.”** Stop if private information appears. Disable the server and turn off the accessibility service when finished. See [Android Automation](/docs/power-features/android-automation/).
 
-### Browser
+## Notes & To-dos
 
-**Control the in-app browser.** The agent opens, switches and closes tabs, reads pages, clicks and types like a person, fills forms, runs JavaScript, inspects the page's structure, reads console and network logs, handles dialogs, uploads files and takes screenshots.
+Reads and edits the ordinary notes and lists on this device. Use sample data. Ask **“Create a to-do list named Demo errands with the items Pens and Paper. Leave other notes alone.”** Open **Notes → To-dos** and check the list. Ask for changes by list name. A name shared by multiple lists can lead to ambiguity.
 
-- **Needs:** nothing. It drives AntiGem's [built-in browser](../03-using-the-app/08-browser.md). While the agent controls a tab, the browser shows a banner.
-- **Try:** "Open my dev server at localhost:5173, sign up with a test account and tell me what breaks." · "Read the docs page at … and sum it up."
+Private Space has separate protection. Never ask an agent to copy passwords, private keys or recovery codes into a note.
 
-### Terminal
+## Jarvis
 
-**Run commands in the terminal.** The agent creates terminal sessions, sends commands, reads their output, lists and closes sessions, and stops processes. Unlike the agent's own command tool, these are real terminal tabs you can watch and type into.
+Gives the selected Jarvis agent actions for conversations, tasks, speech and supported app controls. Open **Settings → Jarvis → Agent & model** and **Setup for this agent** to connect the right agent. Use **Check setup again** after making changes. Ask **“Show the board.”** Review the active tasks and any outstanding permissions. See [Jarvis](/docs/power-features/jarvis/).
 
-- **Needs:** the Linux environment.
-- **Try:** "Start the dev server in a new terminal tab and keep it running." · "Run the tests in a terminal and watch for failures."
+## Theme
 
-### Android
+Lets an agent create, inspect and switch AntiGem themes. Ask **“List my available themes and describe the active one. Don't change anything.”** To experiment, request a separate copy and keep the original. Check **Settings → Appearance → Theme & colors**. See [Make a theme](/docs/guides/make-a-theme/).
 
-**Tap, type & read this phone.** The agent reads what's on the screen, taps, swipes, scrolls, types, presses keys, takes screenshots, opens and lists apps, opens links and intents, and waits for things to appear. With shell access it can also install, uninstall and force-stop apps and run `adb shell` commands.
+## Language
 
-- **Needs:** **Settings → Android Automation**: turn on the **AntiGem Android Automation** accessibility service. For the extra shell powers, set up [ADB Connect](../05-power-features/07-device-access.md) (ADB, Shizuku or root). Until the accessibility service is allowed, the server refuses to connect and tells the agent what's missing.
-- **Try:** "Open Settings and turn on dark mode." · "Install the APK I just built and open it."
+Helps create and edit translations of the app's interface. Open **Settings → Languages → Create or import** and work on a copy of a translation. Try **“Check this translation for missing placeholders. Report the first three without changing the text.”** Use **AI replies** for the language the assistant writes in. See [Language settings](/docs/settings/language/).
 
-> [!CAUTION]
-> This gives the agent full control of your phone: it can read everything on screen, including messages and passwords. Keep approvals on, and turn the service off when you don't need it. See [Android automation](../05-power-features/08-android-automation.md).
+## Pets
 
-### Notes & To-dos
+Lets an agent create and work with AntiGem pet packs. For example, ask **“Suggest a small pixel-art pet and describe its idle and working animations before creating it.”** Review any resulting pet under **Settings → Appearance → Pets → My pets**. Use **Try action** in its customization page to see the animation. See [Pets](/docs/power-features/pets/).
 
-**Read & edit your notes.** The agent lists, reads, creates, edits and deletes your notes, and adds, checks off and removes to-do items. They're the same notes as the app's [Notes](../03-using-the-app/09-files-and-notes.md) screen.
+## Mini App Developer
 
-- **Needs:** nothing.
-- **Try:** "Make a to-do list of what's left in this project." · "Add 'renew domain' to my to-dos."
+Helps an agent create and debug an app that runs inside AntiGem. Open **Mini Apps** from the chat drawer and use the `</>` menu to enable **Developer mode** for development apps. Try **“/mini_app Make an offline packing checklist with no external services or account.”** Review the app and its permissions before distribution. Keep signing keys private. See [Make a Mini App](/docs/guides/make-a-mini-app/).
 
-### Theme
+## Plugin Developer
 
-**Create & switch app themes.** The agent lists, applies, creates, edits, duplicates, imports, exports and deletes AntiGem's color themes, and switches between light and dark.
+Gives the agent tools and documentation for authoring AntiGem plugins. Try **“/custom_plugin Design a word counter that handles only text I provide. Explain the permissions before writing files.”** Review the implementation before installation. See [Make a plugin](/docs/guides/make-a-plugin/).
 
-- **Needs:** nothing.
-- **Try:** "Make a dark theme in the colors of my company logo." See [Make your own theme](../07-guides/09-make-a-theme.md).
+## Custom Plugin MCP
 
-### Jarvis
+Connects tools from a plugin you already installed. Open **Settings → Extensions → App plugins** and check that the plugin is enabled. Return to your agent's MCP page, select **Custom Plugin MCP** and choose the specific plugin. Verify its tool names in a new chat. A plugin containing only instructions may have no tools to expose. See [Manage plugins](/docs/tools-and-extensions/custom-plugins/).
 
-**Voice control of this app.** The tools Jarvis, the voice assistant, uses to run the app: speaking, tasks, chats, models, settings, approvals, the IDE and more.
+## Stitch
 
-- **Needs:** Jarvis set up. **Settings → Jarvis → Setup** adds it for the agent Jarvis uses. You rarely add it by hand. See [Jarvis](../05-power-features/01-jarvis.md).
+Connects to Google's Stitch design service. Review the destination and enter your own Stitch API key in the preset's `X-Goog-Api-Key` header. Use the editor rather than sending the key in chat. Check pricing and account limits before requesting design work. Try **“List the Stitch tools available here without starting a design.”**
 
-### Custom Plugin MCP
+## REA
 
-**Pick an installed plugin.** Gives the agent the tools of one of your [custom AntiGem plugins](./04-custom-plugins.md). Tapping the tile asks which plugin.
+For authorized inspection of software you own or have permission to review, use **Settings → Device tools → REA · Reverse Engineering** first. Complete the setup and health check on the machine that will run the launcher. Choose **REA** in the agent's presets, review **On demand** and limit the tool groups to what you need.
 
-- **Needs:** the plugin installed and enabled in **Settings → Custom AntiGem Plugins**.
+Confirm with **“Which REA tools are connected? Don't inspect anything.”** Disable the server after use. See [REA setup](/docs/power-features/reverse-engineering/).
 
-### Plugin Developer
+## Network Interceptor
 
-**Build & test AntiGem plugins.** Tools to create, install, test and debug custom plugins from the chat. It also gives the agent the full plugin SDK, so it doesn't need the AntiGem source code.
+This preset appears when the Network Interceptor feature is active. Review **Settings → Device tools → Network Interceptor** and the phone's capture permissions first. Use only your own test app and synthetic data. Try **“Report whether the network tools are available. Do not start a capture.”** Stop any active capture and disable the agent connection when finished. See [Network Interceptor](/docs/power-features/network-interceptor/).
 
-- **Try:** "Make a plugin with a tool that fetches the weather for a city." See [Make a custom plugin](../07-guides/18-make-a-plugin.md) and [Build custom plugins](../10-developers/02-build-plugins.md).
+## Custom server
 
-### Mini App Developer
+If you have a command or remote URL from a trusted server author, choose **Custom server**. See [Add your own MCP server](/docs/tools-and-extensions/add-your-own-mcp-server/) for per-agent forms, transport, headers and connection tests.
 
-**Build, test & sign mini apps.** The whole loop for [mini apps](../05-power-features/09-mini-apps.md): create, write files, open, read the console, run code in the app, take screenshots, check, sign and install. It also serves the mini app guide that matches your AntiGem version.
+## Antigravity's catalog
 
-- **Needs:** **Developer mode** on in **Mini Apps** (the **</>** button at the top) to run apps that are still being built.
-- **Try:** "Make a mini app for tracking my water intake, with a reminder." See [Make a mini app and share it](../07-guides/17-make-a-mini-app.md).
+Open **Settings → Agents → Antigravity → Cascade MCP Catalog**. Search for a package and review its **README**, command or remote endpoint. Choose **Install** for a trusted package and complete any required fields. Then open **MCP Servers → Test & Refresh** and check the discovered tools.
 
-### Stitch
-
-**Google Stitch UI design · API key.** Google's Stitch design tool as an MCP server on the internet. The agent can design UI screens with it.
-
-- **Needs:** your own Stitch API key: paste it after `X-Goog-Api-Key:` in the header field when you add the preset.
-
-### REA
-
-**Reverse engineering · APK & native.** Lets the agent unpack and decompile APKs and look into Flutter, React Native and native libraries. Tapping the tile opens a dialog where you pick the mode (**on demand** or **direct**) and the tool groups. You can add it more than once with different groups.
-
-- **Needs:** REA set up first in **Settings → REA**. See [Reverse engineering](../05-power-features/06-reverse-engineering.md).
-
-### Language
-
-**Translate the app & add languages.** The agent lists the app's texts, translates them into a language of yours, and lists and downloads languages made by the community. You watch the app change while it works.
-
-- **Needs:** nothing. See [Language](../06-settings/11-language.md).
-
-### Network Interceptor
-
-**See and debug apps' network traffic.** The agent starts and stops a capture, reads requests and answers, and adds rules, scripts and breakpoints.
-
-- **Needs:** the Network Interceptor turned on and its engine downloaded (the preset shows only then). See [Network Interceptor](../05-power-features/18-network-interceptor.md).
-
-### Pets
-
-**Create, change and play pets.** The agent makes picture pets from pixel grids, SVG, pictures, sprite sheets, GIF or APNG, and plays their animations.
-
-- **Needs:** nothing. See [Pets](../05-power-features/19-pets.md).
-
-### Custom server
-
-**Any remote (HTTP) or local (command) server.** For MCP servers that aren't presets. See [Add your own MCP server](./03-add-your-own-mcp-server.md).
-
-## Antigravity's MCP catalog
-
-Antigravity's MCP page also has **Browse MCP Catalog / Marketplace (1-Click)**: a searchable list of ready-made MCP packages (for example Firebase, BigQuery, Firestore) that you add in one tap. **Test & Refresh** checks that every server answers.
-
-## Troubleshooting
-
-:::details I added a preset but the agent doesn't have the tools
-Start a **new** chat: agents connect to MCP servers when a chat starts. Check that the server is listed (and on) on that agent's MCP page. Each agent has its own list.
-:::
-
-:::details The Android tools say the service isn't running
-Turn on the **AntiGem Android Automation** accessibility service in **Settings → Android Automation**. On Android 13+, if the switch is greyed out, open App info, tap **⋮** (top right) → **Allow restricted settings**, then try again. If the service is on but Android hasn't started it, turn it off and on again. See [Android automation](../05-power-features/08-android-automation.md).
-:::
-
-:::details A built-in server says "Unauthorized"
-The built-in servers only answer requests with your device's ID header, which the preset fills in. If you typed the server by hand or edited the header, remove it and add the preset again.
-:::
+If any preset fails, check its feature prerequisites, host and scope. For device identity changes, missing tools or stale sessions, use the [connection status guide](/docs/tools-and-extensions/mcp-explained/).

@@ -1,41 +1,55 @@
 ---
-title: Make a custom plugin
-description: Build an AntiGem plugin with new tools for your agents, with the Plugin Developer MCP, without writing code yourself.
-updated: 2.0.4-beta.2
+title: Make a word-count plugin with an agent
+sidebar: Make a plugin
+description: Create a small tool that works on supplied text, inspect the draft, test the result and connect it to a fresh chat.
+updated: 3.0.0-beta.11
 ---
 
-At the end, you have a custom AntiGem plugin that gives your agents a new tool, for example to automate a website you use.
+Build a plugin called **Word Counter** that counts whitespace-separated words in text you supply. It needs no websites, accounts or file permissions. You can ask an agent to write it, then review its files and results before using it.
 
-**Before you start:** an agent installed and signed in. Know what the tool should do, and on which website if it uses one. See [Custom AntiGem plugins](../04-tools-and-extensions/04-custom-plugins.md) for what plugins are.
+## Connect the developer tools
 
-:::steps
-### Add the Plugin Developer preset
+1. Choose a coding agent and a model that supports tools. In its chat, tap the sliders and open **Settings → MCP servers**.
+2. Choose **Plugin Developer** in the presets. Check the target and tap **Save** or **Add**. Start a new chat under that agent.
+3. Ask **“Use the Plugin Developer MCP to list the bundled SDK guides. Don't install anything.”** Inspect the tool step. If the agent has no such tools, check [MCP setup](/docs/tools-and-extensions/mcp-explained/).
 
-In your agent's MCP servers, tap **Plugin Developer**. See [Built-in MCP servers](../04-tools-and-extensions/02-built-in-mcp-servers.md#plugin-developer). Start a new chat.
+**Plugin Developer** gives access to creating and managing plugins. **Custom Plugin MCP** lets an agent use one finished plugin. You can withdraw the developer connection when you finish creating the tool.
 
-### Ask for the plugin
+## Create and inspect a draft
 
-Use the ready-made `/custom_plugin` command:
+Send the following in the same chat. If you changed or removed the `/custom_plugin` preset, ask directly for the Plugin Developer MCP.
 
-```text title="Prompt"
-/custom_plugin A tool that searches Hacker News for a topic and returns the
-top 10 stories from the last week, with their links and points.
-```
+> /custom_plugin Create a draft named Word Counter with the ID word-counter. Read the bundled SDK first. Add a count_words tool that takes a string named text, trims it and counts whitespace-separated words. Empty or whitespace-only text must return zero. Reject non-string input. Include a short usage skill. No website, file, storage or network access. Show me the manifest and worker for review. Stop before installation.
 
-The agent reads the plugin SDK, creates a draft (manifest, worker, an icon and a skill that explains the tools), installs it, tests the tools, reads the worker's logs and fixes errors until it works.
+Check the result before continuing.
 
-### Connect it to your agents
+- **manifest.json** should identify the plugin, version and the `count_words` tool with a required string field named `text`.
+- **worker.js** should handle that tool and return a count. A word counter has no reason to read files, open web pages or send your text anywhere.
+- **skills/** can contain a short Markdown guide describing the tool. A draft alone does not register it in a chat.
 
-When it's done, the agent tells you the plugin's ID. Open your agent's MCP servers, tap **Custom Plugin MCP**, and pick the plugin. Do it for every agent that should use it. Start a new chat.
+Ask the agent to explain any unfamiliar code. Instructions in a prompt do not enforce a technical restriction on what a plugin can do. Review the code and requested access yourself.
 
-### Use it
+## Install and check a real tool call
 
-Ask the agent to use the tool ("what's new on Hacker News about Rust?"), or type `/plu:` and pick the plugin and its skill.
-:::
+If you trust the reviewed draft, ask the agent to install it on this device and show the resulting ID and tools. Review the approval in AntiGem before confirming. You can also request a ZIP and choose **Settings → Extensions → App plugins → Add ZIP**.
 
-## Change or share it
+Ask the agent to call the installed tool through Plugin Developer with each of the following inputs. Check the actual tool result in the conversation.
 
-- Ask the agent with **Plugin Developer** for changes; it updates the plugin and raises its version.
-- Find the plugin in **Settings → Custom AntiGem Plugins** (and its files in `~/extensions/<folder>`). **Download as ZIP** from its card to share it, or put it in a GitHub plugin repository.
+| Supplied text | Expected count |
+| --- | --- |
+| `red green blue` | 3 |
+| `one   two` | 2 |
+| Empty string | 0 |
+| Only spaces | 0 |
 
-Full reference: [Build custom plugins](../10-developers/02-build-plugins.md).
+A tool list confirms registration. A call with a known answer checks the behavior. If a call fails, ask the agent to inspect the plugin's worker logs, explain the first error and revise the **draft**. Review the changes, raise the version and update the existing installation using the same ID. **Reload** alone does not install draft edits.
+
+## Use the finished plugin
+
+1. In **Settings → Extensions → App plugins**, find Word Counter. Check its switch, ID and version.
+2. Open the intended agent's **MCP servers → Custom Plugin MCP** and select Word Counter. Save or add the connection.
+3. Start a fresh chat. Ask **“Call Word Counter's count_words tool on ‘tea with milk’ and show the result.”** Look for the tool step and the count **3**.
+4. Type `/plu:` to locate the included usage skill. If only one agent should use it, leave other agents disconnected.
+5. Disable **Plugin Developer** when you only need the finished tool.
+
+To keep a package, use **Download as ZIP** on the plugin card. Check `Downloads/AntiGem` and review the ZIP before sharing. For computer development, use **App plugins → Repositories → For plugin authors → Download plugin SDK ZIP** and start with `pc-development.md`. See the [plugin SDK](/docs/plugin-sdk/overview/) for worker and manifest details.

@@ -1,114 +1,92 @@
 ---
-title: Slash commands
-description: Type / in the message box for shortcuts. Each agent's built-in commands, AntiGem's commands, and your own commands that expand into full prompts.
-updated: 2.0.4-beta.2
+title: Use slash commands in chat
+sidebar: Slash commands
+description: Ask the app guide, open an agent control, insert a reusable prompt, use plugin skills or ask a side question while an agent works.
+updated: 3.0.0-beta.11
 ---
 
-Type **/** at the start of the message box and a list of commands opens. Keep typing to filter it, then tap one. Some commands do something right away (`/new`, `/model`); others send a ready-made prompt to the agent, and many accept more text after the name (`/review the login code`).
+Type `/` at the start of a message. AntiGem shows shortcuts, commands and skills for the selected chat. Type more letters to search. Check the label on the row before tapping.
 
-The list depends on the agent of the chat. It has three kinds of commands:
+- **Open** opens an app control such as the model picker or an agent's settings.
+- **Run** can execute a command immediately in an idle chat. Save important details before running a command such as compact.
+- Other entries insert text. Complete the arguments, check the draft and send it. For a command with a task, you can also type the entire line manually.
 
-1. The **agent's own commands** (and its skills).
-2. **AntiGem's commands**: `/plu:` and your custom commands.
-3. **Your own commands**, made in **Settings → Slash Commands**.
+## Ask about AntiGem
 
-## Each agent's commands
+Start a message with `/antigem` in a coding chat and add a question. For example, send **“/antigem Where do I choose which links open in the built-in browser?”** This uses the app's guide for the installed build. The agent can explain menu paths without knowing your current settings. Avoid including secrets in the question.
+
+## Ask without interrupting the main task
+
+1. Open an existing supported chat. Send a regular message first if it is still empty.
+2. Remove attachments. Type `/btw What does that warning mean?` and send. You can also pick **/btw** to open the side panel.
+3. Read the answer and choose **Copy answer** if you want to keep it. **Stop side question** ends this question separately from the running reply.
+4. Hide the panel and send `/btw` alone to reopen it. **Clear side questions** or switching chats clears the temporary panel.
+
+Side questions use model credits. A supported Codex side chat can run tools and change files under the active permissions. Check requests inside the panel. Clearing it does not undo its work. Claude Code can refer to recent side answers. OpenCode and Antigravity begin each question from the main chat. Antigravity cloud chats lack this command.
+
+## Commands supplied by the agent
+
+The list can vary with the installed CLI, model, project and server connection. Use the menu in your current chat to check availability.
 
 ### Antigravity
 
-| Command | What it does |
-| :--- | :--- |
-| `/goal` | Run a long task and keep going, extra thorough, until the goal is reached (good overnight). |
-| `/schedule` | Schedule a one-time timer or a repeating job. |
-| `/browser` | Work with web apps, or search and browse the web. |
-| `/plan` | Make an implementation plan before doing anything. |
-| `/grill-me` | An interview that asks you questions to settle design decisions first. |
-| `/teamwork-preview` | Let a team of agents work together. |
-| `/learn` | Remember your setup and what it learned, for future tasks. |
-| `/boost` | Deep thinking, planning and checking for hard tasks. |
-| `/terminal` | Open a terminal session or run shell commands. |
-| `/ide` | Open the code editor. |
-
-Your Antigravity skills show in the list too. See [Antigravity](../02-agents/02-antigravity.md).
+The running hub supplies its current commands and skills. **/context** opens the amount of conversation the model can hold. If **/compact** is listed, it summarizes older material. On an idle chat, tapping an entry marked **Run** can start immediately. To add a follow-up task, type the complete message before sending.
 
 ### Claude Code
 
-Claude Code reports its own list when a chat starts: its built-in commands (such as `/compact` to summarize a long chat), plus commands and skills from your plugins and your `~/.claude/commands` folder. A grey hint after a command shows what it expects you to type after it. See [Claude Code](../02-agents/03-claude-code.md).
+- `/model` opens the model picker. `/effort` opens model choices. You can type an effort such as `/effort default` to return to the model's own setting.
+- `/usage` and `/context` open usage and context details. `/compact`, when offered, summarizes the chat.
+- `/mcp` opens tool settings. `/config` opens Claude Code settings. `/clear` starts a new chat.
+
+Claude can also supply commands from installed skills and plugins. A hint after the command can tell you which details to enter.
 
 ### OpenCode
 
-OpenCode reports its commands from its server, including your own OpenCode commands. See [OpenCode](../02-agents/04-opencode.md).
+OpenCode receives its command and skill list from its own server. Type `/` after the connection is ready. Choose an item, read its description and add the requested arguments. If you want to switch between planning and making changes, use **sliders → Mode → Plan** or **Build**.
 
 ### Codex
 
-| Command | What it does |
-| :--- | :--- |
-| `/compact` | Summarize the chat so far to free up context. |
-| `/review` | Review the uncommitted changes (or `/review what to check`). |
-| `/plan` | Plan mode: plan before changing anything (or `/plan the task`). |
-| `/fork` | Copy this chat into a new one. |
-| `/model` | Pick the model. |
-| `/status` | Account, usage limits and settings. |
-| `/mcp` | The MCP servers Codex can use. |
+| Command | Result |
+| --- | --- |
+| `/plan` | Turn on Plan mode. Type `/plan` followed by a task to plan that work. |
+| `/review` | Check uncommitted changes or include a focus such as `/review check documentation links`. |
+| `/compact` | Summarize the conversation to make room for more context. |
+| `/fork` | Copy an existing conversation into another chat. Send at least one message first. |
+| `/model` | Open the model picker. |
+| `/status` | Open Codex settings for account and usage information. |
+| `/mcp` | Open Codex's MCP servers. |
 | `/new` | Start a new Codex chat. |
 
-See [Codex](../02-agents/05-codex.md).
+Wait for the current turn to finish before commands that require an idle conversation. Review what was already done before interrupting a task.
 
-## AntiGem's commands
+## Use a plugin or skill
 
-### /plu:
+Type `/plu:` and pick an enabled AntiGem plugin. When a plugin has skills, a second list lets you choose one guide or the whole plugin. Add the task and send. The selector can narrow its list by plugin name, folder or ID.
 
-Use a [custom AntiGem plugin](./04-custom-plugins.md) and its skills. Type `/plu:` and pick a plugin (and one of its skills): the agent is told where the skill is and which MCP server has the plugin's tools.
+For a plugin's own tools, connect **Custom Plugin MCP** on the active agent. If the plugin contains instructions only, the agent uses tools it already has. See [App plugins](/docs/tools-and-extensions/custom-plugins/) and [agent skills](/docs/tools-and-extensions/skills/).
 
-### /egm
+## Reusable commands included with AntiGem
 
-Start an **EGM** design review: plan a design and let fresh reviewers attack it before any code is written. See [EGM: design reviews](./09-egm.md).
+Open **Settings → Extensions → Custom commands** to inspect, edit or remove these defaults. Each expands into instructions. Check the relevant tool connection before requesting an action.
 
-## Your own commands
+| Command | Try it for | Prerequisite |
+| --- | --- | --- |
+| `/playground` | A small interactive page such as a unit converter inside an answer | A coding chat that can produce a web page |
+| `/browser_mcp` | [Check a page in AntiGem](/docs/guides/test-your-site-in-the-browser/) | Browser MCP |
+| `/mini_app` | [Create an installable Mini App](/docs/guides/make-a-mini-app/) | Mini App Developer MCP |
+| `/custom_plugin` | [Build an AntiGem plugin](/docs/guides/make-a-plugin/) | Plugin Developer MCP |
+| `/automation` | Ask which Android screen is visible | [Android Automation](/docs/power-features/android-automation/) with device permission and Android MCP |
 
-**Where:** ☰ → **Settings** → **Slash Commands**
+A playground runs inside a chat card. It has no direct access to your editor or other local files. Use **Fullscreen** where offered for a larger view. For a reusable app with an icon and approved permissions, choose a Mini App.
 
-Make a command for any prompt you send often. When you send it, the agent gets the full text it **expands to**, while the chat keeps showing the short command. Your commands work with every agent.
+After you install and enable [Design reviews](/docs/tools-and-extensions/egm/), the menu also offers `/egm`, `/egm-lite` and `/egm-review`.
 
-### Add a command
+## A command is missing or ran differently
 
-Tap **Add command** and fill in:
+- **Missing default.** **Restore defaults** in **Custom commands** restores deleted built-ins and resets edits to their namesakes. Save any customization first. Other personal commands remain.
+- **Missing skill or agent command.** Check the agent, project, server connection and enabled skills. Start a new chat after changes.
+- **Only the short name appears in history.** That is expected for custom expansions. Tap your message and look for **View full prompt** to inspect what was sent. Keep that view private.
+- **The request says it lacks tools.** Check the active agent's own [MCP configuration](/docs/tools-and-extensions/mcp-explained/) and use a tool-capable model. On-device has no tool server.
+- **Offline.** Slash commands require a connection. Return to the original chat and host before sending.
 
-- **Name**: what you type after `/`. Letters, numbers, `-` and `_`, up to 48 characters, like `tests`.
-- **Description (shown in the / list)**: one line, so you remember what it does.
-- **Expands to**: the full prompt. Put `$ARGUMENTS` where the text you type after the command should go.
-- **Plugin** (optional): attach a custom AntiGem plugin, and one of its skills, like `/plu:` does. **None (whole plugin)** attaches the plugin without a specific skill.
-
-```text title="Example: /tests"
-Name:        tests
-Description: Write and run tests for something
-Expands to:  Write unit tests for $ARGUMENTS. Run them, fix what fails, and
-             tell me the coverage at the end.
-```
-
-Then `/tests the date parser` sends "Write unit tests for the date parser. Run them…".
-
-### Built-in commands you can edit
-
-AntiGem adds a few ready-made commands, marked **Built-in**. You can edit or delete them like your own; **Restore defaults** brings back the ones you deleted.
-
-| Command | What it does |
-| :--- | :--- |
-| `/custom_plugin` | Create a custom AntiGem plugin with the Plugin Developer MCP. |
-| `/mini_app` | Build a mini app with the Mini App Developer MCP. |
-| `/browser_mcp` | Do a task in AntiGem's built-in browser with the Browser MCP. |
-| `/automation` | Control this phone (read the screen, tap, type, open apps) with the Android MCP. |
-
-Each one first checks that the agent has the right MCP server, and tells you how to add it if not. Example: `/browser_mcp find the cheapest flight from Delhi to Kathmandu next Friday`.
-
-See [Make your own slash command](../07-guides/08-make-a-slash-command.md).
-
-## Troubleshooting
-
-:::details A command from my plugin or skills folder isn't in the list
-Start a new chat: agents report their commands when a chat starts. For Claude Code, check the plugin is installed in **Settings → Claude Code → Plugins**.
-:::
-
-:::details The agent says it doesn't have the tools for /browser_mcp or /automation
-Add the **Browser** or **Android** preset to that agent's MCP servers, then start a new chat. See [Built-in MCP servers](./02-built-in-mcp-servers.md).
-:::
+For your own prompt, follow [Make a custom slash command](/docs/guides/make-a-slash-command/).

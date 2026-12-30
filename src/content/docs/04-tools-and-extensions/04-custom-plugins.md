@@ -1,127 +1,80 @@
 ---
-title: Custom AntiGem plugins
-sidebar: Custom plugins
-description: Small add-ons that give agents new tools and skills. What they are, how they work, and how to install, update and remove them.
-updated: 2.0.4-beta.2
+title: Install and manage AntiGem plugins
+sidebar: App plugins
+description: Review a plugin's access, install from a ZIP or GitHub repository, connect its tools to a chat and update or remove it.
+updated: 3.0.0-beta.11
 ---
 
-A **custom AntiGem plugin** is a small add-on that gives your agents new abilities: tools they can call, skills that teach them how to do something, or both. For example, the built-in **Google Flow** plugin lets an agent make videos with Google Flow in the browser.
+An **app plugin** can add tools, instructions or behavior inside AntiGem's browser. It runs on this Android device. Use **Settings → Extensions → App plugins** to install it. Then connect its tools separately for each coding agent.
 
-**Where:** ☰ → **Settings** → **Custom AntiGem Plugins**
+If the instructions refer to a Claude Code or Codex marketplace, use **Settings → Agents → that agent → Plugins**. For a package ending in `.agapp`, open [Mini Apps](/docs/power-features/mini-apps/) instead.
 
-## How plugins work
+## Review before installing
 
-A plugin is a ZIP file with:
+An enabled plugin can run code immediately, before you ask an agent to use it. Check the source, author and version. Review **What it can do** and **Websites it can act on**. Every plugin can use the internet. If a permission or source is unclear, cancel until you understand it.
 
-- `manifest.json`: its name, ID, version, and the list of tools it offers.
-- A **background worker**: JavaScript that does the work when a tool is called.
-- A `skills/` folder (optional): Markdown guides that teach the agent how to use the tools.
+| The plugin asks for | Why to check |
+| --- | --- |
+| Your files and phone actions | It may read or change files and interact with accessible pages. |
+| Website cookies or full control of web pages | This can expose signed-in sessions and what you type. |
+| Run code on websites | Verify the listed sites. A tool for one site rarely needs access to every site. |
+| Browser tabs or the current tab | Review which pages it can see or operate on. |
+| Run on a schedule | It can work in the background while the app and plugin host are running. |
+| Its own saved data or downloads | Find out what it stores and how you can remove it. |
 
-AntiGem runs plugins in its own **plugin host**, a small JavaScript engine inside the app on your phone. It understands a large part of the **Chrome extension** API (tabs, page scripting, storage and more), so a plugin can work with pages in AntiGem's built-in browser, store data and use the network.
+A store listing, a successful load or a small number of requested permissions cannot establish whether code is trustworthy.
 
-Agents reach a plugin's tools through MCP: each plugin is an MCP server, and the **Custom Plugin MCP** preset connects an agent to it.
+## Install from a ZIP
 
-```text title="From a chat to a plugin"
- Agent ──MCP──► Custom Plugin MCP ──► plugin's worker (in the plugin host) ──► browser tab, storage, network
-```
+1. Obtain the plugin ZIP from its author. A valid AntiGem package includes `manifest.json` and a worker with tools, a `skills/` folder with Markdown guides, or both. Files can be at the ZIP root or inside one enclosing folder.
+2. Open **Settings → Extensions → App plugins → Add ZIP**. Choose the archive in Android's file picker.
+3. Check the version, **Folder name** and access request. Use a unique name. If the plugin already exists, decide whether to update or install a separate copy.
+4. Tap **Install** for a package you trust. Wait for startup. Under **Installed**, check the plugin name, ID, version and tool or skill count. Use **Details** to review its access again.
+5. If an approval warning keeps the plugin off, verify the files and source before turning on its switch. Installing from the app is preferable to placing executable files in shared storage.
 
-A plugin with skills also gets three tools for free: `get_skills` (the list), `get_skill` (one guide) and `get_skill_file` (its extra files). The agent reads a guide only when it needs it. In the chat you can type `/plu:` to pick a plugin and one of its skills yourself.
+## Install from a repository
 
-New to these words? See [MCP](../01-getting-started/02-key-concepts.md#mcp), [Skill](../01-getting-started/02-key-concepts.md#skill) and [MCP: how agents use tools](./01-mcp-explained.md).
+1. Open **App plugins → Repositories**. In **GitHub repository**, enter a trusted public source in `owner/repo` form, a GitHub URL or `owner/repo@branch` for a particular branch or tag.
+2. Tap **Add repository**. Wait for the list. Use **View** to inspect a package, its author, source and requested access.
+3. Select **Install** and review the confirmation. If a folder name conflicts with another plugin, choose a distinct folder. Check the installed version back under **App plugins**.
+4. Later, use the refresh icon to **Check for updates**. The pencil opens **Edit repository**. Removing a repository stops checking that source for updates. Installed plugins stay on the device.
 
-## Install a plugin
+A GitHub source for a regular app or another agent's marketplace may have no AntiGem plugin list. Check the repository address, branch and whether it contains a compatible package.
 
-### From a ZIP file
+## Give a plugin to a coding agent
 
-:::steps
-### Get the ZIP
+1. Under **App plugins → Installed**, confirm that the intended entry is enabled. Check the ID if two versions have similar names.
+2. Open **Settings → Agents → the agent → MCP servers**. Choose **Custom Plugin MCP** in the presets and pick the **installed plugin**. **Plugin Developer** is for creating plugins.
+3. Review the prefilled connection. Tap **Save** or **Add**. Keep the generated header private. Start a new chat with that agent.
+4. Ask **“Which tools does this plugin provide? List them without using them.”** Check the tool list in Settings too. For a plugin with instructions, type `/plu:` and pick the plugin and skill.
+5. Repeat only for other agents that need it. A skill-only package can provide guides without offering a custom action.
 
-From the plugin's author, a website or a GitHub release. The ZIP may contain `manifest.json` directly or inside one folder.
+## Update, reload or keep a second copy
 
-### Install it
+Finish active plugin jobs first. Updating or reloading can interrupt work in memory. A request already accepted by an outside service may continue.
 
-In **Settings → Custom AntiGem Plugins**, tap **Install ZIP** and pick the file. Choose a **Folder name** (it must not be taken by another plugin). The plugin starts right away: no app restart.
+- **Refresh** checks installed entries and configured sources. **Reload** restarts an enabled plugin's existing worker. It cannot copy edits from a separate development draft.
+- **Update** uses a newer version offered by the repository. **Update ZIP** lets you choose a replacement package. Check **New in this update** before proceeding. An in-place update preserves the plugin ID and stored data. If a replacement for an enabled plugin fails to load, AntiGem attempts to restore the prior package.
+- **Install as new** makes a separate installation under another folder name and ID. Connect that copy to each intended agent separately.
+- **Download as ZIP** exports the installed package to `Downloads/AntiGem`. Inspect its contents for private values before sharing. Keep a separate backup of any important working data.
 
-### Connect it to your agent
+## Disable or remove it
 
-Open your agent's **MCP servers** page, tap **Custom Plugin MCP** (**Pick an installed plugin**) and choose the plugin. The address, the plugin's ID and the device header are filled in for you. Save, then start a new chat.
-:::
+1. Finish any current task. In **App plugins**, turn the switch off to stop loading the plugin while keeping the installation.
+2. For removal, tap its bin. Check which directory will be deleted. If this folder contains your source, export or copy it first.
+3. Leave **Also delete its stored data** unchecked if you need the plugin's data after a reinstall. Selecting it removes that data too. Confirm **Remove** only after reviewing the consequences.
+4. Remove the corresponding MCP entry from each agent and start new chats. If a built-in package returns after restart, turn its switch off to keep it disabled.
 
-### From a plugin repository on GitHub
+Disabling a plugin cannot undo page changes or external actions already completed.
 
-A plugin repository is a GitHub repository that lists one or more plugins. Open the **Repositories** tab, tap **Add repository** and enter one of:
+## When a plugin fails
 
-- `owner/repo` (its default branch)
-- `owner/repo@branch` or `owner/repo@v2.0` (a branch or a tag)
-- `https://github.com/owner/repo` or `https://github.com/owner/repo/tree/branch`
+| What happened | Recovery |
+| --- | --- |
+| The ZIP isn't accepted | Check the manifest location and referenced worker files. A regular browser extension may need to be adapted for AntiGem's supported APIs. |
+| Not approved after the files changed | Compare the installed files with the trusted source. Only approve the new contents if expected. |
+| Missing from Custom Plugin MCP | Tap **Refresh**. Verify that it is enabled and provides a tool or skill. |
+| Tools missing in only one chat | Check that agent's MCP list and current host. Start a fresh chat. See [MCP connection status](/docs/tools-and-extensions/mcp-explained/). |
+| A website tool no longer works | Check the tab, site access and whether the page changed. Use a test account. Review worker logs with the developer tools if you maintain the plugin. |
 
-The app reads the repository (**Reading the repository…**) and lists its plugins. Tap **Install** on the ones you want, then connect them to your agent as above.
-
-Installs remember where they came from, so the plugin's card shows when the repository has a newer version. The app checks repositories for updates in the background.
-
-> [!WARNING]
-> Only add repositories and ZIPs you trust: plugins run code on your device. Only public GitHub repositories work.
-
-## Managing plugins
-
-Each installed plugin has a card with its name, icon and version.
-
-### Update
-
-When a newer version is out (from its repository, or a newer ZIP you pick with **Update ZIP**), the card says **Update available: v1.0 → v1.1**. Tap **Update**. The plugin keeps its ID, its stored data and its MCP connection. If the new version fails to start, the old one is put back.
-
-### Reload
-
-Restarts the plugin's worker. Use it after you changed its files by hand. Data the plugin saved stays; jobs it was running in memory stop.
-
-### Enable or disable
-
-Turns the plugin off without removing it: its tools disappear, and it stops running. Turn it back on any time.
-
-### Remove
-
-Deletes the plugin's folder. Tick **Also delete its stored data** to remove what it saved too (otherwise it's kept, in case you reinstall). If you added it in an agent's MCP settings, remove that server there too.
-
-> [!NOTE]
-> **Google Flow** is built into the app: removing it only lasts until the app restarts. To keep it off, disable it instead.
-
-### Install as new
-
-If you install a ZIP of a plugin that's already installed, you can update it or **Install as new plugin**: a second copy with its own ID, next to the first. Add the copy to your MCP settings separately.
-
-### Where plugins live
-
-Installed plugins are folders in `~/extensions/<folder>` in AntiGem's Linux environment. You can open and edit them in the IDE, then tap **Reload**.
-
-## Make your own
-
-You don't need to be a developer: an agent can build a plugin for you.
-
-- Add the **Plugin Developer** preset to your agent ([Built-in MCP servers](./02-built-in-mcp-servers.md#plugin-developer)) and describe the plugin you want. The agent gets the whole SDK, writes the files, installs, tests and reads the worker's logs. See [Make a custom plugin](../07-guides/18-make-a-plugin.md).
-- To build on a computer, tap **Download plugin SDK ZIP** (**Plugin SDK for PC**): all plugin docs and examples, starting with `pc-development.md`.
-- To share several plugins, **Host your own repository** opens the guide for laying out a GitHub repository.
-- The full reference is in [Build custom plugins](../10-developers/02-build-plugins.md).
-
-## Troubleshooting
-
-:::details The agent doesn't have the plugin's tools
-1. Check the plugin is enabled in **Settings → Custom AntiGem Plugins**.
-2. Check it's added to this agent: **MCP servers → Custom Plugin MCP**.
-3. Start a new chat.
-:::
-
-:::details "Enable or install a plugin in Settings → Custom AntiGem Plugins first."
-You tapped **Custom Plugin MCP**, but no plugin is installed and enabled. Install one first.
-:::
-
-:::details "A plugin already uses this folder name"
-Choose another **Folder name**, or update the existing plugin instead.
-:::
-
-:::details A tool call fails or does nothing
-Open the plugin's page in your browser if it works with a website (some tools need you to be signed in there). Tap **Reload** and try again. If you built it, ask the agent with the **Plugin Developer** preset to read the worker's logs.
-:::
-
-:::details "This repository lists no plugins"
-The repository has no plugin index or plugin folders that AntiGem understands. Check the address and branch, or ask its author. See [Build custom plugins](../10-developers/02-build-plugins.md).
-:::
+To create a simple tool, follow [Make a plugin](/docs/guides/make-a-plugin/). Authors can also open **Repositories → For plugin authors** for **View guide**, **Download guide** and **Download plugin SDK ZIP**.
