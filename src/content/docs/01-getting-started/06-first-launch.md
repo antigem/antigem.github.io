@@ -42,7 +42,7 @@ Linux is where the terminal and coding tools run. You can work on this device wi
 :::gallery
 ![The recommended option installs a local command-line environment.](/screens/b11-linux.webp "frame")
 
-![Download is the first of four starter installation steps.](/screens/b11-linux-progress.webp "frame")
+![Download is the first of four starter installation steps.](/screens/b11-linux-progress.webp "phone")
 :::
 
 ### Choose your tools

@@ -67,7 +67,7 @@ Use this route for an API key, a company gateway or a local model server. The en
 **Not signed in · Custom API configured** can be expected here. It means you have configured API models without a ChatGPT login. To use ChatGPT as well, sign in separately.
 
 :::gallery
-![A green result means this short test succeeded. The example uses a local simulator.](/screens/b11-codex-test.webp "frame")
+![A green result means this short test succeeded. The example uses a local simulator.](/screens/b11-codex-test.webp "phone")
 
 ![Select the saved model in a new chat. Sample and demo-a are simulated names.](/screens/b11-codex-pick.webp "frame")
 :::
